@@ -4,7 +4,7 @@ import * as T from './temps.js';
 import { CONFIG } from './config.js';
 import { STATUTS } from './donnees.js';
 import { calculerClassement } from './classement.js';
-import { h, badge, carteMatch, etoile, estFavori, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee } from './composants.js';
+import { h, badge, carteMatch, etoile, estFavori, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente } from './composants.js';
 
 const enc = encodeURIComponent;
 const nomDe = cote => cote.equipe ? cote.equipe.nom : cote.texte;
@@ -53,11 +53,16 @@ export function boutonSuivre(equipe) {
 // Phrase de résultat, en toutes lettres (jamais la couleur seule)
 function phraseResultat(m) {
   const g = gagnant(m);
-  if (m.statut === 'forfait') {
+  const vainqueur = g ? nomDe(g === 'dom' ? m.domicile : m.exterieur) : '';
+  if (m.forfait) {
     if (m.forfait === 'les_deux') return 'Double forfait.';
-    const perdant = m.forfait === 'dom' ? m.domicile : m.exterieur;
-    return g ? `Forfait ${de(nomDe(perdant))} : victoire ${de(nomDe(g === 'dom' ? m.domicile : m.exterieur))}.` : 'Forfait.';
+    const perdant = nomDe(m.forfait === 'dom' ? m.domicile : m.exterieur);
+    const general = m.motif?.type === 'forfait_general' ? 'Forfait général' : 'Forfait';
+    return `${general} ${de(perdant)} : victoire ${de(vainqueur)}.`;
   }
+  if (m.statut === 'forfait') return 'Forfait (équipe non précisée dans la feuille).';
+  if (m.penalite) return `Match perdu par pénalité par ${nomDe(m.penalite === 'dom' ? m.domicile : m.exterieur)} : victoire ${de(vainqueur)}.`;
+  if (resultatEnAttente(m)) return 'Résultat en attente : le score n’a pas encore été saisi.';
   if (m.statut === 'en_cours') return 'Score provisoire : le match est en cours.';
   if (m.statut === 'interrompu') return 'Match interrompu : score au moment de l’arrêt.';
   if (m.statut !== 'termine' || !scoreVisible(m)) return '';
@@ -146,9 +151,11 @@ export function vueEquipe(M, etat, route) {
   const sport = M.sportsParId.get(eq.sportId);
   const sesMatchs = M.matchs.filter(m => m.domicile.equipe === eq || m.exterieur.equipe === eq)
     .sort((a, b) => (a.date?.getTime() ?? 0) - (b.date?.getTime() ?? 0));
-  const aVenir = sesMatchs.filter(m => ['a_venir', 'en_cours'].includes(m.statut));
+  const maintenant = T.maintenant();
+  const passe = m => !m.date || m.date <= maintenant;
+  const aVenir = sesMatchs.filter(m => m.statut === 'en_cours' || (m.statut === 'a_venir' && !resultatEnAttente(m)) || (m.statut === 'forfait' && !passe(m)));
   const reportes = sesMatchs.filter(m => ['reporte', 'remis'].includes(m.statut));
-  const joues = sesMatchs.filter(m => ['termine', 'forfait', 'annule', 'interrompu'].includes(m.statut)).reverse();
+  const joues = sesMatchs.filter(m => resultatEnAttente(m) || ['termine', 'annule', 'interrompu'].includes(m.statut) || (m.statut === 'forfait' && passe(m))).reverse();
 
   // Position au classement de chaque championnat joué
   const positions = [];
@@ -156,7 +163,7 @@ export function vueEquipe(M, etat, route) {
     const ms = M.matchs.filter(m => m.competition === comp);
     if (!ms.some(m => m.domicile.equipe === eq || m.exterieur.equipe === eq)) continue;
     const officiel = M.officiels.get(comp.id);
-    const lignes = officiel && officiel.length ? officiel : calculerClassement(ms, comp.regle);
+    const lignes = officiel && officiel.length ? officiel : calculerClassement(ms, comp.regle, { avant: maintenant });
     const l = lignes.find(x => x.equipe === eq);
     if (l) positions.push({ comp, rang: l.rang, points: l.points, total: lignes.length, officiel: !!(officiel && officiel.length) });
   }
@@ -190,7 +197,7 @@ export function matchsDesFavoris(M, favoris) {
     const ms = M.matchs.filter(m => m.date && (m.domicile.equipe === eq || m.exterieur.equipe === eq));
     const prochain = ms.filter(m => m.statut === 'en_cours' || (m.statut === 'a_venir' && m.date.getTime() >= maintenant - 3 * 3600e3))
       .sort((a, b) => a.date - b.date)[0];
-    const dernier = ms.filter(m => ['termine', 'forfait'].includes(m.statut)).sort((a, b) => b.date - a.date)[0];
+    const dernier = ms.filter(m => ['termine', 'forfait'].includes(m.statut) && m.date.getTime() <= maintenant).sort((a, b) => b.date - a.date)[0];
     if (dernier) choisis.add(dernier);
     if (prochain) choisis.add(prochain);
   }

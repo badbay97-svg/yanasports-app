@@ -27,19 +27,29 @@ export const CRITERES = {
 };
 
 // Un match compte s'il est terminé (avec un score) ou s'il y a forfait.
-export function matchCompte(m) {
+// Un forfait daté dans le futur (forfait général) ne compte qu'une fois la date passée.
+export function matchCompte(m, avant = null) {
   if (!m.domicile.equipe || !m.exterieur.equipe) return false;
-  if (m.statut === 'forfait') return ['dom', 'ext', 'les_deux'].includes(m.forfait);
+  if (m.forfait) {
+    if (avant && m.date && m.date > avant) return false;
+    return ['dom', 'ext', 'les_deux'].includes(m.forfait);
+  }
+  if (m.statut === 'forfait') return false; // forfait sans équipe précisée : signalé, non compté
   return m.statut === 'termine' && Number.isFinite(m.scoreDom) && Number.isFinite(m.scoreExt);
 }
 
 // Points gagnés par chaque équipe dans un match. Renvoie [ptsDom, ptsExt, resultatDom, resultatExt]
 // où resultat vaut 'V' (victoire), 'N' (nul), 'D' (défaite) ou 'F' (forfait).
 export function pointsDuMatch(m, regle) {
-  if (m.statut === 'forfait') {
+  if (m.forfait) {
     if (m.forfait === 'les_deux') return [regle.forfait, regle.forfait, 'F', 'F'];
     if (m.forfait === 'dom') return [regle.forfait, regle.victoire, 'F', 'V'];
     return [regle.victoire, regle.forfait, 'V', 'F'];
+  }
+  // Match perdu par pénalité (sur tapis vert), quel que soit le score affiché
+  if (m.penalite === 'dom' || m.penalite === 'ext') {
+    const pts = regle.penalite ?? regle.forfait;
+    return m.penalite === 'dom' ? [pts, regle.victoire, 'P', 'V'] : [regle.victoire, pts, 'V', 'P'];
   }
   const a = m.scoreDom, b = m.scoreExt;
   if (a === b) return [regle.nul, regle.nul, 'N', 'N'];
@@ -60,7 +70,7 @@ function ajouter(ligne, pts, res, pour, contre) {
   ligne.joues++; ligne.points += pts;
   if (res === 'V') ligne.gagnes++;
   else if (res === 'N') ligne.nuls++;
-  else if (res === 'D') ligne.perdus++;
+  else if (res === 'D' || res === 'P') ligne.perdus++;
   else { ligne.perdus++; ligne.forfaits++; }
   if (Number.isFinite(pour) && Number.isFinite(contre)) { ligne.pour += pour; ligne.contre += contre; }
 }
@@ -121,7 +131,8 @@ function trier(lignes, criteres, matchs, regle) {
 
 // regle = { bareme, victoire, nul, defaite, forfait, victoireCourte, defaiteCourte, departage: [...] }
 // matchs = matchs de la compétition (déjà reliés aux équipes)
-export function calculerClassement(matchs, regle) {
+// avant = date limite (aujourd'hui) pour les forfaits datés dans le futur
+export function calculerClassement(matchs, regle, { avant = null } = {}) {
   const lignes = new Map();
   const ligneDe = eq => { if (!lignes.has(eq.id)) lignes.set(eq.id, ligneVide(eq)); return lignes.get(eq.id); };
 
@@ -130,7 +141,7 @@ export function calculerClassement(matchs, regle) {
     if (m.domicile.equipe) ligneDe(m.domicile.equipe);
     if (m.exterieur.equipe) ligneDe(m.exterieur.equipe);
   }
-  const comptes = matchs.filter(matchCompte);
+  const comptes = matchs.filter(m => matchCompte(m, avant));
   for (const m of comptes) {
     const [pd, pe, rd, re] = pointsDuMatch(m, regle);
     ajouter(ligneDe(m.domicile.equipe), pd, rd, m.scoreDom, m.scoreExt);

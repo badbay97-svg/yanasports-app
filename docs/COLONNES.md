@@ -1,6 +1,37 @@
 # Les onglets du Google Sheets et leurs colonnes
 
-La feuille contient **11 onglets**. Le nom de chaque onglet doit être écrit **exactement** ainsi :
+> **À savoir avant tout** : la feuille est partagée « Tous les utilisateurs disposant du lien ». Tout ce qu'elle contient, **tous onglets confondus**, peut donc être lu par n'importe qui (l'application la lit sans mot de passe). N'y mettez jamais de numéro de téléphone, d'adresse personnelle ou d'e-mail de joueur.
+
+## Votre feuille actuelle
+
+L'application lit directement la feuille de l'association (réglage `feuille.id` dans `js/config.js`). Elle accepte **les noms de colonnes de votre feuille** comme ceux de ce document :
+
+| Onglet | Vos colonnes | Remarques |
+|---|---|---|
+| `Matchs` | `competition`, `date`, `heure_guyane`, `domicile`, `exterieur`, `score_dom`, `score_ext`, `statut`, `tour_journee`, `sport` | La compétition est reconnue par son **nom** et son **sport**. Pas besoin de colonne `id`. |
+| `Equipes` | `id_equipe`, `nom_officiel`, `nom_court`, `sport`, `categorie`, `ville`, `logo_url` | `categorie` : `masculin` ou `féminin` (voir plus bas). `logo_url` n'est pas affiché (aucun logo sans accord). |
+| `Alias` | `alias`, `id_equipe`, `source` | |
+| `Lieux` | `id_lieu`, `nom`, `ville`, `adresse`, `latitude`, `longitude` | |
+| `Sportifs_exterieur` | `id_sportif`, `nom`, `prenom`, `sport`, `club_actuel`, `pays`, `ville`, `competition`, `declaration_ecrite_recue`, `date_declaration`, `photo_autorisee`, `statut`, `derniere_maj` | Une fiche n'est affichée **que si `declaration_ecrite_recue` = `oui`**, et pas si `statut` contient brouillon, masqué, retiré, refusé, archivé ou en attente. Aucune photo n'est affichée pour l'instant. `date_declaration` n'est pas affichée. |
+| `Actus` | `date_publication`, `titre`, `source`, `url`, `sport`, `resume`, `statut_moderation` | `source` = nom du média. Une actu n'est affichée **que si `statut_moderation` = `validé`** (ou publié, ok, oui, approuvé). `resume` n'est **pas** affiché : seul le titre est repris, avec le lien vers le média. |
+
+**Onglets absents** (Sports, Competitions, Classements, Rencontres, Sources) : l'application fonctionne sans eux.
+- Sans `Sports` : les 6 sports habituels sont utilisés.
+- Sans `Competitions` : chaque nom de compétition trouvé dans `Matchs` devient une compétition, avec le barème par défaut de son sport. Un nom contenant « coupe » est une coupe (pas de classement). Un nom contenant « féminin » est une compétition féminine.
+- Sans `Sources` : sous chaque score s'affiche « Source : non précisée ».
+- Sans `Classements` : le classement est seulement calculé.
+
+**En-têtes collés dans une seule case** : si toute la ligne 1 se retrouve dans la case A1, l'application la redécoupe. Pour que la feuille soit lisible par les bénévoles, corrigez-la quand même : sélectionnez la colonne A, puis *Données › Scinder le texte en colonnes*, séparateur *Tabulation*.
+
+**Catégorie masculin / féminin** : un même club peut avoir une équipe masculine et une équipe féminine. Ce sont deux lignes dans `Equipes`, avec deux `id_equipe` différents et la bonne `categorie`. Dans une compétition féminine, l'application cherche l'équipe féminine. Ailleurs, elle cherche l'équipe masculine (ou une équipe sans catégorie).
+
+**Écritures des noms** : majuscules, accents, points et espaces ne comptent pas. `A.S.L SPORT`, `ASL Sport` et `A. S. L. SPORT` désignent la même équipe. En revanche, `CLUB 2` (équipe réserve) reste une équipe différente de `CLUB`.
+
+---
+
+La liste complète des onglets possibles est donnée ci-dessous ; chaque section indique aussi les autres noms de colonnes acceptés.
+
+La feuille peut contenir **11 onglets**. Le nom de chaque onglet doit être écrit **exactement** ainsi :
 
 `Sports` · `Competitions` · `Equipes` · `Alias` · `Lieux` · `Matchs` · `Classements` · `Actus` · `Sportifs` · `Rencontres` · `Sources`
 
@@ -12,7 +43,8 @@ Les **fichiers modèles** (en-têtes et 3 lignes d'exemple) se trouvent dans le 
 |---|---|
 | **Ligne 1 = en-têtes** | Les noms de colonnes de la ligne 1 doivent être recopiés tels quels, en minuscules et sans accents (`date_utc`, pas `Date UTC`). L'ordre des colonnes n'a pas d'importance. |
 | **Identifiants (`id`)** | Un mot court, sans espace ni accent, unique dans l'onglet. Exemples : `foot-r1`, `fb-a`, `m001`. Ne le changez plus une fois utilisé : les autres onglets s'y réfèrent. |
-| **Dates en UTC** | Format `AAAA-MM-JJTHH:MM:SSZ`. **Heure de Guyane + 3 heures.** Un match à 19:00 en Guyane le 8 décembre s'écrit `2026-12-08T22:00:00Z`. Un match à 21:30 en Guyane le 8 décembre s'écrit `2026-12-09T00:30:00Z` (le lendemain en UTC !). L'application refait le calcul inverse et affiche l'heure de Guyane. |
+| **Dates : deux façons** | **Au choix.** (1) Comme dans votre feuille : une colonne `date` (`2026-12-08` ou `08/12/2026`) et une colonne `heure_guyane` (`19:00` ou `19h00`), en **heure de Guyane** : c'est le plus simple. (2) Une colonne `date_utc` au format `AAAA-MM-JJTHH:MM:SSZ`, détaillé ci-après. |
+| **Format UTC (façon 2)** | Format `AAAA-MM-JJTHH:MM:SSZ`. **Heure de Guyane + 3 heures.** Un match à 19:00 en Guyane le 8 décembre s'écrit `2026-12-08T22:00:00Z`. Un match à 21:30 en Guyane le 8 décembre s'écrit `2026-12-09T00:30:00Z` (le lendemain en UTC !). L'application refait le calcul inverse et affiche l'heure de Guyane. |
 | **Oui / non** | Écrivez `oui` ou `non` (sont aussi acceptés : `x`, `1`, `vrai`). |
 | **Cases vides** | Une case vide est permise si la colonne n'est pas marquée « obligatoire ». |
 | **Lignes vides** | Les lignes entièrement vides sont ignorées. |
@@ -47,13 +79,15 @@ Un championnat, une coupe ou une série de meetings, pour une saison.
 | `nom` | oui | Nom complet. | `Championnat R1 football` |
 | `nom_court` | non | Nom court pour les petits écrans. | `R1 football` |
 | `saison` | non | Saison affichée. | `2026-2027` |
-| `type` | non | `championnat` (avec classement), `coupe` (sans classement) ou `meeting` (athlétisme). | `coupe` |
+| `type` | non | `championnat` (avec classement), `coupe` (sans classement) ou `meeting` (athlétisme). Par défaut : `coupe` si le nom contient « coupe ». | `coupe` |
+| `categorie` | non | `masculin` ou `féminin`. Par défaut : `féminin` si le nom contient « féminin ». | `féminin` |
 | `debut`, `fin` | non | Dates de la saison (`AAAA-MM-JJ`). Utilisées par le script de contrôle pour repérer les dates hors saison. | `2026-09-01` |
 | `bareme` | non | `standard` ou `volley` (voir ci-dessous). | `standard` |
 | `pts_victoire` | non | Points pour une victoire. | `4` |
 | `pts_nul` | non | Points pour un match nul. | `2` |
 | `pts_defaite` | non | Points pour une défaite. | `1` |
 | `pts_forfait` | non | Points de l'équipe qui déclare forfait (peut être négatif, ex. `-1`). | `0` |
+| `pts_penalite` | non | Points de l'équipe qui perd un match par pénalité (sur tapis vert). Par défaut : comme `pts_forfait`. **À vérifier avec le règlement de chaque ligue.** | `0` |
 | `pts_victoire_courte` | non | Volley uniquement : points du vainqueur 3-2. | `2` |
 | `pts_defaite_courte` | non | Volley uniquement : points du perdant 2-3. | `1` |
 | `departage` | non | Critères pour départager les égalités, dans l'ordre, séparés par `;` (liste ci-dessous). | `points;particulier;difference` |
@@ -128,9 +162,11 @@ Un match par ligne. C'est l'onglet le plus utilisé.
 | Colonne | Obligatoire | Description | Exemple |
 |---|---|---|---|
 | `id` | oui | Identifiant unique. | `m001` |
-| `competition_id` | oui | `id` de la compétition. | `foot-r1` |
-| `journee` | non | `J1`, `J2`… (affiché « Journée 1 ») ou texte libre pour les coupes. | `1er tour` |
-| `date_utc` | oui | Date et heure **UTC** du coup d'envoi. | `2026-12-08T22:00:00Z` |
+| `competition_id` ou `competition` | oui | `id` de la compétition, **ou son nom** (colonne `competition`, avec la colonne `sport`). | `Régional 1` |
+| `sport` | si `competition` | Sport, quand la compétition est donnée par son nom. | `football` |
+| `journee` ou `tour_journee` | non | `J1`, `J2`… (affiché « Journée 1 ») ou texte libre pour les coupes. | `1er tour` |
+| `date` + `heure_guyane` | oui (ou `date_utc`) | Date et heure **de Guyane** du coup d'envoi. | `2026-12-08` / `19:00` |
+| `date_utc` | ou | Date et heure **UTC** du coup d'envoi (à la place des deux colonnes précédentes). | `2026-12-08T22:00:00Z` |
 | `domicile` | oui | Équipe qui reçoit (nom, nom court, id ou alias). | `Équipe A` |
 | `exterieur` | oui | Équipe qui se déplace. | `AS Équipe B` |
 | `lieu_id` | non | Lieu du match (onglet Lieux). | `stade-exemple` |
@@ -142,6 +178,20 @@ Un match par ligne. C'est l'onglet le plus utilisé.
 | `source_id` | non | D'où vient le score (onglet Sources). Si vide : la source de la compétition. | `src-ligue-foot` |
 | `maj_utc` | conseillé | Date et heure UTC de la dernière modification de la ligne. Affichée sous chaque score. | `2026-12-09T00:30:00Z` |
 | `commentaire` | non | Explication affichée sur la fiche (raison d'un report…). | `Terrain impraticable` |
+
+**Précisions dans le statut** (format de votre feuille) : entre crochets, le côté concerné (`dom` ou `ext`) et la raison ; entre parenthèses, les tirs au but.
+
+| Écrit dans `statut` | Compris comme |
+|---|---|
+| `terminé (TAB 4 - 5)` | Terminé, tirs au but 4 à 5 |
+| `forfait [dom:FORFAIT GÉNÉRAL]` | Forfait général de l'équipe à domicile. Ses matchs déjà datés dans le futur ne comptent au classement qu'une fois leur date passée. |
+| `terminé [dom:FORFAIT]` ou `forfait [ext:FO]` | Forfait de l'équipe indiquée |
+| `terminé [ext:PÉNALITÉ]` ou `forfait [dom:PE]` | Match perdu par pénalité par l'équipe indiquée, **même si le score affiché est 0-0** |
+| `reporté [dom:REPORTÉ]` | Reporté |
+| `reporté [dom:ARRÊTÉ]` | Reporté, précision « match arrêté » |
+| `forfait` seul | Forfait, mais **sans savoir de quelle équipe** : signalé comme erreur et non compté (sauf si le score, par exemple 3-0, permet de le deviner). Écrivez plutôt `forfait [dom:FORFAIT]`. |
+
+Un match dont la date est passée mais qui est encore `à venir` s'affiche « Résultat en attente » dans les résultats.
 
 **Statuts** (avec ou sans accents) :
 

@@ -36,9 +36,9 @@ export function libelleJournee(j) {
 }
 
 // Ligne « Source : … · mis à jour … »
+// Toujours affichée sous un score : si la feuille ne précise rien, on le dit.
 export function ligneSource(source, maj, classe = 'cm-source') {
-  if (!source && !maj) return '';
-  return h`<div class="${classe}">Source : ${source ? source.nom : 'non précisée'}${maj ? ` · mis à jour ${T.quandRelatif(maj)}` : ''}</div>`;
+  return h`<div class="${classe}">Source : ${source ? source.nom : 'non précisée'} · ${maj ? `mis à jour ${T.quandRelatif(maj)}` : 'heure de mise à jour non précisée'}</div>`;
 }
 
 // Équipes suivies : une étoile ★ (et un texte pour les lecteurs d'écran) devant leur nom.
@@ -48,8 +48,9 @@ export const estFavori = equipe => !!equipe && favoris.has(equipe.id);
 export const etoile = equipe => estFavori(equipe)
   ? h`<span class="etoile" aria-hidden="true">★ </span><span class="visuellement-cache">(équipe suivie) </span>` : '';
 
+// Sur les cartes, le nom court (colonne nom_court) ; sinon le nom complet.
 export function nomEquipe(cote) {
-  if (cote.equipe) return h`<span class="nom">${etoile(cote.equipe)}${cote.equipe.nom}</span>`;
+  if (cote.equipe) return h`<span class="nom" title="${cote.equipe.nom}">${etoile(cote.equipe)}${cote.equipe.nomCourt || cote.equipe.nom}</span>`;
   return h`<span class="nom inconnue">⚠ ${cote.texte} <small>(équipe non reconnue)</small></span>`;
 }
 
@@ -61,11 +62,26 @@ export function scoreVisible(m) {
 
 // Qui a gagné ? 'dom', 'ext' ou null
 export function gagnant(m) {
-  if (m.statut === 'forfait' && m.forfait && m.forfait !== 'les_deux') return m.forfait === 'dom' ? 'ext' : 'dom';
+  if (m.forfait && m.forfait !== 'les_deux') return m.forfait === 'dom' ? 'ext' : 'dom';
+  if (m.penalite === 'dom' || m.penalite === 'ext') return m.penalite === 'dom' ? 'ext' : 'dom';
   if (m.statut !== 'termine' || !scoreVisible(m)) return null;
   if (m.scoreDom !== m.scoreExt) return m.scoreDom > m.scoreExt ? 'dom' : 'ext';
   if (Number.isFinite(m.tabDom) && Number.isFinite(m.tabExt) && m.tabDom !== m.tabExt) return m.tabDom > m.tabExt ? 'dom' : 'ext';
   return null;
+}
+
+// Match passé toujours marqué « à venir » : le score n'a pas encore été saisi.
+export function resultatEnAttente(m) {
+  return m.statut === 'a_venir' && m.date && m.date.getTime() < T.maintenant().getTime() - 3 * 3600e3;
+}
+
+// Précision affichée sous le match (forfait général, pénalité…)
+export function precision(m) {
+  if (m.motif?.type === 'forfait_general') return 'forfait général';
+  if (m.forfait) return 'victoire par forfait';
+  if (m.penalite) return 'match perdu par pénalité';
+  if (m.motif?.type === 'arrete') return 'match arrêté';
+  return '';
 }
 
 // Carte d'un match (cliquable → fiche du match)
@@ -93,16 +109,16 @@ export function carteMatch(m, { avecCompetition = true, avecDate = true } = {}) 
   const vainqueurTexte = g ? (g === 'dom' ? m.domicile : m.exterieur) : null;
 
   return h`<a class="carte-match st-${st.style}" href="#/match/${encodeURIComponent(m.id)}">
-    <div class="cm-haut"><span>${haut}</span>${m.statut === 'a_venir' ? '' : badge(m.statut)}</div>
+    <div class="cm-haut"><span>${haut}</span>${resultatEnAttente(m) ? h`<span class="badge badge-neutre">Résultat en attente</span>` : m.statut === 'a_venir' ? '' : badge(m.statut)}</div>
     <div class="cm-corps">
       <div class="cm-equipes">
         ${ligne(m.domicile, m.scoreDom, m.tabDom, g === 'dom')}
         ${ligne(m.exterieur, m.scoreExt, m.tabExt, g === 'ext')}
       </div>
-      ${!montrer && !decale && m.date ? h`<span class="cm-heure">${T.heure(m.date)}</span>` : ''}
+      ${!montrer && !decale && m.date && !resultatEnAttente(m) && m.statut !== 'forfait' ? h`<span class="cm-heure">${m.heureInconnue ? 'Heure ?' : T.heure(m.date)}</span>` : ''}
     </div>
     ${vainqueurTexte ? h`<span class="visuellement-cache">Vainqueur : ${vainqueurTexte.equipe ? vainqueurTexte.equipe.nom : vainqueurTexte.texte}.</span>` : ''}
-    <div class="cm-bas">${quand}${lieu}${aTab ? ' · tirs au but' : ''}${m.statut === 'forfait' ? ' · victoire par forfait' : ''}</div>
+    <div class="cm-bas">${quand}${lieu}${aTab ? ' · tirs au but' : ''}${precision(m) ? ` · ${precision(m)}` : ''}</div>
     ${montrer ? ligneSource(m.source, m.maj) : ''}
   </a>`;
 }

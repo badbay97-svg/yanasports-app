@@ -1,0 +1,113 @@
+// Tests du format de la feuille de l'association (données FICTIVES, même présentation).
+// Lancer : node --test tests/*.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { construireModele, analyserStatut, normaliser, ongletReconnu } from '../js/donnees.js';
+import { calculerClassement } from '../js/classement.js';
+import { heure, cleJour } from '../js/temps.js';
+
+test('Sigles : A.S.L, ASL et A. S. L. désignent la même chose', () => {
+  assert.equal(normaliser('A.S.L SPORT'), 'asl sport');
+  assert.equal(normaliser('ASL SPORT'), 'asl sport');
+  assert.equal(normaliser('A. F. C. CAYENNE'), 'afc cayenne');
+  assert.equal(normaliser('REGINA A. C. 2'), 'regina ac 2');
+  assert.equal(normaliser('Équipe A'), 'equipe a');
+});
+
+test('Statuts avec précisions', () => {
+  assert.deepEqual(analyserStatut('terminé (TAB 4 - 5)'), { statut: 'termine', tab: [4, 5], motif: null });
+  const fg = analyserStatut('forfait [dom:FORFAIT GÉNÉRAL]');
+  assert.equal(fg.statut, 'forfait'); assert.equal(fg.motif.cote, 'dom'); assert.equal(fg.motif.type, 'forfait_general');
+  assert.equal(analyserStatut('terminé [ext:PÉNALITÉ]').motif.type, 'penalite');
+  assert.equal(analyserStatut('forfait [ext:PE]').motif.type, 'penalite');
+  assert.equal(analyserStatut('forfait [ext:FO]').motif.type, 'forfait');
+  assert.equal(analyserStatut('reporté [dom:ARRÊTÉ]').statut, 'reporte');
+  assert.equal(analyserStatut('à venir').statut, 'a_venir');
+});
+
+const MATCHS = [
+  'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport',
+  'Régional 1,2026-08-08,15:45,CLUB A,CLUB B,2,1,terminé,,football',
+  'Régional 1,2026-08-15,21:30,Club  c.,CLUB A,0,0,terminé [dom:PÉNALITÉ],,football',
+  'Régional 1,2026-08-22,15:45,CLUB B,CLUB C,,,forfait [ext:FORFAIT GÉNÉRAL],,football',
+  'Régional 1,2027-03-13,15:45,CLUB A,CLUB C,,,forfait [ext:FORFAIT GÉNÉRAL],,football',
+  'Coupe de Guyane,2026-11-14,16:00,CLUB A,CLUB B,3,3,terminé (TAB 4 - 5),1er tour,football',
+  'Féminin Régional 1,2026-09-12,10:00,CLUB A,CLUB B,1,0,terminé,,football',
+  'Futsal Régional 1,2026-10-01,20:00,CLUB A,CLUB X,,,forfait,,futsal',
+].join('\n');
+// En-têtes de l'onglet Equipes collés dans une seule case (séparés par des tabulations)
+const EQUIPES = '"id_equipe\tnom_officiel\tnom_court\tsport\tcategorie\tville\tlogo_url"\n' + [
+  'fb-a,CLUB A,Club A,football,masculin,Cayenne,',
+  'fb-b,CLUB B,,football,masculin,Kourou,',
+  'fb-c,CLUB C,,football,masculin,Matoury,',
+  'fb-a-f,CLUB A,,football,féminin,Cayenne,',
+  'fb-b-f,CLUB B,,football,féminin,Kourou,',
+].join('\n');
+
+const M = construireModele({
+  Matchs: MATCHS, Equipes: EQUIPES,
+  Alias: 'alias,id_equipe,source\n',
+  Sportifs_exterieur: '',
+  Sportifs: 'id_sportif,nom,prenom,sport,club_actuel,pays,declaration_ecrite_recue,statut\n' +
+    's1,EXEMPLE,Alex,football,Club X,France,oui,publié\ns2,EXEMPLE,Sam,football,Club Y,France,non,\ns3,EXEMPLE,Lou,football,Club Z,France,oui,brouillon\n',
+  Actus: 'date_publication,titre,source,url,sport,resume,statut_moderation\n' +
+    '2026-12-01,Titre validé,Média,https://example.com/1,football,,validé\n2026-12-02,Titre en attente,Média,https://example.com/2,football,,à relire\n',
+});
+
+test('En-têtes collés dans une case : lus quand même', () => {
+  assert.equal(M.equipes.size, 5);
+  assert.equal(M.equipes.get('fb-a').commune, 'Cayenne');
+  assert.equal(M.equipes.get('fb-a').nomCourt, 'Club A');
+});
+
+test('Date + heure de Guyane → bonne heure, bon jour', () => {
+  const m = M.matchs[1]; // 15/08 à 21:30 en Guyane = 16/08 00:30 UTC
+  assert.equal(m.date.toISOString(), '2026-08-16T00:30:00.000Z');
+  assert.equal(heure(m.date), '21:30');
+  assert.equal(cleJour(m.date), '2026-08-15');
+});
+
+test('Compétitions créées à partir de leur nom, avec le barème du sport', () => {
+  const noms = M.competitions.map(c => c.nom);
+  assert.deepEqual(noms, ['Régional 1', 'Coupe de Guyane', 'Féminin Régional 1', 'Futsal Régional 1']);
+  assert.equal(M.competitions[1].type, 'coupe');
+  assert.equal(M.competitions[2].categorie, 'feminin');
+  assert.equal(M.competitions[0].regle.victoire, 4);
+});
+
+test('Même nom en masculin et en féminin : deux équipes différentes', () => {
+  const fem = M.matchs.find(m => m.competition.nom === 'Féminin Régional 1');
+  assert.equal(fem.domicile.equipe.id, 'fb-a-f');
+  assert.equal(M.matchs[0].domicile.equipe.id, 'fb-a');
+  assert.equal(M.matchs[1].domicile.equipe.id, 'fb-c', '« Club  c. » = « CLUB C »');
+});
+
+test('Pénalité, forfait général et tirs au but', () => {
+  const [, pen, fgPasse, fgFutur, coupe] = M.matchs;
+  assert.equal(pen.penalite, 'dom');
+  assert.equal(fgPasse.forfait, 'ext'); assert.equal(fgPasse.motif.type, 'forfait_general');
+  assert.equal(coupe.tabDom, 4); assert.equal(coupe.tabExt, 5);
+  const r1 = M.matchs.filter(m => m.competition.nom === 'Régional 1');
+  const c = calculerClassement(r1, r1[0].competition.regle, { avant: new Date('2026-12-08T12:00:00Z') });
+  const pts = Object.fromEntries(c.map(l => [l.equipe.id, l.points]));
+  // A : victoire 4 + victoire par pénalité 4 ; B : défaite 1 + victoire par forfait 4 ; C : pénalité 0 + forfait 0
+  // Le forfait général de mars 2027 n'est pas encore compté.
+  assert.deepEqual(pts, { 'fb-a': 8, 'fb-b': 5, 'fb-c': 0 });
+});
+
+test('Équipe inconnue et forfait sans précision : signalés', () => {
+  assert.ok(M.alertes.some(a => a.message.includes('« CLUB X »')));
+  assert.ok(M.alertes.some(a => a.message.includes('Forfait sans précision')));
+});
+
+test('Sportifs : seulement avec accord écrit et non masqués ; Actus : seulement validées', () => {
+  assert.deepEqual(M.sportifs.map(s => s.nom), ['Alex EXEMPLE']);
+  assert.deepEqual(M.actus.map(a => a.titre), ['Titre validé']);
+  assert.equal(M.actus[0].media, 'Média');
+});
+
+test('Onglet absent (Google renvoie le premier onglet) : reconnu comme absent', () => {
+  assert.equal(ongletReconnu('Matchs', MATCHS), true);
+  assert.equal(ongletReconnu('Sources', MATCHS), false);
+  assert.equal(ongletReconnu('Equipes', EQUIPES), true);
+});

@@ -3,11 +3,12 @@
 Application web mobile, gratuite et en français, pour suivre le sport en Guyane : résultats, matchs à venir, classements, actus et sportifs guyanais qui jouent ailleurs.
 
 - **Sans serveur** : de simples fichiers (HTML, CSS, JavaScript), hébergés gratuitement.
-- **Données dans un Google Sheets** publié en CSV. Les bénévoles mettent à jour la feuille et l'application suit.
+- **Données dans le Google Sheets de l'association**, lu directement (partage « Tous les utilisateurs disposant du lien »). Les bénévoles mettent à jour la feuille et l'application suit.
 - **Sans cookie, sans traceur, sans publicité, sans compte.** Les préférences (taille du texte, favoris) restent sur le téléphone.
 - **Légère** : environ 25 Ko compressés pour l'accueil.
 
-> ⚠️ Toutes les données du dossier `donnees/` sont **fictives** (Équipe A, Stade exemple…). Aucun nom réel, aucun logo, aucune photo.
+> Les données affichées sont celles de la feuille de l'association (accord confirmé par l'association le 8 décembre 2026).
+> Le dossier `donnees/` contient en plus des données **fictives** (Équipe A, Stade exemple…), utilisées pour les essais : ajoutez `?demo` à l'adresse pour les voir.
 
 ## Avancement
 
@@ -17,6 +18,7 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 | 2 | Squelette, données d'exemple, modèles CSV, documentation des colonnes | ✅ |
 | 3 | Accueil, page d'un sport, classement recalculé | ✅ |
 | 4 | Fiche de match, Partager, Signaler une erreur, équipes suivies (favoris), page équipe | ✅ |
+| 4 bis | Lecture directe de la feuille de l'association (son format de colonnes, statuts avec précisions, catégories masculin/féminin) | ✅ |
 | 5 | Actus, Ailleurs (fiches joueurs), Plus | à venir |
 | 6 | Hors ligne complet, installation sur l'écran d'accueil | à venir |
 | 7 | Script de contrôle des données, liste de tests, guide de mise en ligne | à venir |
@@ -26,7 +28,7 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 ```
 index.html            la page unique de l'application
 css/app.css           l'apparence
-js/config.js          ⚙️  LE fichier de réglages (liens des onglets CSV, e-mail ou formulaire de signalement)
+js/config.js          ⚙️  LE fichier de réglages (identifiant de la feuille, e-mail ou formulaire de signalement)
 js/app.js             démarrage et navigation
 js/vues.js            les écrans (accueil, sports, classement)
 js/vues-match.js      fiche de match, page équipe, partage, signalement
@@ -36,7 +38,7 @@ js/donnees.js         lecture des onglets, alias, alertes
 js/classement.js      calcul du classement (points, départage)
 js/temps.js           heures UTC → heure de Guyane
 js/csv.js             lecture des fichiers CSV
-donnees/              données d'exemple fictives (utilisées tant que config.js est vide)
+donnees/              données d'exemple fictives (adresse ?demo)
 modeles/              un fichier CSV modèle par onglet (en-têtes + 3 lignes) à importer dans Google Sheets
 docs/COLONNES.md      description de chaque onglet et de chaque colonne
 tests/                tests automatiques (calculs, contrastes)
@@ -72,7 +74,9 @@ python3 -m http.server 8080
 
 Ouvrir ensuite <http://localhost:8080> dans le navigateur. Le fichier `index.html` ne fonctionne pas s'il est ouvert directement par un double-clic : il faut passer par un petit serveur comme celui-ci.
 
-**Faire comme si on était un autre jour** (utile avec les données d'exemple) : ajouter `?aujourdhui=2026-12-08T19:30` à l'adresse, par exemple <http://localhost:8080/?aujourdhui=2026-12-08T19:30>. L'heure est celle de Guyane.
+**Données fictives** : <http://localhost:8080/?demo>.
+
+**Faire comme si on était un autre jour** : ajouter `aujourdhui=2026-12-08T19:30` à l'adresse, par exemple <http://localhost:8080/?demo&aujourdhui=2026-12-08T19:30>. L'heure est celle de Guyane.
 
 ## Tests automatiques
 
@@ -82,4 +86,4 @@ Avec Node.js 20 ou plus récent :
 node --test tests/*.test.mjs
 ```
 
-Ils vérifient la lecture des CSV, le passage UTC → heure de Guyane, les barèmes de points, le départage, les alias et les contrastes de couleurs (au moins 4,5:1).
+Ils vérifient la lecture des CSV, le passage UTC → heure de Guyane, les barèmes de points, le départage, les alias, le format de la feuille de l'association (statuts avec précisions, catégories, accord des sportifs, modération des actus) et les contrastes de couleurs (au moins 4,5:1).

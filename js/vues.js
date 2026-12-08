@@ -2,7 +2,7 @@
 
 import * as T from './temps.js';
 import { calculerClassement, comparerAvecOfficiel, matchCompte } from './classement.js';
-import { h, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, ligneSource, grouper, etoile, estFavori } from './composants.js';
+import { h, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, ligneSource, grouper, etoile, estFavori, resultatEnAttente } from './composants.js';
 import { matchsDesFavoris } from './vues-match.js';
 
 const parDate = (a, b) => (a.date?.getTime() ?? Infinity) - (b.date?.getTime() ?? Infinity);
@@ -18,8 +18,9 @@ export function vueAccueil(M, etat) {
   const rencontresDuJour = M.rencontres.filter(r => r.date && T.cleJour(r.date) === aujourdhui);
   const matchsJour = duJour(aujourdhui);
   const matchsHier = duJour(hier);
-  const une = M.actus.filter(a => a.aLaUne).slice(0, 3);
-  const ailleurs = M.sportifs.filter(s => s.aLaUne).slice(0, 3);
+  // « À la une » : les articles cochés, sinon les 3 plus récents
+  const une = (M.actus.some(a => a.aLaUne) ? M.actus.filter(a => a.aLaUne) : M.actus).slice(0, 3);
+  const ailleurs = (M.sportifs.some(s => s.aLaUne) ? M.sportifs.filter(s => s.aLaUne) : M.sportifs).slice(0, 3);
   const favoris = etat.favoris || new Set();
   const mesMatchs = favoris.size ? matchsDesFavoris(M, favoris) : [];
 
@@ -81,7 +82,7 @@ export function vueSports(M) {
         const comps = M.competitions.filter(c => c.sportId === s.id);
         return h`<a class="ligne-sport" href="#/sport/${encodeURIComponent(s.id)}">
           <span class="emoji" aria-hidden="true">${s.emoji}</span>
-          <span><strong>${s.nom}</strong><span class="detail">${comps.map(c => c.nomCourt).join(' · ') || 'Aucune compétition'}</span></span>
+          <span><strong>${s.nom}</strong><span class="detail">${comps.map(c => c.nomCourt).join(' · ') || 'Pas encore de données'}</span></span>
           <span class="fleche" aria-hidden="true">›</span>
         </a>`;
       })}
@@ -96,7 +97,7 @@ export function vueSport(M, etat, route) {
   const comps = M.competitions.filter(c => c.sportId === sport.id);
   const comp = comps.find(c => c.id === route.params.get('c')) || comps[0];
   const titre = `${sport.emoji} ${sport.nom}`;
-  if (!comp) return { titre, retour: '#/sports', onglet: 'sports', contenu: h`<p class="vide">Aucune compétition pour ce sport.</p>` };
+  if (!comp) return { titre, retour: '#/sports', onglet: 'sports', contenu: h`<p class="vide">Pas encore de données pour ce sport.</p>` };
 
   const adresse = (c, v) => `#/sport/${encodeURIComponent(sport.id)}?c=${encodeURIComponent(c.id)}${v ? `&v=${v}` : ''}`;
   const choixCompetition = comps.length > 1 ? h`
@@ -131,14 +132,21 @@ export function vueSport(M, etat, route) {
   return { titre, retour: '#/sports', onglet: 'sports', contenu: h`${entete}${segments}${corps}` };
 }
 
+// Regroupe par journée (J1, J2…) ou, si la journée n'est pas renseignée, par jour.
 function parJournee(matchs, opts) {
-  return grouper(matchs, m => m.journee || '').map(([j, ms]) => h`
-    <h3 class="sous-titre">${libelleJournee(j) || 'Sans journée'}</h3>
+  const titre = m => m.journee ? libelleJournee(m.journee) : (m.date ? T.dateLongue(m.date) : 'Date à préciser');
+  return grouper(matchs, titre).map(([j, ms]) => h`
+    <h3 class="sous-titre">${j}</h3>
     <div class="liste">${ms.map(m => carteMatch(m, opts))}</div>`);
 }
 
+const maintenantMs = () => T.maintenant().getTime();
+
+// Matchs : en cours, à venir, et forfaits déjà annoncés pour une date future (forfait général)
 function vueMatchsAVenir(matchs) {
-  const aVenir = matchs.filter(m => ['a_venir', 'en_cours'].includes(m.statut));
+  const aVenir = matchs.filter(m => m.statut === 'en_cours'
+    || (m.statut === 'a_venir' && !resultatEnAttente(m))
+    || (m.statut === 'forfait' && m.date && m.date.getTime() > maintenantMs()));
   const reportes = matchs.filter(m => ['reporte', 'remis'].includes(m.statut));
   return h`
     ${aVenir.length ? parJournee(aVenir, { avecCompetition: false }) : h`<p class="vide">Aucun match à venir.</p>`}
@@ -146,15 +154,18 @@ function vueMatchsAVenir(matchs) {
       <div class="liste">${reportes.map(m => carteMatch(m, { avecCompetition: false }))}</div>` : ''}`;
 }
 
+// Résultats : du plus récent au plus ancien, y compris les scores pas encore saisis
 function vueResultats(matchs) {
-  const joues = matchs.filter(m => ['termine', 'forfait', 'annule', 'interrompu'].includes(m.statut)).reverse();
+  const joues = matchs.filter(m => resultatEnAttente(m)
+    || ['termine', 'annule', 'interrompu'].includes(m.statut)
+    || (m.statut === 'forfait' && (!m.date || m.date.getTime() <= maintenantMs()))).reverse();
   return joues.length ? parJournee(joues, { avecCompetition: false }) : h`<p class="vide">Aucun résultat pour le moment.</p>`;
 }
 
 // ══ CLASSEMENT ═════════════════════════════════════════════
 function baremeTexte(r) {
   if (r.bareme === 'volley') return `3-0 ou 3-1 : ${r.victoire} pts au vainqueur, ${r.defaite} au perdant ; 3-2 : ${r.victoireCourte} et ${r.defaiteCourte} ; forfait : ${r.forfait}`;
-  return `victoire ${r.victoire} · nul ${r.nul} · défaite ${r.defaite} · forfait ${r.forfait}`;
+  return `victoire ${r.victoire} · nul ${r.nul} · défaite ${r.defaite} · forfait ${r.forfait}${r.penalite !== undefined && r.penalite !== r.forfait ? ` · match perdu par pénalité ${r.penalite}` : ''}`;
 }
 
 function tableau(lignes, { legende, sansNuls, unite }) {
@@ -191,8 +202,9 @@ function vueClassement(M, comp, matchs) {
   const sport = M.sportsParId.get(comp.sportId);
   const sansNuls = ['basketball', 'volleyball'].includes(comp.sportId);
   const unite = comp.sportId === 'volleyball' ? 'de sets' : comp.sportId === 'basketball' ? 'de points' : 'de buts';
-  const calcule = calculerClassement(matchs, comp.regle);
-  const comptes = matchs.filter(matchCompte);
+  const avant = T.maintenant();
+  const calcule = calculerClassement(matchs, comp.regle, { avant });
+  const comptes = matchs.filter(m => matchCompte(m, avant));
   const majCalcul = comptes.reduce((max, m) => (m.maj && (!max || m.maj > max)) ? m.maj : max, null);
   const sourcesCalcul = [...new Set(comptes.map(m => m.source?.nom).filter(Boolean))].join(', ');
   const officiel = M.officiels.get(comp.id);

@@ -1,32 +1,32 @@
 // ─────────────────────────────────────────────────────────────
 // RÉGLAGES DE L'APPLICATION — le seul fichier à modifier.
-// Rien de secret ici : ces liens sont publics par nature.
+// Rien de secret ici : la feuille est de toute façon lisible par
+// toute personne qui a son lien.
 // ─────────────────────────────────────────────────────────────
 
 export const CONFIG = {
   nom: 'Yanasports',
 
-  // Liens « Publier sur le Web » (format CSV) de chaque onglet du Google Sheets.
-  // Tant qu'un lien est vide (''), l'application utilise le fichier d'exemple
-  // du dossier donnees/ (données fictives).
-  sources: {
-    Sports: '',
-    Competitions: '',
-    Equipes: '',
-    Alias: '',
-    Lieux: '',
-    Matchs: '',
-    Classements: '',
-    Actus: '',
-    Sportifs: '',
-    Rencontres: '',
-    Sources: '',
+  // La feuille Google Sheets de l'association.
+  // id = la partie de l'adresse entre « /d/ » et « /edit ».
+  // La feuille doit être partagée en « Tous les utilisateurs disposant du lien : Lecteur ».
+  feuille: {
+    id: '1p146ZyhtGC3m7X5k1aGE6EAPFn7jt2mqC_MEXGDtedA',
+    // Nom réel de l'onglet dans la feuille, quand il diffère du nom attendu.
+    onglets: {
+      Sportifs: 'Sportifs_exterieur',
+    },
   },
 
+  // Facultatif : lien « Publier sur le Web » (CSV) d'un onglet, à la place de la feuille.
+  // Laisser vide ('') dans le cas normal.
+  sources: {},
+
   // Adresse qui reçoit les signalements d'erreur (bouton « Signaler une erreur »).
-  // À remplacer par l'adresse de l'association.
-  emailSignalement: 'contact@exemple.org',
+  emailSignalement: 'yanasports973@gmail.com',
 
   // Facultatif : lien d'un formulaire (Google Forms…) à utiliser à la place de l'e-mail.
   lienSignalement: '',
 };
+
+// Pour voir les données d'exemple fictives : ajouter ?demo à l'adresse.
