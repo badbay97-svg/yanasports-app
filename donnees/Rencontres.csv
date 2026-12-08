@@ -1,0 +1,4 @@
+id,nom,sport_id,competition_id,date_utc,lieu_id,statut,resultats,lien_resultats,source_id,maj_utc
+r1,Meeting exemple de Cayenne,athletisme,athle-meetings,2026-11-22T18:00:00Z,stade-exemple,termine,"100 m : 1. Athlète A, 2. Athlète B (résultats fictifs)",https://example.com/resultats-1,src-ligue-athle,2026-11-22T23:00:00Z
+r2,Cross exemple,athletisme,athle-meetings,2026-12-06T10:30:00Z,stade-exemple-2,reporte,,,src-ligue-athle,2026-12-04T15:00:00Z
+r3,Meeting exemple de Kourou,athletisme,athle-meetings,2026-12-13T19:00:00Z,gymnase-exemple,a_venir,,,src-ligue-athle,2026-12-07T12:00:00Z

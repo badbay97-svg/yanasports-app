@@ -1,0 +1,7 @@
+competition_id,rang,equipe,points,joues,gagnes,nuls,perdus,pour,contre,source_id,maj_utc
+foot-r1,1,Équipe C,23,6,5,1,0,14,4,src-ligue-foot,2026-12-06T12:00:00Z
+foot-r1,2,Équipe B,18,6,3,3,0,9,6,src-ligue-foot,2026-12-06T12:00:00Z
+foot-r1,3,Équipe A,16,7,2,3,2,9,13,src-ligue-foot,2026-12-06T12:00:00Z
+foot-r1,4,Équipe E,14,7,2,1,4,8,11,src-ligue-foot,2026-12-06T12:00:00Z
+foot-r1,5,Équipe F,14,7,2,2,3,6,9,src-ligue-foot,2026-12-06T12:00:00Z
+foot-r1,6,Équipe D,10,7,1,0,6,6,9,src-ligue-foot,2026-12-06T12:00:00Z

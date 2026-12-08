@@ -1,0 +1,4 @@
+id,competition_id,journee,date_utc,domicile,exterieur,lieu_id,score_dom,score_ext,tab_dom,tab_ext,detail,statut,forfait,source_id,maj_utc,commentaire
+m001,foot-r1,J1,2026-10-03T22:00:00Z,Équipe A,AS Équipe B,stade-exemple,2,1,,,,termine,,src-ligue-foot,2026-10-04T00:30:00Z,
+m002,foot-r1,J1,2026-10-04T00:30:00Z,Équipe C,Équipe A,stade-exemple-2,,,,,,reporte,,src-ligue-foot,2026-10-03T15:00:00Z,Terrain impraticable
+m003,foot-coupe,1er tour,2026-11-14T19:00:00Z,Club Équipe C,AS Équipe B,stade-exemple,1,1,4,3,,termine,,src-ligue-foot,2026-11-14T22:00:00Z,

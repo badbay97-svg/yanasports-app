@@ -1,0 +1,4 @@
+id,nom,emoji,type,ordre,actif
+football,Football,⚽,equipe,1,oui
+basketball,Basketball,🏀,equipe,2,oui
+handball,Handball,🤾,equipe,3,oui

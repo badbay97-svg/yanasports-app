@@ -1,0 +1,4 @@
+id,date_utc,titre,media,url,sport_id,a_la_une
+a1,2026-12-08T11:00:00Z,Titre fictif : Équipe A garde la tête du championnat,Média exemple,https://example.com/article-1,football,oui
+a2,2026-12-07T15:30:00Z,Titre fictif : soirée de futsal animée à Kourou,Journal exemple,https://example.com/article-2,futsal,oui
+a3,2026-12-06T18:00:00Z,Titre fictif : le volley-ball prépare la fin d’année,Radio exemple,https://example.com/article-3,volleyball,non

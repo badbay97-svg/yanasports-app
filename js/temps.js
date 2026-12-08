@@ -1,0 +1,80 @@
+// Dates et heures.
+// Dans la feuille, toutes les dates sont en UTC (ex. 2026-12-08T22:00:00Z).
+// À l'écran, on affiche l'heure de Guyane : UTC-3, sans heure d'été.
+
+export const DECALAGE_GUYANE_H = -3;
+
+const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+const JOURS_COURTS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
+  'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MOIS_COURTS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.',
+  'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+
+// « Maintenant » peut être forcé pour les tests (adresse ?aujourdhui=2026-12-08T15:00).
+let maintenantForce = null;
+export function forcerMaintenant(d) { maintenantForce = d; }
+export function maintenant() { return maintenantForce ? new Date(maintenantForce) : new Date(); }
+
+// Lit une date UTC écrite dans la feuille. Renvoie null si illisible.
+// Accepte « 2026-12-08T22:00:00Z », « 2026-12-08T22:00Z », « 2026-12-08 22:00 » (UTC)
+// et « 2026-12-08 » (minuit UTC).
+export function lireDateUTC(texte) {
+  if (!texte) return null;
+  let t = String(texte).trim().replace(' ', 'T');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(t)) t += 'T00:00:00Z';
+  else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(t)) t += 'Z';
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(t)) return null;
+  const d = new Date(t);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+// Lit une date « heure de Guyane » (utilisée pour ?aujourdhui=…).
+export function lireDateGuyane(texte) {
+  const d = lireDateUTC(String(texte).replace(/Z$/, ''));
+  return d ? new Date(d.getTime() - DECALAGE_GUYANE_H * 3600e3) : null;
+}
+
+// Décompose une date en heure de Guyane.
+export function enGuyane(d) {
+  const g = new Date(d.getTime() + DECALAGE_GUYANE_H * 3600e3);
+  return {
+    annee: g.getUTCFullYear(), mois: g.getUTCMonth(), jour: g.getUTCDate(),
+    heure: g.getUTCHours(), minute: g.getUTCMinutes(), jourSemaine: g.getUTCDay(),
+  };
+}
+
+const deux = n => String(n).padStart(2, '0');
+
+// Clé du jour en Guyane, ex. « 2026-12-08 ».
+export function cleJour(d) {
+  const g = enGuyane(d);
+  return `${g.annee}-${deux(g.mois + 1)}-${deux(g.jour)}`;
+}
+
+// Décale une clé de jour de n jours.
+export function decalerJour(cle, n) {
+  const d = new Date(cle + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+export function heure(d) { const g = enGuyane(d); return `${deux(g.heure)}:${deux(g.minute)}`; }
+export function dateCourte(d) { const g = enGuyane(d); return `${JOURS_COURTS[g.jourSemaine]} ${g.jour} ${MOIS_COURTS[g.mois]}`; }
+export function dateLongue(d) { const g = enGuyane(d); return `${JOURS[g.jourSemaine]} ${g.jour} ${MOIS[g.mois]} ${g.annee}`; }
+export function dateEtHeure(d) { return `${dateCourte(d)} à ${heure(d)}`; }
+
+// « aujourd'hui à 21:10 », « hier à 18:00 », sinon « lun. 7 déc. à 18:00 ».
+export function quandRelatif(d) {
+  const jourD = cleJour(d), aujourdhui = cleJour(maintenant());
+  if (jourD === aujourdhui) return `aujourd’hui à ${heure(d)}`;
+  if (jourD === decalerJour(aujourdhui, -1)) return `hier à ${heure(d)}`;
+  return dateEtHeure(d);
+}
+
+// Heure locale d'un autre fuseau (ex. « Europe/Paris »), pour plus tard si besoin.
+export function heureDansFuseau(d, fuseau) {
+  try {
+    return new Intl.DateTimeFormat('fr-FR', { timeZone: fuseau, hour: '2-digit', minute: '2-digit' }).format(d);
+  } catch { return null; }
+}

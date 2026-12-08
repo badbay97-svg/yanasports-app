@@ -1,0 +1,221 @@
+// Les écrans de l'application. Chaque vue renvoie { titre, retour, onglet, contenu }.
+
+import * as T from './temps.js';
+import { calculerClassement, comparerAvecOfficiel, matchCompte } from './classement.js';
+import { h, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, ligneSource, grouper } from './composants.js';
+
+const parDate = (a, b) => (a.date?.getTime() ?? Infinity) - (b.date?.getTime() ?? Infinity);
+const liste = (elements, rendu, siVide) => elements.length
+  ? h`<div class="liste">${elements.map(rendu)}</div>`
+  : h`<p class="vide">${siVide}</p>`;
+
+// ══ ACCUEIL ══════════════════════════════════════════════════
+export function vueAccueil(M, etat) {
+  const aujourdhui = T.cleJour(T.maintenant());
+  const hier = T.decalerJour(aujourdhui, -1);
+  const duJour = cle => M.matchs.filter(m => m.date && T.cleJour(m.date) === cle).sort(parDate);
+  const rencontresDuJour = M.rencontres.filter(r => r.date && T.cleJour(r.date) === aujourdhui);
+  const matchsJour = duJour(aujourdhui);
+  const matchsHier = duJour(hier);
+  const une = M.actus.filter(a => a.aLaUne).slice(0, 3);
+  const ailleurs = M.sportifs.filter(s => s.aLaUne).slice(0, 3);
+
+  return {
+    titre: 'Yanasports', onglet: 'accueil',
+    contenu: h`
+      <section class="section" aria-labelledby="t-jour">
+        <h2 id="t-jour">Aujourd’hui <span class="note">${T.dateLongue(T.maintenant())}</span></h2>
+        ${matchsJour.length || rencontresDuJour.length
+          ? h`<div class="liste">${matchsJour.map(m => carteMatch(m, { avecDate: false }))}${rencontresDuJour.map(carteRencontre)}</div>`
+          : h`<p class="vide">Aucun match aujourd’hui.</p>`}
+      </section>
+
+      <section class="section" aria-labelledby="t-hier">
+        <h2 id="t-hier">Résultats d’hier</h2>
+        ${liste(matchsHier, m => carteMatch(m, { avecDate: false }), 'Aucun résultat hier.')}
+      </section>
+
+      <section class="section" aria-labelledby="t-une">
+        <h2 id="t-une">À la une <a href="#/actus">Toutes les actus</a></h2>
+        ${liste(une, carteActu, 'Pas d’article à la une pour le moment.')}
+      </section>
+
+      <section class="section" aria-labelledby="t-ailleurs">
+        <h2 id="t-ailleurs">Nos sportifs ailleurs <a href="#/ailleurs">Tous</a></h2>
+        ${liste(ailleurs, carteSportif, 'Aucune fiche à la une.')}
+      </section>
+
+      <section class="section" aria-labelledby="t-sports">
+        <h2 id="t-sports">Sports</h2>
+        <div class="grille-sports">
+          ${M.sports.map(s => h`<a class="tuile-sport" href="#/sport/${encodeURIComponent(s.id)}"><span class="emoji" aria-hidden="true">${s.emoji}</span>${s.nom}</a>`)}
+        </div>
+      </section>
+
+      ${piedMaj(M, etat)}`,
+  };
+}
+
+export function piedMaj(M, etat) {
+  return h`<p class="pied">
+    ${M.derniereMaj ? h`Dernière mise à jour des données : ${T.dateLongue(M.derniereMaj)} à ${T.heure(M.derniereMaj)}.<br>` : ''}
+    ${etat.paquet ? h`Données chargées ${T.quandRelatif(new Date(etat.paquet.date))}.<br>` : ''}
+    Heures affichées : heure de Guyane.
+  </p>`;
+}
+
+// ══ LISTE DES SPORTS ════════════════════════════════════════
+export function vueSports(M) {
+  return {
+    titre: 'Sports', onglet: 'sports',
+    contenu: h`<div class="liste" style="margin-top:8px">
+      ${M.sports.map(s => {
+        const comps = M.competitions.filter(c => c.sportId === s.id);
+        return h`<a class="ligne-sport" href="#/sport/${encodeURIComponent(s.id)}">
+          <span class="emoji" aria-hidden="true">${s.emoji}</span>
+          <span><strong>${s.nom}</strong><span class="detail">${comps.map(c => c.nomCourt).join(' · ') || 'Aucune compétition'}</span></span>
+          <span class="fleche" aria-hidden="true">›</span>
+        </a>`;
+      })}
+    </div>`,
+  };
+}
+
+// ══ PAGE D'UN SPORT ═════════════════════════════════════════
+export function vueSport(M, etat, route) {
+  const sport = M.sportsParId.get(route.parties[1]);
+  if (!sport) return vueIntrouvable();
+  const comps = M.competitions.filter(c => c.sportId === sport.id);
+  const comp = comps.find(c => c.id === route.params.get('c')) || comps[0];
+  const titre = `${sport.emoji} ${sport.nom}`;
+  if (!comp) return { titre, retour: '#/sports', onglet: 'sports', contenu: h`<p class="vide">Aucune compétition pour ce sport.</p>` };
+
+  const adresse = (c, v) => `#/sport/${encodeURIComponent(sport.id)}?c=${encodeURIComponent(c.id)}${v ? `&v=${v}` : ''}`;
+  const choixCompetition = comps.length > 1 ? h`
+    <nav class="puces" aria-label="Choix de la compétition">
+      ${comps.map(c => h`<a class="puce" href="${adresse(c)}" ${c === comp ? h`aria-current="page"` : ''}>${c.nomCourt}</a>`)}
+    </nav>` : '';
+  const entete = h`${choixCompetition}<h2 style="font-size:1.05rem;margin:4px 2px 8px">${comp.nom}${comp.saison ? h` <span class="note">· saison ${comp.saison}</span>` : ''}</h2>`;
+
+  // Sports individuels (athlétisme…) : liste des rencontres
+  if (sport.type === 'individuel' || comp.type === 'meeting') {
+    const r = M.rencontres.filter(x => x.sport === sport && (!x.competition || x.competition === comp));
+    const aVenir = r.filter(x => ['a_venir', 'en_cours', 'reporte', 'remis'].includes(x.statut));
+    const passees = r.filter(x => !aVenir.includes(x)).reverse();
+    return { titre, retour: '#/sports', onglet: 'sports', contenu: h`${entete}
+      <h3 class="sous-titre">À venir</h3>${liste(aVenir, carteRencontre, 'Aucune épreuve à venir.')}
+      <h3 class="sous-titre">Résultats</h3>${liste(passees, carteRencontre, 'Aucun résultat pour le moment.')}` };
+  }
+
+  const vues = comp.type === 'coupe'
+    ? [['matchs', 'Matchs'], ['resultats', 'Résultats']]
+    : [['matchs', 'Matchs'], ['classement', 'Classement'], ['resultats', 'Résultats']];
+  const v = vues.some(([id]) => id === route.params.get('v')) ? route.params.get('v') : 'matchs';
+  const segments = h`<nav class="segments" aria-label="Affichage">
+    ${vues.map(([id, nom]) => h`<a href="${adresse(comp, id)}" ${id === v ? h`aria-current="page"` : ''}>${nom}</a>`)}
+  </nav>`;
+
+  const matchs = M.matchs.filter(m => m.competition === comp).sort(parDate);
+  let corps;
+  if (v === 'matchs') corps = vueMatchsAVenir(matchs);
+  else if (v === 'resultats') corps = vueResultats(matchs);
+  else corps = vueClassement(M, comp, matchs);
+  return { titre, retour: '#/sports', onglet: 'sports', contenu: h`${entete}${segments}${corps}` };
+}
+
+function parJournee(matchs, opts) {
+  return grouper(matchs, m => m.journee || '').map(([j, ms]) => h`
+    <h3 class="sous-titre">${libelleJournee(j) || 'Sans journée'}</h3>
+    <div class="liste">${ms.map(m => carteMatch(m, opts))}</div>`);
+}
+
+function vueMatchsAVenir(matchs) {
+  const aVenir = matchs.filter(m => ['a_venir', 'en_cours'].includes(m.statut));
+  const reportes = matchs.filter(m => ['reporte', 'remis'].includes(m.statut));
+  return h`
+    ${aVenir.length ? parJournee(aVenir, { avecCompetition: false }) : h`<p class="vide">Aucun match à venir.</p>`}
+    ${reportes.length ? h`<h3 class="sous-titre">Matchs reportés ou remis</h3>
+      <div class="liste">${reportes.map(m => carteMatch(m, { avecCompetition: false }))}</div>` : ''}`;
+}
+
+function vueResultats(matchs) {
+  const joues = matchs.filter(m => ['termine', 'forfait', 'annule', 'interrompu'].includes(m.statut)).reverse();
+  return joues.length ? parJournee(joues, { avecCompetition: false }) : h`<p class="vide">Aucun résultat pour le moment.</p>`;
+}
+
+// ══ CLASSEMENT ═════════════════════════════════════════════
+function baremeTexte(r) {
+  if (r.bareme === 'volley') return `3-0 ou 3-1 : ${r.victoire} pts au vainqueur, ${r.defaite} au perdant ; 3-2 : ${r.victoireCourte} et ${r.defaiteCourte} ; forfait : ${r.forfait}`;
+  return `victoire ${r.victoire} · nul ${r.nul} · défaite ${r.defaite} · forfait ${r.forfait}`;
+}
+
+function tableau(lignes, { legende, sansNuls, unite }) {
+  return h`<div class="tableau-defilant"><table class="classement">
+    <caption>${legende}</caption>
+    <thead><tr>
+      <th scope="col"><abbr title="Rang">#</abbr></th>
+      <th scope="col" class="col-equipe">Équipe</th>
+      <th scope="col"><abbr title="Points">Pts</abbr></th>
+      <th scope="col"><abbr title="Matchs joués">J</abbr></th>
+      <th scope="col"><abbr title="Gagnés">G</abbr></th>
+      ${sansNuls ? '' : h`<th scope="col"><abbr title="Nuls">N</abbr></th>`}
+      <th scope="col"><abbr title="Perdus">P</abbr></th>
+      <th scope="col"><abbr title="Différence ${unite}">Diff</abbr></th>
+    </tr></thead>
+    <tbody>${lignes.map(l => {
+      const diff = Number.isFinite(l.pour) && Number.isFinite(l.contre) ? l.pour - l.contre : null;
+      return h`<tr>
+        <td>${l.rang ?? ''}</td>
+        <th scope="row" class="col-equipe" style="font-weight:600">${l.equipe ? l.equipe.nom : h`<span class="inconnue">⚠ ${l.texte} <small>(non reconnue)</small></span>`}</th>
+        <td class="col-pts">${l.points ?? ''}</td>
+        <td>${l.joues ?? ''}</td><td>${l.gagnes ?? ''}</td>
+        ${sansNuls ? '' : h`<td>${l.nuls ?? ''}</td>`}
+        <td>${l.perdus ?? ''}</td>
+        <td>${diff === null ? '' : diff > 0 ? '+' + diff : diff}</td>
+      </tr>`;
+    })}</tbody>
+  </table></div>`;
+}
+
+function vueClassement(M, comp, matchs) {
+  const sport = M.sportsParId.get(comp.sportId);
+  const sansNuls = ['basketball', 'volleyball'].includes(comp.sportId);
+  const unite = comp.sportId === 'volleyball' ? 'de sets' : comp.sportId === 'basketball' ? 'de points' : 'de buts';
+  const calcule = calculerClassement(matchs, comp.regle);
+  const comptes = matchs.filter(matchCompte);
+  const majCalcul = comptes.reduce((max, m) => (m.maj && (!max || m.maj > max)) ? m.maj : max, null);
+  const sourcesCalcul = [...new Set(comptes.map(m => m.source?.nom).filter(Boolean))].join(', ');
+  const officiel = M.officiels.get(comp.id);
+  const legendeAbbr = h`<p class="legende">Pts : points · J : joués · G : gagnés${sansNuls ? '' : ' · N : nuls'} · P : perdus · Diff : différence ${unite}. Barème : ${baremeTexte(comp.regle)}.</p>`;
+
+  const blocCalcule = (legende) => h`
+    ${tableau(calcule, { legende, sansNuls, unite })}
+    <p class="cm-source">Calculé à partir de ${comptes.length} match${comptes.length > 1 ? 's' : ''} terminé${comptes.length > 1 ? 's' : ''}. Source des scores : ${sourcesCalcul || 'non précisée'}${majCalcul ? ` · dernier score mis à jour ${T.quandRelatif(majCalcul)}` : ''}.</p>`;
+
+  if (!calcule.length && !officiel) return h`<p class="vide">Pas encore de classement : aucun match dans le calendrier.</p>`;
+
+  if (officiel && officiel.length) {
+    const ecarts = comparerAvecOfficiel(officiel, calcule);
+    const o0 = officiel[0];
+    return h`
+      ${tableau(officiel, { legende: 'Classement officiel', sansNuls, unite })}
+      ${ligneSource(o0.source, o0.maj)}
+      ${ecarts.length
+        ? h`<div class="encart encart-alerte" role="note"><strong>⚠ Écart avec notre calcul à partir des matchs.</strong>
+            Le classement officiel reste affiché en priorité. Différences relevées :
+            <ul>${ecarts.map(x => h`<li>${x}</li>`)}</ul></div>`
+        : h`<div class="encart encart-ok">✓ Conforme à notre calcul à partir des matchs.</div>`}
+      <details><summary>Voir le classement calculé à partir des matchs</summary>${blocCalcule('Classement calculé')}</details>
+      ${legendeAbbr}`;
+  }
+  return h`${blocCalcule(`Classement ${sport ? sport.nom.toLowerCase() : ''} (calculé)`)}${legendeAbbr}`;
+}
+
+// ══ PAGES À VENIR (étapes suivantes) ═════════════════════════
+export function vueBientot(titre, onglet, etape, retour) {
+  return { titre, onglet, retour, contenu: h`<p class="vide">Cette page arrive à l’étape ${etape}.</p>` };
+}
+
+export function vueIntrouvable() {
+  return { titre: 'Page introuvable', retour: '#/', contenu: h`<p class="vide">Cette page n’existe pas. <a href="#/">Retour à l’accueil</a></p>` };
+}

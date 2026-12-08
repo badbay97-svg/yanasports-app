@@ -1,0 +1,4 @@
+id,nom,type,url
+src-ligue-foot,Ligue de football (exemple),ligue,https://example.com/ligue-football
+src-ligue-basket,Ligue de basketball (exemple),ligue,https://example.com/ligue-basket
+src-ligue-hand,Ligue de handball (exemple),ligue,https://example.com/ligue-hand
