@@ -147,10 +147,11 @@ export function carteActu(a) {
 
 // Carte d'un sportif (page Ailleurs)
 export function carteSportif(s) {
+  const lieu = [s.ville, s.pays].filter(Boolean).join(', ');
   return h`<a class="carte" href="#/sportif/${encodeURIComponent(s.id || '')}">
-    <div class="carte-meta">${s.sport ? `${s.sport.emoji} ${s.sport.nom}` : ''}${s.poste ? ` · ${s.poste}` : ''}</div>
+    <div class="carte-meta">${s.sport ? `${s.sport.emoji} ${s.sport.nom}` : 'Sport non précisé'}${s.poste ? ` · ${s.poste}` : ''}</div>
     <div class="carte-titre">${s.nom}</div>
-    <div class="carte-meta">${s.club || ''}${s.pays ? ` · ${s.pays}` : ''}</div>
+    ${s.club || lieu ? h`<div class="carte-meta">${[s.club, lieu].filter(Boolean).join(' · ')}</div>` : ''}
   </a>`;
 }
 

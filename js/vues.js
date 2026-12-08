@@ -51,7 +51,7 @@ export function vueAccueil(M, etat) {
 
       <section class="section" aria-labelledby="t-ailleurs">
         <h2 id="t-ailleurs">Nos sportifs ailleurs <a href="#/ailleurs">Tous</a></h2>
-        ${liste(ailleurs, carteSportif, 'Aucune fiche à la une.')}
+        ${liste(ailleurs, carteSportif, 'Aucune fiche pour le moment.')}
       </section>
 
       <section class="section" aria-labelledby="t-sports">
@@ -231,11 +231,6 @@ function vueClassement(M, comp, matchs) {
       ${legendeAbbr}`;
   }
   return h`${blocCalcule(`Classement ${sport ? sport.nom.toLowerCase() : ''} (calculé)`)}${legendeAbbr}`;
-}
-
-// ══ PAGES À VENIR (étapes suivantes) ═════════════════════════
-export function vueBientot(titre, onglet, etape, retour) {
-  return { titre, onglet, retour, contenu: h`<p class="vide">Cette page arrive à l’étape ${etape}.</p>` };
 }
 
 export function vueIntrouvable() {

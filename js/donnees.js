@@ -108,6 +108,19 @@ export function analyserStatut(texte) {
     motif = { cote, type, texte: mMotif[2].trim() };
     principal = principal.replace(mMotif[0], ' ');
   }
+  // Écriture simple, sans crochets : « forfait domicile », « forfait général extérieur », « double forfait »
+  if (!motif) {
+    const n = cleSimple(principal);
+    const mSimple = /^forfait(_general)?_(domicile|dom|recevant|exterieur|ext|visiteur|les_deux)$/.exec(n);
+    if (mSimple) {
+      const cote = ['domicile', 'dom', 'recevant'].includes(mSimple[2]) ? 'dom' : mSimple[2] === 'les_deux' ? 'les_deux' : 'ext';
+      motif = { cote, type: mSimple[1] ? 'forfait_general' : 'forfait', texte: mSimple[1] ? 'FORFAIT GÉNÉRAL' : 'FORFAIT' };
+      principal = 'forfait';
+    } else if (n === 'double_forfait' || n === 'forfait_double') {
+      motif = { cote: 'les_deux', type: 'forfait', texte: 'FORFAIT' };
+      principal = 'forfait';
+    }
+  }
   return { statut: lireStatut(principal.trim()), tab, motif };
 }
 
@@ -197,7 +210,7 @@ export function construireModele(textes) {
   }
 
   const alertes = [];
-  const alerter = (onglet, ligne, message) => alertes.push({ onglet, ligne, message });
+  const alerter = (onglet, ligne, message, equipeInconnue = null) => alertes.push({ onglet, ligne, message, equipeInconnue });
   const parId = (liste) => new Map(liste.filter(x => x.id).map(x => [x.id, x]));
 
   // Sources et lieux
@@ -306,7 +319,8 @@ export function construireModele(textes) {
     if (!comp) { if (m.competition_id) alerter('Matchs', m._ligne, `Compétition inconnue « ${m.competition_id} ».`); continue; }
     const cote = (texte) => {
       const equipe = trouverEquipe(texte, comp.sportId, comp.categorie);
-      if (!equipe && texte) alerter('Matchs', m._ligne, `Équipe inconnue « ${texte} » (${comp.nom}). Ajoutez-la dans Equipes ou Alias.`);
+      if (!equipe && texte) alerter('Matchs', m._ligne, `Équipe inconnue « ${texte} » (${comp.nom}). Ajoutez-la dans Equipes ou Alias.`,
+        { nom: texte.trim(), competition: comp.nom, categorie: comp.categorie, sportId: comp.sportId });
       return { texte: texte || 'À définir', equipe };
     };
     // Statut, avec ses précisions éventuelles
@@ -324,7 +338,7 @@ export function construireModele(textes) {
     if (statut === 'forfait' && !forfait && Number.isFinite(scoreDom) && Number.isFinite(scoreExt) && scoreDom !== scoreExt) {
       forfait = scoreDom < scoreExt ? 'dom' : 'ext'; // l'équipe qui a 0 est celle qui a déclaré forfait
     }
-    if (statut === 'forfait' && !forfait) alerter('Matchs', m._ligne, `Forfait sans précision de l’équipe (${m.domicile} – ${m.exterieur}) : écrivez par exemple « forfait [dom:FORFAIT] ».`);
+    if (statut === 'forfait' && !forfait) alerter('Matchs', m._ligne, `Forfait sans précision de l’équipe (${m.domicile} – ${m.exterieur}) : écrivez « forfait domicile » ou « forfait extérieur ».`);
 
     // Date : colonne date_utc, ou colonnes date + heure_guyane
     let date = lireDateUTC(m.date_utc), heureInconnue = false;
@@ -364,28 +378,45 @@ export function construireModele(textes) {
   }
   for (const l of officiels.values()) l.sort((a, b) => (a.rang ?? 99) - (b.rang ?? 99));
 
+  // Sport d'une actu ou d'une fiche : un sport hors des 6 de l'application (rugby, judo…)
+  // est gardé tel qu'il est écrit.
+  const sportOuTexte = texte => sports.get(sportDe(texte))
+    || (texte && texte.trim() ? { id: cleSimple(texte), nom: texte.trim()[0].toUpperCase() + texte.trim().slice(1), emoji: '🏅' } : null);
+
   // Actus. Si la colonne statut_moderation existe, seules les actus validées sont affichées.
   const VALIDEE = ['valide', 'validee', 'publie', 'publiee', 'ok', 'oui', 'approuve', 'approuvee', 'accepte', 'acceptee'];
   const actus = t.Actus.filter(a => a.titre && a.url)
     .filter(a => !('statut_moderation' in a) || VALIDEE.includes(cleSimple(a.statut_moderation)))
+    .filter(a => {
+      if (/^https?:\/\//i.test(a.url.trim())) return true;
+      alerter('Actus', a._ligne, `Lien illisible pour « ${a.titre} » : il doit commencer par https://`);
+      return false;
+    })
     .map(a => ({
       id: a.id, date: lireDateSouple(a.date_utc), titre: a.titre, media: a.media, url: a.url,
-      sport: sports.get(sportDe(a.sport_id)) || null, aLaUne: oui(a.a_la_une),
+      sport: sportOuTexte(a.sport_id), aLaUne: oui(a.a_la_une),
     })).sort((a, b) => (b.date?.getTime() || 0) - (a.date?.getTime() || 0));
 
-  // Sportifs (page Ailleurs). Si la colonne declaration_ecrite_recue existe,
-  // seuls les sportifs dont l'accord écrit est reçu (« oui ») sont affichés.
-  const MASQUE = /brouillon|masque|retire|refuse|archive|attente|non publie/;
+  // Sportifs (page Ailleurs). Toutes les fiches de l'onglet sont affichées,
+  // sauf celles dont la colonne statut dit « masqué », « brouillon »… (au choix de l'association).
+  const MASQUE = /brouillon|masque|cache|retire|archive|non publie/;
   const sportifs = t.Sportifs.filter(s => s.nom)
-    .filter(s => !('declaration_ecrite_recue' in s) || oui(s.declaration_ecrite_recue))
     .filter(s => !s.statut || !MASQUE.test(normaliser(s.statut)))
     .map(s => ({
-      id: s.id || cleSimple(`${s.prenom || ''} ${s.nom}`), nom: s.prenom ? `${s.prenom} ${s.nom}` : s.nom,
-      sport: sports.get(sportDe(s.sport_id)) || null, poste: s.poste,
+      id: s.id || cleSimple(`${s.prenom || ''} ${s.nom}`), nom: s.prenom ? `${s.prenom} ${s.nom}` : s.nom, nomFamille: s.nom,
+      sport: sportOuTexte(s.sport_id),
+      poste: s.poste,
       club: s.club, championnat: s.championnat, pays: s.pays, ville: s.ville,
       origine: s.commune_origine, presentation: s.presentation, lien: s.lien,
       aLaUne: oui(s.a_la_une), source: sources.get(s.source_id) || null, maj: lireDateSouple(s.maj_utc),
-    }));
+      _ligne: s._ligne,
+    }))
+    .sort((a, b) => a.nomFamille.localeCompare(b.nomFamille, 'fr', { sensitivity: 'base' }) || a.nom.localeCompare(b.nom, 'fr'));
+  const sportifsVus = new Set();
+  for (const s of sportifs) {
+    if (sportifsVus.has(s.id)) alerter('Sportifs', s._ligne, `Deux fiches ont le même identifiant « ${s.id} » : seule la première s’ouvre.`);
+    sportifsVus.add(s.id);
+  }
 
   // Rencontres (épreuves sans score d'équipe : meetings d'athlétisme…)
   const rencontres = t.Rencontres.filter(r => r.nom).map(r => ({

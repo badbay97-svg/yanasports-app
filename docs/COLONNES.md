@@ -12,7 +12,7 @@ L'application lit directement la feuille de l'association (réglage `feuille.id`
 | `Equipes` | `id_equipe`, `nom_officiel`, `nom_court`, `sport`, `categorie`, `ville`, `logo_url` | `categorie` : `masculin` ou `féminin` (voir plus bas). `logo_url` n'est pas affiché (aucun logo sans accord). |
 | `Alias` | `alias`, `id_equipe`, `source` | |
 | `Lieux` | `id_lieu`, `nom`, `ville`, `adresse`, `latitude`, `longitude` | |
-| `Sportifs_exterieur` | `id_sportif`, `nom`, `prenom`, `sport`, `club_actuel`, `pays`, `ville`, `competition`, `declaration_ecrite_recue`, `date_declaration`, `photo_autorisee`, `statut`, `derniere_maj` | Une fiche n'est affichée **que si `declaration_ecrite_recue` = `oui`**, et pas si `statut` contient brouillon, masqué, retiré, refusé, archivé ou en attente. Aucune photo n'est affichée pour l'instant. `date_declaration` n'est pas affichée. |
+| `Sportifs_exterieur` | `id_sportif`, `nom`, `prenom`, `sport`, `club_actuel`, `pays`, `ville`, `competition`, `declaration_ecrite_recue`, `date_declaration`, `photo_autorisee`, `statut`, `derniere_maj` | **Chaque ligne devient une fiche** : c'est l'association qui choisit qui elle fiche. Pour cacher une fiche sans l'effacer, écrivez `masqué` (ou `brouillon`) dans `statut`. `declaration_ecrite_recue`, `date_declaration` et `photo_autorisee` restent pour votre suivi : l'application ne les lit pas. Aucune photo n'est affichée. |
 | `Actus` | `date_publication`, `titre`, `source`, `url`, `sport`, `resume`, `statut_moderation` | `source` = nom du média. Une actu n'est affichée **que si `statut_moderation` = `validé`** (ou publié, ok, oui, approuvé). `resume` n'est **pas** affiché : seul le titre est repris, avec le lien vers le média. |
 
 **Onglets absents** (Sports, Competitions, Classements, Rencontres, Sources) : l'application fonctionne sans eux.
@@ -21,7 +21,7 @@ L'application lit directement la feuille de l'association (réglage `feuille.id`
 - Sans `Sources` : sous chaque score s'affiche « Source : non précisée ».
 - Sans `Classements` : le classement est seulement calculé.
 
-**En-têtes collés dans une seule case** : si toute la ligne 1 se retrouve dans la case A1, l'application la redécoupe. Pour que la feuille soit lisible par les bénévoles, corrigez-la quand même : sélectionnez la colonne A, puis *Données › Scinder le texte en colonnes*, séparateur *Tabulation*.
+**En-têtes collés dans une seule case** : si toute la ligne 1 se retrouve dans la case A1, l'application la redécoupe. Pour que la feuille soit lisible par les bénévoles, corrigez-la quand même : tant que l'onglet est vide, importez un fichier qui ne contient que la ligne d'en-têtes (*Fichier › Importer*, « Remplacer la feuille actuelle »). Voir [GUIDE-FEUILLE.md](GUIDE-FEUILLE.md).
 
 **Catégorie masculin / féminin** : un même club peut avoir une équipe masculine et une équipe féminine. Ce sont deux lignes dans `Equipes`, avec deux `id_equipe` différents et la bonne `categorie`. Dans une compétition féminine, l'application cherche l'équipe féminine. Ailleurs, elle cherche l'équipe masculine (ou une équipe sans catégorie).
 
@@ -184,12 +184,14 @@ Un match par ligne. C'est l'onglet le plus utilisé.
 | Écrit dans `statut` | Compris comme |
 |---|---|
 | `terminé (TAB 4 - 5)` | Terminé, tirs au but 4 à 5 |
+| `forfait domicile` ou `forfait extérieur` | **Le plus simple** : forfait de l'équipe qui reçoit (domicile) ou de l'équipe qui se déplace (extérieur). `double forfait` : les deux équipes. |
+| `forfait général domicile` ou `forfait général extérieur` | Forfait général de l'équipe indiquée (même effet que la ligne suivante). |
 | `forfait [dom:FORFAIT GÉNÉRAL]` | Forfait général de l'équipe à domicile. Ses matchs déjà datés dans le futur ne comptent au classement qu'une fois leur date passée. |
 | `terminé [dom:FORFAIT]` ou `forfait [ext:FO]` | Forfait de l'équipe indiquée |
 | `terminé [ext:PÉNALITÉ]` ou `forfait [dom:PE]` | Match perdu par pénalité par l'équipe indiquée, **même si le score affiché est 0-0** |
 | `reporté [dom:REPORTÉ]` | Reporté |
 | `reporté [dom:ARRÊTÉ]` | Reporté, précision « match arrêté » |
-| `forfait` seul | Forfait, mais **sans savoir de quelle équipe** : signalé comme erreur et non compté (sauf si le score, par exemple 3-0, permet de le deviner). Écrivez plutôt `forfait [dom:FORFAIT]`. |
+| `forfait` seul | Forfait, mais **sans savoir de quelle équipe** : signalé comme erreur et non compté (sauf si le score, par exemple 3-0, permet de le deviner). Écrivez plutôt `forfait domicile` ou `forfait extérieur`. |
 
 Un match dont la date est passée mais qui est encore `à venir` s'affiche « Résultat en attente » dans les résultats.
 
@@ -237,7 +239,7 @@ Titres d'articles avec un lien vers le site du média. **Seul le titre** est rep
 
 ## 9. `Sportifs`
 
-Fiches des sportifs guyanais qui jouent hors de Guyane (page Ailleurs). Pas de photo. Pas de données personnelles sensibles (pas de date de naissance complète, pas d'adresse).
+Fiches des sportifs guyanais qui jouent hors de Guyane (page Ailleurs). **Chaque ligne devient une fiche** : l'association choisit qui elle fiche. Pas de photo. Pas de données personnelles sensibles (pas de date de naissance complète, pas d'adresse).
 
 | Colonne | Obligatoire | Description | Exemple |
 |---|---|---|---|
@@ -254,6 +256,7 @@ Fiches des sportifs guyanais qui jouent hors de Guyane (page Ailleurs). Pas de p
 | `lien` | non | Lien vers une fiche officielle (club, fédération). | `https://example.com/fiche-1` |
 | `a_la_une` | non | `oui` pour l'afficher sur l'accueil. | `oui` |
 | `source_id` | non | Source des informations. | `src-yanasports` |
+| `statut` | non | Laissez vide (ou `publié`) pour afficher la fiche. `masqué` ou `brouillon` la cache sans l'effacer. | `publié` |
 | `maj_utc` | conseillé | Date UTC de la dernière vérification. | `2026-12-01T12:00:00Z` |
 
 ## 10. `Rencontres`

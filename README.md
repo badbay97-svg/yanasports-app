@@ -19,7 +19,7 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 | 3 | Accueil, page d'un sport, classement recalculé | ✅ |
 | 4 | Fiche de match, Partager, Signaler une erreur, équipes suivies (favoris), page équipe | ✅ |
 | 4 bis | Lecture directe de la feuille de l'association (son format de colonnes, statuts avec précisions, catégories masculin/féminin) | ✅ |
-| 5 | Actus, Ailleurs (fiches joueurs), Plus | à venir |
+| 5 | Actus (filtre par sport), Ailleurs (fiches des sportifs, filtres pays et sport), Plus (taille du texte, à propos, sources, mentions légales, confidentialité, page « Vérifier la feuille » pour les bénévoles) | ✅ |
 | 6 | Hors ligne complet, installation sur l'écran d'accueil | à venir |
 | 7 | Script de contrôle des données, liste de tests, guide de mise en ligne | à venir |
 
@@ -32,6 +32,7 @@ js/config.js          ⚙️  LE fichier de réglages (identifiant de la feuille
 js/app.js             démarrage et navigation
 js/vues.js            les écrans (accueil, sports, classement)
 js/vues-match.js      fiche de match, page équipe, partage, signalement
+js/vues-plus.js       Actus, Ailleurs, fiche d'un sportif, Plus et ses pages
 js/favoris.js         équipes suivies (enregistrées sur le téléphone)
 js/composants.js      cartes de match, d'article, de sportif
 js/donnees.js         lecture des onglets, alias, alertes
@@ -41,6 +42,7 @@ js/csv.js             lecture des fichiers CSV
 donnees/              données d'exemple fictives (adresse ?demo)
 modeles/              un fichier CSV modèle par onglet (en-têtes + 3 lignes) à importer dans Google Sheets
 docs/COLONNES.md      description de chaque onglet et de chaque colonne
+docs/GUIDE-FEUILLE.md que faire dans la feuille, et pourquoi (pour les bénévoles)
 tests/                tests automatiques (calculs, contrastes)
 ```
 
@@ -86,4 +88,4 @@ Avec Node.js 20 ou plus récent :
 node --test tests/*.test.mjs
 ```
 
-Ils vérifient la lecture des CSV, le passage UTC → heure de Guyane, les barèmes de points, le départage, les alias, le format de la feuille de l'association (statuts avec précisions, catégories, accord des sportifs, modération des actus) et les contrastes de couleurs (au moins 4,5:1).
+Ils vérifient la lecture des CSV, le passage UTC → heure de Guyane, les barèmes de points, le départage, les alias, le format de la feuille de l'association (statuts avec précisions, catégories, fiches masquées, modération des actus) et les contrastes de couleurs (au moins 4,5:1).

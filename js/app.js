@@ -4,8 +4,9 @@ import * as T from './temps.js';
 import { construireModele, telechargerTout, lireMemoire, ecrireMemoire } from './donnees.js';
 import { h, definirFavoris } from './composants.js';
 import { lireFavoris, basculerFavori } from './favoris.js';
-import { vueAccueil, vueSports, vueSport, vueBientot, vueIntrouvable } from './vues.js';
+import { vueAccueil, vueSports, vueSport, vueIntrouvable } from './vues.js';
 import { vueMatch, vueEquipe, texteMatch, adresseMatch } from './vues-match.js';
+import { vueActus, vueAilleurs, vueSportif, vuePlus, texteSportif, adresseSportif } from './vues-plus.js';
 
 const etat = { modele: null, paquet: null, horsLigne: false, chargement: false, favoris: lireFavoris() };
 definirFavoris(etat.favoris);
@@ -32,10 +33,10 @@ const VUES = {
   sport: vueSport,
   match: vueMatch,
   equipe: vueEquipe,
-  actus: () => vueBientot('Actus', 'actus', 5),
-  ailleurs: () => vueBientot('Ailleurs', 'ailleurs', 5),
-  sportif: () => vueBientot('Fiche sportif', 'ailleurs', 5, '#/ailleurs'),
-  plus: () => vueBientot('Plus', 'plus', 5),
+  actus: vueActus,
+  ailleurs: vueAilleurs,
+  sportif: vueSportif,
+  plus: vuePlus,
 };
 
 function afficher({ nouvellePage = false, focus = null } = {}) {
@@ -83,9 +84,8 @@ function annoncer(texte) {
   minuterieAnnonce = setTimeout(() => { a.textContent = ''; }, 4000);
 }
 
-// ── Partager un match ──────────────────────
-async function partager(m) {
-  const texte = texteMatch(m), url = adresseMatch(m);
+// ── Partager (un match, une fiche) ─────────
+async function partager(texte, url) {
   if (navigator.share) {
     try { await navigator.share({ title: 'Yanasports', text: texte, url }); } catch { /* partage annulé */ }
     return;
@@ -107,10 +107,44 @@ document.addEventListener('click', ev => {
     afficher({ focus: `[data-action="favori"][data-equipe="${CSS.escape(id)}"]` });
     annoncer(suivie ? `${eq ? eq.nom : 'Équipe'} ajoutée à vos équipes.` : `${eq ? eq.nom : 'Équipe'} retirée de vos équipes.`);
   } else if (cible.dataset.action === 'partager') {
-    const m = etat.modele.matchsParId.get(cible.dataset.match);
-    if (m) partager(m);
+    const m = cible.dataset.match && etat.modele.matchsParId.get(cible.dataset.match);
+    const s = cible.dataset.sportif && etat.modele.sportifs.find(x => x.id === cible.dataset.sportif);
+    if (m) partager(texteMatch(m), adresseMatch(m));
+    else if (s) partager(texteSportif(s), adresseSportif(s));
+  } else if (cible.dataset.action === 'taille') {
+    choisirTaille(cible.dataset.taille);
+    afficher({ focus: `[data-action="taille"][data-taille="${CSS.escape(cible.dataset.taille)}"]` });
+    annoncer(`Taille du texte : ${cible.textContent.replace('✓', '').trim().toLowerCase()}.`);
+  } else if (cible.dataset.action === 'effacer') {
+    if (!window.confirm('Effacer les équipes suivies, la taille du texte et les données enregistrées sur ce téléphone ?')) return;
+    effacerTout();
+    afficher({ focus: '[data-action="effacer"]' });
+    annoncer('Données effacées de ce téléphone.');
+  } else if (cible.dataset.action === 'recharger') {
+    cible.disabled = true;
+    rafraichir().then(() => {
+      afficher({ focus: '[data-action="recharger"]' });
+      annoncer(etat.horsLigne ? 'Pas de connexion : la feuille n’a pas pu être relue.' : 'Feuille relue.');
+    });
   }
 });
+
+// ── Taille du texte, effacement ────────────
+function choisirTaille(t) {
+  const racine = document.documentElement;
+  try {
+    if (t === 'normal') { delete racine.dataset.taille; localStorage.removeItem('yanasports-taille'); }
+    else { racine.dataset.taille = t; localStorage.setItem('yanasports-taille', t); }
+  } catch { /* mémoire indisponible : le choix vaut pour cette visite */ }
+}
+function effacerTout() {
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith('yanasports')) localStorage.removeItem(k);
+  } catch { /* rien */ }
+  delete document.documentElement.dataset.taille;
+  etat.favoris = lireFavoris();
+  definirFavoris(etat.favoris);
+}
 
 // ── Bandeau d'état (hors ligne…) ────────────
 function majBandeau() {

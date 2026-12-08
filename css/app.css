@@ -236,3 +236,23 @@ details summary { cursor: pointer; min-height: 44px; display: flex; align-items:
 @media (min-width: 700px) {
   .grille-sports { grid-template-columns: repeat(6, 1fr); }
 }
+
+/* ── Filtres qui passent à la ligne (Actus, Ailleurs) ── */
+.puces.a-la-ligne { flex-wrap: wrap; overflow: visible; }
+.puce .nombre { display: inline-block; min-width: 1.6em; margin-left: 6px; padding: 1px 6px; border-radius: 10px; background: var(--gris-fond); color: var(--texte); font-size: .8rem; text-align: center; }
+.puce[aria-current="page"] .nombre { background: #fff; color: var(--vert); }
+
+/* ── Fiche d'un sportif ─────────────────── */
+.fs-nom { font-size: 1.35rem; margin: 0 0 8px; }
+.fs-texte { margin: 0 0 12px; }
+
+/* ── Page Plus ──────────────────────────── */
+.choix-taille { display: flex; flex-wrap: wrap; gap: 8px; }
+.choix-taille .bouton:nth-child(2) { font-size: 1.1em; }
+.choix-taille .bouton:nth-child(3) { font-size: 1.22em; }
+.texte-long { background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 4px 16px 12px; margin-top: 10px; line-height: 1.5; }
+.texte-long h2 { font-size: 1.05rem; margin: 18px 0 4px; }
+.texte-long ul { padding-left: 20px; }
+.texte-long li { margin: 4px 0; }
+.texte-long a { overflow-wrap: anywhere; }
+ul.alertes li { margin: 8px 0; }

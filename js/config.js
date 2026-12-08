@@ -27,6 +27,14 @@ export const CONFIG = {
 
   // Facultatif : lien d'un formulaire (Google Forms…) à utiliser à la place de l'e-mail.
   lienSignalement: '',
+
+  // Mentions légales (page Plus). À compléter par l'association avant de diffuser l'application.
+  mentions: {
+    association: 'Association Yanasports',
+    adresse: '',          // adresse du siège, ex. '12 rue Exemple, 97300 Cayenne'
+    directeur: '',        // directeur ou directrice de la publication (en général la présidence)
+    rna: '',              // numéro RNA ou SIREN, s'il existe (facultatif)
+  },
 };
 
 // Pour voir les données d'exemple fictives : ajouter ?demo à l'adresse.

@@ -25,6 +25,16 @@ test('Statuts avec précisions', () => {
   assert.equal(analyserStatut('à venir').statut, 'a_venir');
 });
 
+test('Forfait écrit simplement, sans crochets', () => {
+  const d = analyserStatut('Forfait domicile');
+  assert.equal(d.statut, 'forfait'); assert.equal(d.motif.cote, 'dom'); assert.equal(d.motif.type, 'forfait');
+  assert.equal(analyserStatut('forfait extérieur').motif.cote, 'ext');
+  assert.equal(analyserStatut('FORFAIT EXTERIEUR').motif.cote, 'ext');
+  assert.equal(analyserStatut('forfait général extérieur').motif.type, 'forfait_general');
+  assert.equal(analyserStatut('double forfait').motif.cote, 'les_deux');
+  assert.equal(analyserStatut('forfait').motif, null); // côté inconnu : reste signalé
+});
+
 const MATCHS = [
   'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport',
   'Régional 1,2026-08-08,15:45,CLUB A,CLUB B,2,1,terminé,,football',
@@ -100,8 +110,8 @@ test('Équipe inconnue et forfait sans précision : signalés', () => {
   assert.ok(M.alertes.some(a => a.message.includes('Forfait sans précision')));
 });
 
-test('Sportifs : seulement avec accord écrit et non masqués ; Actus : seulement validées', () => {
-  assert.deepEqual(M.sportifs.map(s => s.nom), ['Alex EXEMPLE']);
+test('Sportifs : tous sauf « brouillon » / « masqué » ; Actus : seulement validées', () => {
+  assert.deepEqual(M.sportifs.map(s => s.nom), ['Alex EXEMPLE', 'Sam EXEMPLE']);
   assert.deepEqual(M.actus.map(a => a.titre), ['Titre validé']);
   assert.equal(M.actus[0].media, 'Média');
 });
