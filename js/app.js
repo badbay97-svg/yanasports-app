@@ -2,10 +2,13 @@
 
 import * as T from './temps.js';
 import { construireModele, telechargerTout, lireMemoire, ecrireMemoire } from './donnees.js';
-import { h } from './composants.js';
+import { h, definirFavoris } from './composants.js';
+import { lireFavoris, basculerFavori } from './favoris.js';
 import { vueAccueil, vueSports, vueSport, vueBientot, vueIntrouvable } from './vues.js';
+import { vueMatch, vueEquipe, texteMatch, adresseMatch } from './vues-match.js';
 
-const etat = { modele: null, paquet: null, horsLigne: false, chargement: false };
+const etat = { modele: null, paquet: null, horsLigne: false, chargement: false, favoris: lireFavoris() };
+definirFavoris(etat.favoris);
 
 // Pour les tests : index.html?aujourdhui=2026-12-08T15:00 fait comme si on était ce jour-là (heure de Guyane).
 const forcer = new URLSearchParams(location.search).get('aujourdhui');
@@ -27,14 +30,15 @@ const VUES = {
   '': vueAccueil,
   sports: vueSports,
   sport: vueSport,
-  match: () => vueBientot('Fiche du match', 'sports', 4, '#/sports'),
+  match: vueMatch,
+  equipe: vueEquipe,
   actus: () => vueBientot('Actus', 'actus', 5),
   ailleurs: () => vueBientot('Ailleurs', 'ailleurs', 5),
   sportif: () => vueBientot('Fiche sportif', 'ailleurs', 5, '#/ailleurs'),
   plus: () => vueBientot('Plus', 'plus', 5),
 };
 
-function afficher({ nouvellePage = false } = {}) {
+function afficher({ nouvellePage = false, focus = null } = {}) {
   const route = lireRoute();
   if (!etat.modele) return;
   const fabrique = VUES[route.parties[0] || ''] || vueIntrouvable;
@@ -55,7 +59,58 @@ function afficher({ nouvellePage = false } = {}) {
   });
   if (nouvellePage) { window.scrollTo(0, 0); $('titre').focus({ preventScroll: true }); }
   else window.scrollTo(0, defilement);
+  if (focus) { const el = document.querySelector(focus); if (el) el.focus({ preventScroll: true }); }
 }
+
+// ── Bouton retour : revient à la page précédente de l'application ──
+const historique = [location.hash];
+window.addEventListener('hashchange', () => {
+  if (historique.length > 1 && historique[historique.length - 2] === location.hash) historique.pop();
+  else historique.push(location.hash);
+  $('annonce').textContent = '';
+  afficher({ nouvellePage: true });
+});
+$('retour').addEventListener('click', ev => {
+  if (historique.length > 1) { ev.preventDefault(); history.back(); }
+});
+
+// ── Message passager ───────────────────────
+let minuterieAnnonce;
+function annoncer(texte) {
+  const a = $('annonce');
+  a.textContent = texte;
+  clearTimeout(minuterieAnnonce);
+  minuterieAnnonce = setTimeout(() => { a.textContent = ''; }, 4000);
+}
+
+// ── Partager un match ──────────────────────
+async function partager(m) {
+  const texte = texteMatch(m), url = adresseMatch(m);
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Yanasports', text: texte, url }); } catch { /* partage annulé */ }
+    return;
+  }
+  try { await navigator.clipboard.writeText(`${texte}\n${url}`); annoncer('Lien copié : collez-le dans un message.'); }
+  catch { window.prompt('Copiez ce lien :', url); }
+}
+
+// ── Boutons des pages (délégation) ─────────
+document.addEventListener('click', ev => {
+  const cible = ev.target.closest('[data-action]');
+  if (!cible || !etat.modele) return;
+  if (cible.dataset.action === 'favori') {
+    const id = cible.dataset.equipe;
+    const eq = etat.modele.equipes.get(id);
+    const suivie = basculerFavori(id);
+    etat.favoris = lireFavoris();
+    definirFavoris(etat.favoris);
+    afficher({ focus: `[data-action="favori"][data-equipe="${CSS.escape(id)}"]` });
+    annoncer(suivie ? `${eq ? eq.nom : 'Équipe'} ajoutée à vos équipes.` : `${eq ? eq.nom : 'Équipe'} retirée de vos équipes.`);
+  } else if (cible.dataset.action === 'partager') {
+    const m = etat.modele.matchsParId.get(cible.dataset.match);
+    if (m) partager(m);
+  }
+});
 
 // ── Bandeau d'état (hors ligne…) ────────────
 function majBandeau() {
@@ -104,7 +159,6 @@ const memoire = lireMemoire();
 if (memoire && memoire.textes) { utiliser(memoire); afficher({ nouvellePage: true }); }
 rafraichir();
 
-window.addEventListener('hashchange', () => afficher({ nouvellePage: true }));
 window.addEventListener('online', () => rafraichir());
 window.addEventListener('offline', () => { etat.horsLigne = true; majBandeau(); });
 // Mise à jour automatique toutes les 5 minutes quand l'application est ouverte

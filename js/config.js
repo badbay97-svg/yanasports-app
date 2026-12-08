@@ -26,4 +26,7 @@ export const CONFIG = {
   // Adresse qui reçoit les signalements d'erreur (bouton « Signaler une erreur »).
   // À remplacer par l'adresse de l'association.
   emailSignalement: 'contact@exemple.org',
+
+  // Facultatif : lien d'un formulaire (Google Forms…) à utiliser à la place de l'e-mail.
+  lienSignalement: '',
 };

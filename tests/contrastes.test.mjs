@@ -26,6 +26,11 @@ const COUPLES = [
   ['bandeau hors ligne', '#4d3b00', '#fff7d6'],
   ['onglet inactif', '#4a4a4a', '#ffffff'],
   ['segment inactif', '#1a1a1a', '#eceeea'],
+  ['étoile équipe suivie (carte)', '#6b5200', '#ffffff'],
+  ['étoile équipe suivie (ligne surlignée)', '#6b5200', '#fff6d1'],
+  ['texte ligne surlignée', '#1a1a1a', '#fff6d1'],
+  ['message passager', '#ffffff', '#1a1a1a'],
+  ['bouton plein', '#ffffff', '#0b5137'],
 ];
 
 for (const [nom, texte, fond] of COUPLES) {

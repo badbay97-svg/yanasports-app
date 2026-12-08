@@ -181,6 +181,42 @@ details summary { cursor: pointer; min-height: 44px; display: flex; align-items:
 
 .pied { margin-top: 24px; font-size: .85rem; color: var(--texte-2); text-align: center; }
 
+/* ── Classement : équipes suivies, liens ─── */
+.classement .col-equipe a { display: flex; align-items: center; min-height: 44px; color: var(--texte); text-decoration: none; }
+.classement tr.suivie { background: #fff6d1; }
+.classement tr.suivie .col-equipe a { font-weight: 800; }
+.classement td, .classement th { padding-top: 0; padding-bottom: 0; height: 44px; }
+.etoile { color: #6b5200; }
+
+/* ── Fiche du match ─────────────────────── */
+.fiche { background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 14px; margin-top: 10px; }
+.fm-comp { margin: 0 0 10px; font-size: .9rem; color: var(--texte-2); }
+.fm-comp a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.fm-tableau { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; text-align: center; }
+.fm-cote { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.fm-equipe { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 1.05rem; font-weight: 600; color: var(--texte); overflow-wrap: anywhere; }
+.fm-equipe.gagnant { font-weight: 800; }
+.fm-equipe small { display: block; font-size: .75rem; }
+.fm-role { font-size: .75rem; color: var(--texte-2); }
+.fm-centre { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fm-score { font-size: 2.2rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; }
+.fm-heure { font-size: 1.8rem; }
+.fm-resultat { text-align: center; font-weight: 700; margin: 12px 0 4px; }
+.fm-infos { margin: 14px 0; border-top: 1px solid var(--gris-fond); }
+.fm-infos > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--gris-fond); }
+.fm-infos dt { font-weight: 700; color: var(--texte-2); font-size: .9rem; }
+.fm-infos dd { margin: 0; }
+.fm-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+
+/* ── Message passager (« Lien copié »…) ─── */
+.annonce {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 40;
+  bottom: calc(var(--barre) + env(safe-area-inset-bottom) + 12px);
+  background: #1a1a1a; color: #fff; padding: 12px 16px; border-radius: 10px; max-width: 90vw;
+  font-size: .95rem; box-shadow: 0 4px 16px rgba(0,0,0,.25);
+}
+.annonce:empty { display: none; }
+
 /* ── Barre d'onglets ─────────────────────── */
 .onglets {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
@@ -198,7 +234,4 @@ details summary { cursor: pointer; min-height: 44px; display: flex; align-items:
 
 @media (min-width: 700px) {
   .grille-sports { grid-template-columns: repeat(6, 1fr); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
 }

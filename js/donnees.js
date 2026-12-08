@@ -146,8 +146,10 @@ export function construireModele(textes) {
     const date = lireDateUTC(m.date_utc);
     if (!date) alerter('Matchs', m._ligne, `Date illisible « ${m.date_utc} » (match ${m.id}).`);
     const forfait = normaliser(m.forfait).replace(/ /g, '_');
+    // Sans colonne id, on fabrique un identifiant stable : compétition + date + équipes
+    const id = m.id || normaliser(`${comp.id} ${m.date_utc} ${m.domicile} ${m.exterieur}`).replace(/ /g, '-');
     matchs.push({
-      id: m.id, competition: comp, sport: sports.get(comp.sportId) || null,
+      id, competition: comp, sport: sports.get(comp.sportId) || null,
       journee: m.journee, date,
       domicile: cote(m.domicile), exterieur: cote(m.exterieur),
       lieu: lieux.get(m.lieu_id) || null,
@@ -206,6 +208,13 @@ export function construireModele(textes) {
     if (x.maj && (!derniereMaj || x.maj > derniereMaj)) derniereMaj = x.maj;
   }
 
+  // Index des matchs ; un identifiant en double est signalé
+  const matchsParId = new Map();
+  for (const m of matchs) {
+    if (matchsParId.has(m.id)) alerter('Matchs', '?', `Identifiant de match en double : ${m.id}.`);
+    else matchsParId.set(m.id, m);
+  }
+
   return { sports: sportsListe, sportsParId: sports, competitions: competitionsListe, competitionsParId: competitions,
-    equipes, lieux, sources, matchs, officiels, actus, sportifs, rencontres, alertes, derniereMaj, trouverEquipe };
+    equipes, lieux, sources, matchs, matchsParId, officiels, actus, sportifs, rencontres, alertes, derniereMaj, trouverEquipe };
 }

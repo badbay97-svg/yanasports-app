@@ -41,8 +41,15 @@ export function ligneSource(source, maj, classe = 'cm-source') {
   return h`<div class="${classe}">Source : ${source ? source.nom : 'non précisée'}${maj ? ` · mis à jour ${T.quandRelatif(maj)}` : ''}</div>`;
 }
 
+// Équipes suivies : une étoile ★ (et un texte pour les lecteurs d'écran) devant leur nom.
+let favoris = new Set();
+export function definirFavoris(f) { favoris = f; }
+export const estFavori = equipe => !!equipe && favoris.has(equipe.id);
+export const etoile = equipe => estFavori(equipe)
+  ? h`<span class="etoile" aria-hidden="true">★ </span><span class="visuellement-cache">(équipe suivie) </span>` : '';
+
 export function nomEquipe(cote) {
-  if (cote.equipe) return h`<span class="nom">${cote.equipe.nom}</span>`;
+  if (cote.equipe) return h`<span class="nom">${etoile(cote.equipe)}${cote.equipe.nom}</span>`;
   return h`<span class="nom inconnue">⚠ ${cote.texte} <small>(équipe non reconnue)</small></span>`;
 }
 

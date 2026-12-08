@@ -1,0 +1,198 @@
+// Fiche d'un match et page d'une équipe.
+
+import * as T from './temps.js';
+import { CONFIG } from './config.js';
+import { STATUTS } from './donnees.js';
+import { calculerClassement } from './classement.js';
+import { h, badge, carteMatch, etoile, estFavori, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee } from './composants.js';
+
+const enc = encodeURIComponent;
+const nomDe = cote => cote.equipe ? cote.equipe.nom : cote.texte;
+// « de Équipe A » → « d’Équipe A » ; « de U.S. X » → « d’U.S. X »
+const de = nom => /^[aeiouyàâäéèêëîïôöùûüœæ]/i.test(nom) ? `d’${nom}` : `de ${nom}`;
+
+// Adresse publique de l'application (sans les paramètres de test)
+export const adresseAppli = () => location.origin + location.pathname;
+export const adresseMatch = m => `${adresseAppli()}#/match/${enc(m.id)}`;
+
+// Lien « Voir sur la carte » : ouvre l'application de cartes du téléphone.
+export function lienCarte(lieu) {
+  const q = Number.isFinite(lieu.lat) && Number.isFinite(lieu.lon)
+    ? `${lieu.lat},${lieu.lon}`
+    : [lieu.nom, lieu.adresse, lieu.commune, 'Guyane'].filter(Boolean).join(', ');
+  return `https://www.google.com/maps/search/?api=1&query=${enc(q)}`;
+}
+
+// Phrase qui résume un match (partage, signalement)
+export function texteMatch(m) {
+  const comp = `${m.competition.nomCourt}${m.journee ? ` (${libelleJournee(m.journee)})` : ''}`;
+  const quand = m.date ? `${T.dateEtHeure(m.date)}, heure de Guyane` : 'date à préciser';
+  if (scoreVisible(m)) {
+    const tab = Number.isFinite(m.tabDom) && Number.isFinite(m.tabExt) ? ` (tab ${m.tabDom}-${m.tabExt})` : '';
+    const etat = m.statut === 'en_cours' ? ' — en cours' : '';
+    return `${nomDe(m.domicile)} ${m.scoreDom}-${m.scoreExt} ${nomDe(m.exterieur)}${tab}${etat} · ${comp} · ${quand}`;
+  }
+  const st = m.statut === 'a_venir' ? '' : ` — ${STATUTS[m.statut].texte.toLowerCase()}`;
+  return `${nomDe(m.domicile)} – ${nomDe(m.exterieur)}${st} · ${comp} · ${quand}${m.lieu ? ` · ${m.lieu.nom}` : ''}`;
+}
+
+// Lien « Signaler une erreur » : formulaire si configuré, sinon e-mail pré-rempli.
+export function lienSignalement(sujet, details) {
+  if (lienSur(CONFIG.lienSignalement)) return CONFIG.lienSignalement;
+  const corps = `Bonjour,\n\nJe signale une erreur sur Yanasports.\n\n${details}\n\nCe qui est faux, et la bonne information (avec sa source si possible) :\n\n`;
+  return `mailto:${CONFIG.emailSignalement}?subject=${enc(sujet)}&body=${enc(corps)}`;
+}
+
+export function boutonSuivre(equipe) {
+  const suivie = estFavori(equipe);
+  return h`<button type="button" class="bouton ${suivie ? '' : 'secondaire'}" data-action="favori" data-equipe="${equipe.id}" aria-pressed="${suivie ? 'true' : 'false'}">
+    <span aria-hidden="true">${suivie ? '★' : '☆'}</span> ${suivie ? `${equipe.nom} : suivie` : `Suivre ${equipe.nom}`}
+  </button>`;
+}
+
+// Phrase de résultat, en toutes lettres (jamais la couleur seule)
+function phraseResultat(m) {
+  const g = gagnant(m);
+  if (m.statut === 'forfait') {
+    if (m.forfait === 'les_deux') return 'Double forfait.';
+    const perdant = m.forfait === 'dom' ? m.domicile : m.exterieur;
+    return g ? `Forfait ${de(nomDe(perdant))} : victoire ${de(nomDe(g === 'dom' ? m.domicile : m.exterieur))}.` : 'Forfait.';
+  }
+  if (m.statut === 'en_cours') return 'Score provisoire : le match est en cours.';
+  if (m.statut === 'interrompu') return 'Match interrompu : score au moment de l’arrêt.';
+  if (m.statut !== 'termine' || !scoreVisible(m)) return '';
+  const tab = Number.isFinite(m.tabDom) && Number.isFinite(m.tabExt);
+  if (m.scoreDom === m.scoreExt && tab && g) return `Match nul, ${nomDe(g === 'dom' ? m.domicile : m.exterieur)} gagne aux tirs au but (${m.tabDom} – ${m.tabExt}).`;
+  if (!g) return 'Match nul.';
+  return `Victoire ${de(nomDe(g === 'dom' ? m.domicile : m.exterieur))}.`;
+}
+
+// ══ FICHE DU MATCH ═══════════════════════════════════════════
+export function vueMatch(M, etat, route) {
+  const m = M.matchsParId.get(route.parties[1]);
+  if (!m) return { titre: 'Match introuvable', retour: '#/', onglet: 'sports',
+    contenu: h`<p class="vide">Ce match n’existe pas ou plus. <a href="#/">Retour à l’accueil</a></p>` };
+
+  const comp = m.competition;
+  const lienComp = `#/sport/${enc(comp.sportId)}?c=${enc(comp.id)}`;
+  const montrer = scoreVisible(m);
+  const g = gagnant(m);
+  const decale = ['reporte', 'annule', 'remis'].includes(m.statut);
+  const cote = (c, cle, role) => h`<div class="fm-cote">
+      ${c.equipe
+        ? h`<a class="fm-equipe${g === cle ? ' gagnant' : ''}" href="#/equipe/${enc(c.equipe.id)}">${etoile(c.equipe)}${c.equipe.nom}</a>`
+        : h`<span class="fm-equipe inconnue">⚠ ${c.texte}<small>équipe non reconnue</small></span>`}
+      <span class="fm-role">${role}</span>
+    </div>`;
+  const centre = montrer
+    ? h`<span class="fm-score" aria-label="Score : ${m.scoreDom} à ${m.scoreExt}">${m.scoreDom}<span aria-hidden="true"> – </span>${m.scoreExt}</span>`
+    : (!decale && m.date ? h`<span class="fm-score fm-heure">${T.heure(m.date)}</span>` : '');
+  const resultat = phraseResultat(m);
+  const lieu = m.lieu;
+  const details = [
+    `Match : ${nomDe(m.domicile)} – ${nomDe(m.exterieur)}`,
+    `Compétition : ${comp.nom}${m.journee ? `, ${libelleJournee(m.journee)}` : ''}`,
+    `Date affichée : ${m.date ? T.dateEtHeure(m.date) + ' (heure de Guyane)' : 'à préciser'}`,
+    `Score affiché : ${montrer ? `${m.scoreDom} – ${m.scoreExt}` : 'aucun'} (${STATUTS[m.statut].texte})`,
+    `Lieu affiché : ${lieu ? lieu.nom : 'non précisé'}`,
+    `Référence : ${m.id}`,
+    `Lien : ${adresseMatch(m)}`,
+  ].join('\n');
+  const equipesConnues = [m.domicile.equipe, m.exterieur.equipe].filter(Boolean);
+
+  return {
+    titre: 'Fiche du match', onglet: 'sports', retour: lienComp,
+    contenu: h`<article class="fiche">
+      <p class="fm-comp"><a href="${lienComp}">${m.sport ? m.sport.emoji + ' ' : ''}${comp.nom}</a>${m.journee ? h` <span style="white-space:nowrap">· ${libelleJournee(m.journee)}</span>` : ''}</p>
+      <div class="fm-tableau">
+        ${cote(m.domicile, 'dom', 'Domicile')}
+        <div class="fm-centre">${centre}${badge(m.statut)}</div>
+        ${cote(m.exterieur, 'ext', 'Extérieur')}
+      </div>
+      ${resultat ? h`<p class="fm-resultat">${resultat}</p>` : ''}
+      ${m.commentaire ? h`<p class="encart ${decale || m.statut === 'interrompu' ? 'encart-alerte' : 'encart-ok'}">${m.commentaire}</p>` : ''}
+
+      <dl class="fm-infos">
+        <div><dt>Date</dt><dd>${m.date ? h`${T.dateLongue(m.date)} à ${T.heure(m.date)} <span class="note">(heure de Guyane)</span>` : 'À préciser'}
+          ${decale ? h`<br><span class="note">Date initialement prévue.</span>` : ''}</dd></div>
+        <div><dt>Lieu</dt><dd>${lieu
+          ? h`${lieu.nom}${lieu.adresse ? `, ${lieu.adresse}` : ''}${lieu.commune ? `, ${lieu.commune}` : ''}<br>${lienExterne(lienCarte(lieu), 'Voir sur la carte', 'lien-tactile')}`
+          : 'Non précisé'}</dd></div>
+        <div><dt>Statut</dt><dd>${badge(m.statut)}</dd></div>
+        ${m.detail ? h`<div><dt>Détail</dt><dd>${m.detail}</dd></div>` : ''}
+        <div><dt>Source</dt><dd>${m.source ? (lienSur(m.source.url) ? lienExterne(m.source.url, m.source.nom, 'lien-tactile') : m.source.nom) : 'Non précisée'}</dd></div>
+        <div><dt>Mise à jour</dt><dd>${m.maj ? `${T.dateLongue(m.maj)} à ${T.heure(m.maj)}` : 'Non précisée'}</dd></div>
+      </dl>
+
+      <div class="fm-actions">
+        <button type="button" class="bouton" data-action="partager" data-match="${m.id}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Partager</button>
+        <a class="bouton secondaire" href="${lienSignalement(`Erreur sur un match : ${nomDe(m.domicile)} – ${nomDe(m.exterieur)}`, details)}">Signaler une erreur</a>
+      </div>
+
+      ${equipesConnues.length ? h`<h2 class="sous-titre">Suivre une équipe</h2>
+        <p class="note">Les équipes suivies apparaissent en haut de l’accueil. Ce choix reste sur votre téléphone.</p>
+        <div class="fm-actions">${equipesConnues.map(boutonSuivre)}</div>` : ''}
+    </article>`,
+  };
+}
+
+// ══ PAGE D'UNE ÉQUIPE ════════════════════════════════════════
+export function vueEquipe(M, etat, route) {
+  const eq = M.equipes.get(route.parties[1]);
+  if (!eq) return { titre: 'Équipe introuvable', retour: '#/sports', onglet: 'sports',
+    contenu: h`<p class="vide">Cette équipe n’existe pas. <a href="#/sports">Voir les sports</a></p>` };
+  const sport = M.sportsParId.get(eq.sportId);
+  const sesMatchs = M.matchs.filter(m => m.domicile.equipe === eq || m.exterieur.equipe === eq)
+    .sort((a, b) => (a.date?.getTime() ?? 0) - (b.date?.getTime() ?? 0));
+  const aVenir = sesMatchs.filter(m => ['a_venir', 'en_cours'].includes(m.statut));
+  const reportes = sesMatchs.filter(m => ['reporte', 'remis'].includes(m.statut));
+  const joues = sesMatchs.filter(m => ['termine', 'forfait', 'annule', 'interrompu'].includes(m.statut)).reverse();
+
+  // Position au classement de chaque championnat joué
+  const positions = [];
+  for (const comp of M.competitions.filter(c => c.type === 'championnat' && c.sportId === eq.sportId)) {
+    const ms = M.matchs.filter(m => m.competition === comp);
+    if (!ms.some(m => m.domicile.equipe === eq || m.exterieur.equipe === eq)) continue;
+    const officiel = M.officiels.get(comp.id);
+    const lignes = officiel && officiel.length ? officiel : calculerClassement(ms, comp.regle);
+    const l = lignes.find(x => x.equipe === eq);
+    if (l) positions.push({ comp, rang: l.rang, points: l.points, total: lignes.length, officiel: !!(officiel && officiel.length) });
+  }
+
+  return {
+    titre: eq.nom, onglet: 'sports', retour: `#/sport/${enc(eq.sportId)}`,
+    contenu: h`
+      <p class="note" style="margin-top:10px">${sport ? `${sport.emoji} ${sport.nom}` : ''}${eq.commune ? ` · ${eq.commune}` : ''}${eq.lieu ? ` · ${eq.lieu.nom}` : ''}</p>
+      <div class="fm-actions">${boutonSuivre(eq)}</div>
+      ${positions.map(p => h`<a class="carte" href="#/sport/${enc(p.comp.sportId)}?c=${enc(p.comp.id)}&v=classement">
+        <div class="carte-meta">${p.comp.nom}</div>
+        <div class="carte-titre">${p.rang}${p.rang === 1 ? 'er' : 'e'} sur ${p.total} · ${p.points} pts</div>
+        <div class="carte-meta">${p.officiel ? 'Classement officiel' : 'Classement calculé à partir des matchs'} · voir le classement</div>
+      </a>`)}
+      <h2 class="sous-titre">À venir</h2>
+      ${aVenir.length ? h`<div class="liste">${aVenir.slice(0, 5).map(m => carteMatch(m))}</div>` : h`<p class="vide">Aucun match à venir.</p>`}
+      ${reportes.length ? h`<h2 class="sous-titre">Reportés ou remis</h2><div class="liste">${reportes.map(m => carteMatch(m))}</div>` : ''}
+      <h2 class="sous-titre">Derniers résultats</h2>
+      ${joues.length ? h`<div class="liste">${joues.slice(0, 10).map(m => carteMatch(m))}</div>` : h`<p class="vide">Aucun résultat pour le moment.</p>`}`,
+  };
+}
+
+// ══ ACCUEIL : « Mes équipes » ════════════════════════════════
+// Pour chaque équipe suivie : le match en cours ou le prochain, et le dernier résultat.
+export function matchsDesFavoris(M, favoris) {
+  const choisis = new Set();
+  const maintenant = T.maintenant().getTime();
+  for (const id of favoris) {
+    const eq = M.equipes.get(id);
+    if (!eq) continue;
+    const ms = M.matchs.filter(m => m.date && (m.domicile.equipe === eq || m.exterieur.equipe === eq));
+    const prochain = ms.filter(m => m.statut === 'en_cours' || (m.statut === 'a_venir' && m.date.getTime() >= maintenant - 3 * 3600e3))
+      .sort((a, b) => a.date - b.date)[0];
+    const dernier = ms.filter(m => ['termine', 'forfait'].includes(m.statut)).sort((a, b) => b.date - a.date)[0];
+    if (dernier) choisis.add(dernier);
+    if (prochain) choisis.add(prochain);
+  }
+  return [...choisis].sort((a, b) => a.date - b.date);
+}

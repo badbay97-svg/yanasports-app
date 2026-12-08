@@ -16,7 +16,7 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 | 1 | Plan | ✅ |
 | 2 | Squelette, données d'exemple, modèles CSV, documentation des colonnes | ✅ |
 | 3 | Accueil, page d'un sport, classement recalculé | ✅ |
-| 4 | Fiche de match, Partager, Signaler une erreur, favoris | à venir |
+| 4 | Fiche de match, Partager, Signaler une erreur, équipes suivies (favoris), page équipe | ✅ |
 | 5 | Actus, Ailleurs (fiches joueurs), Plus | à venir |
 | 6 | Hors ligne complet, installation sur l'écran d'accueil | à venir |
 | 7 | Script de contrôle des données, liste de tests, guide de mise en ligne | à venir |
@@ -26,9 +26,11 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 ```
 index.html            la page unique de l'application
 css/app.css           l'apparence
-js/config.js          ⚙️  LE fichier de réglages (liens des onglets CSV, e-mail de contact)
+js/config.js          ⚙️  LE fichier de réglages (liens des onglets CSV, e-mail ou formulaire de signalement)
 js/app.js             démarrage et navigation
-js/vues.js            les écrans
+js/vues.js            les écrans (accueil, sports, classement)
+js/vues-match.js      fiche de match, page équipe, partage, signalement
+js/favoris.js         équipes suivies (enregistrées sur le téléphone)
 js/composants.js      cartes de match, d'article, de sportif
 js/donnees.js         lecture des onglets, alias, alertes
 js/classement.js      calcul du classement (points, départage)

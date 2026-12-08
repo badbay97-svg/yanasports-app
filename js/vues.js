@@ -2,7 +2,8 @@
 
 import * as T from './temps.js';
 import { calculerClassement, comparerAvecOfficiel, matchCompte } from './classement.js';
-import { h, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, ligneSource, grouper } from './composants.js';
+import { h, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, ligneSource, grouper, etoile, estFavori } from './composants.js';
+import { matchsDesFavoris } from './vues-match.js';
 
 const parDate = (a, b) => (a.date?.getTime() ?? Infinity) - (b.date?.getTime() ?? Infinity);
 const liste = (elements, rendu, siVide) => elements.length
@@ -19,10 +20,17 @@ export function vueAccueil(M, etat) {
   const matchsHier = duJour(hier);
   const une = M.actus.filter(a => a.aLaUne).slice(0, 3);
   const ailleurs = M.sportifs.filter(s => s.aLaUne).slice(0, 3);
+  const favoris = etat.favoris || new Set();
+  const mesMatchs = favoris.size ? matchsDesFavoris(M, favoris) : [];
 
   return {
     titre: 'Yanasports', onglet: 'accueil',
     contenu: h`
+      ${favoris.size ? h`<section class="section" aria-labelledby="t-mes">
+        <h2 id="t-mes">Mes équipes</h2>
+        ${liste(mesMatchs, m => carteMatch(m), 'Pas de match récent ou à venir pour vos équipes.')}
+      </section>` : ''}
+
       <section class="section" aria-labelledby="t-jour">
         <h2 id="t-jour">Aujourd’hui <span class="note">${T.dateLongue(T.maintenant())}</span></h2>
         ${matchsJour.length || rencontresDuJour.length
@@ -164,9 +172,11 @@ function tableau(lignes, { legende, sansNuls, unite }) {
     </tr></thead>
     <tbody>${lignes.map(l => {
       const diff = Number.isFinite(l.pour) && Number.isFinite(l.contre) ? l.pour - l.contre : null;
-      return h`<tr>
+      return h`<tr${estFavori(l.equipe) ? h` class="suivie"` : ''}>
         <td>${l.rang ?? ''}</td>
-        <th scope="row" class="col-equipe" style="font-weight:600">${l.equipe ? l.equipe.nom : h`<span class="inconnue">⚠ ${l.texte} <small>(non reconnue)</small></span>`}</th>
+        <th scope="row" class="col-equipe">${l.equipe
+          ? h`<a href="#/equipe/${encodeURIComponent(l.equipe.id)}">${etoile(l.equipe)}${l.equipe.nom}</a>`
+          : h`<span class="inconnue">⚠ ${l.texte} <small>(non reconnue)</small></span>`}</th>
         <td class="col-pts">${l.points ?? ''}</td>
         <td>${l.joues ?? ''}</td><td>${l.gagnes ?? ''}</td>
         ${sansNuls ? '' : h`<td>${l.nuls ?? ''}</td>`}
