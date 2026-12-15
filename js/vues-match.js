@@ -4,7 +4,7 @@ import * as T from './temps.js';
 import { CONFIG } from './config.js';
 import { STATUTS } from './donnees.js';
 import { calculerClassement } from './classement.js';
-import { h, badge, carteMatch, etoile, estFavori, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente } from './composants.js';
+import { h, badge, carteMatch, etoile, estFavori, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille } from './composants.js';
 
 const enc = encodeURIComponent;
 const nomDe = cote => cote.equipe ? cote.equipe.nom : cote.texte;
@@ -61,6 +61,11 @@ function phraseResultat(m) {
     return `${general} ${de(perdant)} : victoire ${de(vainqueur)}.`;
   }
   if (m.statut === 'forfait') return 'Forfait (équipe non précisée dans la feuille).';
+  if (m.statut === 'a_rejouer') {
+    const qui = m.forfaitSignale === 'dom' ? ` ${de(nomDe(m.domicile))}` : m.forfaitSignale === 'ext' ? ` ${de(nomDe(m.exterieur))}`
+      : m.forfaitSignale === 'les_deux' ? ' des deux équipes' : '';
+    return `Forfait${qui} signalé par la source. En attendant vérification, ce match est classé « à rejouer » et n’est pas compté au classement.`;
+  }
   if (m.penalite) return `Match perdu par pénalité par ${nomDe(m.penalite === 'dom' ? m.domicile : m.exterieur)} : victoire ${de(vainqueur)}.`;
   if (resultatEnAttente(m)) return 'Résultat en attente : le score n’a pas encore été saisi.';
   if (m.statut === 'en_cours') return 'Score provisoire : le match est en cours.';
@@ -82,10 +87,10 @@ export function vueMatch(M, etat, route) {
   const lienComp = `#/sport/${enc(comp.sportId)}?c=${enc(comp.id)}`;
   const montrer = scoreVisible(m);
   const g = gagnant(m);
-  const decale = ['reporte', 'annule', 'remis'].includes(m.statut);
+  const decale = ['reporte', 'annule', 'remis', 'a_rejouer'].includes(m.statut);
   const cote = (c, cle, role) => h`<div class="fm-cote">
       ${c.equipe
-        ? h`<a class="fm-equipe${g === cle ? ' gagnant' : ''}" href="#/equipe/${enc(c.equipe.id)}">${etoile(c.equipe)}${c.equipe.nom}</a>`
+        ? h`<a class="fm-equipe avec-pastille${g === cle ? ' gagnant' : ''}" href="#/equipe/${enc(c.equipe.id)}">${pastille(c.equipe)}<span>${etoile(c.equipe)}${c.equipe.nom}</span></a>`
         : h`<span class="fm-equipe inconnue">⚠ ${c.texte}<small>équipe non reconnue</small></span>`}
       <span class="fm-role">${role}</span>
     </div>`;
@@ -126,7 +131,7 @@ export function vueMatch(M, etat, route) {
         <div><dt>Statut</dt><dd>${badge(m.statut)}</dd></div>
         ${m.detail ? h`<div><dt>Détail</dt><dd>${m.detail}</dd></div>` : ''}
         <div><dt>Source</dt><dd>${m.source ? (lienSur(m.source.url) ? lienExterne(m.source.url, m.source.nom, 'lien-tactile') : m.source.nom) : 'Non précisée'}</dd></div>
-        <div><dt>Mise à jour</dt><dd>${m.maj ? `${T.dateLongue(m.maj)} à ${T.heure(m.maj)}` : 'Non précisée'}</dd></div>
+        <div><dt>Mise à jour</dt><dd>${!m.maj ? 'Non précisée' : m.maj.jourSeul ? `Relevé le ${T.dateLongue(m.maj)}` : `${T.dateLongue(m.maj)} à ${T.heure(m.maj)}`}</dd></div>
       </dl>
 
       <div class="fm-actions">
@@ -154,7 +159,7 @@ export function vueEquipe(M, etat, route) {
   const maintenant = T.maintenant();
   const passe = m => !m.date || m.date <= maintenant;
   const aVenir = sesMatchs.filter(m => m.statut === 'en_cours' || (m.statut === 'a_venir' && !resultatEnAttente(m)) || (m.statut === 'forfait' && !passe(m)));
-  const reportes = sesMatchs.filter(m => ['reporte', 'remis'].includes(m.statut));
+  const reportes = sesMatchs.filter(m => ['reporte', 'remis', 'a_rejouer'].includes(m.statut));
   const joues = sesMatchs.filter(m => resultatEnAttente(m) || ['termine', 'annule', 'interrompu'].includes(m.statut) || (m.statut === 'forfait' && passe(m))).reverse();
 
   // Position au classement de chaque championnat joué
@@ -171,7 +176,8 @@ export function vueEquipe(M, etat, route) {
   return {
     titre: eq.nom, onglet: 'sports', retour: `#/sport/${enc(eq.sportId)}`,
     contenu: h`
-      <p class="note" style="margin-top:10px">${sport ? `${sport.emoji} ${sport.nom}` : ''}${eq.commune ? ` · ${eq.commune}` : ''}${eq.lieu ? ` · ${eq.lieu.nom}` : ''}</p>
+      <div class="fe-entete" style="margin-top:10px">${pastille(eq)}
+        <p class="note" style="margin:0">${sport ? `${sport.emoji} ${sport.nom}` : ''}${eq.commune ? ` · ${eq.commune}` : ''}${eq.lieu ? ` · ${eq.lieu.nom}` : ''}</p></div>
       <div class="fm-actions">${boutonSuivre(eq)}</div>
       ${positions.map(p => h`<a class="carte" href="#/sport/${enc(p.comp.sportId)}?c=${enc(p.comp.id)}&v=classement">
         <div class="carte-meta">${p.comp.nom}</div>
@@ -180,7 +186,7 @@ export function vueEquipe(M, etat, route) {
       </a>`)}
       <h2 class="sous-titre">À venir</h2>
       ${aVenir.length ? h`<div class="liste">${aVenir.slice(0, 5).map(m => carteMatch(m))}</div>` : h`<p class="vide">Aucun match à venir.</p>`}
-      ${reportes.length ? h`<h2 class="sous-titre">Reportés ou remis</h2><div class="liste">${reportes.map(m => carteMatch(m))}</div>` : ''}
+      ${reportes.length ? h`<h2 class="sous-titre">Reportés, remis ou à rejouer</h2><div class="liste">${reportes.map(m => carteMatch(m))}</div>` : ''}
       <h2 class="sous-titre">Derniers résultats</h2>
       ${joues.length ? h`<div class="liste">${joues.slice(0, 10).map(m => carteMatch(m))}</div>` : h`<p class="vide">Aucun résultat pour le moment.</p>`}`,
   };

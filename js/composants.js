@@ -38,7 +38,9 @@ export function libelleJournee(j) {
 // Ligne « Source : … · mis à jour … »
 // Toujours affichée sous un score : si la feuille ne précise rien, on le dit.
 export function ligneSource(source, maj, classe = 'cm-source') {
-  return h`<div class="${classe}">Source : ${source ? source.nom : 'non précisée'} · ${maj ? `mis à jour ${T.quandRelatif(maj)}` : 'heure de mise à jour non précisée'}</div>`;
+  const quand = !maj ? 'date de mise à jour non précisée'
+    : maj.jourSeul ? `mis à jour le ${T.dateCourte(maj)}` : `mis à jour ${T.quandRelatif(maj)}`;
+  return h`<div class="${classe}">Source : ${source ? source.nom : 'non précisée'} · ${quand}</div>`;
 }
 
 // Équipes suivies : une étoile ★ (et un texte pour les lecteurs d'écran) devant leur nom.
@@ -77,6 +79,7 @@ export function resultatEnAttente(m) {
 
 // Précision affichée sous le match (forfait général, pénalité…)
 export function precision(m) {
+  if (m.statut === 'a_rejouer') return 'forfait signalé, à vérifier';
   if (m.motif?.type === 'forfait_general') return 'forfait général';
   if (m.forfait) return 'victoire par forfait';
   if (m.penalite) return 'match perdu par pénalité';
@@ -99,13 +102,15 @@ export function carteMatch(m, { avecCompetition = true, avecDate = true } = {}) 
   const haut = avecCompetition
     ? h`${m.sport ? m.sport.emoji + ' ' : ''}${m.competition.nomCourt}${m.journee ? ` · ${libelleJournee(m.journee)}` : ''}`
     : h`${m.date ? T.dateCourte(m.date) : 'Date à préciser'}`;
-  const decale = ['reporte', 'annule', 'remis'].includes(m.statut);
+  const decale = ['reporte', 'annule', 'remis', 'a_rejouer'].includes(m.statut);
   let quand = '';
   if (m.date) {
     if (decale) quand = `Prévu le ${T.dateEtHeure(m.date)}`;
     else quand = (avecDate && avecCompetition) ? `${T.dateCourte(m.date)} · ${T.heure(m.date)}` : T.heure(m.date);
   } else quand = 'Date à préciser';
-  const lieu = m.lieu ? ` · ${m.lieu.nom}` : '';
+  const heureADroite = !montrer && !decale && m.date && !resultatEnAttente(m) && m.statut !== 'forfait';
+  if (heureADroite && quand === T.heure(m.date)) quand = ''; // l'heure est déjà affichée en grand à droite
+  const bas = [quand, m.lieu && m.lieu.nom, aTab && 'tirs au but', precision(m)].filter(Boolean).join(' · ');
   const vainqueurTexte = g ? (g === 'dom' ? m.domicile : m.exterieur) : null;
 
   return h`<a class="carte-match st-${st.style}" href="#/match/${encodeURIComponent(m.id)}">
@@ -115,11 +120,11 @@ export function carteMatch(m, { avecCompetition = true, avecDate = true } = {}) 
         ${ligne(m.domicile, m.scoreDom, m.tabDom, g === 'dom')}
         ${ligne(m.exterieur, m.scoreExt, m.tabExt, g === 'ext')}
       </div>
-      ${!montrer && !decale && m.date && !resultatEnAttente(m) && m.statut !== 'forfait' ? h`<span class="cm-heure">${m.heureInconnue ? 'Heure ?' : T.heure(m.date)}</span>` : ''}
+      ${heureADroite ? h`<span class="cm-heure">${m.heureInconnue ? 'Heure ?' : T.heure(m.date)}</span>` : ''}
     </div>
     ${vainqueurTexte ? h`<span class="visuellement-cache">Vainqueur : ${vainqueurTexte.equipe ? vainqueurTexte.equipe.nom : vainqueurTexte.texte}.</span>` : ''}
-    <div class="cm-bas">${quand}${lieu}${aTab ? ' · tirs au but' : ''}${precision(m) ? ` · ${precision(m)}` : ''}</div>
-    ${montrer ? ligneSource(m.source, m.maj) : ''}
+    ${bas ? h`<div class="cm-bas">${bas}</div>` : ''}
+    ${montrer || m.statut === 'a_rejouer' ? ligneSource(m.source, m.maj) : ''}
   </a>`;
 }
 
@@ -145,15 +150,57 @@ export function carteActu(a) {
   </a>`;
 }
 
+// Prochain match d'un sportif : « sam. 19 déc. à 17:00 (heure de Guyane) · contre X »
+export function texteProchain(p) {
+  if (!p) return '';
+  const quand = p.heureInconnue ? `${T.dateCourte(p.date)} (heure à préciser)` : `${T.dateEtHeure(p.date)} (heure de Guyane)`;
+  return [quand, p.adversaire && `contre ${p.adversaire}`, p.competition].filter(Boolean).join(' · ');
+}
+
 // Carte d'un sportif (page Ailleurs)
 export function carteSportif(s) {
   const lieu = [s.ville, s.pays].filter(Boolean).join(', ');
+  const aVenir = s.prochain && T.cleJour(s.prochain.date) >= T.cleJour(T.maintenant());
   return h`<a class="carte" href="#/sportif/${encodeURIComponent(s.id || '')}">
     <div class="carte-meta">${s.sport ? `${s.sport.emoji} ${s.sport.nom}` : 'Sport non précisé'}${s.poste ? ` · ${s.poste}` : ''}</div>
     <div class="carte-titre">${s.nom}</div>
     ${s.club || lieu ? h`<div class="carte-meta">${[s.club, lieu].filter(Boolean).join(' · ')}</div>` : ''}
+    ${aVenir ? h`<div class="carte-meta"><strong>Prochain match :</strong> ${texteProchain(s.prochain)}</div>` : ''}
   </a>`;
 }
+
+// Pastille d'une équipe : cercle de couleur avec ses initiales, ou son logo (dossier logos/).
+// Couleurs foncées : texte blanc lisible (contraste ≥ 4,5:1, voir tests/contrastes.test.mjs).
+export const COULEURS_PASTILLE = ['#0b5137', '#1d4ed8', '#a3170f', '#6d28d9', '#8a3800', '#0f766e', '#9d174d', '#374151'];
+export function initiales(nom) {
+  const mots = String(nom || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
+    .replace(/\b(FC|F\.C\.|AS|A\.S\.|ASC|A\.S\.C\.|US|U\.S\.|SC|CS|AC|ES|JS|CLUB|DE|DU|DES|LA|LE|LES)\b/g, ' ')
+    .replace(/[^A-Z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+  if (!mots.length) return String(nom || '?').trim().slice(0, 2).toUpperCase() || '?';
+  if (mots.length === 1) return mots[0].slice(0, 2);
+  return (mots[0][0] + mots[1][0]);
+}
+export function couleurEquipe(equipe) {
+  if (equipe && /^#[0-9a-f]{6}$/i.test(equipe.couleur || '')) return equipe.couleur;
+  let n = 0;
+  for (const c of String(equipe ? equipe.id || equipe.nom : '')) n = (n * 31 + c.charCodeAt(0)) >>> 0;
+  return COULEURS_PASTILLE[n % COULEURS_PASTILLE.length];
+}
+export function fichierLogo(equipe) {
+  const l = String((equipe && equipe.logo) || '').trim();
+  if (!l || /^(non|no|0|false)$/i.test(l)) return null;
+  if (/^(oui|yes|1|x|vrai|true)$/i.test(l)) return `logos/${equipe.id}.png`;
+  return /^[\w.-]+\.(png|jpe?g|webp|svg)$/i.test(l) ? `logos/${l}` : null;
+}
+export function pastille(equipe, texte = '') {
+  const nom = equipe ? equipe.nom : texte;
+  const logo = fichierLogo(equipe);
+  return h`<span class="pastille" style="background:${couleurEquipe(equipe || { nom })}" aria-hidden="true">${initiales(nom)}${logo
+    ? h`<img src="${logo}" alt="" width="40" height="40" loading="lazy" onerror="this.remove()">` : ''}</span>`;
+}
+
+// « Bientôt disponible »
+export const bientot = (texte = 'Bientôt disponible') => h`<span class="badge badge-bientot">${texte}</span>`;
 
 // Regroupe des éléments selon une clé, en gardant l'ordre.
 export function grouper(liste, cle) {

@@ -1,4 +1,1 @@
-id,sport_id,nom,nom_court,commune,lieu_id
-fb-a,football,Équipe A,Éq. A,Cayenne,stade-exemple
-fb-b,football,Équipe B,Éq. B,Kourou,gymnase-exemple
-fb-c,football,Équipe C,Éq. C,Saint-Laurent-du-Maroni,stade-exemple-2
+id,sport_id,nom,nom_court,commune,lieu_id,logo,couleur

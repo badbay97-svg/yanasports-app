@@ -1,0 +1,42 @@
+// Yanasports — service worker : l'application s'ouvre même sans connexion.
+// Règle : on demande d'abord au réseau (toujours la dernière version),
+// et si le réseau ne répond pas, on sert la copie enregistrée sur le téléphone.
+// Seuls les fichiers de l'application sont concernés : les données de la feuille
+// sont gardées par l'application elle-même (bandeau « Données du … »).
+
+const CACHE = 'yanasports-v1';
+const COQUILLE = [
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css',
+  'js/app.js', 'js/classement.js', 'js/composants.js', 'js/config.js', 'js/controle.js', 'js/csv.js',
+  'js/donnees.js', 'js/favoris.js', 'js/temps.js', 'js/vues.js', 'js/vues-match.js', 'js/vues-plus.js',
+  'config/sources.json', 'config/regles-classement.json',
+  'icons/icone-192.png', 'icons/icone-512.png',
+];
+
+self.addEventListener('install', ev => {
+  ev.waitUntil(caches.open(CACHE).then(c => c.addAll(COQUILLE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', ev => {
+  ev.waitUntil(caches.keys()
+    .then(cles => Promise.all(cles.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', ev => {
+  const req = ev.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  ev.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const rep = await fetch(req);
+      if (rep.ok) cache.put(req, rep.clone());
+      return rep;
+    } catch (err) {
+      const copie = await cache.match(req, { ignoreSearch: true })
+        || (req.mode === 'navigate' ? await cache.match('index.html') : null);
+      if (copie) return copie;
+      throw err;
+    }
+  })());
+});

@@ -4,38 +4,30 @@ Ce guide est écrit pour quelqu'un qui ne code pas. Le détail de chaque colonne
 
 ## Comment l'application et la feuille travaillent ensemble
 
-L'application ne contient **aucun résultat**. À chaque ouverture, elle **lit votre feuille** puis affiche ce qu'elle y trouve.
+L'application ne contient **aucun résultat**. À chaque ouverture, elle **lit votre feuille** (sans jamais la modifier) puis affiche ce qu'elle y trouve. Les adresses de lecture sont dans `config/sources.json` : voir [MISE-EN-LIGNE.md](MISE-EN-LIGNE.md) pour brancher un nouvel onglet.
 
 - Quand vous changez la feuille, l'application change aussi : chez le public, dans les 5 minutes.
 - Pour voir le changement tout de suite : dans l'application, ouvrez **Plus › Vérifier la feuille**, puis touchez **Relire la feuille maintenant**.
 - Cette même page liste **tout ce qui ne va pas** dans la feuille, avec le numéro de la ligne concernée. C'est votre tableau de bord.
 
-## 1. Remplir l'onglet `Equipes` (indispensable)
+## 1. L'onglet `Equipes` (facultatif pour la V0)
 
-**Pourquoi ?** L'application ne crée jamais une équipe toute seule. Elle compare chaque nom de l'onglet `Matchs` avec la liste de l'onglet `Equipes`. Grâce à cette liste, une faute de frappe ne crée pas une fausse équipe dans un classement : par exemple, « U.S MATOURY » au lieu de « U.S. MATOURY » est signalé, et non compté comme une 13e équipe.
+**Tant que l'onglet est vide**, l'application crée chaque équipe à partir du nom écrit dans `Matchs`. Tout fonctionne : pages d'équipe, classements, équipes suivies.
 
-**Ce qui se passe si l'onglet est vide :** aucune équipe n'est reconnue. Les cartes affichent « équipe non reconnue » et aucun classement n'est calculé.
+**Le risque :** une faute de frappe crée une fausse équipe (« A.S.C. ARMIRE » à côté de « A.S.C. REMIRE »). La page **Plus › Vérifier la feuille** liste les **noms qui se ressemblent** : corrigez l'écriture dans `Matchs` si c'est la même équipe.
 
-**Comment faire (5 minutes, sur ordinateur) :**
+**Quand vous remplirez `Equipes`** (plus tard, avec le fichier `Equipes-a-importer.csv`), l'application ne créera plus rien toute seule : chaque nom inconnu sera signalé, avec sa ligne. Colonnes utiles en plus :
 
-1. Téléchargez le fichier `Equipes-a-importer.csv` que je vous ai envoyé. Il contient toutes les équipes trouvées dans vos matchs, une ligne par équipe. Un club qui joue en masculin et en féminin a deux lignes.
-2. Ouvrez la feuille. En bas, cliquez sur l'onglet **Equipes**.
-3. Menu **Fichier › Importer**, puis l'onglet **Importer** (ou « Importer un fichier ») et choisissez le fichier.
-4. Dans « Emplacement de l'importation », choisissez **Remplacer la feuille actuelle**. Laissez le reste tel quel, puis cliquez sur **Importer les données**.
-5. Vérifiez dans l'application : **Plus › Vérifier la feuille › Relire la feuille maintenant**. La ligne « Équipes » doit afficher le bon nombre d'équipes.
+- `logo` : `oui` si un logo autorisé est déposé dans le dossier `logos/` (voir `logos/LISEZMOI.md`) ;
+- `couleur` : couleur de la pastille, ex. `#0b5137` (facultatif).
 
-**Ensuite, au fil de la saison :**
+## 2. Les forfaits : « à rejouer » pour l'instant
 
-- Une nouvelle équipe apparaît dans `Matchs` ? Ajoutez-lui une ligne dans `Equipes`. La page « Vérifier la feuille » vous le rappellera.
-- La colonne `id_equipe` est un code unique. **Ne le changez plus** une fois créé : il sert à retenir les équipes que le public suit sur son téléphone.
-- La colonne `nom_court` est facultative. Remplissez-la si vous voulez un nom plus court sur les cartes, par exemple « Matoury ».
-- Si un club est écrit de plusieurs façons, ajoutez chaque autre écriture dans l'onglet `Alias`, avec le `id_equipe` du club.
+**Règle actuelle (V0) :** un match marqué `forfait` n'est **pas compté** au classement. Il apparaît avec le badge orange **« À rejouer »** et une phrase sur sa fiche. Sous le classement, un encadré liste les matchs laissés de côté : « Classement calculé sans N matchs (forfait) ».
 
-## 2. Préciser chaque forfait
+**À vérifier avant le lancement de la V0 :** la liste complète est dans **Plus › Vérifier la feuille** (et dans `outils/controle.mjs`). Pour chaque forfait, la ligue dit-elle « match perdu par forfait » (avec un score, ex. 3-0) ou « match à rejouer » ? Une fois la règle confirmée, on la change en une ligne dans `config/regles-classement.json` (`forfait_compte`).
 
-**Pourquoi ?** Un forfait donne la victoire à l'une des deux équipes. Si la case dit seulement « forfait », l'application ne sait pas laquelle. Elle ne compte donc pas ce match au classement, et elle le signale.
-
-**Comment faire :** dans l'onglet `Matchs`, colonne `statut`, remplacez `forfait` par :
+**Si vous précisez le côté**, l'application saura qui a gagné le jour où les forfaits seront comptés. Colonne `statut` :
 
 | Ce qui s'est passé | Ce qu'il faut écrire |
 |---|---|
@@ -55,8 +47,9 @@ L'application ne contient **aucun résultat**. À chaque ouverture, elle **lit v
 ### Les fiches des sportifs (onglet `Sportifs_exterieur`)
 
 - **Chaque ligne devient une fiche.** C'est vous qui choisissez qui vous fichez.
+- **Prochain match** (pour « Ailleurs ce week-end ») : colonnes `prochain_date` (JJ/MM/AAAA), `prochain_heure_guyane` (HH:MM, heure de **Guyane**), `prochain_adversaire`, et `lien_direct` (lien officiel pour suivre le match). Facultatif.
 - Pour cacher une fiche sans l'effacer, écrivez `masqué` dans `statut`.
-- `a_la_une` = `oui` : la fiche apparaît sur l'accueil (3 au maximum).
+- L'accueil montre, dans « Ailleurs ce week-end », jusqu'à 3 sportifs dont le prochain match tombe entre vendredi et dimanche.
 - `sport` : n'importe quel sport est accepté (rugby, judo…), pas seulement les 6 de l'application.
 - Aucune photo n'est affichée.
 
@@ -71,11 +64,12 @@ L'application ne contient **aucun résultat**. À chaque ouverture, elle **lit v
 
 - **Le nom des onglets** : `Matchs`, `Equipes`, `Alias`, `Lieux`, `Actus`, `Sportifs_exterieur`.
 - **Les titres de la ligne 1** : ce sont les noms des colonnes.
-- **Le partage** de la feuille : « Tous les utilisateurs disposant du lien », en **Lecteur**. Sinon l'application ne peut plus la lire.
+- **La publication** de l'onglet `Matchs` (Fichier › Partager › Publier sur le Web). C'est l'adresse principale de lecture.
+- **Le partage** de la feuille (« Tous les utilisateurs disposant du lien », en **Lecteur**) : il sert de lecture de secours. Vous pouvez le retirer si vous préférez que la feuille reste privée : l'application lira alors seulement les onglets publiés.
 
 ⚠ Toute personne qui a le lien peut lire la feuille entière. N'y mettez **jamais** un numéro de téléphone, une adresse personnelle ou l'e-mail d'un joueur.
 
 ## Pas nécessaire pour l'instant
 
 - **Onglet `Competitions`** : inutile. L'application crée les compétitions à partir des noms de `Matchs`, avec le bon barème : 4-2-1 pour le football, le futsal et le handball.
-- **Source et heure de mise à jour** : sous chaque score, l'application écrit « Source : non précisée ». Pour indiquer la source, il faudra plus tard ajouter un onglet `Sources` (une ligne par ligue ou par média).
+- **Source et date de mise à jour** : réglées par sport dans `config/sources.json` (ex. « Site des épreuves de la FFF », relevé le 8 décembre). Une colonne `maj_utc` dans `Matchs` permettra plus tard une date par match.

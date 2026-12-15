@@ -130,6 +130,10 @@ Une ligne **par équipe et par sport** (le club X en football et le club X en ba
 | `nom_court` | non | Nom court. | `Éq. A` |
 | `commune` | non | Commune. | `Cayenne` |
 | `lieu_id` | non | Stade ou salle habituel (onglet Lieux). | `stade-exemple` |
+| `logo` | non | `oui` si le fichier `logos/<id>.png` existe (logo autorisé, moins de 30 Ko), ou le nom exact du fichier. Sinon : pastille avec les initiales. | `oui` |
+| `couleur` | non | Couleur de la pastille (code à 6 chiffres). | `#0b5137` |
+
+**Onglet vide :** l'application crée les équipes à partir des noms de `Matchs` (V0). Dès que l'onglet contient au moins une équipe, les noms absents sont signalés au lieu d'être créés.
 
 ## 4. `Alias`
 
@@ -258,6 +262,10 @@ Fiches des sportifs guyanais qui jouent hors de Guyane (page Ailleurs). **Chaque
 | `source_id` | non | Source des informations. | `src-yanasports` |
 | `statut` | non | Laissez vide (ou `publié`) pour afficher la fiche. `masqué` ou `brouillon` la cache sans l'effacer. | `publié` |
 | `maj_utc` | conseillé | Date UTC de la dernière vérification. | `2026-12-01T12:00:00Z` |
+| `prochain_date` | non | Date du prochain match (JJ/MM/AAAA). Sert au bloc « Ailleurs ce week-end ». | `19/12/2026` |
+| `prochain_heure_guyane` | non | Heure du coup d'envoi **en heure de Guyane** (HH:MM). | `16:00` |
+| `prochain_adversaire` | non | Adversaire. | `Club Y` |
+| `lien_direct` | non | Lien officiel pour suivre le match (ligue, club). | `https://…` |
 
 ## 10. `Rencontres`
 

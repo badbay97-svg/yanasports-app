@@ -1,26 +1,12 @@
 // ─────────────────────────────────────────────────────────────
-// RÉGLAGES DE L'APPLICATION — le seul fichier à modifier.
-// Rien de secret ici : la feuille est de toute façon lisible par
-// toute personne qui a son lien.
+// RÉGLAGES DE L'APPLICATION (textes, contact, mentions).
+// Les adresses de la feuille sont dans config/sources.json
+// et les règles de classement dans config/regles-classement.json.
+// Rien de secret ici.
 // ─────────────────────────────────────────────────────────────
 
 export const CONFIG = {
   nom: 'Yanasports',
-
-  // La feuille Google Sheets de l'association.
-  // id = la partie de l'adresse entre « /d/ » et « /edit ».
-  // La feuille doit être partagée en « Tous les utilisateurs disposant du lien : Lecteur ».
-  feuille: {
-    id: '1p146ZyhtGC3m7X5k1aGE6EAPFn7jt2mqC_MEXGDtedA',
-    // Nom réel de l'onglet dans la feuille, quand il diffère du nom attendu.
-    onglets: {
-      Sportifs: 'Sportifs_exterieur',
-    },
-  },
-
-  // Facultatif : lien « Publier sur le Web » (CSV) d'un onglet, à la place de la feuille.
-  // Laisser vide ('') dans le cas normal.
-  sources: {},
 
   // Adresse qui reçoit les signalements d'erreur (bouton « Signaler une erreur »).
   emailSignalement: 'yanasports973@gmail.com',
@@ -35,6 +21,15 @@ export const CONFIG = {
     directeur: '',        // directeur ou directrice de la publication (en général la présidence)
     rna: '',              // numéro RNA ou SIREN, s'il existe (facultatif)
   },
-};
 
-// Pour voir les données d'exemple fictives : ajouter ?demo à l'adresse.
+  // Mesure d'audience SANS cookie — DÉSACTIVÉE.
+  // Rien n'est envoyé tant que « actif » vaut false. À n'activer qu'avec l'accord
+  // de la présidence, après avoir choisi un service sans cookie (ex. Cloudflare Web
+  // Analytics, GoatCounter, Plausible) et mis à jour la page Confidentialité.
+  mesureAudience: {
+    actif: false,
+    service: '',          // nom du service choisi
+    script: '',           // adresse du script fourni par le service
+    attributs: {},        // réglages demandés par le service (ex. { 'data-goatcounter': '…' })
+  },
+};

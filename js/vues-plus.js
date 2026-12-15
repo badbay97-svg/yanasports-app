@@ -3,8 +3,10 @@
 import * as T from './temps.js';
 import { CONFIG } from './config.js';
 import { normaliser } from './donnees.js';
-import { h, carteActu, carteSportif, lienExterne, lienSur, grouper } from './composants.js';
+import { h, carteActu, carteSportif, lienExterne, lienSur, grouper, bientot, texteProchain } from './composants.js';
 import { adresseAppli, lienSignalement } from './vues-match.js';
+import { sportifsDuWeekEnd } from './vues.js';
+import { variantesProches, controlerMatchs, SAISON } from './controle.js';
 
 const enc = encodeURIComponent;
 const cle = t => normaliser(t).replace(/ /g, '_');
@@ -25,7 +27,7 @@ export function vueActus(M, etat, route) {
   const sportChoisi = sports.find(s => s.id === choisi);
 
   let corps;
-  if (!M.actus.length) corps = h`<p class="vide">Aucun article pour le moment.</p>`;
+  if (!M.actus.length) corps = h`<div class="vide"><p>${bientot()}</p><p>Les titres de l’actualité sportive guyanaise arrivent bientôt, avec un lien vers chaque média.</p></div>`;
   else if (!actus.length) corps = h`<p class="vide">Aucun article pour ce sport. <a href="#/actus">Voir tous les articles</a></p>`;
   else corps = h`<p class="note" role="status">${pluriel(actus.length, 'article', 'articles')}${sportChoisi ? ` · ${sportChoisi.sport.nom}` : ''}</p>
     <div class="liste">${actus.map(carteActu)}</div>`;
@@ -74,13 +76,15 @@ export function vueAilleurs(M, etat, route) {
     ])}` : ''}` : '';
 
   let corps;
-  if (!M.sportifs.length) corps = h`<p class="vide">Aucune fiche pour le moment.</p>`;
+  const weekEnd = !pays && !sport ? sportifsDuWeekEnd(M) : [];
+  if (!M.sportifs.length) corps = h`<div class="vide"><p>${bientot()}</p><p>Les fiches des sportifs guyanais qui jouent hors de Guyane arrivent bientôt, avec leur prochain match à l’heure de Guyane.</p></div>`;
   else if (!choisis.length) corps = h`<p class="vide">Aucun sportif pour ce choix. <a href="#/ailleurs">Voir tous les sportifs</a></p>`;
   else {
     // Regroupés par pays : les pays qui comptent le plus de sportifs d'abord
     const groupes = grouper(choisis, s => s.pays ? s.pays.trim() : 'Pays non précisé')
       .sort(([a, la], [b, lb]) => (a === 'Pays non précisé') - (b === 'Pays non précisé') || lb.length - la.length || a.localeCompare(b, 'fr'));
-    corps = h`<p class="note" role="status">${pluriel(choisis.length, 'sportif', 'sportifs')}</p>
+    corps = h`${weekEnd.length ? h`<h2 class="sous-titre">Ce week-end</h2><div class="liste">${weekEnd.map(carteSportif)}</div>` : ''}
+      <p class="note" role="status">${pluriel(choisis.length, 'sportif', 'sportifs')}</p>
       ${groupes.map(([p, l]) => h`<h2 class="sous-titre">${p} · ${l.length}</h2><div class="liste">${l.map(carteSportif)}</div>`)}`;
   }
 
@@ -117,6 +121,8 @@ export function vueSportif(M, etat, route) {
       <p class="fm-comp">${s.sport ? `${s.sport.emoji} ${s.sport.nom}` : 'Sport non précisé'}${s.poste ? ` · ${s.poste}` : ''}</p>
       <h2 class="fs-nom">${s.nom}</h2>
       ${s.presentation ? h`<p class="fs-texte">${s.presentation}</p>` : ''}
+      ${s.prochain ? h`<div class="encart encart-ok"><strong>Prochain match :</strong> ${texteProchain(s.prochain)}
+        ${lienSur(s.prochain.lien) ? h`<br>${lienExterne(s.prochain.lien, 'Suivre le match sur le site officiel', 'lien-tactile')}` : ''}</div>` : ''}
       <dl class="fm-infos">
         ${ligne('Club', s.club || 'Non précisé')}
         ${ligne('Championnat', s.championnat)}
@@ -175,6 +181,17 @@ export function vuePlus(M, etat, route) {
         <div class="liste">${suivies.map(e => ligneMenu(`#/equipe/${enc(e.id)}`, `★ ${e.nom}`, (M.sportsParId.get(e.sportId) || {}).nom || ''))}</div>
       </section>` : ''}
 
+      <section class="section" aria-labelledby="t-installer">
+        <h2 id="t-installer">Installer l’application</h2>
+        ${etat.installation
+          ? h`<p><button type="button" class="bouton" data-action="installer">Ajouter Yanasports à l’écran d’accueil</button></p>`
+          : h`<ul class="note">
+              <li><strong>iPhone (Safari)</strong> : touchez le bouton Partager <span aria-hidden="true">(carré avec une flèche)</span>, puis « Sur l’écran d’accueil ».</li>
+              <li><strong>Android (Chrome)</strong> : menu <span aria-hidden="true">⋮</span>, puis « Ajouter à l’écran d’accueil » ou « Installer l’application ».</li>
+            </ul>`}
+        <p class="note">Gratuit, sans compte. Une fois installée, l’application s’ouvre aussi sans connexion.</p>
+      </section>
+
       <section class="section" aria-labelledby="t-infos">
         <h2 id="t-infos">Informations</h2>
         <div class="liste">
@@ -207,8 +224,8 @@ function pageAPropos() {
       <li>des fiches sur des sportifs guyanais qui jouent hors de Guyane.</li>
     </ul>
     <h2>D’où viennent les informations ?</h2>
-    <p>Elles sont saisies par des bénévoles de l’association. Sous chaque score, l’application indique sa source et l’heure de sa mise à jour quand elles sont connues.</p>
-    <p>Une erreur ou un retard reste possible : en cas de doute, les communications officielles des ligues et des clubs font foi. Vous pouvez nous signaler une erreur depuis chaque fiche de match.</p>
+    <p>Les calendriers, scores et classements sont repris des sites officiels des fédérations et des ligues, puis vérifiés par des bénévoles de l’association. Sous chaque score, l’application indique sa source et la date de sa mise à jour.</p>
+    <p>${CONFIG.nom} est une application indépendante : elle n’est ni éditée ni validée par les ligues ou les fédérations. Une erreur ou un retard reste possible : <strong>seules les publications officielles font foi</strong>. Vous pouvez nous signaler une erreur depuis chaque fiche de match.</p>
     <h2>Les classements</h2>
     <p>Quand un classement officiel existe, il est affiché en premier. L’application recalcule aussi chaque classement à partir des matchs terminés et signale les écarts.</p>
     <h2>Bon à savoir</h2>
@@ -223,10 +240,12 @@ function pageAPropos() {
 
 function pageSources(M) {
   const sources = [...M.sources.values()];
+  const parSport = [...(M.sourcesSport || new Map()).entries()].map(([id, s]) => ({ sport: M.sportsParId.get(id), ...s }));
   const medias = [...new Set(M.actus.map(a => (a.media || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
   return h`<div class="texte-long">
     <h2>Résultats et classements</h2>
-    <p>Ils sont saisis par les bénévoles de l’association. Chaque score affiche sa source et l’heure de sa mise à jour ; quand elles ne sont pas connues, c’est écrit.</p>
+    <p>Ils sont repris des sites officiels ci-dessous, source citée. Chaque score affiche sa source et la date de sa mise à jour ; quand elles ne sont pas connues, c’est écrit. Seules les publications officielles font foi.</p>
+    ${parSport.length ? h`<ul>${parSport.map(s => h`<li><strong>${s.sport ? s.sport.nom : ''}</strong> : ${lienSur(s.url) ? lienExterne(s.url, s.nom) : s.nom}${s.maj ? ` · relevé le ${T.dateCourte(s.maj)}` : ''}${s.sport && !M.matchs.some(m => m.competition.sportId === s.sport.id) ? ' · bientôt dans l’application' : ''}</li>`)}</ul>` : ''}
     ${sources.length ? h`<ul>${sources.map(s => h`<li>${lienSur(s.url) ? lienExterne(s.url, s.nom) : s.nom}</li>`)}</ul>` : ''}
     <h2>Articles</h2>
     <p>L’application n’affiche que le titre des articles, avec un lien vers le site du média, qui en reste propriétaire.</p>
@@ -250,8 +269,11 @@ function pageMentions() {
     <h2>Hébergement</h2>
     <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
     <p>Les données des matchs sont lues dans une feuille Google Sheets de l’association (Google).</p>
+    <h2>Indépendance</h2>
+    <p>${CONFIG.nom} est une application indépendante, éditée par l’association. Elle n’est ni éditée, ni validée, ni financée par les ligues ou les fédérations sportives.</p>
     <h2>Contenus</h2>
-    <p>Les titres d’articles renvoient vers le site de leur média, qui en reste propriétaire. L’application ne reprend ni le texte des articles, ni logo, ni photo.</p>
+    <p>Les calendriers, scores et classements proviennent des sites officiels des fédérations et des ligues, cités à côté de chaque donnée. Seules les publications officielles font foi.</p>
+    <p>Les titres d’articles renvoient vers le site de leur média, qui en reste propriétaire. L’application ne reprend pas le texte des articles.</p>
     <p>Pour demander une correction ou le retrait d’un contenu : <a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a>.</p>
   </div>`;
 }
@@ -282,8 +304,14 @@ function pageConfidentialite() {
 
 // Page pour les bénévoles : ce qui ne va pas dans la feuille, ligne par ligne.
 function pageVerification(M, etat) {
-  const nomOnglet = o => (CONFIG.feuille && CONFIG.feuille.onglets && CONFIG.feuille.onglets[o]) || o;
+  const nomsReels = (etat.paquet && etat.paquet.config && etat.paquet.config.sources && etat.paquet.config.sources.secours
+    && etat.paquet.config.sources.secours.noms_onglets) || {};
+  const nomOnglet = o => nomsReels[o] || o;
   const manquants = (etat.paquet && etat.paquet.manquants) || [];
+  const methodes = Object.entries((etat.paquet && etat.paquet.methodes) || {});
+  const NOMS_METHODES = { publie: 'lien publié (CSV)', secours: 'lecture de secours (feuille partagée)', demo: 'données fictives' };
+  const proches = variantesProches([...M.equipes.values()]);
+  const controles = controlerMatchs(M.matchs);
   const compte = [
     ['Matchs', M.matchs.length], ['Équipes', M.equipes.size], ['Compétitions', M.competitions.length],
     ['Lieux', M.lieux.size], ['Actus affichées', M.actus.length], ['Fiches de sportifs', M.sportifs.length],
@@ -307,9 +335,15 @@ function pageVerification(M, etat) {
     <p><button type="button" class="bouton" data-action="recharger">Relire la feuille maintenant</button></p>
     ${etat.paquet ? h`<p class="note">Feuille lue ${T.quandRelatif(new Date(etat.paquet.date))}.</p>` : ''}
     <h2>À corriger</h2>
-    ${M.matchs.length && !M.equipes.size ? h`<div class="encart encart-alerte" role="note"><strong>⚠ L’onglet ${nomOnglet('Equipes')} est vide.</strong>
-      L’application ne reconnaît donc aucune équipe et ne calcule aucun classement. C’est la première chose à remplir.</div>` : ''}
-    ${inconnues.length || parOnglet.length
+    ${M.matchs.length && !M.equipesListees ? h`<div class="encart encart-ok" role="note"><strong>L’onglet ${nomOnglet('Equipes')} est vide :</strong>
+      les équipes sont créées à partir des noms écrits dans ${nomOnglet('Matchs')}. Vérifiez les noms qui se ressemblent ci-dessous.</div>` : ''}
+    ${proches.length ? h`<h3 class="sous-titre">${pluriel(proches.length, 'paire de noms qui se ressemblent', 'paires de noms qui se ressemblent')}</h3>
+      <p>Même équipe écrite de deux façons ? Corrigez l’écriture dans ${nomOnglet('Matchs')}, ou ajoutez-la dans ${nomOnglet('Alias')}. Sinon, ignorez.</p>
+      <ul class="alertes">${proches.map(p => h`<li><strong>${p.a.nom}</strong> / <strong>${p.b.nom}</strong> — ${nomSport(p.a.sportId)}${p.a.categorie === 'feminin' ? ' féminin' : ''}</li>`)}</ul>` : ''}
+    ${controles.length ? h`<h3 class="sous-titre">Contrôle des matchs · ${pluriel(controles.length, 'point', 'points')}</h3>
+      <p class="note">Saison contrôlée : du ${SAISON.debut.split('-').reverse().join('/')} au ${SAISON.fin.split('-').reverse().join('/')}.</p>
+      <ul class="alertes">${controles.slice(0, 200).map(c => h`<li>${c.message}${lignesTexte([c.ligne])}</li>`)}</ul>` : ''}
+    ${inconnues.length || parOnglet.length || proches.length || controles.length
       ? h`<p class="note">Les numéros de ligne sont ceux de la feuille (l’en-tête est la ligne 1).</p>`
       : h`<div class="encart encart-ok">✓ Aucun problème détecté.</div>`}
     ${inconnues.length ? h`<h3 class="sous-titre">${pluriel(inconnues.length, 'équipe inconnue', 'équipes inconnues')}</h3>
@@ -321,7 +355,9 @@ function pageVerification(M, etat) {
       <ul class="alertes">${problemes.slice(0, 200).map(([message, l]) => h`<li>${message}${lignesTexte(l.map(a => a.ligne))}</li>`)}</ul>`)}
     <h2>Ce que l’application a lu</h2>
     <ul>${compte.map(([n, v]) => h`<li>${n} : <strong>${v}</strong></li>`)}</ul>
-    ${manquants.length ? h`<h2>Onglets absents</h2>
-      <p>L’application fonctionne sans eux : ${manquants.map(nomOnglet).join(', ')}.</p>` : ''}
+    ${methodes.length ? h`<h2>Comment la feuille a été lue</h2>
+      <ul>${methodes.map(([o, m]) => h`<li>${nomOnglet(o)} : ${NOMS_METHODES[m] || m}</li>`)}</ul>` : ''}
+    ${manquants.length ? h`<h2>Onglets pas encore branchés</h2>
+      <p>L’application fonctionne sans eux : ${manquants.map(nomOnglet).join(', ')}. Pour en brancher un : publiez-le en CSV et collez son lien dans config/sources.json (voir docs/MISE-EN-LIGNE.md).</p>` : ''}
   </div>`;
 }

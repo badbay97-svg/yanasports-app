@@ -1,4 +1,1 @@
-id,nom,sport_id,poste,club,championnat,pays,ville,commune_origine,presentation,lien,a_la_une,source_id,maj_utc
-s1,Alex Exemple,football,Milieu de terrain,Club exemple FC,Championnat exemple (2e division),France,Ville exemple,Cayenne,Fiche fictive. Formé à l’Équipe A.,https://example.com/fiche-1,oui,src-yanasports,2026-12-01T12:00:00Z
-s2,Sam Exemple,basketball,Meneur,Club exemple Basket,Ligue exemple,Belgique,Ville exemple,Kourou,Fiche fictive.,https://example.com/fiche-2,oui,src-yanasports,2026-11-28T12:00:00Z
-s3,Charlie Exemple,handball,Ailier gauche,Club exemple Hand,Championnat exemple,France,Ville exemple 2,Saint-Laurent-du-Maroni,Fiche fictive.,https://example.com/fiche-3,non,src-yanasports,2026-11-20T12:00:00Z
+id,prenom,nom,sport_id,poste,club,championnat,pays,ville,commune_origine,presentation,lien,a_la_une,statut,source_id,maj_utc,prochain_date,prochain_heure_guyane,prochain_adversaire,lien_direct

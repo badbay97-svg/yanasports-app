@@ -24,6 +24,8 @@ const COUPLES = [
   ['encart écart', '#5c2600', '#fdebd3'],
   ['encart conforme', '#0a3d2a', '#e3f1ea'],
   ['bandeau hors ligne', '#4d3b00', '#fff7d6'],
+  ['badge Bientôt disponible', '#4a4a4a', '#eceeea'],
+  ['tuile sport bientôt', '#1a1a1a', '#f7f8f5'],
   ['onglet inactif', '#4a4a4a', '#ffffff'],
   ['segment inactif', '#1a1a1a', '#eceeea'],
   ['étoile équipe suivie (carte)', '#6b5200', '#ffffff'],
@@ -39,3 +41,8 @@ for (const [nom, texte, fond] of COUPLES) {
     assert.ok(c >= 4.5, `${nom} : ${c.toFixed(2)}:1`);
   });
 }
+
+import { COULEURS_PASTILLE } from '../js/composants.js';
+test('Pastilles d’équipe : initiales blanches lisibles sur chaque couleur', () => {
+  for (const c of COULEURS_PASTILLE) assert.ok(contraste('#ffffff', c) >= 4.5, `${c} : ${contraste('#ffffff', c).toFixed(2)}`);
+});

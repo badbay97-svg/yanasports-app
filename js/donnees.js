@@ -1,6 +1,5 @@
 // Chargement des onglets de la feuille, mémoire hors ligne, et mise en forme des données.
 
-import { CONFIG } from './config.js';
 import { csvEnObjets, entetesCSV } from './csv.js';
 import { lireDateUTC, lireDateGuyane } from './temps.js';
 import { POINTS_PAR_DEFAUT } from './classement.js';
@@ -21,13 +20,14 @@ export const SPORTS_PAR_DEFAUT = [
 // Autres noms de colonnes acceptés (ceux de la feuille de l'association → noms internes)
 const AUTRES_NOMS = {
   Competitions: { sport: 'sport_id' },
-  Equipes: { id_equipe: 'id', nom_officiel: 'nom', sport: 'sport_id', ville: 'commune', id_lieu: 'lieu_id' },
+  Equipes: { id_equipe: 'id', nom_officiel: 'nom', sport: 'sport_id', ville: 'commune', id_lieu: 'lieu_id', logo_url: 'logo' },
   Alias: { id_equipe: 'equipe_id', source: 'commentaire' },
   Lieux: { id_lieu: 'id', ville: 'commune' },
   Matchs: { tour_journee: 'journee', id_lieu: 'lieu_id', competition: 'competition_nom' },
   Classements: { competition: 'competition_nom' },
   Actus: { date_publication: 'date_utc', source: 'media', sport: 'sport_id' },
-  Sportifs: { id_sportif: 'id', sport: 'sport_id', club_actuel: 'club', competition: 'championnat', derniere_maj: 'maj_utc' },
+  Sportifs: { id_sportif: 'id', sport: 'sport_id', club_actuel: 'club', competition: 'championnat', derniere_maj: 'maj_utc',
+    prochain_heure: 'prochain_heure_guyane', adversaire: 'prochain_adversaire', lien_du_direct: 'lien_direct' },
   Rencontres: { sport: 'sport_id' },
 };
 
@@ -60,6 +60,7 @@ export const STATUTS = {
   annule:     { texte: 'Annulé',     style: 'alerte' },
   forfait:    { texte: 'Forfait',    style: 'info' },
   remis:      { texte: 'Remis',      style: 'alerte' },
+  a_rejouer:  { texte: 'À rejouer',  style: 'alerte' },
   interrompu: { texte: 'Interrompu', style: 'alerte' },
 };
 
@@ -142,6 +143,14 @@ function lireDateSouple(texte) {
   const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(texte || '').trim());
   return m ? lireDateUTC(`${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`) : null;
 }
+// Date sans heure (« 2026-12-15 ») : midi en Guyane, marquée « jour seul » pour l'affichage.
+function lireJour(texte) {
+  const t = String(texte || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(t)) return lireDateSouple(t);
+  const d = lireDateGuyane(`${t}T12:00`);
+  if (d) d.jourSeul = true;
+  return d;
+}
 // Date + heure de Guyane (colonnes « date » et « heure_guyane ») → instant UTC
 function lireDateEtHeureGuyane(date, heure) {
   let jour = String(date || '').trim();
@@ -157,38 +166,64 @@ function lireDateEtHeureGuyane(date, heure) {
 // Mode démonstration (données fictives du dossier donnees/) : adresse ?demo
 export const modeDemo = () => typeof location !== 'undefined' && new URLSearchParams(location.search).has('demo');
 
-function adresse(onglet) {
-  if (modeDemo()) return { url: `donnees/${onglet}.csv`, feuille: false };
-  if (CONFIG.sources && CONFIG.sources[onglet]) return { url: CONFIG.sources[onglet], feuille: false };
-  if (CONFIG.feuille && CONFIG.feuille.id) {
-    const nom = (CONFIG.feuille.onglets && CONFIG.feuille.onglets[onglet]) || onglet;
-    return { feuille: true, url: `https://docs.google.com/spreadsheets/d/${encodeURIComponent(CONFIG.feuille.id)}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(nom)}` };
-  }
-  return { url: `donnees/${onglet}.csv`, feuille: false };
+// Adresse de lecture « de secours » : la feuille entière, partagée par lien (onglet par onglet).
+const adresseFeuille = (id, nom) =>
+  `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(nom)}`;
+
+// Lit les fichiers de réglages config/sources.json et config/regles-classement.json.
+export async function chargerReglages() {
+  const lire = async f => { const r = await fetch(f, { cache: 'no-store' }); if (!r.ok) throw new Error(`${f} : erreur ${r.status}`); return r.json(); };
+  const [sources, regles] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json')]);
+  return { sources, regles };
 }
 
-// Télécharge tous les onglets. Lève une erreur si la connexion échoue.
-// Un onglet absent de la feuille est simplement considéré comme vide (liste « manquants »).
+// Lit un onglet. Méthode principale : l'adresse publiée en CSV (config/sources.json).
+// Si elle ne répond pas, lecture de secours par la feuille partagée (si configurée).
+// Un onglet sans adresse est considéré comme absent : l'application fonctionne sans lui.
+async function lireOnglet(onglet, sources) {
+  if (modeDemo()) {
+    const r = await fetch(`donnees/${onglet}.csv`, { cache: 'no-store' });
+    if (r.status === 404) return { texte: '', absent: true };
+    if (!r.ok) throw new Error(`${onglet} : erreur ${r.status}`);
+    return { texte: await r.text(), methode: 'demo' };
+  }
+  const essais = [];
+  const publie = sources && sources.onglets && sources.onglets[onglet];
+  if (publie) essais.push({ url: publie, methode: 'publie' });
+  const secours = sources && sources.secours;
+  if (publie && secours && secours.feuille_id) {
+    const nom = (secours.noms_onglets && secours.noms_onglets[onglet]) || onglet;
+    essais.push({ url: adresseFeuille(secours.feuille_id, nom), methode: 'secours' });
+  }
+  if (!essais.length) return { texte: '', absent: true };
+  let erreur;
+  for (const e of essais) {
+    try {
+      const r = await fetch(e.url, { cache: 'no-store' });
+      if (!r.ok) throw new Error(`erreur ${r.status}`);
+      if ((r.headers.get('content-type') || '').includes('html')) throw new Error('la feuille n’est plus publiée ou partagée');
+      const texte = await r.text();
+      if (!ongletReconnu(onglet, texte)) throw new Error('colonnes non reconnues');
+      return { texte, methode: e.methode };
+    } catch (err) { erreur = err; }
+  }
+  throw new Error(`${onglet} : ${erreur.message}`);
+}
+
+// Télécharge les réglages et tous les onglets. Lève une erreur si la connexion échoue.
 export async function telechargerTout() {
-  const textes = {}, manquants = [];
+  const config = await chargerReglages();
+  const textes = {}, manquants = [], methodes = {};
   await Promise.all(ONGLETS.map(async onglet => {
-    const { url, feuille } = adresse(onglet);
-    const r = await fetch(url, { cache: 'no-store' });
-    if (!r.ok) {
-      if (!feuille && r.status === 404) { textes[onglet] = ''; manquants.push(onglet); return; }
-      throw new Error(`${onglet} : erreur ${r.status}`);
-    }
-    const type = r.headers.get('content-type') || '';
-    if (feuille && type.includes('html')) throw new Error('La feuille n’est plus partagée : réglez le partage sur « Tous les utilisateurs disposant du lien ».');
-    const texte = await r.text();
-    if (feuille && !ongletReconnu(onglet, texte)) { textes[onglet] = ''; manquants.push(onglet); return; }
+    const { texte, absent, methode } = await lireOnglet(onglet, config.sources);
     textes[onglet] = texte;
+    if (absent) manquants.push(onglet); else methodes[onglet] = methode;
   }));
-  return { textes, manquants, date: new Date().toISOString() };
+  return { textes, manquants, methodes, config, date: new Date().toISOString() };
 }
 
 // Mémoire sur l'appareil (pour le hors-ligne). Une mémoire séparée pour la démonstration.
-const cleMemoire = () => `yanasports-donnees-v2${modeDemo() ? '-demo' : ''}`;
+const cleMemoire = () => `yanasports-donnees-v3${modeDemo() ? '-demo' : ''}`;
 export function lireMemoire() {
   try { return JSON.parse(localStorage.getItem(cleMemoire())); } catch { return null; }
 }
@@ -199,7 +234,8 @@ export function ecrireMemoire(paquet) {
 // ── Construction du modèle ──────────────────────────────────
 // À partir des textes CSV, construit des objets reliés entre eux
 // et la liste des alertes (équipe inconnue, date illisible, etc.).
-export function construireModele(textes) {
+// options = { regles: contenu de config/regles-classement.json, sources: contenu de config/sources.json }
+export function construireModele(textes, options = {}) {
   const t = {};
   for (const o of ONGLETS) {
     t[o] = csvEnObjets(textes[o] || '');
@@ -233,19 +269,27 @@ export function construireModele(textes) {
     return s ? s.id : n;
   };
 
-  // Compétitions et leurs règles de points
+  // Compétitions et leurs règles de points.
+  // Ordre de priorité : colonnes de l'onglet Competitions, puis config/regles-classement.json
+  // (compétition, puis sport), puis valeurs par défaut du sport.
+  const reglesJson = options.regles || {};
   const regleDe = (c, sportId) => {
     const defaut = POINTS_PAR_DEFAUT[sportId] || POINTS_PAR_DEFAUT.football;
-    const p = (col, def) => nombre(c[col]) ?? def;
-    const forfait = p('pts_forfait', defaut.forfait);
+    const cfg = { ...((reglesJson.sports || {})[sportId] || {}), ...((reglesJson.competitions || {})[c.nom] || {}) };
+    const p = (col, cle, def) => nombre(c[col]) ?? (Number.isFinite(cfg[cle]) ? cfg[cle] : def);
+    const forfait = p('pts_forfait', 'forfait_points', defaut.forfait);
+    const departage = c.departage ? c.departage.split(/[;>|]/) : (Array.isArray(cfg.departage) ? cfg.departage : []);
     return {
-      bareme: (c.bareme || defaut.bareme || 'standard').toLowerCase(),
-      victoire: p('pts_victoire', defaut.victoire), nul: p('pts_nul', defaut.nul),
-      defaite: p('pts_defaite', defaut.defaite), forfait,
-      penalite: p('pts_penalite', forfait),
-      victoireCourte: p('pts_victoire_courte', defaut.victoireCourte ?? defaut.victoire),
-      defaiteCourte: p('pts_defaite_courte', defaut.defaiteCourte ?? defaut.defaite),
-      departage: (c.departage || '').split(/[;>|]/).map(cleSimple).filter(Boolean),
+      bareme: (c.bareme || cfg.bareme || defaut.bareme || 'standard').toLowerCase(),
+      victoire: p('pts_victoire', 'victoire', defaut.victoire), nul: p('pts_nul', 'nul', defaut.nul),
+      defaite: p('pts_defaite', 'defaite', defaut.defaite), forfait,
+      penalite: p('pts_penalite', 'penalite_points', forfait),
+      victoireCourte: p('pts_victoire_courte', 'victoire_courte', defaut.victoireCourte ?? defaut.victoire),
+      defaiteCourte: p('pts_defaite_courte', 'defaite_courte', defaut.defaiteCourte ?? defaut.defaite),
+      departage: departage.map(cleSimple).filter(Boolean),
+      // Faut-il compter les forfaits ? (sinon : « à rejouer », non comptés)
+      forfaitCompte: (c.forfait_compte ?? '') !== '' ? oui(c.forfait_compte) : (cfg.forfait_compte !== undefined ? !!cfg.forfait_compte : true),
+      aConfirmer: Array.isArray(cfg.a_confirmer) ? cfg.a_confirmer : [],
     };
   };
   const competitionsListe = t.Competitions.filter(c => c.id || c.nom).map(c => {
@@ -271,7 +315,7 @@ export function construireModele(textes) {
     const c = {
       id: cleSimple(`${sportId} ${nom}`), sportId, nom, nomCourt: nom, saison: '',
       type: /coupe/i.test(nom) ? 'coupe' : 'championnat', categorie: lireCategorie(nom),
-      debut: null, fin: null, ordre: ordreAuto++, source: null, regle: regleDe({}, sportId), automatique: true,
+      debut: null, fin: null, ordre: ordreAuto++, source: null, regle: regleDe({ nom }, sportId), automatique: true,
     };
     competitionsListe.push(c); competitions.set(c.id, c); compParNom.set(cle, c);
     return c;
@@ -292,6 +336,7 @@ export function construireModele(textes) {
   const equipes = parId(t.Equipes.filter(e => e.id).map(e => ({
     id: e.id, sportId: sportDe(e.sport_id), nom: e.nom || e.id, nomCourt: e.nom_court || e.nom || e.id,
     categorie: lireCategorie(e.categorie), commune: e.commune, lieu: lieux.get(e.lieu_id) || null, ligne: e._ligne,
+    logo: (e.logo || '').trim(), couleur: (e.couleur || '').trim(),
   })));
   const index = new Map(); // « sport|catégorie|nom normalisé » → équipe
   const indexer = (eq, texte, onglet, ligne) => {
@@ -311,18 +356,39 @@ export function construireModele(textes) {
     const n = normaliser(texte);
     return index.get(`${sportId}|${categorie || 'masculin'}|${n}`) || index.get(`${sportId}|*|${n}`) || null;
   };
+  // Équipe absente de l'onglet Equipes : créée à partir de son nom, pour que l'application
+  // fonctionne sans cet onglet. Si l'onglet Equipes est rempli, elle est aussi signalée.
+  const equipesListees = equipes.size > 0;
+  const equipeOuNouvelle = (texte, comp, onglet, ligne) => {
+    if (!normaliser(texte)) return null;
+    const trouvee = trouverEquipe(texte, comp.sportId, comp.categorie);
+    if (trouvee) return trouvee;
+    const categorie = comp.categorie || 'masculin';
+    // Onglet Equipes rempli : on ne crée rien en silence, on signale.
+    if (equipesListees) {
+      alerter(onglet, ligne, `Équipe inconnue « ${texte} » (${comp.nom}). Ajoutez-la dans Equipes ou Alias.`,
+        { nom: texte.trim(), competition: comp.nom, categorie: comp.categorie, sportId: comp.sportId });
+      return null;
+    }
+    // Onglet Equipes vide : l'équipe est créée à partir de son nom (page d'équipe quand même).
+    const eq = { id: `${comp.sportId}-${categorie === 'feminin' ? 'f' : 'm'}-${cleSimple(texte).replace(/_/g, '-')}`,
+      sportId: comp.sportId, nom: texte.trim(), nomCourt: texte.trim(), categorie, automatique: true };
+    equipes.set(eq.id, eq);
+    index.set(`${eq.sportId}|${categorie}|${normaliser(texte)}`, eq);
+    return eq;
+  };
+
+  // Source affichée par défaut, selon le sport (config/sources.json)
+  const sourcesSport = new Map(Object.entries((options.sources && options.sources.sources_par_sport) || {})
+    .filter(([, x]) => x && x.nom)
+    .map(([sp, x]) => [sp, { id: `sport-${sp}`, nom: x.nom, url: x.url, maj: lireJour(x.maj) }]));
 
   // Matchs
   const matchs = [];
   for (const m of t.Matchs) {
     const comp = trouverCompetition(m, 'Matchs');
     if (!comp) { if (m.competition_id) alerter('Matchs', m._ligne, `Compétition inconnue « ${m.competition_id} ».`); continue; }
-    const cote = (texte) => {
-      const equipe = trouverEquipe(texte, comp.sportId, comp.categorie);
-      if (!equipe && texte) alerter('Matchs', m._ligne, `Équipe inconnue « ${texte} » (${comp.nom}). Ajoutez-la dans Equipes ou Alias.`,
-        { nom: texte.trim(), competition: comp.nom, categorie: comp.categorie, sportId: comp.sportId });
-      return { texte: texte || 'À définir', equipe };
-    };
+    const cote = (texte) => ({ texte: texte || 'À définir', equipe: equipeOuNouvelle(texte, comp, 'Matchs', m._ligne) });
     // Statut, avec ses précisions éventuelles
     const { statut: statutLu, tab, motif } = analyserStatut(m.statut);
     if (!statutLu) alerter('Matchs', m._ligne, `Statut inconnu « ${m.statut} ».`);
@@ -339,6 +405,9 @@ export function construireModele(textes) {
       forfait = scoreDom < scoreExt ? 'dom' : 'ext'; // l'équipe qui a 0 est celle qui a déclaré forfait
     }
     if (statut === 'forfait' && !forfait) alerter('Matchs', m._ligne, `Forfait sans précision de l’équipe (${m.domicile} – ${m.exterieur}) : écrivez « forfait domicile » ou « forfait extérieur ».`);
+    // Règle « forfaits non comptés » : le match est classé « à rejouer » en attendant vérification
+    let forfaitSignale = null;
+    if (statut === 'forfait' && !comp.regle.forfaitCompte) { forfaitSignale = forfait || 'inconnu'; forfait = null; statut = 'a_rejouer'; }
 
     // Date : colonne date_utc, ou colonnes date + heure_guyane
     let date = lireDateUTC(m.date_utc), heureInconnue = false;
@@ -354,10 +423,12 @@ export function construireModele(textes) {
       lieu: lieux.get(m.lieu_id) || null,
       scoreDom, scoreExt,
       tabDom: nombre(m.tab_dom) ?? (tab ? tab[0] : null), tabExt: nombre(m.tab_ext) ?? (tab ? tab[1] : null),
-      detail: m.detail, statut, forfait, penalite,
+      detail: m.detail, statut, forfait, penalite, forfaitSignale,
       motif: motif && ['forfait_general', 'penalite', 'arrete'].includes(motif.type) ? motif : null,
-      source: sources.get(m.source_id) || comp.source,
-      maj: lireDateSouple(m.maj_utc || m.maj), commentaire: m.commentaire,
+      source: sources.get(m.source_id) || comp.source || sourcesSport.get(comp.sportId) || null,
+      maj: lireDateSouple(m.maj_utc || m.maj)
+        || (!m.source_id && !comp.source && sourcesSport.has(comp.sportId) ? sourcesSport.get(comp.sportId).maj : null),
+      commentaire: m.commentaire, _ligne: m._ligne, _scores: [m.score_dom, m.score_ext],
     });
   }
 
@@ -366,8 +437,7 @@ export function construireModele(textes) {
   for (const c of t.Classements) {
     const comp = trouverCompetition(c, 'Classements');
     if (!comp) continue;
-    const equipe = trouverEquipe(c.equipe, comp.sportId, comp.categorie);
-    if (!equipe) alerter('Classements', c._ligne, `Équipe inconnue « ${c.equipe} » dans le classement ${comp.nom}.`);
+    const equipe = equipeOuNouvelle(c.equipe, comp, 'Classements', c._ligne);
     if (!officiels.has(comp.id)) officiels.set(comp.id, []);
     officiels.get(comp.id).push({
       texte: c.equipe, equipe, rang: nombre(c.rang), points: nombre(c.points), joues: nombre(c.joues),
@@ -397,6 +467,14 @@ export function construireModele(textes) {
       sport: sportOuTexte(a.sport_id), aLaUne: oui(a.a_la_une),
     })).sort((a, b) => (b.date?.getTime() || 0) - (a.date?.getTime() || 0));
 
+  // Prochain match d'un sportif : colonnes prochain_date (+ prochain_heure_guyane), prochain_adversaire, lien_direct
+  const prochainMatch = s => {
+    if (!s.prochain_date) return null;
+    const { date, heureInconnue } = lireDateEtHeureGuyane(s.prochain_date, s.prochain_heure_guyane);
+    if (!date) { alerter('Sportifs', s._ligne, `Date du prochain match illisible « ${s.prochain_date} » (${s.nom}).`); return null; }
+    return { date, heureInconnue, adversaire: s.prochain_adversaire || '', competition: s.prochain_competition || '', lien: s.lien_direct || '' };
+  };
+
   // Sportifs (page Ailleurs). Toutes les fiches de l'onglet sont affichées,
   // sauf celles dont la colonne statut dit « masqué », « brouillon »… (au choix de l'association).
   const MASQUE = /brouillon|masque|cache|retire|archive|non publie/;
@@ -409,6 +487,7 @@ export function construireModele(textes) {
       club: s.club, championnat: s.championnat, pays: s.pays, ville: s.ville,
       origine: s.commune_origine, presentation: s.presentation, lien: s.lien,
       aLaUne: oui(s.a_la_une), source: sources.get(s.source_id) || null, maj: lireDateSouple(s.maj_utc),
+      prochain: prochainMatch(s),
       _ligne: s._ligne,
     }))
     .sort((a, b) => a.nomFamille.localeCompare(b.nomFamille, 'fr', { sensitivity: 'base' }) || a.nom.localeCompare(b.nom, 'fr'));
@@ -442,5 +521,5 @@ export function construireModele(textes) {
   }
 
   return { sports: sportsListe, sportsParId: sports, competitions: competitionsListe, competitionsParId: competitions,
-    equipes, lieux, sources, matchs, matchsParId, officiels, actus, sportifs, rencontres, alertes, derniereMaj, trouverEquipe };
+    equipes, equipesListees, lieux, sources, sourcesSport, matchs, matchsParId, officiels, actus, sportifs, rencontres, alertes, derniereMaj, trouverEquipe };
 }

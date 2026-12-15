@@ -1,0 +1,29 @@
+{
+  "_aide": "Adresses des onglets de la feuille publiés en CSV (Fichier > Partager > Publier sur le Web). Un onglet laissé vide (\"\") est ignoré : l'application fonctionne sans lui. Voir docs/MISE-EN-LIGNE.md.",
+  "onglets": {
+    "Matchs": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRywvD-nTzdz7SHM6EouvR0sjk8thOgPCig2luD30pjM6hcuLxOFlNVhoKW4vELa_LPDk9LyecWqFCt/pub?gid=0&single=true&output=csv",
+    "Equipes": "",
+    "Alias": "",
+    "Lieux": "",
+    "Actus": "",
+    "Sportifs": "",
+    "Competitions": "",
+    "Classements": "",
+    "Rencontres": "",
+    "Sources": "",
+    "Sports": ""
+  },
+  "_aide_secours": "Lecture de secours si une adresse publiée ne répond pas : identifiant de la feuille (la partie entre /d/ et /edit de son adresse). Ne marche que si la feuille est partagée « Tous les utilisateurs disposant du lien ». Mettre \"\" pour la désactiver.",
+  "secours": {
+    "feuille_id": "1p146ZyhtGC3m7X5k1aGE6EAPFn7jt2mqC_MEXGDtedA",
+    "noms_onglets": { "Sportifs": "Sportifs_exterieur" }
+  },
+  "_aide_sources_par_sport": "Source affichée sous chaque score quand la ligne n'en précise pas. maj = date du dernier relevé sur le site officiel (AAAA-MM-JJ) : à changer à chaque relevé.",
+  "sources_par_sport": {
+    "football": { "nom": "Site des épreuves de la FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-08" },
+    "futsal": { "nom": "Site des épreuves de la FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-08" },
+    "handball": { "nom": "FFHandball", "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/o-ligue-regionale-de-handball-de-guyane-27/", "maj": "2026-12-15" },
+    "basketball": { "nom": "FFBB", "url": "https://competitions.ffbb.com/ligues/guy", "maj": "" },
+    "volleyball": { "nom": "FFvolley", "url": "https://www.ffvb.org/front/120-37-1-Championnats-Regionaux", "maj": "" }
+  }
+}

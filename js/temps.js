@@ -78,3 +78,11 @@ export function heureDansFuseau(d, fuseau) {
     return new Intl.DateTimeFormat('fr-FR', { timeZone: fuseau, hour: '2-digit', minute: '2-digit' }).format(d);
   } catch { return null; }
 }
+
+// Week-end en cours ou à venir (vendredi → dimanche, en Guyane) : { debut, fin } en clés de jour.
+export function bornesWeekEnd(d = maintenant()) {
+  const js = enGuyane(d).jourSemaine; // 0 = dimanche
+  const versVendredi = js === 0 ? -2 : js === 6 ? -1 : 5 - js;
+  const debut = decalerJour(cleJour(d), versVendredi);
+  return { debut, fin: decalerJour(debut, 2) };
+}

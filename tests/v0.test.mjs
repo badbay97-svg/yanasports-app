@@ -1,0 +1,104 @@
+// Tests de la V0 : règles lues dans config/, forfaits « à rejouer », équipes créées à partir des matchs, contrôles.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { construireModele } from '../js/donnees.js';
+import { calculerClassement } from '../js/classement.js';
+import { variantesProches, controlerMatchs, distance } from '../js/controle.js';
+import { bornesWeekEnd, lireDateGuyane } from '../js/temps.js';
+
+const regles = JSON.parse(fs.readFileSync(new URL('../config/regles-classement.json', import.meta.url)));
+const sources = JSON.parse(fs.readFileSync(new URL('../config/sources.json', import.meta.url)));
+
+// Même présentation que la vraie feuille (onglet Matchs seul, Equipes vide)
+const MATCHS = 'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n' +
+  'Régional 1,05/09/2026,19:00,CLUB A,CLUB B,2,1,terminé,J1,football\n' +
+  'Régional 1,05/09/2026,19:00,CLUB C,CLUB D,1,1,terminé,J1,football\n' +
+  'Régional 1,12/09/2026,19:00,CLUB B,CLUB C,3,0,forfait,J2,football\n' +
+  'Régional 1,12/09/2026,19:00,CLUB D,CLUB A,,,reporté,J2,football\n' +
+  'Régional 1,19/09/2026,19:00,CLUB A,Club a,,,à venir,J3,football\n' +
+  'Régional 1,19/09/2026,19:00,CLUB A,CLUB B,x,1,terminé,J3,football\n' +
+  'Régional 1,19/09/2026,19:00,CLUB A,CLUB B,,,terminé,J3,football\n' +
+  'Régional 1,19/07/2026,19:00,CLUB C,CLUB B,,,à venir,J0,football\n' +
+  'Handball R1,05/09/2026,20:00,HAND A,HAND B,30,25,terminé,J1,handball\n';
+const M = construireModele({ Matchs: MATCHS }, { regles, sources });
+
+test('Fichiers de réglages : JSON valide, adresse publiée pour Matchs', () => {
+  assert.match(sources.onglets.Matchs, /^https:\/\/docs\.google\.com\/spreadsheets\/d\/e\/.+output=csv/);
+  for (const s of ['football', 'futsal', 'handball']) {
+    const r = regles.sports[s];
+    assert.deepEqual([r.victoire, r.nul, r.defaite], [4, 2, 1], s);
+    assert.equal(r.forfait_compte, false, s);
+  }
+});
+
+test('Barème 4-2-1 lu dans config/regles-classement.json', () => {
+  const comp = M.competitions.find(c => c.nom === 'Régional 1');
+  assert.equal(comp.regle.victoire, 4);
+  assert.equal(comp.regle.nul, 2);
+  assert.equal(comp.regle.defaite, 1);
+  assert.equal(comp.regle.forfaitCompte, false);
+  assert.ok(comp.regle.aConfirmer.includes('forfait'));
+});
+
+test('Onglet Equipes vide : équipes créées à partir des noms, sans alerte', () => {
+  const a = M.matchs[0].domicile.equipe;
+  assert.ok(a && a.automatique);
+  assert.equal(a.nom, 'CLUB A');
+  assert.equal(M.matchs[1].domicile.equipe.nom, 'CLUB C');
+  assert.equal(M.alertes.filter(x => x.equipeInconnue).length, 0);
+  // « Club a » et « CLUB A » : même équipe (majuscules)
+  assert.equal(M.matchs[4].exterieur.equipe, a);
+});
+
+test('Forfait non compté : match « à rejouer », hors du classement', () => {
+  const f = M.matchs[2];
+  assert.equal(f.statut, 'a_rejouer');
+  assert.equal(f.forfaitSignale, 'ext'); // 3-0 : l'équipe à 0 a déclaré forfait
+  assert.equal(f.forfait, null);
+  const comp = M.competitions.find(c => c.nom === 'Régional 1');
+  const cl = calculerClassement(M.matchs.filter(m => m.competition === comp), comp.regle, { avant: new Date('2026-12-31') });
+  const b = cl.find(l => l.equipe.nom === 'CLUB B');
+  assert.equal(b.joues, 1, 'le forfait n’est pas compté');
+  assert.equal(b.points, 1); // une défaite = 1 point
+  const a = cl.find(l => l.equipe.nom === 'CLUB A');
+  assert.equal(a.points, 4);
+  assert.equal(cl[0].equipe.nom, 'CLUB A');
+});
+
+test('Source par défaut du sport (config/sources.json), date seule', () => {
+  const m = M.matchs[0];
+  assert.equal(m.source.nom, sources.sources_par_sport.football.nom);
+  assert.ok(m.maj && m.maj.jourSeul);
+  assert.equal(M.matchs.at(-1).source.nom, sources.sources_par_sport.handball.nom);
+});
+
+test('Contrôles : doublon, score invalide, terminé sans score, hors saison, même équipe', () => {
+  const types = controlerMatchs(M.matchs).map(p => p.type);
+  assert.ok(types.includes('doublon'));
+  assert.ok(types.includes('score'));
+  assert.ok(types.includes('sans_score'));
+  assert.ok(types.includes('date'));
+  assert.ok(types.includes('equipes'));
+});
+
+test('Noms proches signalés, équipes réserves ignorées', () => {
+  assert.equal(distance('asc armire', 'asc remire'), 2);
+  const eq = (id, nom) => ({ id, nom, sportId: 'football', categorie: 'masculin' });
+  const p = variantesProches([eq(1, 'A.S.C. ARMIRE'), eq(2, 'A.S.C. REMIRE'), eq(3, 'LOYA F.C.'), eq(4, 'LOYA F.C. 2'), eq(5, 'MONTJOLY F.C. 2'), eq(6, 'MONTJOLY F.C. 3')]);
+  assert.deepEqual(p.map(x => [x.a.nom, x.b.nom]), [['A.S.C. ARMIRE', 'A.S.C. REMIRE']]);
+});
+
+test('Week-end : du vendredi au dimanche, heure de Guyane', () => {
+  assert.deepEqual(bornesWeekEnd(lireDateGuyane('2026-12-15T10:00')), { debut: '2026-12-18', fin: '2026-12-20' }); // mardi
+  assert.deepEqual(bornesWeekEnd(lireDateGuyane('2026-12-19T23:00')), { debut: '2026-12-18', fin: '2026-12-20' }); // samedi soir
+  assert.deepEqual(bornesWeekEnd(lireDateGuyane('2026-12-20T08:00')), { debut: '2026-12-18', fin: '2026-12-20' }); // dimanche
+});
+
+test('Prochain match d’un sportif : date et heure de Guyane', () => {
+  const S = construireModele({ Sportifs: 'id_sportif,prenom,nom,sport,club_actuel,pays,prochain_date,prochain_heure_guyane,prochain_adversaire\n' +
+    's1,Alex,Exemple,football,Club X,France,19/12/2026,16:00,Club Y\n' }, { regles, sources });
+  const p = S.sportifs[0].prochain;
+  assert.equal(p.date.toISOString(), '2026-12-19T19:00:00.000Z');
+  assert.equal(p.adversaire, 'Club Y');
+});

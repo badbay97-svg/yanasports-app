@@ -1,6 +1,7 @@
 // Point de départ de l'application : chargement des données, navigation entre écrans.
 
 import * as T from './temps.js';
+import { CONFIG } from './config.js';
 import { construireModele, telechargerTout, lireMemoire, ecrireMemoire } from './donnees.js';
 import { h, definirFavoris } from './composants.js';
 import { lireFavoris, basculerFavori } from './favoris.js';
@@ -8,7 +9,7 @@ import { vueAccueil, vueSports, vueSport, vueIntrouvable } from './vues.js';
 import { vueMatch, vueEquipe, texteMatch, adresseMatch } from './vues-match.js';
 import { vueActus, vueAilleurs, vueSportif, vuePlus, texteSportif, adresseSportif } from './vues-plus.js';
 
-const etat = { modele: null, paquet: null, horsLigne: false, chargement: false, favoris: lireFavoris() };
+const etat = { modele: null, paquet: null, horsLigne: false, chargement: false, favoris: lireFavoris(), installation: null };
 definirFavoris(etat.favoris);
 
 // Pour les tests : index.html?aujourdhui=2026-12-08T15:00 fait comme si on était ce jour-là (heure de Guyane).
@@ -120,6 +121,11 @@ document.addEventListener('click', ev => {
     effacerTout();
     afficher({ focus: '[data-action="effacer"]' });
     annoncer('Données effacées de ce téléphone.');
+  } else if (cible.dataset.action === 'installer') {
+    const invite = etat.installation;
+    if (!invite) return;
+    invite.prompt();
+    invite.userChoice.finally(() => { etat.installation = null; afficher(); });
   } else if (cible.dataset.action === 'recharger') {
     cible.disabled = true;
     rafraichir().then(() => {
@@ -146,12 +152,14 @@ function effacerTout() {
   definirFavoris(etat.favoris);
 }
 
-// ── Bandeau d'état (hors ligne…) ────────────
+// ── Bandeau d'état (hors ligne, feuille injoignable) ──
 function majBandeau() {
   const b = $('bandeau');
   if (etat.horsLigne && etat.paquet) {
+    const d = new Date(etat.paquet.date);
+    const pourquoi = navigator.onLine === false ? 'Pas de connexion.' : 'La feuille ne répond pas.';
     b.hidden = false;
-    b.innerHTML = String(h`Pas de connexion : vous consultez les données enregistrées ${T.quandRelatif(new Date(etat.paquet.date))}.
+    b.innerHTML = String(h`<strong>Données du ${T.dateCourte(d)} à ${T.heure(d)}</strong> · ${pourquoi}
       <button class="bouton secondaire" type="button" id="reessayer">Réessayer</button>`);
     $('reessayer').onclick = () => rafraichir();
   } else b.hidden = true;
@@ -160,7 +168,8 @@ function majBandeau() {
 // ── Données ────────────────────────────────
 function utiliser(paquet) {
   etat.paquet = paquet;
-  etat.modele = construireModele(paquet.textes);
+  const config = paquet.config || {};
+  etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources });
   if (etat.modele.alertes.length) console.warn('Alertes sur les données :', etat.modele.alertes);
 }
 
@@ -169,7 +178,7 @@ async function rafraichir() {
   etat.chargement = true;
   try {
     const paquet = await telechargerTout();
-    const change = !etat.paquet || JSON.stringify(paquet.textes) !== JSON.stringify(etat.paquet.textes);
+    const change = !etat.paquet || JSON.stringify([paquet.textes, paquet.config]) !== JSON.stringify([etat.paquet.textes, etat.paquet.config]);
     ecrireMemoire(paquet);
     etat.horsLigne = false;
     if (change) { utiliser(paquet); afficher(); }
@@ -198,3 +207,27 @@ window.addEventListener('offline', () => { etat.horsLigne = true; majBandeau(); 
 // Mise à jour automatique toutes les 5 minutes quand l'application est ouverte
 setInterval(() => { if (document.visibilityState === 'visible') rafraichir(); }, 5 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') rafraichir(); });
+
+// ── Installation sur l'écran d'accueil (Android / Chrome) ──
+window.addEventListener('beforeinstallprompt', ev => {
+  ev.preventDefault();
+  etat.installation = ev;
+  if (location.hash.startsWith('#/plus')) afficher();
+});
+window.addEventListener('appinstalled', () => { etat.installation = null; annoncer('Application installée.'); });
+
+// ── Fonctionnement hors connexion (service worker) ──
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => console.warn('Mode hors connexion indisponible :', err));
+  });
+}
+
+// ── Mesure d'audience sans cookie : emplacement prévu, DÉSACTIVÉ (voir js/config.js) ──
+const audience = CONFIG.mesureAudience || {};
+if (audience.actif === true && /^https:\/\//.test(audience.script || '')) {
+  const sc = document.createElement('script');
+  sc.src = audience.script; sc.defer = true;
+  for (const [k, v] of Object.entries(audience.attributs || {})) sc.setAttribute(k, v);
+  document.head.appendChild(sc);
+}
