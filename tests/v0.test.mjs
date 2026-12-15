@@ -1,4 +1,5 @@
-// Tests de la V0 : règles lues dans config/, forfaits « à rejouer », équipes créées à partir des matchs, contrôles.
+// Tests de la V0 : règles lues dans config/, forfaits (défaite à 0 point, ou « à rejouer » si une compétition le demande),
+// équipes créées à partir des matchs, contrôles.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -28,8 +29,10 @@ test('Fichiers de réglages : JSON valide, adresse publiée pour Matchs', () => 
   for (const s of ['football', 'futsal', 'handball']) {
     const r = regles.sports[s];
     assert.deepEqual([r.victoire, r.nul, r.defaite], [4, 2, 1], s);
-    assert.equal(r.forfait_compte, false, s);
+    assert.equal(r.forfait_compte, true, s);
+    assert.equal(r.forfait_points, 0, s);
   }
+  for (const s of ['basketball', 'volleyball']) assert.equal(regles.sports[s].forfait_compte, true, s);
 });
 
 test('Barème 4-2-1 lu dans config/regles-classement.json', () => {
@@ -37,8 +40,9 @@ test('Barème 4-2-1 lu dans config/regles-classement.json', () => {
   assert.equal(comp.regle.victoire, 4);
   assert.equal(comp.regle.nul, 2);
   assert.equal(comp.regle.defaite, 1);
-  assert.equal(comp.regle.forfaitCompte, false);
-  assert.ok(comp.regle.aConfirmer.includes('forfait'));
+  assert.equal(comp.regle.forfaitCompte, true);
+  assert.equal(comp.regle.forfait, 0);
+  assert.ok(!comp.regle.aConfirmer.includes('forfait'));
 });
 
 test('Onglet Equipes vide : équipes créées à partir des noms, sans alerte', () => {
@@ -51,19 +55,46 @@ test('Onglet Equipes vide : équipes créées à partir des noms, sans alerte', 
   assert.equal(M.matchs[4].exterieur.equipe, a);
 });
 
-test('Forfait non compté : match « à rejouer », hors du classement', () => {
+test('Forfait = défaite à 0 point (décision du 15/12/2026)', () => {
   const f = M.matchs[2];
-  assert.equal(f.statut, 'a_rejouer');
-  assert.equal(f.forfaitSignale, 'ext'); // 3-0 : l'équipe à 0 a déclaré forfait
-  assert.equal(f.forfait, null);
+  assert.equal(f.statut, 'forfait');
+  assert.equal(f.forfait, 'ext'); // 3-0 : l'équipe à 0 a déclaré forfait
+  assert.equal(f.forfaitSignale, null);
   const comp = M.competitions.find(c => c.nom === 'Régional 1');
   const cl = calculerClassement(M.matchs.filter(m => m.competition === comp), comp.regle, { avant: new Date('2026-12-31') });
   const b = cl.find(l => l.equipe.nom === 'CLUB B');
-  assert.equal(b.joues, 1, 'le forfait n’est pas compté');
-  assert.equal(b.points, 1); // une défaite = 1 point
+  assert.equal(b.joues, 2, 'le forfait est compté');
+  assert.equal(b.points, 1 + 4); // défaite (1) + victoire sur forfait (4)
+  const c = cl.find(l => l.equipe.nom === 'CLUB C');
+  assert.equal(c.joues, 2);
+  assert.equal(c.points, 2 + 0); // nul (2) + forfait (0)
   const a = cl.find(l => l.equipe.nom === 'CLUB A');
   assert.equal(a.points, 4);
-  assert.equal(cl[0].equipe.nom, 'CLUB A');
+});
+
+test('Forfait sans équipe précisée : non compté et signalé', () => {
+  const T2 = construireModele({ Matchs: 'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n' +
+    'Régional 1,12/09/2026,19:00,CLUB B,CLUB C,,,forfait,J2,football\n' }, { regles, sources });
+  const f = T2.matchs[0];
+  assert.equal(f.statut, 'forfait');
+  assert.equal(f.forfait, null);
+  assert.ok(T2.alertes.some(x => /Forfait sans précision/.test(x.message)));
+  const cl = calculerClassement(T2.matchs, f.competition.regle, { avant: new Date('2026-12-31') });
+  assert.equal(cl.reduce((n, l) => n + l.joues, 0), 0);
+});
+
+test('Règle réglable par compétition : forfait_compte false → « à rejouer », hors du classement', () => {
+  const r2 = { ...regles, competitions: { 'Régional 1': { forfait_compte: false } } };
+  const M2 = construireModele({ Matchs: MATCHS }, { regles: r2, sources });
+  const f = M2.matchs[2];
+  assert.equal(f.statut, 'a_rejouer');
+  assert.equal(f.forfaitSignale, 'ext');
+  assert.equal(f.forfait, null);
+  const comp = M2.competitions.find(c => c.nom === 'Régional 1');
+  const cl = calculerClassement(M2.matchs.filter(m => m.competition === comp), comp.regle, { avant: new Date('2026-12-31') });
+  assert.equal(cl.find(l => l.equipe.nom === 'CLUB B').joues, 1, 'le forfait n’est pas compté');
+  // Le handball garde la règle du sport
+  assert.equal(M2.competitions.find(c => c.nom === 'Handball R1').regle.forfaitCompte, true);
 });
 
 test('Source par défaut du sport (config/sources.json), date seule', () => {

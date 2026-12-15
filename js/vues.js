@@ -241,15 +241,23 @@ function vueClassement(M, comp, matchs) {
   const aConfirmer = (comp.regle.aConfirmer || []).map(x => NOMS_REGLES[x] || x);
   const legendeAbbr = h`<p class="legende">Pts : points · J : joués · G : gagnés${sansNuls ? '' : ' · N : nuls'} · P : perdus · Diff : différence ${unite}. Barème : ${baremeTexte(comp.regle, sansNuls)}.
     ${aConfirmer.length ? h`<br><strong>À confirmer avec la ligue :</strong> ${aConfirmer.join(', ')}.` : ''}</p>`;
-  // Matchs avec un forfait signalé, laissés hors du calcul (règle « forfait non compté »)
-  const exclus = matchs.filter(m => m.statut === 'a_rejouer' && m.forfaitSignale);
-  const avertissement = exclus.length ? h`<div class="encart encart-alerte" role="note">
-    <strong>⚠ Classement calculé sans ${exclus.length > 1 ? `${exclus.length} matchs` : 'le match'} (forfait) :</strong>
-    ${(() => {
-      const ul = h`<ul class="liste-matchs-exclus">${exclus.map(m => h`<li><a href="#/match/${encodeURIComponent(m.id)}">${m.domicile.texte} – ${m.exterieur.texte}${m.date ? ` (${T.dateCourte(m.date)})` : ''}</a></li>`)}</ul>`;
-      return exclus.length > 5 ? h`<details><summary>Voir les ${exclus.length} matchs</summary>${ul}</details>` : ul;
-    })()}
-    En attendant vérification, ${exclus.length > 1 ? 'ces matchs sont classés' : 'ce match est classé'} « à rejouer ».</div>` : '';
+  // Matchs laissés hors du calcul : forfait sans équipe précisée, ou forfait « à rejouer »
+  // (compétition réglée avec forfait_compte = false). On affiche l'écart au lieu de deviner.
+  const sansCote = matchs.filter(m => m.statut === 'forfait' && !m.forfait);
+  const aRejouer = matchs.filter(m => m.statut === 'a_rejouer' && m.forfaitSignale);
+  const listeExclus = (liste) => {
+    const ul = h`<ul class="liste-matchs-exclus">${liste.map(m => h`<li><a href="#/match/${encodeURIComponent(m.id)}">${m.domicile.texte} – ${m.exterieur.texte}${m.date ? ` (${T.dateCourte(m.date)})` : ''}</a></li>`)}</ul>`;
+    return liste.length > 5 ? h`<details><summary>Voir les ${liste.length} matchs</summary>${ul}</details>` : ul;
+  };
+  const nMatchs = n => n > 1 ? `${n} matchs` : 'le match';
+  const avertissement = (sansCote.length || aRejouer.length) ? h`<div class="encart encart-alerte" role="note">
+    ${sansCote.length ? h`<p><strong>⚠ Classement calculé sans ${nMatchs(sansCote.length)} (forfait sans équipe précisée) :</strong></p>
+      ${listeExclus(sansCote)}
+      <p>Dans la feuille, écrivez « forfait domicile » ou « forfait extérieur » pour que ${sansCote.length > 1 ? 'ces matchs comptent' : 'ce match compte'}.</p>` : ''}
+    ${aRejouer.length ? h`<p><strong>⚠ Classement calculé sans ${nMatchs(aRejouer.length)} (forfait non compté dans cette compétition) :</strong></p>
+      ${listeExclus(aRejouer)}
+      <p>En attendant vérification, ${aRejouer.length > 1 ? 'ces matchs sont classés' : 'ce match est classé'} « à rejouer ».</p>` : ''}
+  </div>` : '';
 
   const blocCalcule = (legende) => h`
     ${avertissement}

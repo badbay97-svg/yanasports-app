@@ -21,13 +21,15 @@ L'application ne contient **aucun résultat**. À chaque ouverture, elle **lit v
 - `logo` : `oui` si un logo autorisé est déposé dans le dossier `logos/` (voir `logos/LISEZMOI.md`) ;
 - `couleur` : couleur de la pastille, ex. `#0b5137` (facultatif).
 
-## 2. Les forfaits : « à rejouer » pour l'instant
+## 2. Les forfaits : défaite à 0 point
 
-**Règle actuelle (V0) :** un match marqué `forfait` n'est **pas compté** au classement. Il apparaît avec le badge orange **« À rejouer »** et une phrase sur sa fiche. Sous le classement, un encadré liste les matchs laissés de côté : « Classement calculé sans N matchs (forfait) ».
+**Règle (décision de l'association, 15 décembre 2026) :** un forfait compte comme une **défaite à 0 point** pour l'équipe qui a déclaré forfait. L'autre équipe gagne le match (4 points en football, futsal et handball).
 
-**À vérifier avant le lancement de la V0 :** la liste complète est dans **Plus › Vérifier la feuille** (et dans `outils/controle.mjs`). Pour chaque forfait, la ligue dit-elle « match perdu par forfait » (avec un score, ex. 3-0) ou « match à rejouer » ? Une fois la règle confirmée, on la change en une ligne dans `config/regles-classement.json` (`forfait_compte`).
+**Pour que le match compte, la feuille doit dire quelle équipe a déclaré forfait.** Sinon le match n'est **pas compté**, et un encadré sous le classement le liste : « Classement calculé sans N matchs (forfait sans équipe précisée) ». La liste complète est dans **Plus › Vérifier la feuille** et dans le rapport de `outils/audit.mjs`.
 
-**Si vous précisez le côté**, l'application saura qui a gagné le jour où les forfaits seront comptés. Colonne `statut` :
+Une compétition peut suivre une autre règle (match « à rejouer », non compté) : une ligne dans `config/regles-classement.json`, partie `competitions` (`"forfait_compte": false`).
+
+**Comment préciser le côté** (colonne `statut`) :
 
 | Ce qui s'est passé | Ce qu'il faut écrire |
 |---|---|

@@ -21,7 +21,9 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 | 4 | Fiche de match, Partager, Signaler une erreur, équipes suivies (favoris), page équipe | ✅ |
 | 4 bis | Lecture directe de la feuille de l'association (son format de colonnes, statuts avec précisions, catégories masculin/féminin) | ✅ |
 | 5 | Actus (filtre par sport), Ailleurs (fiches des sportifs, filtres pays et sport), Plus (taille du texte, à propos, sources, mentions légales, confidentialité, page « Vérifier la feuille » pour les bénévoles) | ✅ |
-| V0 | Lecture par lien publié (CSV) + secours ; règles dans `config/` ; forfaits « à rejouer » ; équipes créées à partir des matchs ; basket, volley, athlétisme « bientôt disponible » ; « Ailleurs ce week-end » ; pastilles d'équipe ; hors ligne (service worker) ; installation ; contrôle des données ; guides de mise en ligne et de tests | ✅ |
+| V0 | Lecture par lien publié (CSV) + secours ; règles dans `config/` ; équipes créées à partir des matchs ; « Ailleurs ce week-end » ; pastilles d'équipe ; hors ligne (service worker) ; installation ; contrôle des données ; guides de mise en ligne et de tests | ✅ |
+| Données | Football, futsal, handball (Prénationale), basketball et volley-ball affichés ; athlétisme pas encore (aucune donnée) | ✅ |
+| Étape 1 (déc. 2026) | Audit de la feuille (`outils/audit.mjs` et page « Vérifier la feuille ») ; lecture de secours des onglets sans lien publié ; forfaits comptés comme défaite à 0 point ; propositions pour les onglets Equipes et Alias (`donnees-a-coller/`) | ✅ |
 
 ## Organisation des fichiers
 
@@ -30,6 +32,7 @@ index.html            la page unique de l'application
 css/app.css           l'apparence
 config/sources.json   ⚙️  adresses de lecture des onglets + source officielle de chaque sport
 config/regles-classement.json ⚙️  barèmes, forfaits, départage (par sport ou par compétition)
+config/calendriers-attendus.json ⚙️  nombre de matchs attendus par compétition (pour l'audit)
 js/config.js          ⚙️  e-mail de signalement, mentions légales, mesure d'audience (désactivée)
 manifest.webmanifest  nom et icônes pour l'installation sur le téléphone
 sw.js                 fonctionnement sans connexion (service worker)
@@ -43,6 +46,7 @@ js/favoris.js         équipes suivies (enregistrées sur le téléphone)
 js/composants.js      cartes de match, d'article, de sportif
 js/donnees.js         lecture des onglets, alias, alertes
 js/controle.js        contrôles : doublons, noms proches, scores, dates hors saison
+js/audit.js           audit : calendriers incomplets, matchs en retard, journées, noms, fraîcheur
 js/classement.js      calcul du classement (points, départage)
 js/temps.js           heures UTC → heure de Guyane
 js/csv.js             lecture des fichiers CSV
@@ -52,8 +56,12 @@ docs/COLONNES.md      description de chaque onglet et de chaque colonne
 docs/GUIDE-FEUILLE.md que faire dans la feuille, et pourquoi (pour les bénévoles)
 docs/MISE-EN-LIGNE.md choisir l'hébergeur, activer GitHub Pages, brancher un nouvel onglet
 docs/TESTS.md         liste de tests sur iPhone, Android, mode avion, connexion lente
+outils/audit.mjs      audit de la feuille → rapports/audit-AAAA-MM-JJ.md (lecture seule)
+outils/proposer-equipes.mjs  propositions pour les onglets Equipes et Alias → donnees-a-coller/
 outils/controle.mjs   contrôle de l'onglet Matchs en ligne de commande (lecture seule)
-tests/                tests automatiques (calculs, contrastes, règles V0)
+rapports/             rapports d'audit
+donnees-a-coller/     fichiers proposés à importer dans la feuille (à vérifier d'abord), voir LISEZMOI.md
+tests/                tests automatiques (calculs, contrastes, règles V0, audit, futsal R1)
 ```
 
 ## Les données
@@ -74,7 +82,17 @@ Le détail de chaque onglet est dans **[docs/COLONNES.md](docs/COLONNES.md)**. E
 | Rencontres | épreuves sans score d'équipe (athlétisme) |
 | Sources | origine des informations |
 
-**Barèmes** (fichier `config/regles-classement.json`) : football, futsal et handball 4-2-1 ; basketball 2-1 (à confirmer) ; volley-ball 3-0 / 3-1 → 3 pts et 3-2 → 2 et 1 pts (à confirmer). **Forfaits** : pour l'instant non comptés, le match est « à rejouer » et signalé sous le classement (à confirmer avec les ligues). **Départage** : points, confrontations directes, différence, marqués (à confirmer).
+**Barèmes** (fichier `config/regles-classement.json`) : football, futsal et handball 4-2-1 ; basketball 2-1 (à confirmer) ; volley-ball 3-0 / 3-1 → 3 pts et 3-2 → 2 et 1 pts (à confirmer). **Forfaits** (décision de l'association, 15 décembre 2026) : un forfait compte comme une défaite à 0 point pour l'équipe forfait, dans tous les sports ; si la feuille ne dit pas quelle équipe a déclaré forfait, le match n'est pas compté et il est listé sous le classement. Réglable par compétition (`forfait_compte`). **Départage** : points, confrontations directes, différence, marqués (à confirmer).
+
+## Vérifier la feuille (audit)
+
+Sur un ordinateur avec Node.js 20 (aucune installation) :
+
+```bash
+node outils/audit.mjs
+```
+
+Le rapport est écrit dans `rapports/audit-AAAA-MM-JJ.md` : calendriers incomplets, matchs passés encore « à venir », lignes sans journée, noms d'équipes, fraîcheur des relevés, forfaits sans équipe précisée. Option `--officiel classement.csv` pour comparer un classement officiel au calcul. Les mêmes contrôles, avec les mêmes phrases, sont dans l'application : **Plus › Vérifier la feuille**.
 
 ## Essayer l'application
 

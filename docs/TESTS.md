@@ -10,7 +10,7 @@ Cochez au fur et à mesure. Adresse : https://badbay97-svg.github.io/yanasports-
 - [ ] **Partager** sur une fiche de match ouvre le partage de l'iPhone (WhatsApp, SMS…).
 - [ ] **Partager › Sur l'écran d'accueil** : l'icône verte « Y » apparaît ; l'application s'ouvre en plein écran.
 - [ ] **Plus › Taille du texte › Très grande** : tout reste lisible, rien ne déborde sur le côté.
-- [ ] Basket, volley, athlétisme affichent « Bientôt disponible ».
+- [ ] Basket et volley affichent leurs matchs et classements ; l'athlétisme n'apparaît pas tant qu'il n'a pas de données.
 
 ## Android (Chrome)
 - [ ] Mêmes vérifications que sur iPhone.
@@ -32,7 +32,7 @@ Cochez au fur et à mesure. Adresse : https://badbay97-svg.github.io/yanasports-
 ## Données
 - [ ] Un score modifié dans la feuille apparaît dans l'application après environ 5 minutes
       (le temps que Google republie le lien), puis en touchant **Plus › Vérifier la feuille › Relire la feuille maintenant**.
-- [ ] **Plus › Vérifier la feuille** : lire la liste « noms qui se ressemblent » et les forfaits « à rejouer ».
+- [ ] **Plus › Vérifier la feuille** : lire l'audit (calendriers incomplets, matchs en retard, journées, noms, fraîcheur, forfaits sans équipe précisée).
 - [ ] Chaque score affiche « Source : … · mis à jour le … ».
 
 ## Accessibilité (rapide)

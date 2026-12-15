@@ -183,39 +183,51 @@ const adresseFeuille = (id, nom) =>
 // Lit les fichiers de réglages config/sources.json et config/regles-classement.json.
 export async function chargerReglages() {
   const lire = async f => { const r = await fetch(f, { cache: 'no-store' }); if (!r.ok) throw new Error(`${f} : erreur ${r.status}`); return r.json(); };
-  const [sources, regles] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json')]);
-  return { sources, regles };
+  const [sources, regles, attendus] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
+    lire('config/calendriers-attendus.json').catch(() => ({}))]); // pour l'audit seulement : facultatif
+  return { sources, regles, attendus };
 }
 
-// Lit un onglet. Méthode principale : l'adresse publiée en CSV (config/sources.json).
-// Si elle ne répond pas, lecture de secours par la feuille partagée (si configurée).
-// Un onglet sans adresse est considéré comme absent : l'application fonctionne sans lui.
-async function lireOnglet(onglet, sources) {
+// Lit un onglet.
+// 1. Adresse publiée en CSV (config/sources.json), si elle existe.
+// 2. Lecture de secours par la feuille partagée (config/sources.json › secours), y compris pour un
+//    onglet SANS adresse publiée. Pour un onglet sans adresse, on lit d'abord sa seule ligne d'en-tête
+//    (quelques octets) : si Google renvoie un autre onglet, l'onglet n'existe pas et on s'arrête là,
+//    sans télécharger tout le premier onglet.
+// Un onglet sans adresse publiée qui ne peut pas être lu est « absent » : l'application fonctionne sans lui.
+// Un onglet AVEC adresse publiée qui ne répond pas (ni par la lecture de secours) arrête la mise à jour.
+export async function lireOnglet(onglet, sources, lire = (url) => fetch(url, { cache: 'no-store' })) {
   if (modeDemo()) {
-    const r = await fetch(`donnees/${onglet}.csv`, { cache: 'no-store' });
-    if (r.status === 404) return { texte: '', absent: true };
+    const r = await lire(`donnees/${onglet}.csv`);
+    if (r.status === 404) return { texte: '', absent: true, raison: 'absent' };
     if (!r.ok) throw new Error(`${onglet} : erreur ${r.status}`);
     return { texte: await r.text(), methode: 'demo' };
   }
-  const essais = [];
   const publie = sources && sources.onglets && sources.onglets[onglet];
-  if (publie) essais.push({ url: publie, methode: 'publie' });
   const secours = sources && sources.secours;
-  if (publie && secours && secours.feuille_id) {
-    const nom = (secours.noms_onglets && secours.noms_onglets[onglet]) || onglet;
-    essais.push({ url: adresseFeuille(secours.feuille_id, nom), methode: 'secours' });
-  }
-  if (!essais.length) return { texte: '', absent: true };
-  let erreur;
-  for (const e of essais) {
+  const nomSecours = secours && secours.feuille_id ? ((secours.noms_onglets && secours.noms_onglets[onglet]) || onglet) : null;
+  const telecharger = async (url) => {
+    const r = await lire(url);
+    if (!r.ok) throw new Error(`erreur ${r.status}`);
+    if ((r.headers.get('content-type') || '').includes('html')) throw new Error('la feuille n’est plus publiée ou partagée');
+    const texte = await r.text();
+    if (!ongletReconnu(onglet, texte)) { const e = new Error('colonnes non reconnues'); e.introuvable = true; throw e; }
+    return texte;
+  };
+  if (!publie) {
+    if (!nomSecours) return { texte: '', absent: true, raison: 'sans_adresse' };
+    const base = adresseFeuille(secours.feuille_id, nomSecours);
     try {
-      const r = await fetch(e.url, { cache: 'no-store' });
-      if (!r.ok) throw new Error(`erreur ${r.status}`);
-      if ((r.headers.get('content-type') || '').includes('html')) throw new Error('la feuille n’est plus publiée ou partagée');
-      const texte = await r.text();
-      if (!ongletReconnu(onglet, texte)) throw new Error('colonnes non reconnues');
-      return { texte, methode: e.methode };
-    } catch (err) { erreur = err; }
+      await telecharger(`${base}&tq=${encodeURIComponent('limit 0')}`); // en-tête seul
+      return { texte: await telecharger(base), methode: 'secours' };
+    } catch (err) {
+      return { texte: '', absent: true, raison: err.introuvable ? 'introuvable' : err.message };
+    }
+  }
+  let erreur;
+  for (const url of [publie, nomSecours && adresseFeuille(secours.feuille_id, nomSecours)].filter(Boolean)) {
+    try { return { texte: await telecharger(url), methode: url === publie ? 'publie' : 'secours' }; }
+    catch (err) { erreur = err; }
   }
   throw new Error(`${onglet} : ${erreur.message}`);
 }
@@ -223,13 +235,14 @@ async function lireOnglet(onglet, sources) {
 // Télécharge les réglages et tous les onglets. Lève une erreur si la connexion échoue.
 export async function telechargerTout() {
   const config = await chargerReglages();
-  const textes = {}, manquants = [], methodes = {};
+  const textes = {}, manquants = [], methodes = {}, raisons = {};
   await Promise.all(ONGLETS.map(async onglet => {
-    const { texte, absent, methode } = await lireOnglet(onglet, config.sources);
+    const { texte, absent, methode, raison } = await lireOnglet(onglet, config.sources);
     textes[onglet] = texte;
-    if (absent) manquants.push(onglet); else methodes[onglet] = methode;
+    if (absent) { manquants.push(onglet); raisons[onglet] = raison; } else methodes[onglet] = methode;
   }));
-  return { textes, manquants, methodes, config, date: new Date().toISOString() };
+  manquants.sort((a, b) => ONGLETS.indexOf(a) - ONGLETS.indexOf(b));
+  return { textes, manquants, methodes, raisons, config, date: new Date().toISOString() };
 }
 
 // Mémoire sur l'appareil (pour le hors-ligne). Une mémoire séparée pour la démonstration.
@@ -466,7 +479,7 @@ export function construireModele(textes, options = {}) {
     officiels.get(comp.id).push({
       texte: c.equipe, equipe, rang: nombre(c.rang), points: nombre(c.points), joues: nombre(c.joues),
       gagnes: nombre(c.gagnes), nuls: nombre(c.nuls), perdus: nombre(c.perdus),
-      pour: nombre(c.pour), contre: nombre(c.contre),
+      pour: nombre(c.pour), contre: nombre(c.contre), difference: nombre(c.diff ?? c.difference),
       source: sources.get(c.source_id) || comp.source, maj: lireDateSouple(c.maj_utc),
     });
   }

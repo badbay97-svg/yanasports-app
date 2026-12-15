@@ -1,4 +1,3 @@
-alias,equipe_id,commentaire
-AS Équipe B,fb-b,Nom complet utilisé par la ligue
-Club Équipe C,fb-c,Ancien nom
-Equipe A FC,fb-a,
+alias,id_equipe,source
+EQUIPE A F.C.,football-m-equipe-a,Nom écrit dans Matchs
+AS Équipe B,futsal-m-equipe-b,Nom utilisé par la ligue

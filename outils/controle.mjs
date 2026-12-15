@@ -1,6 +1,7 @@
 // Contrôle de l'onglet Matchs, en LECTURE SEULE (rien n'est modifié dans la feuille).
 // Signale : doublons, équipes au nom très proche, scores invalides, dates hors saison,
-// matchs terminés sans score, forfaits mis « à rejouer ».
+// matchs terminés sans score, forfaits non comptés (équipe forfait non précisée, ou « à rejouer »).
+// Pour l'audit complet (calendriers, retards, journées, fraîcheur) : node outils/audit.mjs
 //
 // Utilisation (ordinateur avec Node.js 18 ou plus) :
 //   node outils/controle.mjs                 → lit la feuille (lien publié, sinon lecture de secours)
@@ -36,7 +37,7 @@ const { texte, methode } = await lireMatchs();
 const M = construireModele({ Matchs: texte }, { regles, sources });
 const ctrl = controlerMatchs(M.matchs);
 const proches = variantesProches([...M.equipes.values()]);
-const aRejouer = M.matchs.filter(m => m.statut === 'a_rejouer');
+const nonComptes = M.matchs.filter(m => m.statut === 'a_rejouer' || (m.statut === 'forfait' && !m.forfait));
 
 console.log(`Onglet Matchs lu par ${methode} : ${M.matchs.length} matchs, ${M.equipes.size} équipes.`);
 console.log(`Saison contrôlée : ${SAISON.debut} → ${SAISON.fin}.\n`);
@@ -45,8 +46,8 @@ titre('Problèmes sur les matchs', ctrl.length);
 for (const c of ctrl) console.log(`   ligne ${c.ligne} · ${c.message}`);
 titre('Noms d’équipes très proches (même équipe ?)', proches.length);
 for (const p of proches) console.log(`   ${p.a.nom}  /  ${p.b.nom}  (${p.a.sportId}${p.a.categorie === 'feminin' ? ' féminin' : ''})`);
-titre('Forfaits mis « à rejouer » (à vérifier avant la V0)', aRejouer.length);
-for (const m of aRejouer) console.log(`   ligne ${m._ligne} · ${m.competition.nom} · ${m.domicile.texte} – ${m.exterieur.texte}${m.forfaitSignale === 'inconnu' ? ' · équipe forfait non précisée' : ''}`);
+titre('Forfaits non comptés au classement', nonComptes.length);
+for (const m of nonComptes) console.log(`   ligne ${m._ligne} · ${m.competition.nom} · ${m.domicile.texte} – ${m.exterieur.texte} · ${m.statut === 'a_rejouer' ? '« à rejouer » (règle de la compétition)' : 'équipe forfait non précisée'}`);
 const autres = M.alertes.filter(a => !a.message.startsWith('Forfait'));
 titre('Autres alertes de lecture', autres.length);
 for (const a of autres) console.log(`   ligne ${a.ligne} · ${a.message}`);

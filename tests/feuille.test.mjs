@@ -2,7 +2,7 @@
 // Lancer : node --test tests/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { construireModele, analyserStatut, normaliser, ongletReconnu } from '../js/donnees.js';
+import { construireModele, analyserStatut, normaliser, ongletReconnu, lireOnglet } from '../js/donnees.js';
 import { calculerClassement } from '../js/classement.js';
 import { heure, cleJour } from '../js/temps.js';
 
@@ -120,4 +120,73 @@ test('Onglet absent (Google renvoie le premier onglet) : reconnu comme absent', 
   assert.equal(ongletReconnu('Matchs', MATCHS), true);
   assert.equal(ongletReconnu('Sources', MATCHS), false);
   assert.equal(ongletReconnu('Equipes', EQUIPES), true);
+});
+
+// ── Lecture de secours (bug corrigé le 15/12/2026) ──────────
+// Avant : la lecture de secours n'était tentée que pour un onglet qui avait AUSSI une adresse publiée.
+// Les onglets sans adresse (Equipes, Alias, Lieux, Actus…) n'étaient donc jamais lus.
+const ENTETE_MATCHS = 'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n';
+const ENTETE_EQUIPES = 'id_equipe,nom_officiel,nom_court,sport,categorie,ville,logo_url\n';
+const reponse = (texte, statut = 200, type = 'text/csv') => ({ ok: statut < 400, status: statut, headers: { get: () => type }, text: async () => texte });
+// Fausse feuille : onglets existants → texte ; onglet inconnu → Google renvoie le premier onglet (Matchs)
+function fausseFeuille(onglets, { publies = {}, panne = false } = {}) {
+  const appels = [];
+  const lire = async (url) => {
+    appels.push(url);
+    if (panne) throw new Error('réseau coupé');
+    if (url in publies) return publies[url];
+    const nom = decodeURIComponent(/sheet=([^&]+)/.exec(url)[1]);
+    const texte = onglets[nom] ?? onglets.Matchs;
+    return reponse(/tq=limit%200/.test(url) ? texte.split('\n')[0] + '\n' : texte);
+  };
+  return { lire, appels };
+}
+const SOURCES = { onglets: { Matchs: 'https://exemple.test/matchs.csv', Equipes: '' }, secours: { feuille_id: 'ID', noms_onglets: { Sportifs: 'Sportifs_exterieur' } } };
+
+test('Secours : un onglet SANS adresse publiée est lu par la feuille partagée', async () => {
+  const f = fausseFeuille({ Matchs: ENTETE_MATCHS + 'R1,2026-09-05,19:00,A,B,1,0,terminé,J1,football\n', Equipes: ENTETE_EQUIPES + 'foot-a,A,,football,,,\n' });
+  const r = await lireOnglet('Equipes', SOURCES, f.lire);
+  assert.equal(r.methode, 'secours');
+  assert.match(r.texte, /foot-a/);
+  assert.equal(f.appels.length, 2, 'en-tête, puis onglet complet');
+  assert.match(f.appels[0], /sheet=Equipes/);
+  assert.match(f.appels[0], /tq=limit%200/);
+});
+
+test('Secours : onglet inexistant → absent, sans télécharger tout le premier onglet', async () => {
+  const f = fausseFeuille({ Matchs: ENTETE_MATCHS + 'x\n'.repeat(1000) });
+  const r = await lireOnglet('Classements', SOURCES, f.lire);
+  assert.equal(r.absent, true);
+  assert.equal(r.raison, 'introuvable');
+  assert.equal(f.appels.length, 1, 'une seule petite requête');
+});
+
+test('Secours : nom réel de l’onglet (Sportifs → Sportifs_exterieur)', async () => {
+  const f = fausseFeuille({ Matchs: ENTETE_MATCHS, Sportifs_exterieur: 'id_sportif,nom,prenom,sport,club_actuel,pays\n' });
+  const r = await lireOnglet('Sportifs', SOURCES, f.lire);
+  assert.equal(r.methode, 'secours');
+  assert.match(f.appels[0], /sheet=Sportifs_exterieur/);
+});
+
+test('Secours : sans feuille de secours, un onglet sans adresse est absent (aucune requête)', async () => {
+  const f = fausseFeuille({ Matchs: ENTETE_MATCHS });
+  const r = await lireOnglet('Equipes', { onglets: { Equipes: '' } }, f.lire);
+  assert.equal(r.absent, true);
+  assert.equal(f.appels.length, 0);
+});
+
+test('Secours : panne réseau sur un onglet secondaire → absent ; sur Matchs → erreur', async () => {
+  const f = fausseFeuille({}, { panne: true });
+  const r = await lireOnglet('Equipes', SOURCES, f.lire);
+  assert.equal(r.absent, true);
+  assert.match(r.raison, /réseau/);
+  await assert.rejects(() => lireOnglet('Matchs', SOURCES, f.lire), /Matchs/);
+});
+
+test('Secours : adresse publiée en panne → lecture de secours de l’onglet', async () => {
+  const f = fausseFeuille({ Matchs: ENTETE_MATCHS + 'R1,2026-09-05,19:00,A,B,1,0,terminé,J1,football\n' },
+    { publies: { 'https://exemple.test/matchs.csv': reponse('<html>', 200, 'text/html') } });
+  const r = await lireOnglet('Matchs', SOURCES, f.lire);
+  assert.equal(r.methode, 'secours');
+  assert.equal(f.appels.length, 2);
 });

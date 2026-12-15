@@ -120,32 +120,38 @@ Par défaut : `points;particulier;difference_particuliere;difference;marques`.
 
 ## 3. `Equipes`
 
-Une ligne **par équipe et par sport** (le club X en football et le club X en basket sont deux lignes).
+Une ligne **par équipe, par sport et par catégorie** (le club X en football et le club X en basket sont deux lignes ; l'équipe masculine et l'équipe féminine aussi).
+
+Pour remplir cet onglet sans tout taper : `donnees-a-coller/Equipes.csv` propose une ligne pour chaque équipe écrite dans `Matchs` (voir [donnees-a-coller/LISEZMOI.md](../donnees-a-coller/LISEZMOI.md)).
 
 | Colonne | Obligatoire | Description | Exemple |
 |---|---|---|---|
-| `id` | oui | Identifiant. | `fb-a` |
-| `sport_id` | oui | `id` du sport. | `football` |
-| `nom` | oui | Nom officiel affiché. | `Équipe A` |
-| `nom_court` | non | Nom court. | `Éq. A` |
-| `commune` | non | Commune. | `Cayenne` |
-| `lieu_id` | non | Stade ou salle habituel (onglet Lieux). | `stade-exemple` |
-| `logo` | non | `oui` si le fichier `logos/<id>.png` existe (logo autorisé, moins de 30 Ko), ou le nom exact du fichier. Sinon : pastille avec les initiales. | `oui` |
-| `couleur` | non | Couleur de la pastille (code à 6 chiffres). | `#0b5137` |
+| `id_equipe` | oui | Identifiant. Gardez ceux proposés dans `donnees-a-coller/` : ce sont ceux que l'application utilise déjà (« Mes équipes » reste à jour). | `futsal-m-afc-cayenne` |
+| `nom_officiel` | oui | Nom affiché. | `AFC Cayenne` |
+| `nom_court` | non | Nom court, pour les petits écrans. | `Montjoly FC` |
+| `sport` | oui | Sport (`football`, `futsal`, `handball`, `basketball`, `volleyball`). | `futsal` |
+| `categorie` | non | `masculin` ou `feminin`. Vide = masculin. | `masculin` |
+| `ville` | non | Commune. | `Cayenne` |
+| `logo_url` | non | `oui` si le fichier `logos/<id_equipe>.png` existe (logo autorisé, moins de 30 Ko), ou le nom exact du fichier. Sinon : pastille avec les initiales. | `oui` |
+| `couleur` | non | Couleur de la pastille (code à 6 chiffres). | `#1d741b` |
 
-**Onglet vide :** l'application crée les équipes à partir des noms de `Matchs` (V0). Dès que l'onglet contient au moins une équipe, les noms absents sont signalés au lieu d'être créés.
+Autres noms de colonnes acceptés : `id`, `nom`, `sport_id`, `commune`, `logo`, `id_lieu` (ou `lieu_id`).
+
+**Onglet vide :** l'application crée les équipes à partir des noms de `Matchs`. Dès que l'onglet contient au moins une équipe, les noms absents sont **signalés** dans *Vérifier la feuille* au lieu d'être créés : importez donc la liste en entier.
 
 ## 4. `Alias`
 
-Les autres écritures d'un nom d'équipe. Dans `Matchs` et `Classements`, une équipe peut être écrite avec son `nom`, son `nom_court`, son `id` ou un de ses alias. Les majuscules, les accents et la ponctuation ne comptent pas (`EQUIPE A`, `équipe a` et `Équipe A` désignent la même équipe).
+Les autres écritures d'un nom d'équipe. Dans `Matchs` et `Classements`, une équipe peut être écrite avec son `nom_officiel`, son `nom_court`, son `id_equipe` ou un de ses alias. Les majuscules, les accents et la ponctuation ne comptent pas (`A.S.L SPORT`, `ASL Sport` et `A. S. L. SPORT` désignent la même équipe) : un alias ne sert que pour une écriture vraiment différente (`RUBAN NOIR` pour « Le Ruban Noir »).
 
-**Une équipe introuvable n'est jamais créée automatiquement** : elle s'affiche avec ⚠ « équipe non reconnue » et le script de contrôle la signale.
+Quand l'onglet `Equipes` est rempli, une équipe introuvable n'est jamais créée automatiquement : elle est signalée dans *Vérifier la feuille* et par `outils/audit.mjs`.
 
 | Colonne | Obligatoire | Description | Exemple |
 |---|---|---|---|
-| `alias` | oui | Autre écriture du nom. | `AS Équipe B` |
-| `equipe_id` | oui | `id` de l'équipe (onglet Equipes). | `fb-b` |
-| `commentaire` | non | Note pour les bénévoles. | `Nom utilisé par la ligue` |
+| `alias` | oui | Autre écriture du nom. | `RUBAN NOIR` |
+| `id_equipe` | oui | `id_equipe` de l'équipe (onglet Equipes). | `futsal-m-ruban-noir` |
+| `source` | non | Où cette écriture a été vue (note pour les bénévoles). | `Nom écrit dans Matchs` |
+
+Autres noms de colonnes acceptés : `equipe_id`, `commentaire`.
 
 ## 5. `Lieux`
 

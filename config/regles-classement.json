@@ -1,13 +1,13 @@
 {
   "_aide": "Règles de calcul des classements. Un jeu par sport, et si besoin un jeu par compétition (nom exact de la compétition) qui remplace celui du sport. a_confirmer = règle à vérifier dans le règlement officiel.",
-  "_aide_forfait": "forfait_compte = false : un match « forfait » n'est pas compté ; il s'affiche « à rejouer » et un avertissement apparaît sous le classement. true : l'adversaire gagne, l'équipe forfait marque forfait_points.",
+  "_aide_forfait": "Décision du 15 décembre 2026 : un forfait compte comme une défaite à 0 point (forfait_compte = true, forfait_points = 0). L'équipe forfait doit être précisée dans la colonne statut (« forfait domicile », « forfait extérieur ») ou déduite du score ; sinon le match n'est pas compté et il est listé sous le classement. Pour une compétition où un forfait ne doit pas compter : \"competitions\": { \"Nom exact\": { \"forfait_compte\": false } } (le match s'affiche alors « à rejouer »).",
   "_aide_departage": "Ordre de départage : points, particulier (points en confrontations directes), difference_particuliere, difference, marques, encaisses, victoires, quotient, nom.",
   "sports": {
-    "football":   { "victoire": 4, "nul": 2, "defaite": 1, "forfait_compte": false, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["forfait", "departage"] },
-    "futsal":     { "victoire": 4, "nul": 2, "defaite": 1, "forfait_compte": false, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["forfait", "departage"] },
-    "handball":   { "victoire": 4, "nul": 2, "defaite": 1, "forfait_compte": false, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["forfait", "departage"] },
-    "basketball": { "victoire": 2, "nul": 1, "defaite": 1, "forfait_compte": false, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["points", "forfait", "departage"] },
-    "volleyball": { "bareme": "volley", "victoire": 3, "victoire_courte": 2, "defaite_courte": 1, "defaite": 0, "forfait_compte": false, "forfait_points": 0, "departage": ["points", "quotient", "particulier"], "a_confirmer": ["points", "forfait", "departage"] }
+    "football":   { "victoire": 4, "nul": 2, "defaite": 1, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["departage"] },
+    "futsal":     { "victoire": 4, "nul": 2, "defaite": 1, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["departage"] },
+    "handball":   { "victoire": 4, "nul": 2, "defaite": 1, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["departage"] },
+    "basketball": { "victoire": 2, "nul": 1, "defaite": 1, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["points", "departage"] },
+    "volleyball": { "bareme": "volley", "victoire": 3, "victoire_courte": 2, "defaite_courte": 1, "defaite": 0, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "quotient", "particulier"], "a_confirmer": ["points", "departage"] }
   },
   "competitions": {}
 }

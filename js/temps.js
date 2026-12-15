@@ -86,3 +86,22 @@ export function bornesWeekEnd(d = maintenant()) {
   const debut = decalerJour(cleJour(d), versVendredi);
   return { debut, fin: decalerJour(debut, 2) };
 }
+
+// Numéro du jour (jours depuis le 1er janvier 1970) d'une clé « AAAA-MM-JJ », calculé sur le calendrier :
+// pas de division de millisecondes, donc pas d'erreur d'une heure ou d'un jour.
+export function numeroJour(cle) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(cle || ''));
+  if (!m) return null;
+  let a = +m[1]; const mo = +m[2], j = +m[3];
+  a -= mo <= 2 ? 1 : 0;
+  const ere = Math.floor(a / 400);
+  const aEre = a - ere * 400;
+  const jAn = Math.floor((153 * (mo + (mo > 2 ? -3 : 9)) + 2) / 5) + j - 1;
+  const jEre = aEre * 365 + Math.floor(aEre / 4) - Math.floor(aEre / 100) + jAn;
+  return ere * 146097 + jEre - 719468;
+}
+// Nombre de jours du calendrier entre deux clés de jour (positif si « b » est après « a »).
+export function ecartJours(a, b) {
+  const na = numeroJour(a), nb = numeroJour(b);
+  return na == null || nb == null ? null : nb - na;
+}

@@ -2,11 +2,12 @@
 
 import * as T from './temps.js';
 import { CONFIG } from './config.js';
-import { normaliser } from './donnees.js';
+import { construireModele, normaliser } from './donnees.js';
 import { h, carteActu, carteSportif, lienExterne, lienSur, grouper, bientot, texteProchain } from './composants.js';
 import { adresseAppli, lienSignalement } from './vues-match.js';
 import { sportifsDuWeekEnd } from './vues.js';
-import { variantesProches, controlerMatchs, SAISON } from './controle.js';
+import { controlerMatchs, SAISON } from './controle.js';
+import { auditer, enBref, TITRES } from './audit.js';
 
 const enc = encodeURIComponent;
 const cle = t => normaliser(t).replace(/ /g, '_');
@@ -303,54 +304,81 @@ function pageConfidentialite() {
 }
 
 // Page pour les bénévoles : ce qui ne va pas dans la feuille, ligne par ligne.
+// L'audit (js/audit.js) affiche les mêmes phrases que le rapport de outils/audit.mjs.
 function pageVerification(M, etat) {
-  const nomsReels = (etat.paquet && etat.paquet.config && etat.paquet.config.sources && etat.paquet.config.sources.secours
-    && etat.paquet.config.sources.secours.noms_onglets) || {};
+  const config = (etat.paquet && etat.paquet.config) || {};
+  const nomsReels = (config.sources && config.sources.secours && config.sources.secours.noms_onglets) || {};
   const nomOnglet = o => nomsReels[o] || o;
   const manquants = (etat.paquet && etat.paquet.manquants) || [];
+  const raisons = (etat.paquet && etat.paquet.raisons) || {};
   const methodes = Object.entries((etat.paquet && etat.paquet.methodes) || {});
   const NOMS_METHODES = { publie: 'lien publié (CSV)', secours: 'lecture de secours (feuille partagée)', demo: 'données fictives' };
-  const proches = variantesProches([...M.equipes.values()]);
   const controles = controlerMatchs(M.matchs);
+  // Le même modèle sans masquer de compétition, pour compter à part leurs matchs en retard
+  const modeleComplet = etat.paquet && (M.competitionsMasquees || []).length
+    ? construireModele(etat.paquet.textes, { regles: config.regles, sources: { ...config.sources, competitions_masquees: [] } }) : null;
+  const a = auditer(M, { sources: config.sources || {}, attendus: config.attendus || {}, maintenant: T.maintenant(), modeleComplet });
   const compte = [
     ['Matchs', M.matchs.length], ['Équipes', M.equipes.size], ['Compétitions', M.competitions.length],
     ['Lieux', M.lieux.size], ['Actus affichées', M.actus.length], ['Fiches de sportifs', M.sportifs.length],
     ['Sources', M.sources.size],
   ];
-  // Équipes inconnues : une seule ligne par nom (toutes compétitions confondues)
-  const inconnues = grouper(M.alertes.filter(a => a.equipeInconnue),
-    a => `${a.equipeInconnue.sportId}|${a.equipeInconnue.categorie || ''}|${normaliser(a.equipeInconnue.nom)}`)
-    .map(([, l]) => ({ ...l[0].equipeInconnue, competitions: [...new Set(l.map(a => a.equipeInconnue.competition))], lignes: l.map(a => a.ligne) }))
-    .sort((a, b) => a.sportId.localeCompare(b.sportId) || a.nom.localeCompare(b.nom, 'fr'));
-  // Les autres problèmes : un même message sur plusieurs lignes n'est écrit qu'une fois
-  const parOnglet = grouper(M.alertes.filter(a => !a.equipeInconnue), a => a.onglet).map(([o, l]) => [o, grouper(l, a => a.message)]);
+  // Les autres problèmes de lecture : un même message sur plusieurs lignes n'est écrit qu'une fois
+  const parOnglet = grouper(M.alertes.filter(x => !x.equipeInconnue && !/^Forfait sans précision/.test(x.message)), x => x.onglet)
+    .map(([o, l]) => [o, grouper(l, x => x.message)]);
   const lignesTexte = lignes => {
     const l = lignes.filter(x => x !== '?' && x != null);
     return l.length ? h` <span class="note">(ligne${l.length > 1 ? 's' : ''} ${l.slice(0, 8).join(', ')}${l.length > 8 ? '…' : ''})</span>` : '';
   };
-  const nomSport = id => (M.sportsParId.get(id) || { nom: id }).nom;
+  const titreAudit = (cle, n) => h`<h3 class="sous-titre">${TITRES[cle]}${n === undefined ? '' : ` · ${n}`}${n === 0 ? ' ✓' : ''}</h3>`;
+  const replie = (n, resume, contenu) => n > 6 ? h`<details><summary>${resume}</summary>${contenu}</details>` : contenu;
 
   return h`<div class="texte-long">
-    <p>Cette page sert à vérifier la feuille Google Sheets après l’avoir modifiée.</p>
+    <p>Cette page sert à vérifier la feuille Google Sheets après l’avoir modifiée. Elle ne modifie rien.</p>
     <p><button type="button" class="bouton" data-action="recharger">Relire la feuille maintenant</button></p>
     ${etat.paquet ? h`<p class="note">Feuille lue ${T.quandRelatif(new Date(etat.paquet.date))}.</p>` : ''}
-    <h2>À corriger</h2>
-    ${M.matchs.length && !M.equipesListees ? h`<div class="encart encart-ok" role="note"><strong>L’onglet ${nomOnglet('Equipes')} est vide :</strong>
-      les équipes sont créées à partir des noms écrits dans ${nomOnglet('Matchs')}. Vérifiez les noms qui se ressemblent ci-dessous.</div>` : ''}
-    ${proches.length ? h`<h3 class="sous-titre">${pluriel(proches.length, 'paire de noms qui se ressemblent', 'paires de noms qui se ressemblent')}</h3>
-      <p>Même équipe écrite de deux façons ? Corrigez l’écriture dans ${nomOnglet('Matchs')}, ou ajoutez-la dans ${nomOnglet('Alias')}. Sinon, ignorez.</p>
-      <ul class="alertes">${proches.map(p => h`<li><strong>${p.a.nom}</strong> / <strong>${p.b.nom}</strong> — ${nomSport(p.a.sportId)}${p.a.categorie === 'feminin' ? ' féminin' : ''}</li>`)}</ul>` : ''}
+    <h2>Audit de la feuille</h2>
+    <p class="note">Les mêmes contrôles que le rapport de l’outil <code>outils/audit.mjs</code>.</p>
+    <ul class="audit-bref">${enBref(a).map(x => h`<li>${x}</li>`)}</ul>
+
+    ${titreAudit('fraicheur', a.fraicheur.filter(f => f.alerte).length)}
+    <ul class="alertes">${a.fraicheur.map(f => h`<li class="${f.alerte ? 'alerte' : ''}">${f.phrase}</li>`)}</ul>
+
+    ${titreAudit('calendriers', a.incomplets.length)}
+    <p class="note">Attendus par défaut : aller-retour, n × (n − 1) matchs pour n équipes. Autre formule : config/calendriers-attendus.json. Les coupes ne sont pas contrôlées.</p>
+    <ul class="alertes">${a.calendriers.filter(c => !c.ignoree).map(c => h`<li class="${c.complet ? '' : 'alerte'}">${c.phrase}
+      ${c.manquants.length ? h`<details><summary>Rencontres absentes (${c.manquants.length})</summary><ul>${c.manquants.map(x => h`<li>${x}</li>`)}</ul></details>` : ''}
+      ${c.doublonsListe.length ? h`<details><summary>En double (${c.doublonsListe.length})</summary><ul>${c.doublonsListe.map(x => h`<li>${x}</li>`)}</ul></details>` : ''}
+    </li>`)}</ul>
+
+    ${titreAudit('enRetard', a.nEnRetard)}
+    ${a.enRetard.length ? h`<ul class="alertes">${a.enRetard.map(g => h`<li>${g.phrase}
+      ${replie(g.matchs.length, `Voir les ${g.matchs.length} matchs`, h`<ul>${g.matchs.map(x => h`<li><a href="#/match/${encodeURIComponent(x.match.id)}">${x.phrase}</a></li>`)}</ul>`)}</li>`)}</ul>` : ''}
+    ${a.nEnRetardMasquees ? h`<p class="note">Compétitions masquées : ${a.enRetardMasquees.map(g => g.phrase).join(' ')}</p>` : ''}
+
+    ${titreAudit('sansJournee', a.sansJournee.reduce((n, x) => n + x.sans, 0))}
+    ${a.sansJournee.length ? h`<ul class="alertes">${a.sansJournee.map(x => h`<li>${x.phrase}</li>`)}</ul>` : ''}
+
+    ${titreAudit('noms')}
+    <p>${a.noms.phrase}</p>
+    ${a.noms.inconnues.length ? h`<p>Pour chacun : ajoutez l’équipe dans ${nomOnglet('Equipes')} ; ou, si elle y est déjà sous une autre écriture, ajoutez cette écriture dans ${nomOnglet('Alias')}.</p>
+      ${replie(a.noms.inconnues.length, 'Voir la liste', h`<ul class="alertes">${a.noms.inconnues.map(e => h`<li>${e.phrase}${lignesTexte(e.lignes)}</li>`)}</ul>`)}` : ''}
+    ${a.noms.proches.length ? h`<p>Noms très proches : corrigez l’écriture dans ${nomOnglet('Matchs')}, ou ajoutez-la dans ${nomOnglet('Alias')}. Sinon, ignorez.</p>
+      <ul class="alertes">${a.noms.proches.map(p => h`<li>${p.phrase}</li>`)}</ul>` : ''}
+
+    ${titreAudit('forfaits', a.forfaits.length)}
+    ${a.forfaits.length ? replie(a.forfaits.length, `Voir les ${a.forfaits.length} matchs`, h`<ul class="alertes">${a.forfaits.map(x => h`<li><a href="#/match/${encodeURIComponent(x.match.id)}">${x.phrase}</a></li>`)}</ul>`) : ''}
+
+    ${a.officiels.length ? h`${titreAudit('officiels')}
+      <ul class="alertes">${a.officiels.map(o => h`<li>${o.phrase}${o.nEcarts ? h`<ul>${o.lignes.filter(l => l.ecarts.length).map(l => h`<li>${l.phrase}</li>`)}</ul>` : ''}</li>`)}</ul>` : ''}
+
+    <h2>Autres contrôles</h2>
     ${controles.length ? h`<h3 class="sous-titre">Contrôle des matchs · ${pluriel(controles.length, 'point', 'points')}</h3>
       <p class="note">Saison contrôlée : du ${SAISON.debut.split('-').reverse().join('/')} au ${SAISON.fin.split('-').reverse().join('/')}.</p>
       <ul class="alertes">${controles.slice(0, 200).map(c => h`<li>${c.message}${lignesTexte([c.ligne])}</li>`)}</ul>` : ''}
-    ${inconnues.length || parOnglet.length || proches.length || controles.length
+    ${parOnglet.length || controles.length
       ? h`<p class="note">Les numéros de ligne sont ceux de la feuille (l’en-tête est la ligne 1).</p>`
-      : h`<div class="encart encart-ok">✓ Aucun problème détecté.</div>`}
-    ${inconnues.length ? h`<h3 class="sous-titre">${pluriel(inconnues.length, 'équipe inconnue', 'équipes inconnues')}</h3>
-      <p>Ces noms apparaissent dans ${nomOnglet('Matchs')} mais pas dans ${nomOnglet('Equipes')}. Pour chacun : ajoutez l’équipe dans ${nomOnglet('Equipes')} ; ou, si elle y est déjà sous une autre écriture, ajoutez cette écriture dans ${nomOnglet('Alias')}.</p>
-      <details ${inconnues.length <= 15 ? h`open` : ''}><summary>Voir la liste</summary>
-        <ul class="alertes">${inconnues.map(e => h`<li><strong>${e.nom}</strong> — ${nomSport(e.sportId)}${e.categorie === 'feminin' ? ' féminin' : ''} · ${e.competitions.join(', ')}${lignesTexte(e.lignes)}</li>`)}</ul>
-      </details>` : ''}
+      : h`<div class="encart encart-ok">✓ Aucun autre problème détecté.</div>`}
     ${parOnglet.map(([o, problemes]) => h`<h3 class="sous-titre">Onglet ${nomOnglet(o)} · ${pluriel(problemes.length, 'autre problème', 'autres problèmes')}</h3>
       <ul class="alertes">${problemes.slice(0, 200).map(([message, l]) => h`<li>${message}${lignesTexte(l.map(a => a.ligne))}</li>`)}</ul>`)}
     <h2>Ce que l’application a lu</h2>
@@ -361,6 +389,9 @@ function pageVerification(M, etat) {
     ${methodes.length ? h`<h2>Comment la feuille a été lue</h2>
       <ul>${methodes.map(([o, m]) => h`<li>${nomOnglet(o)} : ${NOMS_METHODES[m] || m}</li>`)}</ul>` : ''}
     ${manquants.length ? h`<h2>Onglets pas encore branchés</h2>
-      <p>L’application fonctionne sans eux : ${manquants.map(nomOnglet).join(', ')}. Pour en brancher un : publiez-le en CSV et collez son lien dans config/sources.json (voir docs/MISE-EN-LIGNE.md).</p>` : ''}
+      <p>L’application fonctionne sans eux :</p>
+      <ul>${manquants.map(o => h`<li>${nomOnglet(o)} : ${raisons[o] === 'introuvable' ? 'cet onglet n’existe pas dans la feuille'
+        : raisons[o] === 'sans_adresse' ? 'pas d’adresse dans config/sources.json' : raisons[o] ? `lecture impossible (${raisons[o]})` : 'non lu'}</li>`)}</ul>
+      <p>Pour en brancher un : créez l’onglet, ou publiez-le en CSV et collez son lien dans config/sources.json (voir docs/MISE-EN-LIGNE.md).</p>` : ''}
   </div>`;
 }
