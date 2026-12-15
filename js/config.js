@@ -14,6 +14,10 @@ export const CONFIG = {
   // Facultatif : lien d'un formulaire (Google Forms…) à utiliser à la place de l'e-mail.
   lienSignalement: '',
 
+  // Logo de la charte. Vide : logotype « YANA SPORTS » écrit avec la police de l'application.
+  // Quand le fichier est déposé dans charte/, écrivez son nom ici, ex. 'charte/logo.svg' (fond transparent).
+  logo: '',
+
   // Mentions légales (page Plus). À compléter par l'association avant de diffuser l'application.
   mentions: {
     association: 'Association Yanasports',

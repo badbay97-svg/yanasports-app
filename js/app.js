@@ -6,8 +6,6 @@ import { construireModele, telechargerTout, lireMemoire, ecrireMemoire } from '.
 import { h, definirFavoris } from './composants.js';
 import { lireFavoris, basculerFavori } from './favoris.js';
 import { vueAccueil, vueSports, vueSport, vueIntrouvable } from './vues.js';
-import { vueMatch, vueEquipe, texteMatch, adresseMatch } from './vues-match.js';
-import { vueActus, vueAilleurs, vueSportif, vuePlus, texteSportif, adresseSportif } from './vues-plus.js';
 
 const etat = { modele: null, paquet: null, horsLigne: false, chargement: false, favoris: lireFavoris(), installation: null };
 definirFavoris(etat.favoris);
@@ -28,28 +26,55 @@ function lireRoute() {
   return { parties: chemin.split('/').filter(Boolean), params: new URLSearchParams(qs || '') };
 }
 
+// Pages chargées tout de suite (accueil, sports) ; les autres seulement à leur ouverture,
+// pour que l'accueil reste léger. Le service worker les garde toutes pour le hors-ligne.
 const VUES = {
   '': vueAccueil,
   sports: vueSports,
   sport: vueSport,
-  match: vueMatch,
-  equipe: vueEquipe,
-  actus: vueActus,
-  ailleurs: vueAilleurs,
-  sportif: vueSportif,
-  plus: vuePlus,
 };
+const A_LA_DEMANDE = {
+  match: ['./vues-match.js', 'vueMatch'],
+  equipe: ['./vues-match.js', 'vueEquipe'],
+  actus: ['./vues-plus.js', 'vueActus'],
+  ailleurs: ['./vues-plus.js', 'vueAilleurs'],
+  sportif: ['./vues-plus.js', 'vueSportif'],
+  plus: ['./vues-plus.js', 'vuePlus'],
+  'plus/verification': ['./vues-verification.js', 'vueVerification'],
+};
+const modules = {};
+const chargerModule = chemin => modules[chemin] ? Promise.resolve(modules[chemin])
+  : import(chemin).then(m => (modules[chemin] = m));
+function fabriqueDe(route) {
+  const nom = route.parties[0] || '';
+  if (VUES[nom]) return VUES[nom];
+  const demande = A_LA_DEMANDE[route.parties.slice(0, 2).join('/')] || A_LA_DEMANDE[nom];
+  if (!demande) return vueIntrouvable;
+  const [chemin, fonction] = demande;
+  return modules[chemin] ? modules[chemin][fonction] : chargerModule(chemin).then(m => m[fonction]);
+}
 
-function afficher({ nouvellePage = false, focus = null } = {}) {
+let numeroAffichage = 0;
+async function afficher({ nouvellePage = false, focus = null } = {}) {
   const route = lireRoute();
   if (!etat.modele) return;
-  const fabrique = VUES[route.parties[0] || ''] || vueIntrouvable;
+  const numero = ++numeroAffichage;
+  let fabrique = fabriqueDe(route);
+  if (fabrique instanceof Promise) {
+    try { fabrique = await fabrique; }
+    catch (err) {
+      console.error(err);
+      fabrique = () => ({ titre: 'Hors connexion', contenu: h`<p class="vide">Cette page n’a pas encore été enregistrée sur ce téléphone. Reconnectez-vous puis réessayez.</p>` });
+    }
+    if (numero !== numeroAffichage) return; // une autre page a été demandée entre-temps
+  }
   let vue;
   try { vue = fabrique(etat.modele, etat, route); }
   catch (err) { console.error(err); vue = { titre: 'Erreur', contenu: h`<p class="vide">Un problème empêche d’afficher cette page.</p>` }; }
 
   const defilement = window.scrollY;
   $('titre').textContent = vue.titre;
+  $('entete').classList.toggle('accueil', !!vue.accueil);
   document.title = vue.titre === 'Yanasports' ? 'Yanasports' : `${vue.titre} · Yanasports`;
   const retour = $('retour');
   retour.hidden = !vue.retour;
@@ -62,6 +87,17 @@ function afficher({ nouvellePage = false, focus = null } = {}) {
   if (nouvellePage) { window.scrollTo(0, 0); $('titre').focus({ preventScroll: true }); }
   else window.scrollTo(0, defilement);
   if (focus) { const el = document.querySelector(focus); if (el) el.focus({ preventScroll: true }); }
+}
+
+// ── En-tête : logo de la charte s'il est déposé, en-tête réduit quand on fait défiler ──
+if (/^charte\/[\w.-]+\.(svg|png|webp)$/i.test(CONFIG.logo || '')) {
+  const img = document.createElement('img');
+  img.src = CONFIG.logo; img.alt = ''; img.className = 'logo-image'; img.height = 40;
+  img.onload = () => $('logo').classList.add('avec-image');
+  $('logo').appendChild(img);
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => $('entete').classList.toggle('reduit', !e.isIntersecting)).observe($('sentinelle'));
 }
 
 // ── Bouton retour : revient à la page précédente de l'application ──
@@ -110,8 +146,10 @@ document.addEventListener('click', ev => {
   } else if (cible.dataset.action === 'partager') {
     const m = cible.dataset.match && etat.modele.matchsParId.get(cible.dataset.match);
     const s = cible.dataset.sportif && etat.modele.sportifs.find(x => x.id === cible.dataset.sportif);
-    if (m) partager(texteMatch(m), adresseMatch(m));
-    else if (s) partager(texteSportif(s), adresseSportif(s));
+    // Ces pages sont déjà chargées quand leur bouton Partager est visible
+    const VM = modules['./vues-match.js'], VP = modules['./vues-plus.js'];
+    if (m && VM) partager(VM.texteMatch(m), VM.adresseMatch(m));
+    else if (s && VP) partager(VP.texteSportif(s), VP.adresseSportif(s));
   } else if (cible.dataset.action === 'taille') {
     choisirTaille(cible.dataset.taille);
     afficher({ focus: `[data-action="taille"][data-taille="${CSS.escape(cible.dataset.taille)}"]` });
@@ -169,7 +207,7 @@ function majBandeau() {
 function utiliser(paquet) {
   etat.paquet = paquet;
   const config = paquet.config || {};
-  etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources });
+  etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources, evenements: config.evenements });
   if (etat.modele.alertes.length) console.warn('Alertes sur les données :', etat.modele.alertes);
 }
 

@@ -1,0 +1,6 @@
+{
+  "_aide": "Zones colorées du classement (montée, barrages, descente), par compétition (nom exact de la colonne competition). VIDE par défaut : aucune règle de montée ou de descente n'est inventée. N'ajoutez une zone que si le règlement de la ligue la confirme.",
+  "_exemple": { "Nom exact de la compétition": [ { "de": 1, "a": 1, "type": "montee", "nom": "Montée" }, { "de": 11, "a": 12, "type": "descente", "nom": "Descente" } ] },
+  "_types": "montee (vert), barrage (bleu), descente (rouge). Le nom est toujours écrit dans la légende sous le tableau.",
+  "competitions": {}
+}

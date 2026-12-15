@@ -1,62 +1,207 @@
-/* Yanasports — feuille de style unique.
-   Polices du téléphone, aucune police téléchargée.
-   Contrastes vérifiés (≥ 4,5:1) : voir tests/contrastes.mjs */
+/* Yanasports — feuille de style unique, aux couleurs de la charte.
+   Titres : Barlow Condensed (licence OFL, fichier dans fonts/) ; texte : police du téléphone.
+   Contrastes vérifiés (≥ 4,5:1 pour le texte) : tests/contrastes.test.mjs lit les couleurs de ce fichier.
+   Règles de la charte :
+   - le jaune du site #ffcf5a n'est jamais posé sur le vert #1d741b (4,0:1) ;
+   - le vert #1d741b n'est jamais écrit sur le citron #c9e265 (4,1:1) ;
+   - le bleu #1a9df1 et le rouge #ff2440 ne servent qu'au décor : jamais de texte dessus, jamais en texte sur blanc.
+     Pour du texte : bleu #0b5fa5, rouge #c4122f. */
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../fonts/barlow-condensed-700-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
-  --vert: #0b5137;        /* couleur principale (en-tête, liens) */
-  --vert-clair: #e3f1ea;
-  --fond: #f4f5f2;
-  --carte: #ffffff;
-  --texte: #1a1a1a;
-  --texte-2: #4a4a4a;     /* texte secondaire */
-  --bordure: #d5d8d2;
-  --orange: #8a3800;      /* reporté, annulé… (texte) */
-  --orange-fond: #fdebd3;
-  --orange-bord: #c2410c;
-  --rouge: #a3170f;       /* en cours (texte) */
-  --rouge-fond: #fde8e7;
-  --bleu: #1d4ed8;
-  --bleu-fond: #e6edfc;
-  --gris-fond: #eceeea;
-  --rayon: 12px;
-  --barre: 64px;          /* hauteur de la barre d'onglets */
+  /* Charte */
+  --citron: #c9e265;
+  --vert: #1d741b;
+  --jaune: #fffc2b;
+  --jaune-site: #ffcf5a;
+  --bleu: #1a9df1;          /* décor seulement */
+  --rouge: #ff2440;         /* décor seulement (point « en direct », alertes) */
+  --vert-nuit: #0b2e17;
+  --bleu-texte: #0b5fa5;
+  --rouge-texte: #c4122f;
+
+  /* Rôles — thème clair */
+  --fond: #f4f7ec;
+  --surface: #ffffff;
+  --surface-2: #e9eedf;
+  --texte: #0b2e17;
+  --texte-2: #4a5a48;
+  --bordure: #d3dcc6;
+  --lien: #1d741b;
+  --bouton-fond: #1d741b;
+  --bouton-texte: #ffffff;
+  --entete-fond: #0b2e17;
+  --entete-texte: #ffffff;
+  --entete-accent: #c9e265;
+  --neutre-fond: #e9eedf;
+  --neutre-texte: #0b2e17;
+  --fini-fond: #1d741b;
+  --fini-texte: #ffffff;
+  --direct-fond: #fde8eb;
+  --direct-texte: #c4122f;
+  --alerte-fond: #fdebd3;
+  --alerte-texte: #8a3800;
+  --alerte-bord: #c2410c;
+  --info-fond: #e3f0fb;
+  --info-texte: #0b5fa5;
+  --ok-fond: #e4f2d4;
+  --ok-texte: #0b2e17;
+  --suivie-fond: #c9e265;
+  --suivie-texte: #0b2e17;
+  --vide-rond: #c9e265;
+  --vide-picto: #0b2e17;
+  --focus: #0b5fa5;
+  --zone-montee: #1d741b;
+  --zone-barrage: #0b5fa5;
+  --zone-descente: #c4122f;
+  /* Voile vert nuit sur les photos : opacité en haut, là où commence le texte, en bas.
+     Testé : texte blanc ≥ 4,5:1 même sur une photo toute blanche dès --voile-texte. */
+  --voile-haut: .2;
+  --voile-texte: .74;
+  --voile-bas: .96;
+
+  /* Couleur de chaque sport (bord des cartes, pictogrammes) */
+  --sport-football: #1d741b;
+  --sport-futsal: #0b5fa5;
+  --sport-handball: #c4122f;
+  --sport-basketball: #b45309;
+  --sport-volleyball: #6d28d9;
+  --sport-athletisme: #0f766e;
+
+  --police-titre: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif;
+  --rayon: 14px;
+  --rayon-petit: 10px;
+  --barre: 64px;            /* barre d'onglets */
+  --entete: 64px;           /* en-tête */
+  --duree: 160ms;           /* animations : 200 ms au plus */
+  --ombre: 0 1px 2px rgba(11, 46, 23, .08), 0 3px 10px rgba(11, 46, 23, .06);
   font-size: 100%;
+  color-scheme: light dark;
 }
+
+/* Thème sombre : vert nuit */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #0b2e17;
+    --surface: #123d20;
+    --surface-2: #1a4a29;
+    --texte: #e8f0e0;
+    --texte-2: #b9c8b4;
+    --bordure: #2a5a37;
+    --lien: #c9e265;
+    --bouton-fond: #c9e265;
+    --bouton-texte: #0b2e17;
+    --entete-fond: #06200f;
+    --neutre-fond: #1a4a29;
+    --neutre-texte: #e8f0e0;
+    --fini-fond: #c9e265;
+    --fini-texte: #0b2e17;
+    --direct-fond: #3a1219;
+    --direct-texte: #ff8a99;
+    --alerte-fond: #3d2a0a;
+    --alerte-texte: #fbbf24;
+    --alerte-bord: #fbbf24;
+    --info-fond: #0d2f4d;
+    --info-texte: #8cc8f5;
+    --ok-fond: #1a4a29;
+    --ok-texte: #e8f0e0;
+    --suivie-fond: #c9e265;
+    --suivie-texte: #0b2e17;
+    --vide-rond: #1a4a29;
+    --vide-picto: #c9e265;
+    --focus: #fffc2b;
+    --zone-montee: #c9e265;
+    --zone-barrage: #8cc8f5;
+    --zone-descente: #ff8a99;
+    --sport-football: #c9e265;
+    --sport-futsal: #1a9df1;
+    --sport-handball: #ff6b7d;
+    --sport-basketball: #fbbf24;
+    --sport-volleyball: #c4b5fd;
+    --sport-athletisme: #5eead4;
+    --ombre: none;
+  }
+}
+
 html[data-taille="grand"] { font-size: 112.5%; }
 html[data-taille="tres-grand"] { font-size: 125%; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--entete) + env(safe-area-inset-top) + 8px); }
 body {
   margin: 0; background: var(--fond); color: var(--texte);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.45;
+  padding-top: calc(var(--entete) + env(safe-area-inset-top));
   padding-bottom: calc(var(--barre) + env(safe-area-inset-bottom));
 }
-a { color: var(--vert); }
-:focus-visible { outline: 3px solid #f5b400; outline-offset: 2px; }
+a { color: var(--lien); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.entete :focus-visible, .banniere :focus-visible, .bande-sport :focus-visible, .fm-bande :focus-visible, .fe-entete :focus-visible { outline-color: var(--jaune); }
+h1, h2, h3, .titre-condense { font-family: var(--police-titre); font-weight: 700; letter-spacing: .01em; }
 
 .visuellement-cache {
   position: absolute !important; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
-.evitement { position: absolute; left: -999px; top: 0; background: #fff; padding: 12px; z-index: 30; }
+.evitement { position: absolute; left: -999px; top: 0; background: var(--surface); color: var(--texte); padding: 12px; z-index: 30; }
 .evitement:focus { left: 8px; }
 
-/* ── En-tête ─────────────────────────────── */
+/* ── Pictogrammes : même trait partout ─────────────── */
+.picto { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+[data-sport="football"] { --accent: var(--sport-football); }
+[data-sport="futsal"] { --accent: var(--sport-futsal); }
+[data-sport="handball"] { --accent: var(--sport-handball); }
+[data-sport="basketball"] { --accent: var(--sport-basketball); }
+[data-sport="volleyball"] { --accent: var(--sport-volleyball); }
+[data-sport="athletisme"] { --accent: var(--sport-athletisme); }
+
+/* ── En-tête : bande vert nuit, logotype, trait de pinceau ── */
 .entete {
-  position: sticky; top: 0; z-index: 10;
-  display: flex; align-items: center; gap: 4px;
-  background: var(--vert); color: #fff;
-  padding: calc(env(safe-area-inset-top) + 6px) 12px 6px;
-  min-height: 56px;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; align-items: center; gap: 6px;
+  background: var(--entete-fond); color: var(--entete-texte);
+  padding: env(safe-area-inset-top) 12px 0;
+  height: calc(var(--entete) + env(safe-area-inset-top));
+  transition: height var(--duree) ease-out;
 }
-.entete-titre { font-size: 1.2rem; margin: 0; font-weight: 700; outline: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entete.reduit { height: calc(48px + env(safe-area-inset-top)); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
 .entete-retour {
-  color: #fff; display: inline-flex; align-items: center; justify-content: center;
-  min-width: 44px; min-height: 44px; margin-left: -10px; border-radius: 50%;
+  color: var(--entete-texte); display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; margin-left: -8px; border-radius: 50%; flex: none;
 }
+.entete-titre {
+  order: 2; flex: 1; min-width: 0; margin: 0; font-size: 1.45rem; line-height: 1.1; outline: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-transform: uppercase; letter-spacing: .02em;
+  transition: font-size var(--duree) ease-out;
+}
+.entete.reduit .entete-titre { font-size: 1.2rem; }
+.logo {
+  order: 3; flex: none; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px;
+  color: var(--entete-texte); text-decoration: none;
+}
+.logo-texte { display: inline-flex; gap: .18em; font-family: var(--police-titre); font-weight: 700; font-size: 1rem; line-height: 1; letter-spacing: .02em; }
+.logo-sports { position: relative; color: var(--entete-accent); }
+.logo-trait { position: absolute; left: -4%; right: -4%; bottom: -.42em; width: 108%; height: .42em; fill: var(--jaune); transition: opacity var(--duree); }
+.logo-image { display: none; height: 32px; width: auto; }
+.logo.avec-image .logo-texte { display: none; }
+.logo.avec-image .logo-image { display: block; }
+/* Accueil : le logotype en grand, à gauche */
+.entete.accueil .logo { order: 1; }
+.entete.accueil .logo-texte { font-size: 2.05rem; transition: font-size var(--duree) ease-out; }
+.entete.accueil .entete-titre { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.entete.accueil.reduit .logo-texte { font-size: 1.5rem; }
+.entete.accueil.reduit .logo-trait { opacity: 0; }
+.sentinelle { position: absolute; top: 40px; left: 0; width: 1px; height: 1px; pointer-events: none; }
 
 /* ── Bandeau (hors ligne, erreur) ─────────── */
 .bandeau {
@@ -67,161 +212,311 @@ a { color: var(--vert); }
 
 /* ── Contenu ─────────────────────────────── */
 .contenu { max-width: 680px; margin: 0 auto; padding: 12px 12px 24px; outline: none; }
-.section { margin: 18px 0 8px; }
-.section > h2 { font-size: 1.1rem; margin: 0 0 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; }
-.section > h2 a, a.lien-tactile { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; font-size: .9rem; font-weight: 600; }
-.sous-titre { font-size: .95rem; color: var(--texte-2); margin: 14px 0 6px; font-weight: 700; }
-.vide { color: var(--texte-2); background: var(--carte); border: 1px dashed var(--bordure); border-radius: var(--rayon); padding: 14px; margin: 8px 0; }
+.section { margin: 22px 0 8px; }
+.section > h2 {
+  font-size: 1.45rem; line-height: 1.1; margin: 0 0 6px; text-transform: uppercase;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; flex-wrap: wrap;
+}
+.section > h2 .note { font-family: system-ui, sans-serif; text-transform: none; font-weight: 400; letter-spacing: 0; flex: 1; }
+.section > h2 a, a.lien-tactile {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; justify-content: center;
+  font-family: system-ui, sans-serif; font-size: .9rem; font-weight: 600; text-transform: none; letter-spacing: 0;
+}
+.sous-titre { font-size: 1.15rem; color: var(--texte); margin: 18px 0 6px; text-transform: uppercase; letter-spacing: .02em; }
+.vide { color: var(--texte-2); background: var(--surface); border-radius: var(--rayon); padding: 14px; margin: 8px 0; }
 .note { font-size: .85rem; color: var(--texte-2); margin: 6px 2px; }
-.liste { display: grid; gap: 8px; }
+.liste { display: grid; gap: 10px; }
+details.plus-de-matchs { margin-top: 6px; }
+details.plus-de-matchs > .liste { margin-top: 6px; }
 
 .bouton {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 44px; padding: 0 16px; border-radius: 22px;
-  background: var(--vert); color: #fff; border: 0; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  min-height: 44px; padding: 0 18px; border-radius: 22px;
+  background: var(--bouton-fond); color: var(--bouton-texte); border: 0; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+  transition: transform var(--duree) ease-out;
 }
-.bouton.secondaire { background: var(--carte); color: var(--vert); border: 2px solid var(--vert); }
+.bouton:active { transform: scale(.97); }
+.bouton.secondaire { background: var(--surface); color: var(--lien); border: 2px solid currentColor; }
+.bouton-jaune { background: var(--jaune); color: var(--vert-nuit); }
+
+/* ── État vide illustré ──────────────────── */
+.etat-vide {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+  background: var(--surface); border-radius: var(--rayon); padding: 18px 16px; margin: 8px 0; box-shadow: var(--ombre);
+}
+.etat-vide p { margin: 0; color: var(--texte-2); max-width: 32em; }
+.etat-vide-rond {
+  display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--vide-rond); color: var(--vide-picto);
+}
+
+/* ── Bandeau « Événement à venir » ───────── */
+.banniere {
+  position: relative; overflow: hidden; display: flex; align-items: flex-end;
+  margin: -12px -12px 6px; min-height: 240px; padding: 20px 16px 18px;
+  background-color: var(--vert-nuit); color: #ffffff;
+}
+.banniere.motif-charte {
+  background-image:
+    linear-gradient(180deg, rgba(11, 46, 23, var(--voile-haut)) 0%, rgba(11, 46, 23, var(--voile-texte)) 30%, rgba(11, 46, 23, var(--voile-bas)) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 240' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M-20 70C80 30 190 20 420 -10' stroke='%23c9e265' stroke-opacity='.22' stroke-width='38'/%3E%3Cpath d='M120 250C200 170 300 120 420 100' stroke='%231d741b' stroke-opacity='.55' stroke-width='54'/%3E%3Cpath d='M250 20C300 40 350 40 410 30' stroke='%23fffc2b' stroke-opacity='.35' stroke-width='14'/%3E%3Cpath d='M-30 190C40 160 90 160 150 175' stroke='%231a9df1' stroke-opacity='.18' stroke-width='20'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover; background-position: center;
+}
+.banniere-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.banniere.avec-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(11, 46, 23, var(--voile-haut)) 0%, rgba(11, 46, 23, var(--voile-texte)) 30%, rgba(11, 46, 23, var(--voile-bas)) 100%);
+}
+/* Le texte du bandeau commence sous les 30 % du haut (là où le voile atteint --voile-texte) */
+.banniere-contenu { padding-top: 72px; }
+.banniere-contenu { position: relative; z-index: 1; width: 100%; }
+.pilule-evenement {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; padding: 4px 10px; border-radius: 999px;
+  background: var(--jaune); color: var(--vert-nuit); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+}
+.banniere-titre { margin: 0; font-size: 1.875rem; line-height: 1.05; text-transform: uppercase; color: #ffffff; }
+.banniere-quand { margin: 6px 0 0; font-size: .95rem; color: #ffffff; }
+.banniere-bas { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.compte { margin: 0; font-family: var(--police-titre); font-weight: 700; font-size: 2.1rem; line-height: 1; color: var(--jaune); }
+.credit { margin: 8px 0 0; font-size: .72rem; color: #ffffff; text-align: right; }
+
+/* ── Carte « À la une » ──────────────────── */
+.carte-une {
+  display: flex; gap: 12px; align-items: center; background: var(--surface); border-radius: var(--rayon);
+  padding: 10px; color: var(--texte); text-decoration: none; min-height: 88px; box-shadow: var(--ombre);
+}
+.une-visuel {
+  flex: none; width: 72px; height: 72px; border-radius: var(--rayon-petit); overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--vert-nuit); color: var(--citron);
+}
+.une-visuel img { width: 100%; height: 100%; object-fit: cover; }
+.une-texte { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.une-titre {
+  font-weight: 700; font-size: 1.02rem; line-height: 1.25;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.une-meta { font-size: .82rem; color: var(--texte-2); }
 
 /* ── Carte de match ──────────────────────── */
 .carte-match {
-  display: block; background: var(--carte); border: 1px solid var(--bordure);
-  border-left: 5px solid var(--bordure);
-  border-radius: var(--rayon); padding: 10px 12px; color: inherit; text-decoration: none;
-  min-height: 44px;
+  display: block; position: relative; background: var(--surface); border-radius: var(--rayon);
+  padding: 10px 12px 10px 16px; color: inherit; text-decoration: none; min-height: 44px; box-shadow: var(--ombre);
+  overflow: hidden; transition: transform var(--duree) ease-out;
 }
-.carte-match.st-direct { border-left-color: var(--rouge); }
-.carte-match.st-alerte { border-left-color: var(--orange-bord); }
-.carte-match.st-fini { border-left-color: var(--vert); }
-.cm-haut { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .82rem; color: var(--texte-2); }
-.cm-corps { display: flex; align-items: center; gap: 10px; margin: 6px 0 4px; }
-.cm-equipes { flex: 1; min-width: 0; }
-.cm-ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 1rem; padding: 1px 0; }
-.cm-ligne .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cm-ligne .score { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 2ch; text-align: right; }
-.cm-ligne.gagnant { font-weight: 700; }
-.cm-ligne.gagnant .score { font-weight: 800; }
-.cm-tab { font-size: .8rem; color: var(--texte-2); font-weight: 400; }
-.cm-heure { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; padding-left: 10px; border-left: 1px solid var(--bordure); }
-.cm-bas { font-size: .85rem; color: var(--texte-2); }
-.cm-source { font-size: .78rem; color: var(--texte-2); margin-top: 4px; border-top: 1px dotted var(--bordure); padding-top: 4px; }
-.inconnue { color: var(--orange); }
+.carte-match::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent, var(--vert)); }
+.carte-match:active { transform: scale(.99); }
+.cm-haut { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .8rem; color: var(--texte-2); min-height: 24px; }
+.cm-contexte { display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-weight: 600; }
+.cm-contexte > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cm-contexte .picto { color: var(--accent); }
+.cm-corps { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin: 8px 0 4px; }
+.cm-equipe { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; text-align: center; }
+.cm-equipe .nom {
+  font-size: .92rem; line-height: 1.2; font-weight: 600; max-width: 100%; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.cm-equipe.gagnant .nom { font-weight: 800; }
+.cm-equipe.perdant .nom { font-weight: 500; color: var(--texte-2); }
+.cm-centre { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 76px; padding: 0 4px; }
+.cm-score {
+  display: inline-flex; align-items: baseline; gap: 6px; font-family: var(--police-titre); font-weight: 700;
+  font-size: 2.1rem; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.cm-sep { color: var(--accent, var(--vert)); font-family: var(--police-titre); font-weight: 700; }
+.cm-sep-seul { font-size: 1.6rem; color: var(--texte-2); }
+.cm-heure { font-family: var(--police-titre); font-weight: 700; font-size: 1.7rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.cm-jour, .cm-tab { font-size: .75rem; color: var(--texte-2); margin-top: 3px; white-space: nowrap; }
+.cm-bas { font-size: .82rem; color: var(--texte-2); text-align: center; }
+.cm-source { font-size: .75rem; color: var(--texte-2); margin-top: 6px; border-top: 1px solid var(--surface-2); padding-top: 5px; }
+.inconnue { color: var(--alerte-texte); }
 
 /* Étiquettes de statut : toujours un MOT, jamais la couleur seule */
-.badge { display: inline-block; font-size: .78rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
-.badge-neutre { background: var(--gris-fond); color: var(--texte); }
-.badge-fini { background: var(--vert-clair); color: var(--vert); }
-.badge-direct { background: var(--rouge-fond); color: var(--rouge); }
-.badge-direct::before { content: "● "; }
-.badge-alerte { background: var(--orange-fond); color: var(--orange); border: 1px solid var(--orange-bord); }
-.badge-alerte::before { content: "⚠ "; }
-.badge-info { background: var(--bleu-fond); color: var(--bleu); }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; text-transform: uppercase; letter-spacing: .03em; }
+.badge-neutre { background: var(--neutre-fond); color: var(--neutre-texte); }
+.badge-attente { background: var(--neutre-fond); color: var(--neutre-texte); border: 1px dashed var(--texte-2); }
+.badge-fini { background: var(--fini-fond); color: var(--fini-texte); }
+.badge-direct { background: var(--direct-fond); color: var(--direct-texte); }
+.badge-direct::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rouge); animation: pulsation 1.4s ease-in-out infinite; }
+.badge-alerte { background: var(--alerte-fond); color: var(--alerte-texte); border: 1px solid var(--alerte-bord); }
+.badge-alerte::before { content: "⚠"; }
+.badge-info { background: var(--info-fond); color: var(--info-texte); }
+@keyframes pulsation { 50% { opacity: .35; } }
 
 /* ── Choix (compétitions, vues) ──────────── */
 .puces { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 -2px; scrollbar-width: none; }
 .puce {
   flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
-  border-radius: 22px; border: 1px solid var(--bordure); background: var(--carte); color: var(--texte);
+  border-radius: 22px; border: 1px solid var(--bordure); background: var(--surface); color: var(--texte);
   text-decoration: none; font-weight: 600; font-size: .92rem;
 }
-.puce[aria-current="page"] { background: var(--vert); border-color: var(--vert); color: #fff; }
-.puce[aria-current="page"]::before { content: "✓ "; }
+.puce[aria-current="page"] { background: var(--vert-nuit); border-color: var(--vert-nuit); color: #ffffff; }
+.puce[aria-current="page"]::before { content: "✓ "; color: var(--citron); }
+@media (prefers-color-scheme: dark) {
+  .puce[aria-current="page"] { background: var(--citron); border-color: var(--citron); color: var(--vert-nuit); }
+  .puce[aria-current="page"]::before { color: var(--vert-nuit); }
+}
 
-.segments { display: flex; background: var(--gris-fond); border-radius: 12px; padding: 4px; gap: 4px; margin: 4px 0 12px; }
+.segments { display: flex; background: var(--surface-2); border-radius: 12px; padding: 4px; gap: 4px; margin: 4px 0 12px; }
 .segments a {
   flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px;
   border-radius: 9px; text-decoration: none; color: var(--texte); font-weight: 600;
 }
-.segments a[aria-current="page"] { background: var(--carte); color: var(--vert); box-shadow: 0 1px 3px rgba(0,0,0,.15); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.segments a[aria-current="page"] { background: var(--surface); color: var(--texte); box-shadow: 0 1px 3px rgba(0, 0, 0, .15); text-decoration: underline; text-decoration-color: var(--accent, var(--vert)); text-underline-offset: 5px; text-decoration-thickness: 3px; font-weight: 800; }
 
-/* ── Grille des sports ───────────────────── */
-.grille-sports { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+/* ── Page d'un sport : bande de titre ────── */
+.bande-sport {
+  display: flex; align-items: center; gap: 12px; margin: -12px -12px 12px; padding: 16px;
+  background: var(--vert-nuit); color: #ffffff; border-bottom: 4px solid var(--accent, var(--citron));
+}
+.bande-picto { display: inline-flex; width: 52px; height: 52px; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, .1); color: var(--citron); flex: none; }
+.bande-titre { margin: 0; font-size: 1.6rem; line-height: 1.05; text-transform: uppercase; color: #ffffff; }
+.bande-saison { display: block; font-family: system-ui, sans-serif; font-weight: 400; font-size: .85rem; text-transform: none; color: #ffffff; letter-spacing: 0; }
+
+/* ── Tuiles des sports ───────────────────── */
+.grille-sports { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.grille-sports > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .tuile-sport {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  min-height: 84px; background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon);
-  color: var(--texte); text-decoration: none; font-weight: 600; font-size: .9rem; text-align: center; padding: 8px 4px;
+  position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px;
+  min-height: 104px; padding: 12px; border-radius: var(--rayon); text-decoration: none;
+  background: var(--vert-nuit); color: #ffffff; border-bottom: 4px solid var(--accent, var(--citron));
 }
-.tuile-sport .emoji { font-size: 1.8rem; line-height: 1; }
+.tuile-sport.avec-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 46, 23, var(--voile-texte)) 0%, rgba(11, 46, 23, var(--voile-bas)) 100%); }
+.tuile-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tuile-picto, .tuile-nom, .tuile-detail { position: relative; z-index: 1; }
+.tuile-picto { position: absolute; top: 10px; right: 10px; color: var(--citron); }
+.tuile-nom { font-family: var(--police-titre); font-weight: 700; font-size: 1.4rem; line-height: 1; text-transform: uppercase; }
+.tuile-detail { font-size: .78rem; color: #ffffff; }
 .ligne-sport {
-  display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px;
-  background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon);
-  color: var(--texte); text-decoration: none;
+  display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px 14px;
+  background: var(--surface); border-radius: var(--rayon); box-shadow: var(--ombre);
+  color: var(--texte); text-decoration: none; border-left: 5px solid var(--accent, var(--vert));
 }
-.ligne-sport .emoji { font-size: 1.8rem; }
-.ligne-sport strong { display: block; font-size: 1.05rem; }
+.ligne-picto { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 50%; background: var(--vert-nuit); color: var(--citron); flex: none; }
+.ligne-sport strong { display: block; font-family: var(--police-titre); font-size: 1.3rem; text-transform: uppercase; line-height: 1.1; }
 .ligne-sport span.detail { font-size: .85rem; color: var(--texte-2); }
-.ligne-sport .fleche { margin-left: auto; color: var(--texte-2); }
+.ligne-sport .fleche { margin-left: auto; color: var(--texte-2); font-size: 1.4rem; }
 
 /* ── Cartes Actus / Sportifs / Rencontres ── */
 .carte {
-  display: block; background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon);
+  display: block; background: var(--surface); border-radius: var(--rayon); box-shadow: var(--ombre);
   padding: 12px; color: inherit; text-decoration: none; min-height: 44px;
 }
 .carte-titre { font-weight: 700; font-size: 1rem; margin: 2px 0; color: var(--texte); }
 a.carte .carte-titre { text-decoration: underline; text-decoration-color: var(--bordure); text-underline-offset: 3px; }
 .carte-meta { font-size: .85rem; color: var(--texte-2); }
+.carte-sport { display: flex; align-items: center; gap: 5px; }
 
 /* ── Classement ─────────────────────────── */
-.tableau-defilant { overflow-x: auto; background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon); }
+.tableau-defilant { overflow-x: auto; background: var(--surface); border-radius: var(--rayon); box-shadow: var(--ombre); }
 table.classement { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .92rem; }
-.classement caption { text-align: left; padding: 10px 12px 4px; font-weight: 700; }
-.classement th, .classement td { padding: 9px 6px; text-align: center; border-bottom: 1px solid var(--gris-fond); }
-.classement th { font-size: .78rem; color: var(--texte-2); font-weight: 700; }
+.classement caption { text-align: left; padding: 12px 12px 6px; font-family: var(--police-titre); font-weight: 700; font-size: 1.15rem; text-transform: uppercase; }
+.classement th, .classement td { padding: 0 4px; height: 44px; text-align: center; border-bottom: 1px solid var(--surface-2); }
+.classement thead th { font-size: .75rem; color: var(--texte-2); font-weight: 700; height: 32px; }
 .classement th abbr { text-decoration: none; }
 .classement tbody th { font-size: inherit; color: var(--texte); font-weight: 600; }
-.classement .col-equipe { text-align: left; width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
-.classement td:not(.col-equipe), .classement th:not(.col-equipe) { padding-left: 4px; padding-right: 4px; }
-.classement .col-pts { font-weight: 800; }
-.classement tbody tr:last-child td { border-bottom: 0; }
+.classement .col-rang { font-weight: 700; padding-left: 10px; box-shadow: inset 4px 0 0 transparent; }
+.classement .col-equipe { text-align: left; width: 100%; min-width: 8.5em; white-space: normal; overflow-wrap: normal; line-height: 1.2; padding-left: 6px; }
+/* Le rang et l'équipe restent visibles quand on fait glisser le tableau vers la gauche (colonne Forme) */
+.classement .col-rang, .classement thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); width: 34px; min-width: 34px; }
+.classement .col-equipe { position: sticky; left: 34px; z-index: 1; background: var(--surface); }
+.classement thead th.col-equipe { background: var(--surface); }
+.classement .col-equipe a { display: flex; align-items: center; min-height: 44px; color: var(--texte); text-decoration: none; }
+.classement .col-pts { font-weight: 800; font-size: 1rem; }
+.classement tbody tr:last-child > * { border-bottom: 0; }
+.classement tr.suivie > * { background: var(--suivie-fond); color: var(--suivie-texte); }
+.classement tr.suivie .col-equipe a { font-weight: 800; color: var(--suivie-texte); }
+.classement tr.zone-montee .col-rang { box-shadow: inset 4px 0 0 var(--zone-montee); }
+.classement tr.zone-barrage .col-rang { box-shadow: inset 4px 0 0 var(--zone-barrage); }
+.classement tr.zone-descente .col-rang { box-shadow: inset 4px 0 0 var(--zone-descente); }
+.col-forme { padding-right: 10px !important; }
+.forme { display: inline-flex; gap: 2px; }
+.f { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 4px; font-size: .68rem; font-weight: 800; }
+.f-V { background: var(--fini-fond); color: var(--fini-texte); }
+.f-N { background: var(--neutre-fond); color: var(--neutre-texte); }
+.f-D { background: var(--direct-fond); color: var(--direct-texte); }
 .legende { font-size: .8rem; color: var(--texte-2); margin: 6px 2px; }
+.legende-zones { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 8px 2px; font-size: .82rem; }
+.legende-zones li { display: inline-flex; align-items: center; gap: 6px; }
+.pastille-zone { width: 12px; height: 12px; border-radius: 3px; background: var(--texte-2); }
+.zone-montee .pastille-zone { background: var(--zone-montee); }
+.zone-barrage .pastille-zone { background: var(--zone-barrage); }
+.zone-descente .pastille-zone { background: var(--zone-descente); }
+.etoile { color: inherit; }
 
 .encart { border-radius: var(--rayon); padding: 10px 12px; margin: 10px 0; font-size: .9rem; }
-.encart-ok { background: var(--vert-clair); color: #0a3d2a; }
-.encart-alerte { background: var(--orange-fond); color: #5c2600; border: 1px solid var(--orange-bord); }
+.encart p { margin: 4px 0; }
+.encart-ok { background: var(--ok-fond); color: var(--ok-texte); }
+.encart-alerte { background: var(--alerte-fond); color: var(--alerte-texte); border: 1px solid var(--alerte-bord); }
 .encart ul { margin: 6px 0 0; padding-left: 20px; }
-details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--vert); }
+details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--lien); }
+.encart-alerte details summary, .encart-alerte a { color: var(--alerte-texte); }
 
-.pied { margin-top: 24px; font-size: .85rem; color: var(--texte-2); text-align: center; }
-
-/* ── Classement : équipes suivies, liens ─── */
-.classement .col-equipe a { display: flex; align-items: center; min-height: 44px; color: var(--texte); text-decoration: none; }
-.classement tr.suivie { background: #fff6d1; }
-.classement tr.suivie .col-equipe a { font-weight: 800; }
-.classement td, .classement th { padding-top: 0; padding-bottom: 0; height: 44px; }
-.etoile { color: #6b5200; }
+.pied { margin-top: 28px; font-size: .85rem; color: var(--texte-2); text-align: center; }
 
 /* ── Fiche du match ─────────────────────── */
-.fiche { background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 14px; margin-top: 10px; }
-.fm-comp { margin: 0 0 10px; font-size: .9rem; color: var(--texte-2); }
-.fm-comp a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.fiche { background: var(--surface); border-radius: var(--rayon); margin-top: 0; overflow: hidden; box-shadow: var(--ombre); }
+.fm-bande {
+  background: var(--vert-nuit); color: #ffffff; padding: 12px 12px 16px;
+  border-bottom: 4px solid var(--accent, var(--citron));
+}
+.fm-bande a, .fm-bande .fm-role, .fm-bande .fm-journee { color: #ffffff; }
+.fm-comp { margin: 0 0 6px; font-size: .9rem; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.fm-comp a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; }
+.fm-bande .fm-comp .picto { color: var(--citron); }
 .fm-tableau { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; text-align: center; }
 .fm-cote { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
-.fm-equipe { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 1.05rem; font-weight: 600; color: var(--texte); overflow-wrap: anywhere; }
+.fm-equipe { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 1rem; font-weight: 600; color: #ffffff; overflow-wrap: anywhere; text-decoration: none; }
 .fm-equipe.gagnant { font-weight: 800; }
 .fm-equipe small { display: block; font-size: .75rem; }
-.fm-role { font-size: .75rem; color: var(--texte-2); }
-.fm-centre { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.fm-score { font-size: 2.2rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; }
-.fm-heure { font-size: 1.8rem; }
+.fm-equipe.avec-pastille { flex-direction: column; gap: 6px; }
+.fm-equipe.inconnue { color: #ffffff; }
+.fm-role { font-size: .75rem; }
+.fm-centre { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.fm-score { font-family: var(--police-titre); font-weight: 700; font-size: 3rem; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; color: #ffffff; }
+.fm-sep { color: var(--jaune); margin: 0 6px; }
+.fm-heure { font-size: 2.4rem; }
+.fiche-corps { padding: 4px 14px 14px; }
 .fm-resultat { text-align: center; font-weight: 700; margin: 12px 0 4px; }
-.fm-infos { margin: 14px 0; border-top: 1px solid var(--gris-fond); }
-.fm-infos > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--gris-fond); }
+.fm-infos { margin: 14px 0; border-top: 1px solid var(--surface-2); }
+.fm-infos > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--surface-2); }
 .fm-infos dt { font-weight: 700; color: var(--texte-2); font-size: .9rem; }
 .fm-infos dd { margin: 0; }
+.liens-lieu { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .fm-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+
+/* ── Page d'une équipe ──────────────────── */
+.fe-entete {
+  display: flex; align-items: center; gap: 14px; margin: -12px -12px 12px; padding: 16px;
+  background: var(--vert-nuit); color: #ffffff; border-bottom: 4px solid var(--accent, var(--citron));
+}
+.fe-nom { margin: 0; font-family: var(--police-titre); font-weight: 700; font-size: 1.5rem; line-height: 1.05; text-transform: uppercase; }
+.fe-detail { margin: 4px 0 0; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: .88rem; }
+
+/* ── Pastilles d'équipe (logo ou initiales) ── */
+.pastille {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+  color: #ffffff; font-family: var(--police-titre); font-size: 1.05rem; font-weight: 700; letter-spacing: .02em; line-height: 1;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.pastille-64 { width: 64px; height: 64px; font-size: 1.5rem; box-shadow: 0 0 0 3px rgba(255, 255, 255, .9); }
+.pastille img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #ffffff; }
+.pastille-inconnue { background: var(--neutre-fond); color: var(--neutre-texte); }
 
 /* ── Message passager (« Lien copié »…) ─── */
 .annonce {
   position: fixed; left: 50%; transform: translateX(-50%); z-index: 40;
   bottom: calc(var(--barre) + env(safe-area-inset-bottom) + 12px);
-  background: #1a1a1a; color: #fff; padding: 12px 16px; border-radius: 10px; max-width: 90vw;
-  font-size: .95rem; box-shadow: 0 4px 16px rgba(0,0,0,.25);
+  background: var(--vert-nuit); color: #ffffff; padding: 12px 16px; border-radius: 10px; max-width: 90vw;
+  font-size: .95rem; box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
 }
 .annonce:empty { display: none; }
 
 /* ── Barre d'onglets ─────────────────────── */
 .onglets {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-  display: flex; background: var(--carte); border-top: 1px solid var(--bordure);
+  display: flex; background: var(--surface); border-top: 1px solid var(--bordure);
   padding-bottom: env(safe-area-inset-bottom);
 }
 .onglets a {
@@ -231,44 +526,43 @@ details summary { cursor: pointer; min-height: 44px; display: flex; align-items:
 }
 .onglets svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .onglets a[data-onglet="plus"] svg { fill: currentColor; stroke: none; }
-.onglets a[aria-current="page"] { color: var(--vert); border-top-color: var(--vert); font-weight: 800; }
+.onglets a[aria-current="page"] { color: var(--texte); border-top-color: var(--vert); font-weight: 800; }
+@media (prefers-color-scheme: dark) { .onglets a[aria-current="page"] { border-top-color: var(--citron); } }
 
 @media (min-width: 700px) {
-  .grille-sports { grid-template-columns: repeat(6, 1fr); }
+  .grille-sports { grid-template-columns: repeat(3, 1fr); }
+  .grille-sports > :last-child:nth-child(odd) { grid-column: auto; }
+  .banniere, .bande-sport, .fe-entete { border-radius: 0 0 var(--rayon) var(--rayon); }
 }
 
 /* ── Filtres qui passent à la ligne (Actus, Ailleurs) ── */
 .puces.a-la-ligne { flex-wrap: wrap; overflow: visible; }
-.puce .nombre { display: inline-block; min-width: 1.6em; margin-left: 6px; padding: 1px 6px; border-radius: 10px; background: var(--gris-fond); color: var(--texte); font-size: .8rem; text-align: center; }
-.puce[aria-current="page"] .nombre { background: #fff; color: var(--vert); }
+.puce .nombre { display: inline-block; min-width: 1.6em; margin-left: 6px; padding: 1px 6px; border-radius: 10px; background: var(--surface-2); color: var(--texte); font-size: .8rem; text-align: center; }
+.puce[aria-current="page"] .nombre { background: #ffffff; color: var(--vert-nuit); }
 
 /* ── Fiche d'un sportif ─────────────────── */
-.fs-nom { font-size: 1.35rem; margin: 0 0 8px; }
+.fs-nom { font-size: 1.7rem; margin: 0 0 8px; text-transform: uppercase; line-height: 1.05; }
 .fs-texte { margin: 0 0 12px; }
 
 /* ── Page Plus ──────────────────────────── */
 .choix-taille { display: flex; flex-wrap: wrap; gap: 8px; }
 .choix-taille .bouton:nth-child(2) { font-size: 1.1em; }
 .choix-taille .bouton:nth-child(3) { font-size: 1.22em; }
-.texte-long { background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 4px 16px 12px; margin-top: 10px; line-height: 1.5; }
-.texte-long h2 { font-size: 1.05rem; margin: 18px 0 4px; }
+.texte-long { background: var(--surface); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 4px 16px 12px; margin-top: 10px; line-height: 1.5; }
+.texte-long h2 { font-size: 1.3rem; margin: 20px 0 4px; text-transform: uppercase; }
 .texte-long ul { padding-left: 20px; }
 .texte-long li { margin: 4px 0; }
 .texte-long a { overflow-wrap: anywhere; }
 ul.alertes li { margin: 8px 0; }
+ul.alertes li.alerte { font-weight: 600; }
+.audit-bref { padding-left: 20px; }
+.encart ul.liste-matchs-exclus { margin: 6px 0; padding-left: 0; list-style: none; }
+.liste-matchs-exclus a { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 10px 0 6px; font-weight: 600; }
+.liste-matchs-exclus a::before { content: "›"; font-size: 1.2em; flex: none; }
 
-/* ── V0 : « bientôt disponible », pastilles d'équipe, installation ── */
-.badge-bientot { background: var(--gris-fond); color: var(--texte-2); border: 1px dashed #8a8f86; }
-.tuile-sport.bientot, .ligne-sport.bientot { opacity: 1; background: #f7f8f5; border-style: dashed; }
-.tuile-sport .badge { margin-top: 4px; font-size: .72rem; }
-.pastille {
-  position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
-  color: #fff; font-size: .9rem; font-weight: 800; letter-spacing: .02em; line-height: 1;
+/* ── Mouvements réduits : aucune animation ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
-.pastille img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
-.fm-equipe .pastille { margin-bottom: 4px; }
-.fm-equipe.avec-pastille { flex-direction: column; text-align: center; }
-.fe-entete { display: flex; align-items: center; gap: 12px; }
-.liste-matchs-exclus { margin: 6px 0 0; padding-left: 20px; }
-.liste-matchs-exclus a { display: inline-block; min-height: 44px; padding: 10px 0; }
+.fs-bande .fs-nom { color: #ffffff; margin: 2px 0 0; }
+.fs-bande .carte-sport .picto { color: var(--citron); }

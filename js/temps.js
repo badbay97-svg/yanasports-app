@@ -100,6 +100,24 @@ export function numeroJour(cle) {
   const jEre = aEre * 365 + Math.floor(aEre / 4) - Math.floor(aEre / 100) + jAn;
   return ere * 146097 + jEre - 719468;
 }
+// Vrai si « AAAA-MM-JJ » existe dans le calendrier (pas de 31 avril, de 29 février hors année bissextile…)
+export function jourExiste(cle) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(cle || ''));
+  if (!m) return false;
+  const a = +m[1], mo = +m[2], j = +m[3];
+  if (mo < 1 || mo > 12 || j < 1) return false;
+  const bissextile = (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0;
+  return j <= [31, bissextile ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+}
+// « 2027-03-14 » ou « 14/03/2027 » → « 2027-03-14 » ; date absente ou impossible (32/13/2027) → null
+export function lireJourCle(texte) {
+  const t = String(texte || '').trim();
+  let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t);
+  let cle = m ? t : null;
+  m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t);
+  if (m) cle = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  return cle && jourExiste(cle) ? cle : null;
+}
 // Nombre de jours du calendrier entre deux clés de jour (positif si « b » est après « a »).
 export function ecartJours(a, b) {
   const na = numeroJour(a), nb = numeroJour(b);

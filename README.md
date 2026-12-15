@@ -6,7 +6,7 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 - **Données dans le Google Sheets de l'association**, lues (jamais modifiées) par les liens « Publier sur le Web » en CSV listés dans `config/sources.json`, avec une lecture de secours par la feuille partagée. Les bénévoles mettent à jour la feuille et l'application suit.
 - **Installable et hors ligne** : icône sur l'écran d'accueil, ouverture sans connexion avec le bandeau « Données du [date] ».
 - **Sans cookie, sans traceur, sans publicité, sans compte.** Les préférences (taille du texte, favoris) restent sur le téléphone.
-- **Légère** : environ 25 Ko compressés pour l'accueil.
+- **Légère** : environ 53 Ko compressés pour l'accueil, police et photos à part (60 Ko au plus, vérifié par les tests). Les autres pages se chargent quand on les ouvre.
 
 > Les données affichées sont celles de la feuille de l'association (accord confirmé par l'association le 8 décembre 2026).
 > Le dossier `donnees/` contient en plus des données **fictives** (Équipe A, Stade exemple…), utilisées pour les essais : ajoutez `?demo` à l'adresse pour les voir.
@@ -24,6 +24,7 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 | V0 | Lecture par lien publié (CSV) + secours ; règles dans `config/` ; équipes créées à partir des matchs ; « Ailleurs ce week-end » ; pastilles d'équipe ; hors ligne (service worker) ; installation ; contrôle des données ; guides de mise en ligne et de tests | ✅ |
 | Données | Football, futsal, handball (Prénationale), basketball et volley-ball affichés ; athlétisme pas encore (aucune donnée) | ✅ |
 | Étape 1 (déc. 2026) | Audit de la feuille (`outils/audit.mjs` et page « Vérifier la feuille ») ; lecture de secours des onglets sans lien publié ; forfaits comptés comme défaite à 0 point ; propositions pour les onglets Equipes et Alias (`donnees-a-coller/`) | ✅ |
+| Étape 2 (déc. 2026) | Charte Yanasports : couleurs, police Barlow Condensed, logotype, pictogrammes des sports, bandeau « Événement à venir », nouvelles cartes de match, colonne Forme et zones du classement, thème sombre vert nuit ; captures avant/après dans `captures/` | ✅ |
 
 ## Organisation des fichiers
 
@@ -33,15 +34,24 @@ css/app.css           l'apparence
 config/sources.json   ⚙️  adresses de lecture des onglets + source officielle de chaque sport
 config/regles-classement.json ⚙️  barèmes, forfaits, départage (par sport ou par compétition)
 config/calendriers-attendus.json ⚙️  nombre de matchs attendus par compétition (pour l'audit)
+config/evenements.json ⚙️  événement de secours pour le bandeau de l'accueil (si l'onglet Evenements est vide)
+config/zones-classement.json ⚙️  zones de montée, barrage, descente (vide : aucune zone affichée)
 js/config.js          ⚙️  e-mail de signalement, mentions légales, mesure d'audience (désactivée)
 manifest.webmanifest  nom et icônes pour l'installation sur le téléphone
 sw.js                 fonctionnement sans connexion (service worker)
-icons/                icônes de l'application (dessinées pour Yanasports)
+icons/                icônes de l'application (aux couleurs de la charte)
+fonts/                police des titres Barlow Condensed (licence libre OFL, fichier OFL.txt)
+charte/               logo officiel de Yanasports, à déposer (voir charte/LISEZMOI.md)
 logos/                logos des équipes (vide : rien sans accord), voir logos/LISEZMOI.md
+captures/             captures d'écran avant / après chaque étape (390 × 844)
 js/app.js             démarrage et navigation
 js/vues.js            les écrans (accueil, sports, classement)
 js/vues-match.js      fiche de match, page équipe, partage, signalement
 js/vues-plus.js       Actus, Ailleurs, fiche d'un sportif, Plus et ses pages
+js/vues-verification.js page « Vérifier la feuille » (chargée seulement à son ouverture)
+js/evenement.js       bandeau « Événement à venir » et compte à rebours
+js/pictos.js          pictogrammes des sports et dessins des pages vides
+js/html.js            fabrication sûre du HTML (textes de la feuille échappés)
 js/favoris.js         équipes suivies (enregistrées sur le téléphone)
 js/composants.js      cartes de match, d'article, de sportif
 js/donnees.js         lecture des onglets, alias, alertes
@@ -63,6 +73,21 @@ rapports/             rapports d'audit
 donnees-a-coller/     fichiers proposés à importer dans la feuille (à vérifier d'abord), voir LISEZMOI.md
 tests/                tests automatiques (calculs, contrastes, règles V0, audit, futsal R1)
 ```
+
+## Charte graphique
+
+| Rôle | Couleur | Règle |
+|---|---|---|
+| Vert nuit | `#0b2e17` | en-tête, bandeaux, fond du thème sombre |
+| Vert | `#1d741b` | boutons, liens, résultats gagnés |
+| Citron | `#c9e265` | « SPORTS » du logo, pictogrammes, équipe suivie |
+| Jaune | `#fffc2b` | bandeau d'événement, compte à rebours (sur vert nuit) |
+| Bleu `#1a9df1`, rouge `#ff2440` | décor seulement | jamais de texte dessus ni en texte sur blanc ; pour du texte : bleu `#0b5fa5`, rouge `#c4122f` |
+
+- Interdits : jaune du site `#ffcf5a` sur vert `#1d741b` (4,0:1) et vert sur citron (4,1:1).
+- Titres en **Barlow Condensed** (licence libre OFL, fichier dans `fonts/`) ; texte courant avec la police du téléphone.
+- Tous les contrastes sont vérifiés par `tests/contrastes.test.mjs`, qui lit les couleurs dans `css/app.css`. Pour une nouvelle couleur, ajoutez son couple dans ce test.
+- Logo : en attendant le fichier officiel, l'en-tête affiche « YANA SPORTS » écrit avec la police des titres et un trait de pinceau. Pour le vrai logo, voir `charte/LISEZMOI.md`. Aucun slogan n'est affiché.
 
 ## Les données
 

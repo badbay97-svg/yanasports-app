@@ -1,11 +1,11 @@
 // Chargement des onglets de la feuille, mémoire hors ligne, et mise en forme des données.
 
 import { csvEnObjets, entetesCSV } from './csv.js';
-import { lireDateUTC, lireDateGuyane } from './temps.js';
+import { lireDateUTC, lireDateGuyane, lireJourCle } from './temps.js';
 import { POINTS_PAR_DEFAUT } from './classement.js';
 
 export const ONGLETS = ['Sports', 'Competitions', 'Equipes', 'Alias', 'Lieux', 'Matchs',
-  'Classements', 'Actus', 'Sportifs', 'Rencontres', 'Sources'];
+  'Classements', 'Actus', 'Sportifs', 'Rencontres', 'Sources', 'Evenements'];
 
 // Sports utilisés si l'onglet Sports est absent ou vide
 export const SPORTS_PAR_DEFAUT = [
@@ -44,6 +44,7 @@ const SIGNATURES = {
   Actus: [['titre'], ['url']],
   Sportifs: [['nom'], ['pays', 'club', 'club_actuel']],
   Rencontres: [['nom'], ['date_utc', 'date']],
+  Evenements: [['titre'], ['a_la_une', 'date_debut', 'date_texte']],
   Sources: [['id'], ['nom']],
 };
 export function ongletReconnu(onglet, texte) {
@@ -183,9 +184,11 @@ const adresseFeuille = (id, nom) =>
 // Lit les fichiers de réglages config/sources.json et config/regles-classement.json.
 export async function chargerReglages() {
   const lire = async f => { const r = await fetch(f, { cache: 'no-store' }); if (!r.ok) throw new Error(`${f} : erreur ${r.status}`); return r.json(); };
-  const [sources, regles, attendus] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
-    lire('config/calendriers-attendus.json').catch(() => ({}))]); // pour l'audit seulement : facultatif
-  return { sources, regles, attendus };
+  // Fichiers facultatifs : l'application fonctionne sans eux
+  const facultatif = f => lire(f).catch(() => ({}));
+  const [sources, regles, attendus, evenements, zones] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
+    facultatif('config/calendriers-attendus.json'), facultatif('config/evenements.json'), facultatif('config/zones-classement.json')]);
+  return { sources, regles, attendus, evenements, zones };
 }
 
 // Lit un onglet.
@@ -544,6 +547,26 @@ export function construireModele(textes, options = {}) {
     source: sources.get(r.source_id) || null, maj: lireDateSouple(r.maj_utc),
   })).sort((a, b) => (a.date?.getTime() || 0) - (b.date?.getTime() || 0));
 
+  // Événements (bandeau de l'accueil) : onglet Evenements ; s'il est absent ou vide, config/evenements.json
+  const lignesEvenements = t.Evenements.filter(e => e.titre).length ? t.Evenements
+    : ((options.evenements && options.evenements.evenements) || []).map((e, i) => ({ ...e, _ligne: `config/evenements.json n° ${i + 1}` }));
+  const jourCle = (texte, e, colonne) => {
+    const v = String(texte || '').trim();
+    if (!v) return null;
+    const cle = lireJourCle(v);
+    if (cle) return cle;
+    alerter('Evenements', e._ligne, `Date illisible « ${v} » (colonne ${colonne}, ${e.titre}) : écrivez 2027-03-14 ou 14/03/2027.`);
+    return null;
+  };
+  const evenements = lignesEvenements.filter(e => e.titre).map(e => {
+    const debut = jourCle(e.date_debut, e, 'date_debut');
+    let fin = jourCle(e.date_fin, e, 'date_fin');
+    if (fin && debut && fin < debut) { alerter('Evenements', e._ligne, `La date de fin est avant la date de début (${e.titre}).`); fin = null; }
+    return { titre: String(e.titre).trim(), sport: e.sport ? sportOuTexte(e.sport) : null, debut, fin: fin || debut,
+      dateTexte: (e.date_texte || '').trim(), lieu: (e.lieu || '').trim(), lien: (e.lien || '').trim(),
+      photo: (e.photo || '').trim(), creditPhoto: (e.credit_photo || '').trim(), aLaUne: oui(e.a_la_une), _ligne: e._ligne };
+  });
+
   // Date de la dernière mise à jour des données (la plus récente des colonnes maj_utc)
   let derniereMaj = null;
   for (const x of [...matchs, ...rencontres, ...sportifs, ...[...officiels.values()].flat()]) {
@@ -558,5 +581,5 @@ export function construireModele(textes, options = {}) {
   }
 
   return { sports: sportsListe, sportsParId: sports, competitions: competitionsListe, competitionsParId: competitions,
-    competitionsMasquees: [...masquees.values()], equipes, equipesListees, lieux, sources, sourcesSport, matchs, matchsParId, officiels, actus, sportifs, rencontres, alertes, derniereMaj, trouverEquipe };
+    competitionsMasquees: [...masquees.values()], equipes, equipesListees, lieux, sources, sourcesSport, matchs, matchsParId, officiels, actus, sportifs, rencontres, evenements, alertes, derniereMaj, trouverEquipe };
 }

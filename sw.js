@@ -8,8 +8,11 @@ const CACHE = 'yanasports-v4';
 const COQUILLE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/audit.js', 'js/classement.js', 'js/composants.js', 'js/config.js', 'js/controle.js', 'js/csv.js',
-  'js/donnees.js', 'js/favoris.js', 'js/temps.js', 'js/vues.js', 'js/vues-match.js', 'js/vues-plus.js',
+  'js/donnees.js', 'js/evenement.js', 'js/favoris.js', 'js/html.js', 'js/pictos.js', 'js/temps.js',
+  'js/vues.js', 'js/vues-match.js', 'js/vues-plus.js', 'js/vues-verification.js',
   'config/sources.json', 'config/regles-classement.json', 'config/calendriers-attendus.json',
+  'config/evenements.json', 'config/zones-classement.json',
+  'fonts/barlow-condensed-700-latin.woff2',
   'icons/icone-192.png', 'icons/icone-512.png',
 ];
 
