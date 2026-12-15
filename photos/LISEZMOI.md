@@ -74,3 +74,12 @@ Envoyez sur GitHub le dossier `photos/web/` et le fichier `photos/catalogue.json
 - Au plus 3 photos visibles à l'ouverture de l'accueil ; jamais la même photo deux fois sur un même écran.
 - Photo de décor : toujours du sport concerné, choisie sans hasard (même sport, même jour, même photo) et qui change chaque jour.
 - Seule l'image du bandeau d'accueil est chargée en priorité ; les autres se chargent en arrivant dessus. Aucune photo n'est préchargée ; le téléphone garde celles qui ont été vues, pour le hors-ligne.
+
+## Photos factices de démonstration
+
+Le dossier `photos/demo/` contient des images **factices** (formes abstraites aux couleurs de la charte, marquées « PHOTO FACTICE », aucune personne), avec leur propre catalogue `photos/demo/catalogue.json`. Elles ne servent qu'avec l'adresse `?demo` : l'application réelle ne les utilise jamais. Elles ont été préparées par le même outil :
+
+```bash
+node outils/preparer-photos.mjs --originaux <dossier des images factices> --sortie photos/demo --prefixe photos/demo --catalogue photos/demo/catalogue.json
+```
+

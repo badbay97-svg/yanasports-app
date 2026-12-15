@@ -74,6 +74,8 @@ reste partagée en « Tous les utilisateurs disposant du lien : Lecteur ».
 
 ## 4. Brancher un nouvel onglet (ex. `Actus`)
 
+Pas à pas complet pour tous les onglets (dont `Evenements`) : **[PUBLIER-LES-ONGLETS.md](PUBLIER-LES-ONGLETS.md)**. En bref :
+
 ### Dans Google Sheets (2 minutes)
 1. Ouvrez la feuille › menu **Fichier** › **Partager** › **Publier sur le Web**.
 2. Dans la première liste, choisissez l'onglet (ex. **Actus**), pas « Document entier ».

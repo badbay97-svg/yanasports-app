@@ -580,6 +580,8 @@ ul.alertes li.alerte { font-weight: 600; }
 .credit-photo { right: 8px; top: 6px; font-size: .7rem; line-height: 1.2; color: #ffffff; }
 .carte.avec-vignette { display: flex; gap: 12px; align-items: flex-start; }
 .carte-texte { flex: 1; min-width: 0; }
+.vignette-bloc { flex: none; width: 72px; display: flex; flex-direction: column; gap: 3px; }
+.credit-vignette { font-size: .68rem; line-height: 1.2; color: var(--texte-2); overflow-wrap: anywhere; }
 .vignette { flex: none; width: 72px; height: 72px; border-radius: var(--rayon-petit); overflow: hidden; background: var(--surface-2); }
 .vignette img, .une-visuel img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fs-portrait { margin: 0; background: var(--vert-nuit); text-align: center; }
@@ -591,3 +593,7 @@ img.photo { background-color: var(--surface-2); }
 .etat-vide-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--rayon-petit); }
 .photo-entete { margin: 0 0 12px; }
 .photo-entete img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--rayon); }
+
+/* Accueil : photo au-delà des 3 premières visibles à l'ouverture (grand écran), montrée au premier défilement */
+img.photo-differee { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { img.photo { transition: opacity .3s ease; } }

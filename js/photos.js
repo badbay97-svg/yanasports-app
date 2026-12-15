@@ -78,7 +78,7 @@ export function imgPhoto(p, { classe = '', sizes = '100vw', prioritaire = false 
 }
 
 // Crédit affiché sous la photo, seulement s'il vient de la colonne credit_photo
-export const creditPhoto = p => (p && p.credit ? h`<span class="credit-photo">© ${p.credit}</span>` : '');
+export const creditPhoto = (p, classe = 'credit-photo') => (p && p.credit ? h`<span class="${classe}">© ${p.credit}</span>` : '');
 
 // ── Écran en cours : catalogue, jour, photos déjà montrées ──
 let catalogueCourant = null;
@@ -121,3 +121,34 @@ export function photoDecor(sportId, format, emplacement = '', contexte = '') {
 // Photo de la ligne, sinon photo de décor du même sport
 export const photoOuDecor = (x, format, sportId, emplacement, contexte = '') =>
   photoDe(x, format, contexte) || photoDecor(sportId, format, emplacement, contexte);
+
+// Accueil : au plus 3 photos visibles à l'ouverture. Sur un grand écran (tablette), les photos suivantes
+// déjà à l'écran restent masquées (fond de la charte) jusqu'à ce que l'on fasse défiler la page.
+// Les photos d'un même groupe (tuiles des sports) apparaissent ensemble : on n'en montre pas une seule sur six.
+let arreterSuivi = null; // écouteur du dessin précédent de l'accueil
+export function limiterPhotosVisibles(racine, max = 3, fenetre = globalThis.window) {
+  if (arreterSuivi) arreterSuivi();
+  arreterSuivi = null;
+  if (!racine || !fenetre || fenetre.scrollY > 40) return [];
+  const doc = racine.ownerDocument || fenetre.document;
+  const barre = doc && doc.querySelector('.onglets');
+  const bas = barre ? barre.getBoundingClientRect().top : fenetre.innerHeight;
+  const visibles = [...racine.querySelectorAll('img.photo')].filter(img => {
+    const r = img.getBoundingClientRect();
+    return r.width > 0 && r.bottom > 0 && r.top < bas;
+  });
+  if (visibles.length <= max) return [];
+  let coupe = max;
+  const groupe = visibles[coupe].closest('[data-groupe-photos]');
+  while (groupe && coupe > 0 && visibles[coupe - 1].closest('[data-groupe-photos]') === groupe) coupe--;
+  const masquees = visibles.slice(coupe);
+  masquees.forEach(img => img.classList.add('photo-differee'));
+  const montrer = () => {
+    if (fenetre.scrollY <= 40) return;
+    masquees.forEach(img => img.classList.remove('photo-differee'));
+    fenetre.removeEventListener('scroll', montrer);
+  };
+  fenetre.addEventListener('scroll', montrer, { passive: true });
+  arreterSuivi = () => fenetre.removeEventListener('scroll', montrer);
+  return masquees;
+}

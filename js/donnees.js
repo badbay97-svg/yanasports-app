@@ -190,7 +190,7 @@ export async function chargerReglages() {
   // Photos : catalogue écrit par outils/preparer-photos.mjs (en démonstration : photos fictives de donnees/)
   const [sources, regles, attendus, evenements, zones, photos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
     facultatif('config/calendriers-attendus.json'), facultatif('config/evenements.json'), facultatif('config/zones-classement.json'),
-    facultatif(modeDemo() ? 'donnees/photos-demo/catalogue.json' : 'photos/catalogue.json')]);
+    facultatif(modeDemo() ? 'photos/demo/catalogue.json' : 'photos/catalogue.json')]);
   return { sources, regles, attendus, evenements, zones, photos };
 }
 
@@ -570,8 +570,13 @@ export function construireModele(textes, options = {}) {
   })).sort((a, b) => (a.date?.getTime() || 0) - (b.date?.getTime() || 0));
 
   // Événements (bandeau de l'accueil) : onglet Evenements ; s'il est absent ou vide, config/evenements.json
-  const lignesEvenements = t.Evenements.filter(e => e.titre).length ? t.Evenements
-    : ((options.evenements && options.evenements.evenements) || []).map((e, i) => ({ ...e, _ligne: `config/evenements.json n° ${i + 1}` }));
+  // (tableau d'objets, mêmes colonnes). La ligne d'exemple du modèle (titre commençant par « EXEMPLE ») est ignorée.
+  const EXEMPLE = /^\s*exemple\b/i;
+  for (const e of t.Evenements) if (EXEMPLE.test(e.titre || '')) alerter('Evenements', e._ligne, 'Ligne d’exemple du modèle (titre « EXEMPLE… ») : ignorée, vous pouvez la supprimer.');
+  const ongletEvenements = t.Evenements.filter(e => e.titre && !EXEMPLE.test(e.titre));
+  const secoursEvenements = Array.isArray(options.evenements) ? options.evenements : ((options.evenements && options.evenements.evenements) || []);
+  const lignesEvenements = ongletEvenements.length ? ongletEvenements
+    : secoursEvenements.filter(e => e && e.titre && !EXEMPLE.test(e.titre)).map((e, i) => ({ ...e, _ligne: `config/evenements.json n° ${i + 1}` }));
   const jourCle = (texte, e, colonne) => {
     const v = String(texte || '').trim();
     if (!v) return null;

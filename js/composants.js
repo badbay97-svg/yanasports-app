@@ -3,7 +3,7 @@
 import * as T from './temps.js';
 import { STATUTS } from './donnees.js';
 import { picto } from './pictos.js';
-import { photoDe, imgPhoto } from './photos.js';
+import { photoDe, imgPhoto, creditPhoto } from './photos.js';
 
 import { h, brut } from './html.js';
 export { h, brut };
@@ -151,7 +151,8 @@ export function carteRencontre(r) {
 
 // Carte d'un article (lien vers le site du média)
 // Vignette carrée (colonne photo) à gauche d'une carte
-const vignette = p => (p ? h`<span class="vignette">${imgPhoto(p, { sizes: '72px' })}</span>` : '');
+// Petite photo d'une carte, avec « © nom » dessous si credit_photo est rempli
+const vignette = p => (p ? h`<span class="vignette-bloc"><span class="vignette">${imgPhoto(p, { sizes: '72px' })}</span>${creditPhoto(p, 'credit-vignette')}</span>` : '');
 
 export function carteActu(a) {
   const p = photoDe(a, '1x1');

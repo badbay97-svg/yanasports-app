@@ -1,0 +1,741 @@
+{
+  "_aide": "Fichier écrit par outils/preparer-photos.mjs. À modifier à la main, puis relancer l’outil : « sport » (sport visible), « plan » (portrait, action, groupe, public, lieu), « point_interet » (x et y en % : centre de ce qu’il faut garder au recadrage, visages et ballon compris), « qualite » (ok, petite, floue, sombre : floue ou petite = jamais en grand), « usages » (decor pour servir de décor du sport ; fiche, equipe, banniere, vignette sinon), « alt » (description factuelle, ex. « Match de basket, Pré-Nationale » ; jamais un nom deviné d’après un visage). Le crédit ne s’écrit pas ici mais dans la colonne credit_photo de la feuille.",
+  "_sports": [
+    "football",
+    "futsal",
+    "basketball",
+    "handball",
+    "volleyball",
+    "aikido",
+    "athletisme",
+    "autre",
+    "inconnu"
+  ],
+  "photos": {
+    "actu-basket-exemple": {
+      "original": "actus/actu-basket-exemple.jpg",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "orientation": "carre",
+      "sport": "basketball",
+      "plan": "action",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "vignette"
+      ],
+      "rattachement": {
+        "type": "actu",
+        "id": "actu-basket-exemple"
+      },
+      "alt": "Photo factice : terrain de basket stylisé",
+      "poids_ko": 26,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/demo/actu-basket-exemple-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/demo/actu-basket-exemple-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/demo/actu-basket-exemple-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/actu-basket-exemple-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/actu-basket-exemple-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "actu-foot-exemple": {
+      "original": "actus/actu-foot-exemple.jpg",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "orientation": "carre",
+      "sport": "football",
+      "plan": "lieu",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "vignette"
+      ],
+      "rattachement": {
+        "type": "actu",
+        "id": "actu-foot-exemple"
+      },
+      "alt": "Photo factice : terrain de football stylisé",
+      "poids_ko": 26,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/demo/actu-foot-exemple-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/demo/actu-foot-exemple-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/demo/actu-foot-exemple-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/actu-foot-exemple-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/actu-foot-exemple-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "alex-exemple": {
+      "original": "sportifs/alex-exemple.jpg",
+      "largeur": 1000,
+      "hauteur": 1250,
+      "orientation": "portrait",
+      "sport": "football",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "petite",
+      "usages": [
+        "fiche"
+      ],
+      "rattachement": {
+        "type": "sportif",
+        "id": "alex-exemple"
+      },
+      "alt": "Photo factice : pictogramme de profil",
+      "poids_ko": 11,
+      "formats": {
+        "4x5": [
+          {
+            "fichier": "photos/demo/alex-exemple-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/alex-exemple-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/alex-exemple-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "basket-match": {
+      "original": "basket/basket-match.jpg",
+      "largeur": 1600,
+      "hauteur": 1000,
+      "orientation": "paysage",
+      "sport": "basketball",
+      "plan": "action",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Photo factice : terrain de basket stylisé",
+      "poids_ko": 44,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/demo/basket-match-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/demo/basket-match-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/demo/basket-match-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/basket-match-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/basket-match-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "basket-raquette": {
+      "original": "basket/basket-raquette.jpg",
+      "largeur": 1600,
+      "hauteur": 1000,
+      "orientation": "paysage",
+      "sport": "basketball",
+      "plan": "lieu",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Photo factice : raquette de basket stylisée",
+      "poids_ko": 43,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/demo/basket-raquette-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/demo/basket-raquette-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/demo/basket-raquette-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/basket-raquette-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/basket-raquette-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "fb-a": {
+      "original": "equipes/fb-a.jpg",
+      "largeur": 1600,
+      "hauteur": 1000,
+      "orientation": "paysage",
+      "sport": "football",
+      "plan": "groupe",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "equipe"
+      ],
+      "rattachement": {
+        "type": "equipe",
+        "id": "fb-a"
+      },
+      "alt": "Photo factice : terrain de l’Équipe A",
+      "poids_ko": 39,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/demo/fb-a-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/demo/fb-a-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/demo/fb-a-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/fb-a-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/fb-a-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "finale-foot-exemple": {
+      "original": "evenements/finale-foot-exemple.jpg",
+      "largeur": 1600,
+      "hauteur": 1000,
+      "orientation": "paysage",
+      "sport": "football",
+      "plan": "lieu",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "banniere"
+      ],
+      "rattachement": {
+        "type": "evenement",
+        "id": "finale-foot-exemple"
+      },
+      "alt": "Photo factice : terrain de football stylisé",
+      "poids_ko": 43,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/demo/finale-foot-exemple-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/demo/finale-foot-exemple-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/demo/finale-foot-exemple-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/finale-foot-exemple-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/finale-foot-exemple-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "football-terrain": {
+      "original": "football/football-terrain.jpg",
+      "largeur": 1600,
+      "hauteur": 1000,
+      "orientation": "paysage",
+      "sport": "football",
+      "plan": "lieu",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Photo factice : terrain de football stylisé",
+      "poids_ko": 43,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/demo/football-terrain-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/demo/football-terrain-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/demo/football-terrain-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/football-terrain-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/football-terrain-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "football-tribune": {
+      "original": "football/football-tribune.jpg",
+      "largeur": 1600,
+      "hauteur": 1000,
+      "orientation": "paysage",
+      "sport": "football",
+      "plan": "public",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Photo factice : terrain de football stylisé",
+      "poids_ko": 45,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/demo/football-tribune-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/demo/football-tribune-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/demo/football-tribune-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/football-tribune-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/football-tribune-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "futsal-salle": {
+      "original": "futsal/futsal-salle.jpg",
+      "largeur": 1600,
+      "hauteur": 1000,
+      "orientation": "paysage",
+      "sport": "futsal",
+      "plan": "lieu",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Photo factice : salle de futsal stylisée",
+      "poids_ko": 44,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/demo/futsal-salle-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/demo/futsal-salle-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/demo/futsal-salle-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/futsal-salle-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/futsal-salle-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "handball-but": {
+      "original": "handball/handball-but.jpg",
+      "largeur": 1600,
+      "hauteur": 1000,
+      "orientation": "paysage",
+      "sport": "handball",
+      "plan": "lieu",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Photo factice : terrain de handball stylisé",
+      "poids_ko": 44,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/demo/handball-but-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/demo/handball-but-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/demo/handball-but-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/handball-but-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/handball-but-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "sam-exemple": {
+      "original": "sportifs/sam-exemple.jpg",
+      "largeur": 800,
+      "hauteur": 1000,
+      "orientation": "portrait",
+      "sport": "basketball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "petite",
+      "usages": [
+        "fiche"
+      ],
+      "rattachement": {
+        "type": "sportif",
+        "id": "sam-exemple"
+      },
+      "alt": "Photo factice : pictogramme de profil",
+      "poids_ko": 11,
+      "formats": {
+        "4x5": [
+          {
+            "fichier": "photos/demo/sam-exemple-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/sam-exemple-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/sam-exemple-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "tournoi-futsal-exemple": {
+      "original": "evenements/tournoi-futsal-exemple.jpg",
+      "largeur": 1600,
+      "hauteur": 1000,
+      "orientation": "paysage",
+      "sport": "futsal",
+      "plan": "lieu",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "banniere"
+      ],
+      "rattachement": {
+        "type": "evenement",
+        "id": "tournoi-futsal-exemple"
+      },
+      "alt": "Photo factice : salle de futsal stylisée",
+      "poids_ko": 44,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/demo/tournoi-futsal-exemple-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/demo/tournoi-futsal-exemple-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/demo/tournoi-futsal-exemple-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/tournoi-futsal-exemple-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/tournoi-futsal-exemple-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "volley-filet": {
+      "original": "volley/volley-filet.jpg",
+      "largeur": 1600,
+      "hauteur": 1000,
+      "orientation": "paysage",
+      "sport": "volleyball",
+      "plan": "lieu",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Photo factice : filet de volley stylisé",
+      "poids_ko": 47,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/demo/volley-filet-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/demo/volley-filet-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/demo/volley-filet-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/demo/volley-filet-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/demo/volley-filet-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,17 +1,14 @@
-{
-  "_aide": "Événement affiché en haut de l'accueil QUAND l'onglet Evenements de la feuille est absent ou vide. Mêmes colonnes que l'onglet : titre, sport, date_debut, date_fin (AAAA-MM-JJ ou JJ/MM/AAAA), date_texte (texte libre si la date exacte n'est pas connue), lieu, lien (https://…), photo, credit_photo, a_la_une (oui / non). N'écrivez que des informations confirmées : aucune date, aucun adversaire, aucun lieu deviné.",
-  "evenements": [
-    {
-      "titre": "Barrages de la Gold Cup",
-      "sport": "Football",
-      "date_debut": "",
-      "date_fin": "",
-      "date_texte": "Mars 2027",
-      "lieu": "",
-      "lien": "",
-      "photo": "",
-      "credit_photo": "",
-      "a_la_une": "oui"
-    }
-  ]
-}
+[
+  {
+    "titre": "Barrages de la Gold Cup",
+    "sport": "Football",
+    "date_debut": "",
+    "date_fin": "",
+    "date_texte": "Mars 2027",
+    "lieu": "",
+    "lien": "",
+    "photo": "",
+    "credit_photo": "",
+    "a_la_une": "oui"
+  }
+]

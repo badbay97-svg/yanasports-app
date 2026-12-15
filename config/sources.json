@@ -1,5 +1,5 @@
 {
-  "_aide": "Adresses des onglets de la feuille publiés en CSV (Fichier > Partager > Publier sur le Web). Un onglet laissé vide (\"\") est ignoré : l'application fonctionne sans lui. Voir docs/MISE-EN-LIGNE.md.",
+  "_aide": "Adresses des onglets de la feuille publiés en CSV (Fichier > Partager > Publier sur le Web). Un onglet laissé vide (\"\") est ignoré : l'application fonctionne sans lui. Voir docs/PUBLIER-LES-ONGLETS.md.",
   "onglets": {
     "Matchs": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRywvD-nTzdz7SHM6EouvR0sjk8thOgPCig2luD30pjM6hcuLxOFlNVhoKW4vELa_LPDk9LyecWqFCt/pub?gid=0&single=true&output=csv",
     "Equipes": "",
@@ -11,7 +11,8 @@
     "Classements": "",
     "Rencontres": "",
     "Sources": "",
-    "Sports": ""
+    "Sports": "",
+    "Evenements": ""
   },
   "_aide_secours": "Lecture de secours si une adresse publiée ne répond pas : identifiant de la feuille (la partie entre /d/ et /edit de son adresse). Ne marche que si la feuille est partagée « Tous les utilisateurs disposant du lien ». Mettre \"\" pour la désactiver.",
   "secours": {

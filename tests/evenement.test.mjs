@@ -137,13 +137,29 @@ test('Onglet Evenements : lu en priorité, dates contrôlées ; sinon config/eve
   assert.ok(M.alertes.some(x => /fin est avant la date de début/.test(x.message)), 'fin avant début signalée');
   // Onglet absent : l'événement de secours (config/evenements.json) est utilisé
   const M2 = construireModele({ Matchs: '' }, { regles, sources, evenements: config });
-  assert.equal(M2.evenements.length, config.evenements.length);
-  assert.equal(M2.evenements[0].titre, config.evenements[0].titre);
+  assert.ok(Array.isArray(config), 'config/evenements.json : tableau d’objets');
+  assert.equal(M2.evenements.length, config.length);
+  assert.equal(M2.evenements[0].titre, 'Barrages de la Gold Cup');
+  // Ancienne forme { evenements: [...] } toujours acceptée
+  assert.equal(construireModele({ Matchs: '' }, { regles, sources, evenements: { evenements: config } }).evenements.length, 1);
 });
 
-test('Événement de secours : aucune date ni lieu inventés', () => {
-  for (const e of config.evenements) {
+test('Ligne « EXEMPLE » du modèle ignorée (et signalée)', () => {
+  const modele = fs.readFileSync(new URL('../modeles/Evenements.csv', import.meta.url), 'utf8');
+  assert.equal(modele.split('\n')[0].trim(), 'titre,sport,date_debut,date_fin,date_texte,lieu,lien,photo,credit_photo,a_la_une');
+  const M = construireModele({ Matchs: '', Evenements: modele }, { regles, sources, evenements: config });
+  assert.equal(M.evenements.length, 1, 'onglet avec la seule ligne d’exemple : événement de secours');
+  assert.equal(M.evenements[0].titre, 'Barrages de la Gold Cup');
+  assert.ok(M.alertes.some(a => /Ligne d’exemple/.test(a.message)));
+});
+
+test('Événement de secours : Barrages de la Gold Cup, Mars 2027, aucune date ni lieu inventés', () => {
+  assert.equal(config.length, 1);
+  assert.deepEqual([config[0].titre, config[0].sport, config[0].date_texte, config[0].a_la_une], ['Barrages de la Gold Cup', 'Football', 'Mars 2027', 'oui']);
+  for (const e of config) {
     assert.equal(e.date_debut || '', '', 'date_debut vide tant que la date officielle n’est pas connue');
+    assert.equal(e.date_fin || '', '', 'date_fin vide');
     assert.equal(e.lieu || '', '', 'lieu vide');
+    assert.equal(e.lien || '', '', 'lien vide');
   }
 });

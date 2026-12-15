@@ -76,7 +76,7 @@ export function vueAccueil(M, etat) {
 
       ${matchsSuite.length ? section('t-suite', titreSuite, listeLimitee(matchsSuite, m => carteMatch(m, { avecDate: false }))) : ''}
 
-      ${section('t-sports', 'Les sports', h`<div class="grille-sports">
+      ${section('t-sports', 'Les sports', h`<div class="grille-sports" data-groupe-photos>
         ${sportsTries(M).filter(s => sportDisponible(M, s)).map(s => tuileSport(M, s))}
       </div>`)}
 
@@ -89,7 +89,7 @@ export function vueAccueil(M, etat) {
 // Carte « À la une » : petite image à gauche (photo, sinon pictogramme du sport), titre à droite (2 lignes)
 export function carteUne(a, photo = photoOuDecor(a, '1x1', a.sport ? a.sport.id : null, 'une')) {
   return h`<a class="carte-une" href="${lienSur(a.url) || '#/actus'}" target="_blank" rel="noopener noreferrer"${a.sport ? brut(` data-sport="${a.sport.id}"`) : ''}>
-    <span class="une-visuel">${photo ? imgPhoto(photo, { sizes: '88px' }) : picto(a.sport ? a.sport.id : 'journal', 32)}</span>
+    <span class="vignette-bloc"><span class="une-visuel">${photo ? imgPhoto(photo, { sizes: '88px' }) : picto(a.sport ? a.sport.id : 'journal', 32)}</span>${creditPhoto(photo, 'credit-vignette')}</span>
     <span class="une-texte">
       <span class="une-titre">${a.titre}</span>
       <span class="une-meta">${a.media || 'Média'}${a.date ? ` · ${T.dateCourte(a.date)}` : ''}<span class="visuellement-cache"> (ouvre le site du média)</span></span>

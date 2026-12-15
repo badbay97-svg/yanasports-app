@@ -15,11 +15,12 @@ L'application lit directement la feuille de l'association (réglage `feuille.id`
 | `Sportifs_exterieur` | `id_sportif`, `nom`, `prenom`, `sport`, `club_actuel`, `pays`, `ville`, `competition`, `declaration_ecrite_recue`, `date_declaration`, `photo_autorisee`, `statut`, `derniere_maj` | **Chaque ligne devient une fiche** : c'est l'association qui choisit qui elle fiche. Pour cacher une fiche sans l'effacer, écrivez `masqué` (ou `brouillon`) dans `statut`. `declaration_ecrite_recue`, `date_declaration` et `photo_autorisee` restent pour votre suivi : l'application ne les lit pas. Aucune photo n'est affichée. |
 | `Actus` | `date_publication`, `titre`, `source`, `url`, `sport`, `resume`, `statut_moderation` | `source` = nom du média. Une actu n'est affichée **que si `statut_moderation` = `validé`** (ou publié, ok, oui, approuvé). `resume` n'est **pas** affiché : seul le titre est repris, avec le lien vers le média. |
 
-**Onglets absents** (Sports, Competitions, Classements, Rencontres, Sources) : l'application fonctionne sans eux.
+**Onglets absents** (Sports, Competitions, Classements, Rencontres, Sources, Evenements) : l'application fonctionne sans eux.
 - Sans `Sports` : les 6 sports habituels sont utilisés.
 - Sans `Competitions` : chaque nom de compétition trouvé dans `Matchs` devient une compétition, avec le barème par défaut de son sport. Un nom contenant « coupe » est une coupe (pas de classement). Un nom contenant « féminin » est une compétition féminine.
 - Sans `Sources` : sous chaque score s'affiche « Source : non précisée ».
 - Sans `Classements` : le classement est seulement calculé.
+- Sans `Evenements` : le bandeau « Événement à venir » de l'accueil vient du fichier `config/evenements.json` (aujourd'hui : « Barrages de la Gold Cup », mars 2027).
 
 **En-têtes collés dans une seule case** : si toute la ligne 1 se retrouve dans la case A1, l'application la redécoupe. Pour que la feuille soit lisible par les bénévoles, corrigez-la quand même : tant que l'onglet est vide, importez un fichier qui ne contient que la ligne d'en-têtes (*Fichier › Importer*, « Remplacer la feuille actuelle »). Voir [GUIDE-FEUILLE.md](GUIDE-FEUILLE.md).
 
@@ -31,9 +32,11 @@ L'application lit directement la feuille de l'association (réglage `feuille.id`
 
 La liste complète des onglets possibles est donnée ci-dessous ; chaque section indique aussi les autres noms de colonnes acceptés.
 
-La feuille peut contenir **11 onglets**. Le nom de chaque onglet doit être écrit **exactement** ainsi :
+La feuille peut contenir **12 onglets**. Le nom de chaque onglet doit être écrit **exactement** ainsi :
 
-`Sports` · `Competitions` · `Equipes` · `Alias` · `Lieux` · `Matchs` · `Classements` · `Actus` · `Sportifs` · `Rencontres` · `Sources`
+`Sports` · `Competitions` · `Equipes` · `Alias` · `Lieux` · `Matchs` · `Classements` · `Actus` · `Sportifs` · `Rencontres` · `Sources` · `Evenements`
+
+Pour donner à chaque onglet sa propre adresse de lecture (plus rapide et plus sûre), suivez [PUBLIER-LES-ONGLETS.md](PUBLIER-LES-ONGLETS.md).
 
 Les **fichiers modèles** (en-têtes et 3 lignes d'exemple) se trouvent dans le dossier [`modeles/`](../modeles). Importez-en un par onglet : dans Google Sheets, faites *Fichier › Importer › Importer › choisir le fichier*, puis cochez « Insérer de nouvelles feuilles ».
 
@@ -249,7 +252,7 @@ Titres d'articles avec un lien vers le site du média. **Seul le titre** est rep
 | `url` | oui | Adresse de l'article (commence par `https://`). | `https://example.com/article-1` |
 | `sport_id` | non | Sport concerné (vide = tous sports). | `football` |
 | `a_la_une` | non | `oui` pour l'afficher sur l'accueil (les 3 plus récents). | `oui` |
-| `photo` | non | Nom d'une photo du dossier `photos/` (colonne `photo` de `donnees-a-coller/photos.csv`, ex. `gold-cup-2025`). Jamais une adresse web. Vide : photo de décor du même sport, sinon motif de la charte. Voir [photos/LISEZMOI.md](../photos/LISEZMOI.md). | `une-futsal` |
+| `photo` | non | Nom d'une photo du dossier `photos/` (colonne `photo` de `donnees-a-coller/photos.csv`, ex. `gold-cup-2025`). Jamais une adresse web. Vide : sur la carte « À la une » de l'accueil, photo de décor du même sport (sinon pictogramme) ; dans la liste des actus, pas de photo. Voir [photos/LISEZMOI.md](../photos/LISEZMOI.md). | `une-futsal` |
 | `credit_photo` | conseillé avec une photo | Nom du photographe : « © nom » s'affiche sous la photo. Vide : rien ne s'affiche. | `Photographe exemple` |
 
 ## 9. `Sportifs`
@@ -308,3 +311,28 @@ D'où viennent les informations. Affichée sous chaque score et chaque classemen
 | `nom` | oui | Nom affiché. | `Ligue de football` |
 | `type` | non | `ligue`, `club`, `media`, `association`… | `ligue` |
 | `url` | non | Site de la source. | `https://example.com` |
+
+## 12. `Evenements`
+
+Le bandeau « Événement à venir » en haut de l'accueil, avec son compte à rebours. Modèle à importer : [`modeles/Evenements.csv`](../modeles/Evenements.csv) (en-têtes et **une ligne d'exemple** dont le titre commence par « EXEMPLE » : l'application l'ignore, supprimez-la).
+
+| Colonne | Obligatoire | Description | Exemple |
+|---|---|---|---|
+| `titre` | oui | Nom de l'événement, tel qu'il sera affiché. | `Barrages de la Gold Cup` |
+| `sport` | non | Nom ou identifiant du sport (`Football`, `futsal`…). Sert au pictogramme, à la photo de décor et au lien vers la page du sport. | `Football` |
+| `date_debut` | non | Premier jour, `AAAA-MM-JJ` (ou `JJ/MM/AAAA`). Vide : pas de compte à rebours. | `2027-03-13` |
+| `date_fin` | non | Dernier jour, `AAAA-MM-JJ`. **Vide : même jour que le début.** | `2027-03-15` |
+| `date_texte` | non | Date en toutes lettres quand on ne connaît pas le jour exact : affichée **à la place** des dates, sans compte à rebours. | `Mars 2027` |
+| `lieu` | non | Lieu, tel qu'il sera affiché. Vide : rien. | `Stade exemple` |
+| `lien` | non | Adresse du programme ou de la billetterie (commence par `https://`). Vide : le bouton mène à la page du sport, ou n'apparaît pas. | `https://example.com/programme` |
+| `photo` | non | Nom d'une photo préparée (voir [photos/LISEZMOI.md](../photos/LISEZMOI.md)), jamais une adresse web. Vide : photo de décor du sport, sinon motif de la charte. | `gold-cup-2025` |
+| `credit_photo` | conseillé avec une photo | « © nom » sous la photo. Vide : rien. | `Photographe exemple` |
+| `a_la_une` | oui | `oui` pour afficher l'événement sur l'accueil ; `non` pour le garder en réserve. | `oui` |
+
+**Ce qui s'affiche**
+- Un seul événement à la fois : parmi ceux marqués `oui` et pas encore terminés, celui qui a la date de début la plus proche ; un événement sans date précise (`date_texte` seul) passe après ceux qui ont une date.
+- Compte à rebours : « J-30 », … « J-1 » (la veille), « Aujourd'hui » le premier jour, « En cours » les jours suivants jusqu'à `date_fin`. Le lendemain de la fin, le bandeau disparaît tout seul (ou laisse la place à l'événement suivant).
+- Les jours sont comptés à l'heure de Guyane.
+- Une date impossible (31/02, mois 13…) ou une fin avant le début est signalée dans *Plus › Vérifier la feuille*.
+
+**Tant que l'onglet n'existe pas ou est vide**, l'application lit le fichier `config/evenements.json` : un tableau d'objets avec les mêmes colonnes. Il contient aujourd'hui un seul événement : « Barrages de la Gold Cup », Football, `date_texte` « Mars 2027 », `a_la_une` « oui », **sans date précise, sans lieu, sans adversaire** (aucune de ces informations n'est inventée). Dès que l'onglet contient une ligne, c'est l'onglet qui compte. Pour la lecture la plus rapide, publiez-le : [PUBLIER-LES-ONGLETS.md](PUBLIER-LES-ONGLETS.md).

@@ -102,6 +102,6 @@ function pageVerification(M, etat) {
       <p>L’application fonctionne sans eux :</p>
       <ul>${manquants.map(o => h`<li>${nomOnglet(o)} : ${raisons[o] === 'introuvable' ? 'cet onglet n’existe pas dans la feuille'
         : raisons[o] === 'sans_adresse' ? 'pas d’adresse dans config/sources.json' : raisons[o] ? `lecture impossible (${raisons[o]})` : 'non lu'}</li>`)}</ul>
-      <p>Pour en brancher un : créez l’onglet, ou publiez-le en CSV et collez son lien dans config/sources.json (voir docs/MISE-EN-LIGNE.md).</p>` : ''}
+      <p>Pour en brancher un : créez l’onglet, ou publiez-le en CSV et collez son lien dans config/sources.json (voir docs/PUBLIER-LES-ONGLETS.md).</p>` : ''}
   </div>`;
 }

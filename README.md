@@ -26,6 +26,7 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 | Étape 1 (déc. 2026) | Audit de la feuille (`outils/audit.mjs` et page « Vérifier la feuille ») ; lecture de secours des onglets sans lien publié ; forfaits comptés comme défaite à 0 point ; propositions pour les onglets Equipes et Alias (`donnees-a-coller/`) | ✅ |
 | Étape 2 (déc. 2026) | Charte Yanasports : couleurs, police Barlow Condensed, logotype, pictogrammes des sports, bandeau « Événement à venir », nouvelles cartes de match, colonne Forme et zones du classement, thème sombre vert nuit ; captures avant/après dans `captures/` | ✅ |
 | Étape 3 (déc. 2026) | Photos : outil `outils/preparer-photos.mjs` (recadrage WebP, métadonnées et GPS retirés), catalogue `photos/catalogue.json`, colonnes `photo` et `credit_photo`, voile vert nuit, motif de la charte quand il n'y a pas de photo. Aucune photo pour l'instant | ✅ |
+| Étape 4 (déc. 2026) | Onglet `Evenements` (modèle `modeles/Evenements.csv`, secours `config/evenements.json` : « Barrages de la Gold Cup », mars 2027) ; guide [docs/PUBLIER-LES-ONGLETS.md](docs/PUBLIER-LES-ONGLETS.md) ; données de démonstration enrichies avec photos factices (`?demo`) ; « © » sous chaque photo dont `credit_photo` est rempli ; 3 photos au plus visibles à l'ouverture de l'accueil | ✅ |
 
 ## Organisation des fichiers
 
@@ -44,6 +45,7 @@ icons/                icônes de l'application (aux couleurs de la charte)
 fonts/                police des titres Barlow Condensed (licence libre OFL, fichier OFL.txt)
 charte/               logo officiel de Yanasports, à déposer (voir charte/LISEZMOI.md)
 photos/               photos de l'association : web/ (publiées), catalogue.json ; originaux/ reste sur l'ordinateur (voir photos/LISEZMOI.md)
+photos/demo/          photos FACTICES (formes abstraites) pour l'adresse ?demo seulement
 logos/                logos des équipes (vide : rien sans accord), voir logos/LISEZMOI.md
 captures/             captures d'écran avant / après chaque étape (390 × 844)
 js/app.js             démarrage et navigation
@@ -63,11 +65,12 @@ js/audit.js           audit : calendriers incomplets, matchs en retard, journée
 js/classement.js      calcul du classement (points, départage)
 js/temps.js           heures UTC → heure de Guyane
 js/csv.js             lecture des fichiers CSV
-donnees/              données d'exemple fictives (adresse ?demo)
+donnees/              données d'exemple fictives, dont Evenements.csv (adresse ?demo)
 modeles/              un fichier CSV modèle par onglet (en-têtes) à importer dans Google Sheets
 docs/COLONNES.md      description de chaque onglet et de chaque colonne
 docs/GUIDE-FEUILLE.md que faire dans la feuille, et pourquoi (pour les bénévoles)
 docs/MISE-EN-LIGNE.md choisir l'hébergeur, activer GitHub Pages, brancher un nouvel onglet
+docs/PUBLIER-LES-ONGLETS.md publier chaque onglet en CSV, pas à pas, et où mettre les adresses
 docs/TESTS.md         liste de tests sur iPhone, Android, mode avion, connexion lente
 outils/audit.mjs      audit de la feuille → rapports/audit-AAAA-MM-JJ.md (lecture seule)
 outils/proposer-equipes.mjs  propositions pour les onglets Equipes et Alias → donnees-a-coller/
@@ -111,8 +114,27 @@ Le détail de chaque onglet est dans **[docs/COLONNES.md](docs/COLONNES.md)**. E
 | Sportifs | fiches des sportifs guyanais hors de Guyane |
 | Rencontres | épreuves sans score d'équipe (athlétisme) |
 | Sources | origine des informations |
+| Evenements | bandeau « Événement à venir » de l'accueil et son compte à rebours (nouveau) |
+
+**Sports disponibles** : football, futsal, handball, basketball et volley-ball (athlétisme dès ses premières épreuves).
+
+**Colonnes ajoutées** (décembre 2026, toutes facultatives) : `photo` et `credit_photo` dans `Equipes`, `Actus`, `Sportifs` et `Evenements` ; `photo` dans `Competitions`. La colonne `photo` contient le **nom** d'une photo préparée (jamais une adresse web) ; « © nom » s'affiche sous la photo seulement si `credit_photo` est rempli.
+
+**Nouvel onglet `Evenements`** : `titre`, `sport`, `date_debut`, `date_fin`, `date_texte`, `lieu`, `lien`, `photo`, `credit_photo`, `a_la_une`. Tant qu'il est absent ou vide, l'application lit `config/evenements.json` (un seul événement : « Barrages de la Gold Cup », Football, « Mars 2027 », sans date précise, sans lieu, sans adversaire). Publier les onglets : **[docs/PUBLIER-LES-ONGLETS.md](docs/PUBLIER-LES-ONGLETS.md)**.
 
 **Barèmes** (fichier `config/regles-classement.json`) : football, futsal et handball 4-2-1 ; basketball 2-1 (à confirmer) ; volley-ball 3-0 / 3-1 → 3 pts et 3-2 → 2 et 1 pts (à confirmer). **Forfaits** (décision de l'association, 15 décembre 2026) : un forfait compte comme une défaite à 0 point pour l'équipe forfait, dans tous les sports ; si la feuille ne dit pas quelle équipe a déclaré forfait, le match n'est pas compté et il est listé sous le classement. Réglable par compétition (`forfait_compte`). **Départage** : points, confrontations directes, différence, marqués (à confirmer).
+
+## Les outils (sur un ordinateur, lecture seule de la feuille)
+
+| Commande | Ce qu'elle fait |
+|---|---|
+| `node outils/audit.mjs` | audit de la feuille → `rapports/audit-AAAA-MM-JJ.md` |
+| `node outils/proposer-equipes.mjs` | propose des lignes pour les onglets `Equipes` et `Alias` → `donnees-a-coller/` (à vérifier avant de les coller) |
+| `node outils/preparer-photos.mjs` | prépare les photos de `photos/originaux/` → `photos/web/`, `photos/catalogue.json`, `donnees-a-coller/photos.csv` (une fois avant : `npm install`) |
+| `node outils/controle.mjs` | contrôle de l'onglet `Matchs` |
+| `node --test tests/*.test.mjs` | tests automatiques |
+
+Aucun outil n'écrit dans la feuille Google.
 
 ## Vérifier la feuille (audit)
 
@@ -134,7 +156,7 @@ python3 -m http.server 8080
 
 Ouvrir ensuite <http://localhost:8080> dans le navigateur. Le fichier `index.html` ne fonctionne pas s'il est ouvert directement par un double-clic : il faut passer par un petit serveur comme celui-ci.
 
-**Données fictives** : <http://localhost:8080/?demo>.
+**Données fictives** : <http://localhost:8080/?demo> (avec des photos factices marquées « PHOTO FACTICE » et deux événements fictifs).
 
 **Faire comme si on était un autre jour** : ajouter `aujourdhui=2026-12-08T19:30` à l'adresse, par exemple <http://localhost:8080/?demo&aujourdhui=2026-12-08T19:30>. L'heure est celle de Guyane.
 
@@ -146,4 +168,4 @@ Avec Node.js 20 ou plus récent :
 node --test tests/*.test.mjs
 ```
 
-Ils vérifient la lecture des CSV, le passage UTC → heure de Guyane, les barèmes de points, le départage, les alias, le format de la feuille de l'association (statuts avec précisions, catégories, fiches masquées, modération des actus) et les contrastes de couleurs (au moins 4,5:1).
+Ils vérifient la lecture des CSV, l'audit, la lecture de secours, le bandeau d'événement (J-30, J-1, jour J, en cours, passé, date en toutes lettres, aucun ou deux événements), les photos (outil, choix, crédit, 3 photos au plus à l'ouverture), le fonctionnement hors ligne et le poids de l'accueil, le passage UTC → heure de Guyane, les barèmes de points, le départage, les alias, le format de la feuille de l'association (statuts avec précisions, catégories, fiches masquées, modération des actus) et les contrastes de couleurs (au moins 4,5:1).

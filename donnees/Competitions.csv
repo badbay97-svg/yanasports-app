@@ -1,8 +1,8 @@
-id,sport_id,nom,nom_court,saison,type,debut,fin,bareme,pts_victoire,pts_nul,pts_defaite,pts_forfait,pts_victoire_courte,pts_defaite_courte,departage,source_id,ordre
-foot-r1,football,Championnat R1 football (exemple),R1 football,2026-2027,championnat,2026-09-01,2027-06-30,standard,4,2,1,0,,,points;particulier;difference_particuliere;difference;marques,src-ligue-foot,1
-foot-coupe,football,Coupe de Guyane de football (exemple),Coupe de Guyane,2026-2027,coupe,2026-09-01,2027-06-30,,,,,,,,,src-ligue-foot,2
-basket-r1,basketball,Championnat basketball (exemple),Basket seniors,2026-2027,championnat,2026-09-01,2027-06-30,standard,2,,1,0,,,points;particulier;difference_particuliere;difference,src-ligue-basket,3
-hand-r1,handball,Championnat handball (exemple),Hand seniors,2026-2027,championnat,2026-09-01,2027-06-30,standard,4,2,1,0,,,points;particulier;difference_particuliere;difference;marques,src-ligue-hand,4
-volley-r1,volleyball,Championnat volley-ball (exemple),Volley seniors,2026-2027,championnat,2026-09-01,2027-06-30,volley,3,,0,0,2,1,points;victoires;quotient,src-ligue-volley,5
-futsal-r1,futsal,Championnat futsal (exemple),Futsal seniors,2026-2027,championnat,2026-09-01,2027-06-30,standard,4,2,1,0,,,points;particulier;difference,src-yanasports,6
-athle-meetings,athletisme,Meetings d’athlétisme (exemple),Meetings,2026-2027,meeting,2026-09-01,2027-06-30,,,,,,,,,src-ligue-athle,7
+id,sport_id,nom,nom_court,saison,type,debut,fin,bareme,pts_victoire,pts_nul,pts_defaite,pts_forfait,pts_victoire_courte,pts_defaite_courte,departage,source_id,ordre,photo
+foot-r1,football,Championnat R1 football (exemple),R1 football,2026-2027,championnat,2026-09-01,2027-06-30,standard,4,2,1,0,,,points;particulier;difference_particuliere;difference;marques,src-ligue-foot,1,football-tribune
+foot-coupe,football,Coupe de Guyane de football (exemple),Coupe de Guyane,2026-2027,coupe,2026-09-01,2027-06-30,,,,,,,,,src-ligue-foot,2,
+basket-r1,basketball,Championnat basketball (exemple),Basket seniors,2026-2027,championnat,2026-09-01,2027-06-30,standard,2,,1,0,,,points;particulier;difference_particuliere;difference,src-ligue-basket,3,
+hand-r1,handball,Championnat handball (exemple),Hand seniors,2026-2027,championnat,2026-09-01,2027-06-30,standard,4,2,1,0,,,points;particulier;difference_particuliere;difference;marques,src-ligue-hand,4,
+volley-r1,volleyball,Championnat volley-ball (exemple),Volley seniors,2026-2027,championnat,2026-09-01,2027-06-30,volley,3,,0,0,2,1,points;victoires;quotient,src-ligue-volley,5,
+futsal-r1,futsal,Championnat futsal (exemple),Futsal seniors,2026-2027,championnat,2026-09-01,2027-06-30,standard,4,2,1,0,,,points;particulier;difference,src-yanasports,6,
+athle-meetings,athletisme,Meetings d’athlétisme (exemple),Meetings,2026-2027,meeting,2026-09-01,2027-06-30,,,,,,,,,src-ligue-athle,7,

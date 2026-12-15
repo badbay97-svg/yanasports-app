@@ -11,9 +11,10 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { idPhoto, planDecoupes, cadre, lireExif, fusionnerCatalogue, csvPhotos, creditSuggere, sportDuNom, valeursParDefaut, texteUsage } from '../outils/photos-commun.mjs';
-import { choisirPhoto, imgPhoto, definirCatalogue, nouvelEcran, photoDe, photoDecor, photoOuDecor, estAdresseWeb, texteAlternatif } from '../js/photos.js';
+import { choisirPhoto, imgPhoto, definirCatalogue, nouvelEcran, photoDe, photoDecor, photoOuDecor, estAdresseWeb, texteAlternatif, limiterPhotosVisibles } from '../js/photos.js';
 import { construireModele } from '../js/donnees.js';
 import { carteActu, carteSportif } from '../js/composants.js';
+import { carteUne } from '../js/vues.js';
 import { banniereEvenement } from '../js/evenement.js';
 import { etatVide } from '../js/pictos.js';
 import { lireDateGuyane } from '../js/temps.js';
@@ -246,6 +247,16 @@ test('Affichage : vignettes, bandeau photo avec « © » seulement si credit_pho
     assert.match(actu, /<img class="photo" src="photos\/web\/factice-bleu-carre-1x1-480\.webp"/);
     const sportif = String(carteSportif({ id: 's1', nom: 'Exemple', photo: 'factice-vert-portrait' }));
     assert.match(sportif, /factice-vert-portrait-1x1-160\.webp 160w/);
+    assert.doesNotMatch(actu + sportif, /©/, 'credit_photo vide : rien sous la vignette');
+    nouvelEcran('2027-03-01');
+    const actuCredit = String(carteActu({ titre: 'T', url: 'https://exemple.org/a', photo: 'factice-bleu-carre', creditPhoto: 'Auteur A' }));
+    assert.match(actuCredit, /<span class="vignette">[\s\S]*<\/span><span class="credit-vignette">© Auteur A<\/span>/, '« © » sous la vignette');
+    const sportifCredit = String(carteSportif({ id: 's2', nom: 'Ex', photo: 'factice-vert-portrait', creditPhoto: 'Auteur S' }));
+    assert.match(sportifCredit, /class="credit-vignette">© Auteur S/);
+    nouvelEcran('2027-03-01');
+    assert.match(String(carteUne({ titre: 'T', url: 'https://exemple.org/a', photo: 'factice-bleu-carre', creditPhoto: 'Auteur U' })), /class="credit-vignette">© Auteur U/);
+    nouvelEcran('2027-03-01');
+    assert.doesNotMatch(String(carteUne({ titre: 'T', url: 'https://exemple.org/a', sport: { id: 'basketball' } })), /©/, 'décor : jamais de crédit');
     nouvelEcran('2027-03-01');
     const bandeau = String(banniereEvenement(ev, { maintenant }));
     assert.match(bandeau, /class="banniere avec-photo"/);
@@ -256,6 +267,71 @@ test('Affichage : vignettes, bandeau photo avec « © » seulement si credit_pho
   } finally { definirCatalogue(null); nouvelEcran(null); }
   assert.match(String(banniereEvenement(ev, { maintenant })), /class="banniere motif-charte"/);
   assert.doesNotMatch(String(carteActu({ titre: 'T', url: 'https://exemple.org/a', photo: 'factice-bleu-carre' })), /<img/);
+});
+
+// Faux document : des images placées à une hauteur donnée (l'accueil sur un écran de 1 024 px de haut)
+function fauxAccueil(hauteurs, groupe = []) {
+  const ecouteurs = [];
+  const fenetre = { scrollY: 0, innerHeight: 1024, addEventListener: (t, f) => ecouteurs.push(f), removeEventListener: () => {} };
+  const grille = {};
+  const imgs = hauteurs.map((top, i) => {
+    const classes = new Set(['photo']);
+    return { i, getBoundingClientRect: () => ({ top, bottom: top + 100, width: 100 }),
+      closest: () => (groupe.includes(i) ? grille : null),
+      classList: { add: c => classes.add(c), remove: c => classes.delete(c), contains: c => classes.has(c) } };
+  });
+  const barre = { getBoundingClientRect: () => ({ top: 960 }) };
+  const racine = { ownerDocument: { querySelector: () => barre }, querySelectorAll: () => imgs };
+  return { racine, fenetre, imgs, ecouteurs };
+}
+
+test('Accueil : au plus 3 photos visibles à l’ouverture, les suivantes montrées au premier défilement', () => {
+  // Bandeau, À la une, puis 6 tuiles dont 5 à l'écran (tablette) et la 6e sous la barre d'onglets
+  const { racine: accueil, fenetre, imgs, ecouteurs } = fauxAccueil([64, 430, 800, 800, 800, 910, 910, 1100], [2, 3, 4, 5, 6, 7]);
+  const masquees = limiterPhotosVisibles(accueil, 3, fenetre);
+  // Les tuiles apparaissent ensemble : la 3e place n'est pas donnée à une seule tuile
+  assert.deepEqual(masquees.map(x => x.i), [2, 3, 4, 5, 6]);
+  const visibles = imgs.filter(x => x.getBoundingClientRect().top < 960 && !x.classList.contains('photo-differee'));
+  assert.ok(visibles.length <= 3, `${visibles.length} photos visibles`);
+  fenetre.scrollY = 10; ecouteurs.forEach(f => f());
+  assert.ok(imgs[2].classList.contains('photo-differee'), 'défilement de quelques pixels (retour en haut) : rien ne change');
+  fenetre.scrollY = 200; ecouteurs.forEach(f => f());
+  assert.ok(imgs.every(x => !x.classList.contains('photo-differee')), 'après défilement : toutes montrées');
+  // Téléphone : 3 photos au plus à l'écran → rien n'est masqué
+  assert.deepEqual(limiterPhotosVisibles(fauxAccueil([64, 430, 1000, 1000]).racine, 3, fauxAccueil([]).fenetre), []);
+  // Sans groupe : seule la 4e photo est masquée
+  const libre = fauxAccueil([64, 300, 500, 700]);
+  assert.deepEqual(limiterPhotosVisibles(libre.racine, 3, libre.fenetre).map(x => x.i), [3]);
+  // Page déjà défilée (mise à jour des données) : ce n'est plus l'ouverture
+  const defilee = fauxAccueil([64, 300, 500, 700]); defilee.fenetre.scrollY = 500;
+  assert.deepEqual(limiterPhotosVisibles(defilee.racine, 3, defilee.fenetre), []);
+  const app = fs.readFileSync(path.join(racine, 'js/app.js'), 'utf8');
+  assert.match(app, /if \(vue\.accueil\) limiterPhotosVisibles\(\$\('contenu'\), 3\)/);
+  assert.match(fs.readFileSync(path.join(racine, 'js/vues.js'), 'utf8'), /class="grille-sports" data-groupe-photos/);
+});
+
+test('Démonstration (?demo) : photos factices décrites, rangées dans photos/demo, reliées aux données fictives', () => {
+  const cat = JSON.parse(fs.readFileSync(path.join(racine, 'photos/demo/catalogue.json'), 'utf8'));
+  const ids = Object.keys(cat.photos);
+  assert.ok(ids.length >= 10);
+  for (const [id, p] of Object.entries(cat.photos)) {
+    assert.match(p.alt, /^Photo factice/, `${id} : texte alternatif`);
+    for (const f of Object.values(p.formats).flat()) {
+      assert.match(f.fichier, /^photos\/demo\/[\w.-]+\.webp$/, f.fichier);
+      assert.ok(fs.existsSync(path.join(racine, f.fichier)), f.fichier);
+    }
+  }
+  // Chaque sport d'équipe a au moins une photo de décor
+  for (const sport of ['football', 'futsal', 'basketball', 'handball', 'volleyball'])
+    assert.ok(ids.some(id => cat.photos[id].sport === sport && cat.photos[id].usages.includes('decor')), sport);
+  // Toutes les photos citées dans donnees/ existent dans le catalogue de démonstration
+  for (const onglet of ['Actus', 'Sportifs', 'Equipes', 'Competitions', 'Evenements']) {
+    const [entete, ...lignes] = fs.readFileSync(path.join(racine, `donnees/${onglet}.csv`), 'utf8').trim().split('\n');
+    const col = entete.split(',').indexOf('photo');
+    assert.ok(col >= 0, `${onglet} : colonne photo`);
+    for (const l of lignes) { const v = l.split(',')[col]; if (v) assert.ok(cat.photos[v], `${onglet} : ${v}`); }
+  }
+  assert.match(fs.readFileSync(path.join(racine, 'js/donnees.js'), 'utf8'), /modeDemo\(\) \? 'photos\/demo\/catalogue\.json' : 'photos\/catalogue\.json'/);
 });
 
 test('Photos publiées : 15 Mo au plus, originaux jamais sur GitHub, aucune photo préchargée', () => {

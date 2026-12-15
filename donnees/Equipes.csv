@@ -1,23 +1,23 @@
-id,sport_id,nom,nom_court,commune,lieu_id
-fb-a,football,Équipe A,Éq. A,Cayenne,stade-exemple
-fb-b,football,Équipe B,Éq. B,Kourou,gymnase-exemple
-fb-c,football,Équipe C,Éq. C,Saint-Laurent-du-Maroni,stade-exemple-2
-fb-d,football,Équipe D,Éq. D,Matoury,salle-exemple
-fb-e,football,Équipe E,Éq. E,Rémire-Montjoly,stade-exemple
-fb-f,football,Équipe F,Éq. F,Macouria,gymnase-exemple
-bb-a,basketball,Équipe A,Éq. A,Cayenne,salle-exemple
-bb-b,basketball,Équipe B,Éq. B,Kourou,gymnase-exemple
-bb-c,basketball,Équipe C,Éq. C,Saint-Laurent-du-Maroni,salle-exemple
-bb-d,basketball,Équipe D,Éq. D,Matoury,gymnase-exemple
-hb-a,handball,Équipe A,Éq. A,Cayenne,salle-exemple
-hb-b,handball,Équipe B,Éq. B,Kourou,gymnase-exemple
-hb-c,handball,Équipe C,Éq. C,Saint-Laurent-du-Maroni,salle-exemple
-hb-d,handball,Équipe D,Éq. D,Matoury,gymnase-exemple
-vb-a,volleyball,Équipe A,Éq. A,Cayenne,salle-exemple
-vb-b,volleyball,Équipe B,Éq. B,Kourou,gymnase-exemple
-vb-c,volleyball,Équipe C,Éq. C,Saint-Laurent-du-Maroni,salle-exemple
-vb-d,volleyball,Équipe D,Éq. D,Matoury,gymnase-exemple
-fs-a,futsal,Équipe A,Éq. A,Cayenne,salle-exemple
-fs-b,futsal,Équipe B,Éq. B,Kourou,gymnase-exemple
-fs-c,futsal,Équipe C,Éq. C,Saint-Laurent-du-Maroni,salle-exemple
-fs-d,futsal,Équipe D,Éq. D,Matoury,gymnase-exemple
+id,sport_id,nom,nom_court,commune,lieu_id,photo,credit_photo
+fb-a,football,Équipe A,Éq. A,Cayenne,stade-exemple,fb-a,Photo factice
+fb-b,football,Équipe B,Éq. B,Kourou,gymnase-exemple,,
+fb-c,football,Équipe C,Éq. C,Saint-Laurent-du-Maroni,stade-exemple-2,,
+fb-d,football,Équipe D,Éq. D,Matoury,salle-exemple,,
+fb-e,football,Équipe E,Éq. E,Rémire-Montjoly,stade-exemple,,
+fb-f,football,Équipe F,Éq. F,Macouria,gymnase-exemple,,
+bb-a,basketball,Équipe A,Éq. A,Cayenne,salle-exemple,,
+bb-b,basketball,Équipe B,Éq. B,Kourou,gymnase-exemple,,
+bb-c,basketball,Équipe C,Éq. C,Saint-Laurent-du-Maroni,salle-exemple,,
+bb-d,basketball,Équipe D,Éq. D,Matoury,gymnase-exemple,,
+hb-a,handball,Équipe A,Éq. A,Cayenne,salle-exemple,,
+hb-b,handball,Équipe B,Éq. B,Kourou,gymnase-exemple,,
+hb-c,handball,Équipe C,Éq. C,Saint-Laurent-du-Maroni,salle-exemple,,
+hb-d,handball,Équipe D,Éq. D,Matoury,gymnase-exemple,,
+vb-a,volleyball,Équipe A,Éq. A,Cayenne,salle-exemple,,
+vb-b,volleyball,Équipe B,Éq. B,Kourou,gymnase-exemple,,
+vb-c,volleyball,Équipe C,Éq. C,Saint-Laurent-du-Maroni,salle-exemple,,
+vb-d,volleyball,Équipe D,Éq. D,Matoury,gymnase-exemple,,
+fs-a,futsal,Équipe A,Éq. A,Cayenne,salle-exemple,,
+fs-b,futsal,Équipe B,Éq. B,Kourou,gymnase-exemple,,
+fs-c,futsal,Équipe C,Éq. C,Saint-Laurent-du-Maroni,salle-exemple,,
+fs-d,futsal,Équipe D,Éq. D,Matoury,gymnase-exemple,,
