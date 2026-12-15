@@ -4,7 +4,7 @@
 // Seuls les fichiers de l'application sont concernés : les données de la feuille
 // sont gardées par l'application elle-même (bandeau « Données du … »).
 
-const CACHE = 'yanasports-v2';
+const CACHE = 'yanasports-v3';
 const COQUILLE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/classement.js', 'js/composants.js', 'js/config.js', 'js/controle.js', 'js/csv.js',

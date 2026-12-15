@@ -255,6 +255,19 @@ export function construireModele(textes, options = {}) {
     }
   }
 
+  // Compétitions masquées (config/sources.json) : leurs lignes sont ignorées, la feuille n'est pas modifiée.
+  const masquees = new Map(((options.sources && options.sources.competitions_masquees) || [])
+    .filter(Boolean).map(nom => [normaliser(nom), { nom, lignes: 0 }]));
+  if (masquees.size) {
+    const estMasquee = ligne => {
+      const x = masquees.get(normaliser(ligne.competition_nom || ligne.competition_id || ligne.nom || ''));
+      if (x) x.lignes++;
+      return !!x;
+    };
+    for (const o of ['Matchs', 'Classements', 'Rencontres']) t[o] = t[o].filter(l => !estMasquee(l));
+    t.Competitions = t.Competitions.filter(c => !masquees.has(normaliser(c.nom || '')) && !masquees.has(normaliser(c.id || '')));
+  }
+
   const alertes = [];
   const alerter = (onglet, ligne, message, equipeInconnue = null) => alertes.push({ onglet, ligne, message, equipeInconnue });
   const parId = (liste) => new Map(liste.filter(x => x.id).map(x => [x.id, x]));
@@ -532,5 +545,5 @@ export function construireModele(textes, options = {}) {
   }
 
   return { sports: sportsListe, sportsParId: sports, competitions: competitionsListe, competitionsParId: competitions,
-    equipes, equipesListees, lieux, sources, sourcesSport, matchs, matchsParId, officiels, actus, sportifs, rencontres, alertes, derniereMaj, trouverEquipe };
+    competitionsMasquees: [...masquees.values()], equipes, equipesListees, lieux, sources, sourcesSport, matchs, matchsParId, officiels, actus, sportifs, rencontres, alertes, derniereMaj, trouverEquipe };
 }

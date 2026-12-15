@@ -18,6 +18,8 @@
     "feuille_id": "1p146ZyhtGC3m7X5k1aGE6EAPFn7jt2mqC_MEXGDtedA",
     "noms_onglets": { "Sportifs": "Sportifs_exterieur" }
   },
+  "_aide_masquees": "Compétitions présentes dans la feuille mais NON affichées dans l'application (nom exact de la colonne competition). La feuille n'est pas modifiée : pour réafficher une compétition, retirez son nom de la liste.",
+  "competitions_masquees": ["Excellence masculine", "Excellence féminine"],
   "_aide_sources_par_sport": "Source affichée sous chaque score quand la ligne n'en précise pas. maj = date du dernier relevé sur le site officiel (AAAA-MM-JJ) : à changer à chaque relevé.",
   "sources_par_sport": {
     "football": { "nom": "Site des épreuves de la FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-08" },

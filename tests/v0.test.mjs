@@ -119,3 +119,16 @@ test('Colonne sport : « basket » et « volley » reconnus, avec leur barème',
   assert.equal(B.matchs[2].motif.type, 'a_verifier');
   assert.equal(B.alertes.length, 0);
 });
+
+test('Compétitions masquées (config/sources.json) : ignorées, sans alerte', () => {
+  const X = construireModele({ Matchs: 'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n' +
+    'Prénationale masculine,05/11/2026,20:00,HAND A,HAND B,30,25,terminé,J1,handball\n' +
+    'Excellence masculine,06/11/2026,20:00,HAND A,HAND C,20,25,terminé,J1,handball\n' +
+    'Excellence féminine,07/11/2026,20:00,HAND D,HAND E,,,forfait,J1,handball\n' }, { regles, sources: { ...sources, competitions_masquees: ['Excellence masculine', 'EXCELLENCE FEMININE'] } });
+  assert.deepEqual(X.competitions.map(c => c.nom), ['Prénationale masculine']);
+  assert.equal(X.matchs.length, 1);
+  assert.equal(X.equipes.size, 2);
+  assert.equal(X.alertes.length, 0);
+  assert.deepEqual(X.competitionsMasquees.map(c => c.lignes), [1, 1]);
+  assert.ok(sources.competitions_masquees.includes('Excellence masculine'));
+});

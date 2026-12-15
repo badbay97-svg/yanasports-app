@@ -355,6 +355,9 @@ function pageVerification(M, etat) {
       <ul class="alertes">${problemes.slice(0, 200).map(([message, l]) => h`<li>${message}${lignesTexte(l.map(a => a.ligne))}</li>`)}</ul>`)}
     <h2>Ce que l’application a lu</h2>
     <ul>${compte.map(([n, v]) => h`<li>${n} : <strong>${v}</strong></li>`)}</ul>
+    ${(M.competitionsMasquees || []).length ? h`<h2>Compétitions masquées</h2>
+      <p>Présentes dans la feuille, mais pas affichées (réglage dans config/sources.json) :</p>
+      <ul>${M.competitionsMasquees.map(c => h`<li>${c.nom} <span class="note">(${pluriel(c.lignes, 'ligne ignorée', 'lignes ignorées')})</span></li>`)}</ul>` : ''}
     ${methodes.length ? h`<h2>Comment la feuille a été lue</h2>
       <ul>${methodes.map(([o, m]) => h`<li>${nomOnglet(o)} : ${NOMS_METHODES[m] || m}</li>`)}</ul>` : ''}
     ${manquants.length ? h`<h2>Onglets pas encore branchés</h2>
