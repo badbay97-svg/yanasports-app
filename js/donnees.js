@@ -90,6 +90,10 @@ export function lireStatut(texte) {
 
 // Statut écrit avec des précisions : « terminé (TAB 4 - 5) », « forfait [dom:FORFAIT GÉNÉRAL] »,
 // « terminé [ext:PÉNALITÉ] », « forfait [ext:PE] »…
+// Écritures courtes acceptées dans la colonne sport
+const SYNONYMES_SPORTS = { foot: 'football', basket: 'basketball', bb: 'basketball', hand: 'handball', hb: 'handball',
+  volley: 'volleyball', vb: 'volleyball', athle: 'athletisme', athletisme: 'athletisme' };
+
 export function analyserStatut(texte) {
   let principal = String(texte || '');
   let tab = null, motif = null;
@@ -108,6 +112,12 @@ export function analyserStatut(texte) {
       : n.startsWith('reporte') ? 'reporte' : 'autre';
     motif = { cote, type, texte: mMotif[2].trim() };
     principal = principal.replace(mMotif[0], ' ');
+  }
+  // Note entre crochets, sans côté : « à venir [score à vérifier] »
+  const mNote = !motif && /\[\s*([^\]:]+?)\s*\]/.exec(principal);
+  if (mNote) {
+    motif = { cote: null, type: /verif/.test(cleSimple(mNote[1])) ? 'a_verifier' : 'note', texte: mNote[1].trim() };
+    principal = principal.replace(mNote[0], ' ');
   }
   // Écriture simple, sans crochets : « forfait domicile », « forfait général extérieur », « double forfait »
   if (!motif) {
@@ -264,7 +274,8 @@ export function construireModele(textes, options = {}) {
   const sports = parId(sportsListe);
   // « Football », « football », « Volley-ball » → identifiant du sport
   const sportDe = texte => {
-    const n = normaliser(texte).replace(/ /g, '');
+    let n = normaliser(texte).replace(/ /g, '');
+    n = SYNONYMES_SPORTS[n] || n;
     const s = sportsListe.find(x => normaliser(x.id).replace(/ /g, '') === n || normaliser(x.nom).replace(/ /g, '') === n);
     return s ? s.id : n;
   };
@@ -424,7 +435,7 @@ export function construireModele(textes, options = {}) {
       scoreDom, scoreExt,
       tabDom: nombre(m.tab_dom) ?? (tab ? tab[0] : null), tabExt: nombre(m.tab_ext) ?? (tab ? tab[1] : null),
       detail: m.detail, statut, forfait, penalite, forfaitSignale,
-      motif: motif && ['forfait_general', 'penalite', 'arrete'].includes(motif.type) ? motif : null,
+      motif: motif && ['forfait_general', 'penalite', 'arrete', 'a_verifier'].includes(motif.type) ? motif : null,
       source: sources.get(m.source_id) || comp.source || sourcesSport.get(comp.sportId) || null,
       maj: lireDateSouple(m.maj_utc || m.maj)
         || (!m.source_id && !comp.source && sourcesSport.has(comp.sportId) ? sourcesSport.get(comp.sportId).maj : null),

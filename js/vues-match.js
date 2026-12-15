@@ -4,7 +4,7 @@ import * as T from './temps.js';
 import { CONFIG } from './config.js';
 import { STATUTS } from './donnees.js';
 import { calculerClassement } from './classement.js';
-import { h, badge, carteMatch, etoile, estFavori, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille } from './composants.js';
+import { h, badge, badgeMatch, carteMatch, etoile, estFavori, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille } from './composants.js';
 
 const enc = encodeURIComponent;
 const nomDe = cote => cote.equipe ? cote.equipe.nom : cote.texte;
@@ -67,6 +67,7 @@ function phraseResultat(m) {
     return `Forfait${qui} signalé par la source. En attendant vérification, ce match est classé « à rejouer » et n’est pas compté au classement.`;
   }
   if (m.penalite) return `Match perdu par pénalité par ${nomDe(m.penalite === 'dom' ? m.domicile : m.exterieur)} : victoire ${de(vainqueur)}.`;
+  if (m.motif?.type === 'a_verifier' && m.statut === 'a_venir') return 'Score en cours de vérification par l’association.';
   if (resultatEnAttente(m)) return 'Résultat en attente : le score n’a pas encore été saisi.';
   if (m.statut === 'en_cours') return 'Score provisoire : le match est en cours.';
   if (m.statut === 'interrompu') return 'Match interrompu : score au moment de l’arrêt.';
@@ -96,7 +97,7 @@ export function vueMatch(M, etat, route) {
     </div>`;
   const centre = montrer
     ? h`<span class="fm-score" aria-label="Score : ${m.scoreDom} à ${m.scoreExt}">${m.scoreDom}<span aria-hidden="true"> – </span>${m.scoreExt}</span>`
-    : (!decale && m.date ? h`<span class="fm-score fm-heure">${T.heure(m.date)}</span>` : '');
+    : (!decale && m.date && !resultatEnAttente(m) ? h`<span class="fm-score fm-heure">${T.heure(m.date)}</span>` : '');
   const resultat = phraseResultat(m);
   const lieu = m.lieu;
   const details = [
@@ -116,7 +117,7 @@ export function vueMatch(M, etat, route) {
       <p class="fm-comp"><a href="${lienComp}">${m.sport ? m.sport.emoji + ' ' : ''}${comp.nom}</a>${m.journee ? h` <span style="white-space:nowrap">· ${libelleJournee(m.journee)}</span>` : ''}</p>
       <div class="fm-tableau">
         ${cote(m.domicile, 'dom', 'Domicile')}
-        <div class="fm-centre">${centre}${badge(m.statut)}</div>
+        <div class="fm-centre">${centre}${badgeMatch(m)}</div>
         ${cote(m.exterieur, 'ext', 'Extérieur')}
       </div>
       ${resultat ? h`<p class="fm-resultat">${resultat}</p>` : ''}
@@ -128,7 +129,7 @@ export function vueMatch(M, etat, route) {
         <div><dt>Lieu</dt><dd>${lieu
           ? h`${lieu.nom}${lieu.adresse ? `, ${lieu.adresse}` : ''}${lieu.commune ? `, ${lieu.commune}` : ''}<br>${lienExterne(lienCarte(lieu), 'Voir sur la carte', 'lien-tactile')}`
           : 'Non précisé'}</dd></div>
-        <div><dt>Statut</dt><dd>${badge(m.statut)}</dd></div>
+        <div><dt>Statut</dt><dd>${badgeMatch(m)}</dd></div>
         ${m.detail ? h`<div><dt>Détail</dt><dd>${m.detail}</dd></div>` : ''}
         <div><dt>Source</dt><dd>${m.source ? (lienSur(m.source.url) ? lienExterne(m.source.url, m.source.nom, 'lien-tactile') : m.source.nom) : 'Non précisée'}</dd></div>
         <div><dt>Mise à jour</dt><dd>${!m.maj ? 'Non précisée' : m.maj.jourSeul ? `Relevé le ${T.dateLongue(m.maj)}` : `${T.dateLongue(m.maj)} à ${T.heure(m.maj)}`}</dd></div>

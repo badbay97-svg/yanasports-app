@@ -28,6 +28,11 @@ export function badge(statut) {
   const s = STATUTS[statut] || STATUTS.a_venir;
   return h`<span class="badge badge-${s.style}">${s.texte}</span>`;
 }
+// Badge d'un match : un match passé encore « à venir » attend son score (ou sa vérification).
+export function badgeMatch(m) {
+  if (resultatEnAttente(m)) return h`<span class="badge badge-neutre">${m.motif?.type === 'a_verifier' ? 'Score à vérifier' : 'Résultat en attente'}</span>`;
+  return badge(m.statut);
+}
 
 export function libelleJournee(j) {
   if (!j) return '';
@@ -80,6 +85,7 @@ export function resultatEnAttente(m) {
 // Précision affichée sous le match (forfait général, pénalité…)
 export function precision(m) {
   if (m.statut === 'a_rejouer') return 'forfait signalé, à vérifier';
+  if (m.motif?.type === 'a_verifier' && !resultatEnAttente(m)) return 'score à vérifier';
   if (m.motif?.type === 'forfait_general') return 'forfait général';
   if (m.forfait) return 'victoire par forfait';
   if (m.penalite) return 'match perdu par pénalité';
@@ -114,7 +120,7 @@ export function carteMatch(m, { avecCompetition = true, avecDate = true } = {}) 
   const vainqueurTexte = g ? (g === 'dom' ? m.domicile : m.exterieur) : null;
 
   return h`<a class="carte-match st-${st.style}" href="#/match/${encodeURIComponent(m.id)}">
-    <div class="cm-haut"><span>${haut}</span>${resultatEnAttente(m) ? h`<span class="badge badge-neutre">Résultat en attente</span>` : m.statut === 'a_venir' ? '' : badge(m.statut)}</div>
+    <div class="cm-haut"><span>${haut}</span>${resultatEnAttente(m) ? badgeMatch(m) : m.statut === 'a_venir' ? '' : badge(m.statut)}</div>
     <div class="cm-corps">
       <div class="cm-equipes">
         ${ligne(m.domicile, m.scoreDom, m.tabDom, g === 'dom')}

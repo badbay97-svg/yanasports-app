@@ -191,10 +191,10 @@ function vueResultats(matchs) {
 }
 
 // ══ CLASSEMENT ═════════════════════════════════════════════
-function baremeTexte(r) {
+function baremeTexte(r, sansNuls = false) {
   const forfait = r.forfaitCompte === false ? 'match non compté' : r.forfait;
   if (r.bareme === 'volley') return `3-0 ou 3-1 : ${r.victoire} pts au vainqueur, ${r.defaite} au perdant ; 3-2 : ${r.victoireCourte} et ${r.defaiteCourte} ; forfait : ${forfait}`;
-  return `victoire ${r.victoire} · nul ${r.nul} · défaite ${r.defaite} · forfait ${forfait}${r.penalite !== undefined && r.penalite !== r.forfait ? ` · match perdu par pénalité ${r.penalite}` : ''}`;
+  return `victoire ${r.victoire}${sansNuls ? '' : ` · nul ${r.nul}`} · défaite ${r.defaite} · forfait ${forfait}${r.penalite !== undefined && r.penalite !== r.forfait ? ` · match perdu par pénalité ${r.penalite}` : ''}`;
 }
 
 function tableau(lignes, { legende, sansNuls, unite }) {
@@ -239,7 +239,7 @@ function vueClassement(M, comp, matchs) {
   const officiel = M.officiels.get(comp.id);
   const NOMS_REGLES = { points: 'points du barème', forfait: 'traitement des forfaits', departage: 'départage des égalités' };
   const aConfirmer = (comp.regle.aConfirmer || []).map(x => NOMS_REGLES[x] || x);
-  const legendeAbbr = h`<p class="legende">Pts : points · J : joués · G : gagnés${sansNuls ? '' : ' · N : nuls'} · P : perdus · Diff : différence ${unite}. Barème : ${baremeTexte(comp.regle)}.
+  const legendeAbbr = h`<p class="legende">Pts : points · J : joués · G : gagnés${sansNuls ? '' : ' · N : nuls'} · P : perdus · Diff : différence ${unite}. Barème : ${baremeTexte(comp.regle, sansNuls)}.
     ${aConfirmer.length ? h`<br><strong>À confirmer avec la ligue :</strong> ${aConfirmer.join(', ')}.` : ''}</p>`;
   // Matchs avec un forfait signalé, laissés hors du calcul (règle « forfait non compté »)
   const exclus = matchs.filter(m => m.statut === 'a_rejouer' && m.forfaitSignale);
@@ -254,7 +254,7 @@ function vueClassement(M, comp, matchs) {
   const blocCalcule = (legende) => h`
     ${avertissement}
     ${tableau(calcule, { legende, sansNuls, unite })}
-    <p class="cm-source">Calculé à partir de ${comptes.length} match${comptes.length > 1 ? 's' : ''} terminé${comptes.length > 1 ? 's' : ''}. Source des scores : ${sourcesCalcul || 'non précisée'}${!majCalcul ? '' : majCalcul.jourSeul ? ` · relevé le ${T.dateCourte(majCalcul)}` : ` · dernier score mis à jour ${T.quandRelatif(majCalcul)}`}.</p>`;
+    <p class="cm-source">Calculé à partir de ${comptes.length} match${comptes.length > 1 ? 's' : ''} terminé${comptes.length > 1 ? 's' : ''}. Source des scores : ${sourcesCalcul || 'non précisée'}${!majCalcul ? '' : majCalcul.jourSeul ? ` · relevé le ${T.dateCourte(majCalcul).replace(/\.$/, '')}` : ` · dernier score mis à jour ${T.quandRelatif(majCalcul)}`}.</p>`;
 
   if (!calcule.length && !officiel) return h`<p class="vide">Pas encore de classement : aucun match dans le calendrier.</p>`;
 

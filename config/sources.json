@@ -23,7 +23,7 @@
     "football": { "nom": "Site des épreuves de la FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-08" },
     "futsal": { "nom": "Site des épreuves de la FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-08" },
     "handball": { "nom": "FFHandball", "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/o-ligue-regionale-de-handball-de-guyane-27/", "maj": "2026-12-15" },
-    "basketball": { "nom": "FFBB", "url": "https://competitions.ffbb.com/ligues/guy", "maj": "" },
-    "volleyball": { "nom": "FFvolley", "url": "https://www.ffvb.org/front/120-37-1-Championnats-Regionaux", "maj": "" }
+    "basketball": { "nom": "FFBB", "url": "https://competitions.ffbb.com/ligues/guy", "maj": "2026-12-15" },
+    "volleyball": { "nom": "FFvolley", "url": "https://www.ffvb.org/front/120-37-1-Championnats-Regionaux", "maj": "2026-12-15" }
   }
 }
