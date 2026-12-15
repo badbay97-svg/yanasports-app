@@ -6,7 +6,7 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 - **Données dans le Google Sheets de l'association**, lues (jamais modifiées) par les liens « Publier sur le Web » en CSV listés dans `config/sources.json`, avec une lecture de secours par la feuille partagée. Les bénévoles mettent à jour la feuille et l'application suit.
 - **Installable et hors ligne** : icône sur l'écran d'accueil, ouverture sans connexion avec le bandeau « Données du [date] ».
 - **Sans cookie, sans traceur, sans publicité, sans compte.** Les préférences (taille du texte, favoris) restent sur le téléphone.
-- **Légère** : environ 53 Ko compressés pour l'accueil, police et photos à part (60 Ko au plus, vérifié par les tests). Les autres pages se chargent quand on les ouvre.
+- **Légère** : environ 57 Ko compressés pour l'accueil, police et photos à part (60 Ko au plus, vérifié par les tests). Les autres pages se chargent quand on les ouvre.
 
 > Les données affichées sont celles de la feuille de l'association (accord confirmé par l'association le 8 décembre 2026).
 > Le dossier `donnees/` contient en plus des données **fictives** (Équipe A, Stade exemple…), utilisées pour les essais : ajoutez `?demo` à l'adresse pour les voir.
@@ -27,6 +27,7 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 | Étape 2 (déc. 2026) | Charte Yanasports : couleurs, police Barlow Condensed, logotype, pictogrammes des sports, bandeau « Événement à venir », nouvelles cartes de match, colonne Forme et zones du classement, thème sombre vert nuit ; captures avant/après dans `captures/` | ✅ |
 | Étape 3 (déc. 2026) | Photos : outil `outils/preparer-photos.mjs` (recadrage WebP, métadonnées et GPS retirés), catalogue `photos/catalogue.json`, colonnes `photo` et `credit_photo`, voile vert nuit, motif de la charte quand il n'y a pas de photo. Aucune photo pour l'instant | ✅ |
 | Étape 4 (déc. 2026) | Onglet `Evenements` (modèle `modeles/Evenements.csv`, secours `config/evenements.json` : « Barrages de la Gold Cup », mars 2027) ; guide [docs/PUBLIER-LES-ONGLETS.md](docs/PUBLIER-LES-ONGLETS.md) ; données de démonstration enrichies avec photos factices (`?demo`) ; « © » sous chaque photo dont `credit_photo` est rempli ; 3 photos au plus visibles à l'ouverture de l'accueil | ✅ |
+| Étape 5 (déc. 2026) | 163 tests automatiques ; contrôle iPhone et Android simulés (installation, accessibilité, mode avion, connexion lente) consigné dans [docs/TESTS.md](docs/TESTS.md) ; liste de tests à faire sur les vrais téléphones | ✅ |
 
 ## Organisation des fichiers
 
@@ -72,11 +73,13 @@ docs/GUIDE-FEUILLE.md que faire dans la feuille, et pourquoi (pour les bénévol
 docs/MISE-EN-LIGNE.md choisir l'hébergeur, activer GitHub Pages, brancher un nouvel onglet
 docs/PUBLIER-LES-ONGLETS.md publier chaque onglet en CSV, pas à pas, et où mettre les adresses
 docs/TESTS.md         liste de tests sur iPhone, Android, mode avion, connexion lente
+docs/COMPTE-RENDU.md  compte rendu des étapes 1 à 5 (décembre 2026) : fait, à faire, écarts
 outils/audit.mjs      audit de la feuille → rapports/audit-AAAA-MM-JJ.md (lecture seule)
 outils/proposer-equipes.mjs  propositions pour les onglets Equipes et Alias → donnees-a-coller/
 outils/preparer-photos.mjs   photos/originaux/ → photos/web/ + catalogue + donnees-a-coller/photos.csv (demande « npm install » une fois)
 package.json          outils seulement (« sharp » pour les photos) : l'application n'a aucune dépendance
 outils/controle.mjs   contrôle de l'onglet Matchs en ligne de commande (lecture seule)
+outils/controle-navigateur.mjs contrôle PWA et accessibilité dans un téléphone simulé (résultats dans docs/TESTS.md)
 rapports/             rapports d'audit
 donnees-a-coller/     fichiers proposés à importer dans la feuille (à vérifier d'abord), voir LISEZMOI.md
 tests/                tests automatiques (calculs, contrastes, règles V0, audit, futsal R1)
@@ -133,6 +136,7 @@ Le détail de chaque onglet est dans **[docs/COLONNES.md](docs/COLONNES.md)**. E
 | `node outils/preparer-photos.mjs` | prépare les photos de `photos/originaux/` → `photos/web/`, `photos/catalogue.json`, `donnees-a-coller/photos.csv` (une fois avant : `npm install`) |
 | `node outils/controle.mjs` | contrôle de l'onglet `Matchs` |
 | `node --test tests/*.test.mjs` | tests automatiques |
+| `node outils/controle-navigateur.mjs` | contrôle iPhone et Android simulés : installation, accessibilité, mode avion, connexion lente (demande Playwright, facultatif ; voir docs/TESTS.md) |
 
 Aucun outil n'écrit dans la feuille Google.
 
