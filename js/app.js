@@ -5,6 +5,7 @@ import { CONFIG } from './config.js';
 import { construireModele, telechargerTout, lireMemoire, ecrireMemoire } from './donnees.js';
 import { h, definirFavoris } from './composants.js';
 import { lireFavoris, basculerFavori } from './favoris.js';
+import { definirCatalogue, nouvelEcran } from './photos.js';
 import { vueAccueil, vueSports, vueSport, vueIntrouvable } from './vues.js';
 
 const etat = { modele: null, paquet: null, horsLigne: false, chargement: false, favoris: lireFavoris(), installation: null };
@@ -69,6 +70,7 @@ async function afficher({ nouvellePage = false, focus = null } = {}) {
     if (numero !== numeroAffichage) return; // une autre page a été demandée entre-temps
   }
   let vue;
+  nouvelEcran(T.cleJour(T.maintenant())); // photos : rotation du jour, jamais deux fois la même sur l'écran
   try { vue = fabrique(etat.modele, etat, route); }
   catch (err) { console.error(err); vue = { titre: 'Erreur', contenu: h`<p class="vide">Un problème empêche d’afficher cette page.</p>` }; }
 
@@ -207,7 +209,8 @@ function majBandeau() {
 function utiliser(paquet) {
   etat.paquet = paquet;
   const config = paquet.config || {};
-  etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources, evenements: config.evenements });
+  etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources, evenements: config.evenements, photos: config.photos });
+  definirCatalogue(etat.modele.photos);
   if (etat.modele.alertes.length) console.warn('Alertes sur les données :', etat.modele.alertes);
 }
 

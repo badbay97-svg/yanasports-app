@@ -3,6 +3,7 @@
 import { csvEnObjets, entetesCSV } from './csv.js';
 import { lireDateUTC, lireDateGuyane, lireJourCle } from './temps.js';
 import { POINTS_PAR_DEFAUT } from './classement.js';
+import { idPhoto, estAdresseWeb } from './photos.js';
 
 export const ONGLETS = ['Sports', 'Competitions', 'Equipes', 'Alias', 'Lieux', 'Matchs',
   'Classements', 'Actus', 'Sportifs', 'Rencontres', 'Sources', 'Evenements'];
@@ -186,9 +187,11 @@ export async function chargerReglages() {
   const lire = async f => { const r = await fetch(f, { cache: 'no-store' }); if (!r.ok) throw new Error(`${f} : erreur ${r.status}`); return r.json(); };
   // Fichiers facultatifs : l'application fonctionne sans eux
   const facultatif = f => lire(f).catch(() => ({}));
-  const [sources, regles, attendus, evenements, zones] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
-    facultatif('config/calendriers-attendus.json'), facultatif('config/evenements.json'), facultatif('config/zones-classement.json')]);
-  return { sources, regles, attendus, evenements, zones };
+  // Photos : catalogue écrit par outils/preparer-photos.mjs (en démonstration : photos fictives de donnees/)
+  const [sources, regles, attendus, evenements, zones, photos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
+    facultatif('config/calendriers-attendus.json'), facultatif('config/evenements.json'), facultatif('config/zones-classement.json'),
+    facultatif(modeDemo() ? 'donnees/photos-demo/catalogue.json' : 'photos/catalogue.json')]);
+  return { sources, regles, attendus, evenements, zones, photos };
 }
 
 // Lit un onglet.
@@ -288,6 +291,22 @@ export function construireModele(textes, options = {}) {
   const alerter = (onglet, ligne, message, equipeInconnue = null) => alertes.push({ onglet, ligne, message, equipeInconnue });
   const parId = (liste) => new Map(liste.filter(x => x.id).map(x => [x.id, x]));
 
+  // Colonne « photo » : le nom d'une photo préparée par outils/preparer-photos.mjs (ex. gold-cup-2025).
+  // Une adresse web est refusée (aucune photo prise sur Internet) ; un nom inconnu du catalogue est signalé.
+  const catalogue = options.photos && options.photos.photos ? options.photos : null;
+  const lirePhoto = (ligne, onglet, quoi) => {
+    const v = String(ligne.photo || '').trim();
+    if (!v) return '';
+    if (estAdresseWeb(v)) {
+      alerter(onglet, ligne._ligne, `Photo de « ${quoi} » : une adresse web n’est pas utilisée. Déposez la photo dans photos/originaux/, lancez outils/preparer-photos.mjs, puis écrivez son nom (voir photos/LISEZMOI.md).`);
+      return '';
+    }
+    if (catalogue && !catalogue.photos[idPhoto(v)]) {
+      alerter(onglet, ligne._ligne, `Photo « ${v} » introuvable pour « ${quoi} » : vérifiez le nom dans donnees-a-coller/photos.csv, ou préparez-la avec outils/preparer-photos.mjs.`);
+    }
+    return v;
+  };
+
   // Sources et lieux
   const sources = parId(t.Sources.map(s => ({ id: s.id, nom: s.nom || s.id, type: s.type, url: s.url })));
   const lieux = parId(t.Lieux.map(l => ({
@@ -341,7 +360,7 @@ export function construireModele(textes, options = {}) {
       categorie: lireCategorie(c.categorie) || lireCategorie(c.nom),
       debut: lireDateSouple(c.debut), fin: lireDateSouple(c.fin),
       ordre: nombre(c.ordre) ?? 99, source: sources.get(c.source_id) || null,
-      regle: regleDe(c, sportId),
+      regle: regleDe(c, sportId), photo: lirePhoto(c, 'Competitions', c.nom || c.id),
     };
   }).sort((a, b) => a.ordre - b.ordre);
   const competitions = parId(competitionsListe);
@@ -377,6 +396,7 @@ export function construireModele(textes, options = {}) {
     id: e.id, sportId: sportDe(e.sport_id), nom: e.nom || e.id, nomCourt: e.nom_court || e.nom || e.id,
     categorie: lireCategorie(e.categorie), commune: e.commune, lieu: lieux.get(e.lieu_id) || null, ligne: e._ligne,
     logo: (e.logo || '').trim(), couleur: (e.couleur || '').trim(),
+    photo: lirePhoto(e, 'Equipes', e.nom || e.id), creditPhoto: (e.credit_photo || '').trim(),
   })));
   const index = new Map(); // « sport|catégorie|nom normalisé » → équipe
   const indexer = (eq, texte, onglet, ligne) => {
@@ -505,6 +525,7 @@ export function construireModele(textes, options = {}) {
     .map(a => ({
       id: a.id, date: lireDateSouple(a.date_utc), titre: a.titre, media: a.media, url: a.url,
       sport: sportOuTexte(a.sport_id), aLaUne: oui(a.a_la_une),
+      photo: lirePhoto(a, 'Actus', a.titre), creditPhoto: (a.credit_photo || '').trim(),
     })).sort((a, b) => (b.date?.getTime() || 0) - (a.date?.getTime() || 0));
 
   // Prochain match d'un sportif : colonnes prochain_date (+ prochain_heure_guyane), prochain_adversaire, lien_direct
@@ -528,6 +549,7 @@ export function construireModele(textes, options = {}) {
       origine: s.commune_origine, presentation: s.presentation, lien: s.lien,
       aLaUne: oui(s.a_la_une), source: sources.get(s.source_id) || null, maj: lireDateSouple(s.maj_utc),
       prochain: prochainMatch(s),
+      photo: lirePhoto(s, 'Sportifs', s.prenom ? `${s.prenom} ${s.nom}` : s.nom), creditPhoto: (s.credit_photo || '').trim(),
       _ligne: s._ligne,
     }))
     .sort((a, b) => a.nomFamille.localeCompare(b.nomFamille, 'fr', { sensitivity: 'base' }) || a.nom.localeCompare(b.nom, 'fr'));
@@ -564,7 +586,7 @@ export function construireModele(textes, options = {}) {
     if (fin && debut && fin < debut) { alerter('Evenements', e._ligne, `La date de fin est avant la date de début (${e.titre}).`); fin = null; }
     return { titre: String(e.titre).trim(), sport: e.sport ? sportOuTexte(e.sport) : null, debut, fin: fin || debut,
       dateTexte: (e.date_texte || '').trim(), lieu: (e.lieu || '').trim(), lien: (e.lien || '').trim(),
-      photo: (e.photo || '').trim(), creditPhoto: (e.credit_photo || '').trim(), aLaUne: oui(e.a_la_une), _ligne: e._ligne };
+      photo: lirePhoto(e, 'Evenements', e.titre), creditPhoto: (e.credit_photo || '').trim(), aLaUne: oui(e.a_la_une), _ligne: e._ligne };
   });
 
   // Date de la dernière mise à jour des données (la plus récente des colonnes maj_utc)
@@ -581,5 +603,5 @@ export function construireModele(textes, options = {}) {
   }
 
   return { sports: sportsListe, sportsParId: sports, competitions: competitionsListe, competitionsParId: competitions,
-    competitionsMasquees: [...masquees.values()], equipes, equipesListees, lieux, sources, sourcesSport, matchs, matchsParId, officiels, actus, sportifs, rencontres, evenements, alertes, derniereMaj, trouverEquipe };
+    competitionsMasquees: [...masquees.values()], equipes, equipesListees, lieux, sources, sourcesSport, matchs, matchsParId, officiels, actus, sportifs, rencontres, evenements, photos: catalogue, alertes, derniereMaj, trouverEquipe };
 }

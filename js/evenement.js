@@ -6,6 +6,7 @@
 import { h, brut } from './html.js';
 import { lienSur } from './composants.js';
 import { picto } from './pictos.js';
+import { photoOuDecor, imgPhoto } from './photos.js';
 import { cleJour, ecartJours, dateLongue, lireDateGuyane, lireJourCle } from './temps.js';
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -47,9 +48,11 @@ export function dateEvenement(e) {
   return `du ${j1} ${MOIS[m1 - 1]} ${a1} au ${j2} ${MOIS[m2 - 1]} ${a2}`;
 }
 
-// Le bandeau. photo = { src, srcset, largeur, hauteur, alt } (étape photos) ou null (motif de la charte).
-export function banniereEvenement(e, { maintenant, sportsParId, photo = null } = {}) {
+// Le bandeau : photo de l'événement (colonne photo, format 16:9), sinon photo de décor de son sport,
+// sous un voile vert nuit ; sinon motif de la charte. Seule image chargée en priorité.
+export function banniereEvenement(e, { maintenant, sportsParId, photo } = {}) {
   if (!e) return '';
+  if (photo === undefined) photo = photoOuDecor(e, '16x9', e.sport ? e.sport.id : null, 'banniere', e.titre);
   const compte = compteARebours(e, maintenant);
   if (compte && compte.etat === 'passe') return '';
   const sport = e.sport && sportsParId && sportsParId.get(e.sport.id) ? sportsParId.get(e.sport.id) : null;
@@ -59,7 +62,7 @@ export function banniereEvenement(e, { maintenant, sportsParId, photo = null } =
   const enCours = compte && (compte.etat === 'en_cours' || compte.etat === 'jour');
   const quand = [dateEvenement(e), e.lieu].filter(Boolean).join(' · ');
   return h`<section class="banniere${photo ? ' avec-photo' : ' motif-charte'}" aria-labelledby="t-evenement"${e.sport ? brut(` data-sport="${e.sport.id}"`) : ''}>
-    ${photo ? h`<img class="banniere-photo" src="${photo.src}" ${photo.srcset ? h`srcset="${photo.srcset}" sizes="100vw"` : ''} width="${photo.largeur}" height="${photo.hauteur}" alt="${photo.alt || ''}" fetchpriority="high" decoding="async" style="object-position:${photo.position || '50% 50%'}">` : ''}
+    ${photo ? imgPhoto(photo, { classe: 'banniere-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true }) : ''}
     <div class="banniere-contenu">
       <p class="pilule-evenement">${picto(e.sport ? e.sport.id : 'calendrier', 16)}<span>${enCours ? 'Événement en cours' : 'Événement à venir'}${nomSport ? ` · ${nomSport}` : ''}</span></p>
       <h2 class="banniere-titre" id="t-evenement">${e.titre}</h2>
@@ -68,7 +71,7 @@ export function banniereEvenement(e, { maintenant, sportsParId, photo = null } =
         ${compte && compte.texte ? h`<p class="compte"><span aria-hidden="true">${compte.texte}</span><span class="visuellement-cache">${compte.lu}</span></p>` : ''}
         ${cible ? h`<a class="bouton bouton-jaune" href="${cible}"${lienExt ? brut(' target="_blank" rel="noopener noreferrer"') : ''}>Voir le programme${lienExt ? h`<span class="visuellement-cache"> (ouvre un autre site)</span>` : ''}</a>` : ''}
       </div>
-      ${e.creditPhoto && photo ? h`<p class="credit">© ${e.creditPhoto}</p>` : ''}
+      ${photo && photo.credit ? h`<p class="credit">© ${photo.credit}</p>` : ''}
     </div>
   </section>`;
 }

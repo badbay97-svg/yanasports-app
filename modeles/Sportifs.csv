@@ -1,1 +1,1 @@
-id,prenom,nom,sport_id,poste,club,championnat,pays,ville,commune_origine,presentation,lien,a_la_une,statut,source_id,maj_utc,prochain_date,prochain_heure_guyane,prochain_adversaire,lien_direct
+id,prenom,nom,sport_id,poste,club,championnat,pays,ville,commune_origine,presentation,lien,a_la_une,statut,source_id,maj_utc,prochain_date,prochain_heure_guyane,prochain_adversaire,lien_direct,photo,credit_photo

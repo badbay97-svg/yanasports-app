@@ -5,6 +5,7 @@ import { CONFIG } from './config.js';
 import { normaliser } from './donnees.js';
 import { h, carteActu, carteSportif, lienExterne, lienSur, grouper, texteProchain } from './composants.js';
 import { picto, etatVide } from './pictos.js';
+import { photoDe, photoDecor, imgPhoto, creditPhoto } from './photos.js';
 import { adresseAppli, lienSignalement } from './vues-match.js';
 import { sportifsDuWeekEnd } from './vues.js';
 
@@ -27,7 +28,7 @@ export function vueActus(M, etat, route) {
   const sportChoisi = sports.find(s => s.id === choisi);
 
   let corps;
-  if (!M.actus.length) corps = etatVide('Pas encore d’article. Ici, les titres de l’actualité sportive guyanaise, avec un lien vers chaque média.', { dessin: 'journal' });
+  if (!M.actus.length) corps = etatVide('Pas encore d’article. Ici, les titres de l’actualité sportive guyanaise, avec un lien vers chaque média.', { dessin: 'journal', photo: 'tous' });
   else if (!actus.length) corps = etatVide('Aucun article pour ce sport.', { dessin: 'journal', lien: h`<a class="lien-tactile" href="#/actus">Voir tous les articles</a>` });
   else corps = h`<p class="note" role="status">${pluriel(actus.length, 'article', 'articles')}${sportChoisi ? ` · ${sportChoisi.sport.nom}` : ''}</p>
     <div class="liste">${actus.map(carteActu)}</div>`;
@@ -77,7 +78,7 @@ export function vueAilleurs(M, etat, route) {
 
   let corps;
   const weekEnd = !pays && !sport ? sportifsDuWeekEnd(M) : [];
-  if (!M.sportifs.length) corps = etatVide('Pas encore de fiche. Ici, les sportifs guyanais qui jouent hors de Guyane, avec leur prochain match à l’heure de Guyane.', { dessin: 'monde' });
+  if (!M.sportifs.length) corps = etatVide('Pas encore de fiche. Ici, les sportifs guyanais qui jouent hors de Guyane, avec leur prochain match à l’heure de Guyane.', { dessin: 'monde', photo: 'tous' });
   else if (!choisis.length) corps = etatVide('Aucun sportif pour ce choix.', { dessin: 'monde', lien: h`<a class="lien-tactile" href="#/ailleurs">Voir tous les sportifs</a>` });
   else {
     // Regroupés par pays : les pays qui comptent le plus de sportifs d'abord
@@ -102,6 +103,8 @@ export function texteSportif(s) {
 
 export function vueSportif(M, etat, route) {
   const s = M.sportifs.find(x => x.id === route.parties[1]);
+  // Fiche nominative : seulement la photo rattachée au sportif dans la feuille, jamais une photo de décor
+  const photoS = photoDe(s, '4x5', s && s.nom);
   if (!s) return { titre: 'Fiche introuvable', onglet: 'ailleurs', retour: '#/ailleurs',
     contenu: etatVide('Cette fiche n’existe pas ou a été retirée.', { dessin: 'monde', lien: h`<a class="bouton" href="#/ailleurs">Voir tous les sportifs</a>` }) };
 
@@ -118,6 +121,7 @@ export function vueSportif(M, etat, route) {
   return {
     titre: 'Fiche sportif', onglet: 'ailleurs', retour: '#/ailleurs',
     contenu: h`<article class="fiche">
+      ${photoS ? h`<figure class="fs-portrait">${imgPhoto(photoS, { sizes: '(min-width: 720px) 360px, 60vw', prioritaire: true })}${creditPhoto(photoS)}</figure>` : ''}
       <div class="fm-bande fs-bande"${s.sport ? h` data-sport="${s.sport.id}"` : ''}>
         <p class="fm-comp carte-sport">${s.sport ? h`${picto(s.sport.id, 16)}${s.sport.nom}` : 'Sport non précisé'}${s.poste ? ` · ${s.poste}` : ''}</p>
         <h2 class="fs-nom">${s.nom}</h2>
@@ -170,7 +174,7 @@ export function vuePlus(M, etat, route) {
 
   return {
     titre: 'Plus', onglet: 'plus',
-    contenu: h`
+    contenu: h`${photoEnTete('plus')}
       <section class="section" aria-labelledby="t-taille">
         <h2 id="t-taille">Taille du texte</h2>
         <div class="choix-taille" role="group" aria-labelledby="t-taille">
@@ -217,8 +221,11 @@ export function vuePlus(M, etat, route) {
   };
 }
 
+// Photo de décor en tête des pages Plus et À propos (n'importe quel sport, rotation par jour)
+const photoEnTete = emplacement => { const p = photoDecor(null, '16x9', emplacement); return p ? h`<figure class="photo-entete">${imgPhoto(p, { sizes: '(min-width: 720px) 720px, 100vw' })}</figure>` : ''; };
+
 function pageAPropos() {
-  return h`<div class="texte-long">
+  return h`${photoEnTete('a-propos')}<div class="texte-long">
     <p><strong>${CONFIG.nom}</strong> est une application gratuite de l’association Yanasports, en Guyane.</p>
     <p>Elle rassemble :</p>
     <ul>

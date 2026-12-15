@@ -43,3 +43,18 @@ node outils/proposer-equipes.mjs
 ```
 
 Seules les équipes absentes de l'onglet `Equipes` sont proposées.
+
+## Photos : `photos.csv`
+
+Ce fichier n'existe pas encore : il est écrit par `node outils/preparer-photos.mjs` quand des photos sont déposées dans `photos/originaux/` (voir [photos/LISEZMOI.md](../photos/LISEZMOI.md)).
+
+| Colonne | À faire |
+|---|---|
+| `fichier_original` | La photo d'origine, dans `photos/originaux/`. |
+| `photo` | Le nom à recopier dans la colonne `photo` de la feuille (Evenements, Competitions, Equipes, Actus ou Sportifs). |
+| `usage` | Où elle servira (fiche d'un sportif, décor du basket…). |
+| `dimensions`, `poids_ko` | Taille de l'original et poids des images produites. |
+| `credit_suggere` | L'auteur écrit **dans le fichier** de la photo, s'il y en a un. Jamais affiché dans l'application : vérifiez-le, puis recopiez-le dans `credit_photo`. Vide : demandez l'auteur avant de publier. |
+| `remarque` | Photo petite, sombre, position GPS retirée… |
+
+Ce fichier ne s'importe pas tel quel : recopiez seulement le nom (et le crédit) sur la bonne ligne.

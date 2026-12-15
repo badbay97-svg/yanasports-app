@@ -1,4 +1,4 @@
-id_equipe,nom_officiel,nom_court,sport,categorie,ville,logo_url
-football-m-equipe-a,Équipe A,Éq. A,football,masculin,Cayenne,
-futsal-m-equipe-b,Équipe B,,futsal,masculin,Kourou,
-handball-f-equipe-c,Équipe C,Éq. C,handball,feminin,,oui
+id_equipe,nom_officiel,nom_court,sport,categorie,ville,logo_url,photo,credit_photo
+football-m-equipe-a,Équipe A,Éq. A,football,masculin,Cayenne,,,
+futsal-m-equipe-b,Équipe B,,futsal,masculin,Kourou,,,
+handball-f-equipe-c,Équipe C,Éq. C,handball,feminin,,oui,,

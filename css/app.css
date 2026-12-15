@@ -566,3 +566,28 @@ ul.alertes li.alerte { font-weight: 600; }
 }
 .fs-bande .fs-nom { color: #ffffff; margin: 2px 0 0; }
 .fs-bande .carte-sport .picto { color: var(--citron); }
+
+/* ── Photos (dossier photos/, préparées par outils/preparer-photos.mjs) ──
+   Toujours sous un voile vert nuit quand du texte est posé dessus (contraste testé). */
+.bande-sport.avec-photo, .fe-entete.avec-photo { position: relative; overflow: hidden; min-height: 150px; align-items: flex-end; }
+.bande-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.bande-sport.avec-photo::after, .fe-entete.avec-photo::after {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(180deg, rgba(11, 46, 23, var(--voile-texte)) 0%, rgba(11, 46, 23, var(--voile-bas)) 100%);
+}
+.bande-sport.avec-photo > :not(.bande-photo), .fe-entete.avec-photo > :not(.bande-photo) { position: relative; z-index: 1; }
+.bande-sport.avec-photo > .credit-photo, .fe-entete.avec-photo > .credit-photo { position: absolute; z-index: 1; }
+.credit-photo { right: 8px; top: 6px; font-size: .7rem; line-height: 1.2; color: #ffffff; }
+.carte.avec-vignette { display: flex; gap: 12px; align-items: flex-start; }
+.carte-texte { flex: 1; min-width: 0; }
+.vignette { flex: none; width: 72px; height: 72px; border-radius: var(--rayon-petit); overflow: hidden; background: var(--surface-2); }
+.vignette img, .une-visuel img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fs-portrait { margin: 0; background: var(--vert-nuit); text-align: center; }
+.fs-portrait img { display: block; width: min(100%, 360px); height: auto; margin: 0 auto; }
+.fs-portrait .credit-photo { display: block; padding: 4px 12px 0; text-align: right; }
+/* Couleur d'attente pendant le chargement, coins arrondis de la charte */
+img.photo { background-color: var(--surface-2); }
+.banniere-photo, .bande-photo, .tuile-photo { background-color: var(--vert-nuit); }
+.etat-vide-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--rayon-petit); }
+.photo-entete { margin: 0 0 12px; }
+.photo-entete img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--rayon); }

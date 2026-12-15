@@ -3,6 +3,7 @@
 import * as T from './temps.js';
 import { STATUTS } from './donnees.js';
 import { picto } from './pictos.js';
+import { photoDe, imgPhoto } from './photos.js';
 
 import { h, brut } from './html.js';
 export { h, brut };
@@ -149,12 +150,17 @@ export function carteRencontre(r) {
 }
 
 // Carte d'un article (lien vers le site du média)
+// Vignette carrée (colonne photo) à gauche d'une carte
+const vignette = p => (p ? h`<span class="vignette">${imgPhoto(p, { sizes: '72px' })}</span>` : '');
+
 export function carteActu(a) {
-  return h`<a class="carte" href="${lienSur(a.url) || '#/actus'}" target="_blank" rel="noopener noreferrer">
+  const p = photoDe(a, '1x1');
+  return h`<a class="carte${p ? ' avec-vignette' : ''}" href="${lienSur(a.url) || '#/actus'}" target="_blank" rel="noopener noreferrer">
+    ${vignette(p)}<div class="carte-texte">
     <div class="carte-meta carte-sport">${a.sport ? h`${picto(a.sport.id, 16)}${a.sport.nom}` : 'Tous sports'}</div>
     <div class="carte-titre">${a.titre}</div>
     <div class="carte-meta">${a.media || 'Média'}${a.date ? ` · ${T.dateCourte(a.date)}` : ''} · lire chez le média<span class="visuellement-cache"> (ouvre un autre site)</span></div>
-  </a>`;
+  </div></a>`;
 }
 
 // Prochain match d'un sportif : « sam. 19 déc. à 17:00 (heure de Guyane) · contre X »
@@ -168,12 +174,14 @@ export function texteProchain(p) {
 export function carteSportif(s) {
   const lieu = [s.ville, s.pays].filter(Boolean).join(', ');
   const aVenir = s.prochain && T.cleJour(s.prochain.date) >= T.cleJour(T.maintenant());
-  return h`<a class="carte" href="#/sportif/${encodeURIComponent(s.id || '')}">
+  const p = photoDe(s, '1x1', s.nom);
+  return h`<a class="carte${p ? ' avec-vignette' : ''}" href="#/sportif/${encodeURIComponent(s.id || '')}">
+    ${vignette(p)}<div class="carte-texte">
     <div class="carte-meta carte-sport">${s.sport ? h`${picto(s.sport.id, 16)}${s.sport.nom}` : 'Sport non précisé'}${s.poste ? ` · ${s.poste}` : ''}</div>
     <div class="carte-titre">${s.nom}</div>
     ${s.club || lieu ? h`<div class="carte-meta">${[s.club, lieu].filter(Boolean).join(' · ')}</div>` : ''}
     ${aVenir ? h`<div class="carte-meta"><strong>Prochain match :</strong> ${texteProchain(s.prochain)}</div>` : ''}
-  </a>`;
+  </div></a>`;
 }
 
 // Pastille d'une équipe : cercle de couleur avec ses initiales, ou son logo (dossier logos/).

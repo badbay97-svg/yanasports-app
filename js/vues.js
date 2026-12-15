@@ -5,6 +5,7 @@ import { calculerClassement, comparerAvecOfficiel, matchCompte, pointsDuMatch } 
 import { h, brut, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, ligneSource, grouper, etoile, estFavori, resultatEnAttente, lienExterne, lienSur } from './composants.js';
 import { picto, etatVide } from './pictos.js';
 import { choisirEvenement, banniereEvenement } from './evenement.js';
+import { photoDe, photoDecor, photoOuDecor, imgPhoto, creditPhoto } from './photos.js';
 
 const parDate = (a, b) => (a.date?.getTime() ?? Infinity) - (b.date?.getTime() ?? Infinity);
 const liste = (elements, rendu, siVide, dessin = 'calendrier') => elements.length
@@ -67,7 +68,7 @@ export function vueAccueil(M, etat) {
       ${section('t-jour', h`Aujourd’hui <span class="note">${T.dateLongue(maintenant)}</span>`,
         matchsJour.length || rencontresDuJour.length
           ? h`${listeLimitee(matchsJour, m => carteMatch(m, { avecDate: false }))}${rencontresDuJour.length ? h`<div class="liste">${rencontresDuJour.map(carteRencontre)}</div>` : ''}`
-          : etatVide(matchsSuite.length ? 'Pas de match aujourd’hui. Les prochains sont juste en dessous.' : 'Pas de match aujourd’hui.'))}
+          : etatVide(matchsSuite.length ? 'Pas de match aujourd’hui. Les prochains sont juste en dessous.' : 'Pas de match aujourd’hui.', { photo: false }))}
 
       ${favoris.size ? section('t-mes', 'Mes équipes', liste(mesMatchs, m => carteMatch(m), 'Pas de match récent ou à venir pour vos équipes.')) : ''}
 
@@ -86,9 +87,9 @@ export function vueAccueil(M, etat) {
 }
 
 // Carte « À la une » : petite image à gauche (photo, sinon pictogramme du sport), titre à droite (2 lignes)
-export function carteUne(a, photo = null) {
+export function carteUne(a, photo = photoOuDecor(a, '1x1', a.sport ? a.sport.id : null, 'une')) {
   return h`<a class="carte-une" href="${lienSur(a.url) || '#/actus'}" target="_blank" rel="noopener noreferrer"${a.sport ? brut(` data-sport="${a.sport.id}"`) : ''}>
-    <span class="une-visuel">${photo ? h`<img src="${photo.src}" width="${photo.largeur}" height="${photo.hauteur}" alt="" loading="lazy" decoding="async" style="object-position:${photo.position || '50% 50%'}">` : picto(a.sport ? a.sport.id : 'journal', 32)}</span>
+    <span class="une-visuel">${photo ? imgPhoto(photo, { sizes: '88px' }) : picto(a.sport ? a.sport.id : 'journal', 32)}</span>
     <span class="une-texte">
       <span class="une-titre">${a.titre}</span>
       <span class="une-meta">${a.media || 'Média'}${a.date ? ` · ${T.dateCourte(a.date)}` : ''}<span class="visuellement-cache"> (ouvre le site du média)</span></span>
@@ -96,11 +97,11 @@ export function carteUne(a, photo = null) {
   </a>`;
 }
 
-// Tuile d'un sport : fond vert nuit, pictogramme, nom (photo sous un voile à l'étape photos)
-export function tuileSport(M, s, photo = null) {
+// Tuile d'un sport : fond vert nuit, pictogramme, nom ; photo de la première compétition qui en a une, sous un voile
+export function tuileSport(M, s, photo = photoDe(M.competitions.find(c => c.sportId === s.id && c.photo), '1x1') || photoDecor(s.id, '1x1', `tuile-${s.id}`)) {
   const n = M.matchs.filter(m => m.competition.sportId === s.id && m.statut === 'a_venir' && !resultatEnAttente(m)).length;
   return h`<a class="tuile-sport${photo ? ' avec-photo' : ''}" data-sport="${s.id}" href="#/sport/${encodeURIComponent(s.id)}">
-    ${photo ? h`<img class="tuile-photo" src="${photo.src}" width="${photo.largeur}" height="${photo.hauteur}" alt="" loading="lazy" decoding="async" style="object-position:${photo.position || '50% 50%'}">` : ''}
+    ${photo ? imgPhoto(photo, { classe: 'tuile-photo', sizes: '(min-width: 720px) 340px, 50vw' }) : ''}
     <span class="tuile-picto">${picto(s.id, 28)}</span>
     <span class="tuile-nom">${s.nom}</span>
     ${n ? h`<span class="tuile-detail">${n} match${n > 1 ? 's' : ''} à venir</span>` : ''}
@@ -151,9 +152,12 @@ export function vueSport(M, etat, route) {
     <nav class="puces" aria-label="Choix de la compétition">
       ${comps.map(c => h`<a class="puce" href="${adresse(c)}" ${c === comp ? h`aria-current="page"` : ''}>${c.nomCourt}</a>`)}
     </nav>` : '';
-  const entete = h`<div class="bande-sport" data-sport="${sport.id}">
+  const photoComp = photoOuDecor(comp, '16x9', sport.id, 'bande', comp.nom);
+  const entete = h`<div class="bande-sport${photoComp ? ' avec-photo' : ''}" data-sport="${sport.id}">
+      ${photoComp ? imgPhoto(photoComp, { classe: 'bande-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true }) : ''}
       <span class="bande-picto">${picto(sport.id, 32)}</span>
       <h2 class="bande-titre">${comp.nom}${comp.saison ? h` <span class="bande-saison">saison ${comp.saison}</span>` : ''}</h2>
+      ${creditPhoto(photoComp)}
     </div>${choixCompetition}`;
 
   // Sports individuels (athlétisme…) : liste des rencontres
@@ -340,7 +344,7 @@ function vueClassement(M, comp, matchs, configZones = {}) {
 }
 
 export function vueIntrouvable() {
-  return { titre: 'Page introuvable', retour: '#/', contenu: etatVide('Cette page n’existe pas.', { dessin: 'sifflet', lien: h`<a class="bouton" href="#/">Retour à l’accueil</a>` }) };
+  return { titre: 'Page introuvable', retour: '#/', contenu: etatVide('Cette page n’existe pas.', { dessin: 'sifflet', photo: false, lien: h`<a class="bouton" href="#/">Retour à l’accueil</a>` }) };
 }
 
 // ══ ACCUEIL : « Mes équipes » ════════════════════════════════

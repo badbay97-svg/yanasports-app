@@ -1,0 +1,17 @@
+{
+  "name": "yanasports",
+  "private": true,
+  "description": "Application Yanasports : aucune dépendance pour fonctionner. « sharp » ne sert qu’à l’outil de préparation des photos, sur votre ordinateur.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "photos": "node outils/preparer-photos.mjs",
+    "audit": "node outils/audit.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

@@ -14,7 +14,7 @@ test('Version du cache : yanasports-v4', () => {
 
 test('Chaque fichier de l’application est gardé pour le hors-ligne', () => {
   const attendus = [
-    'index.html', 'manifest.webmanifest', 'css/app.css',
+    'index.html', 'manifest.webmanifest', 'css/app.css', 'photos/catalogue.json',
     ...fs.readdirSync(new URL('js/', racine)).filter(f => f.endsWith('.js')).map(f => `js/${f}`),
     ...fs.readdirSync(new URL('config/', racine)).filter(f => f.endsWith('.json')).map(f => `config/${f}`),
     ...fs.readdirSync(new URL('fonts/', racine)).filter(f => f.endsWith('.woff2')).map(f => `fonts/${f}`),
@@ -38,7 +38,9 @@ test('Aucune requête vers un autre site que la feuille Google (pas de traceur, 
   for (const f of fichiers) {
     const texte = lire(f);
     for (const [url] of texte.matchAll(/https?:\/\/[^\s'"`)<>]+/g)) {
-      const hote = new URL(url.replace(/[${}].*$/, '')).hostname;
+      let hote;
+      try { hote = new URL(url.replace(/[${}].*$/, '')).hostname; } catch { continue; } // « https://… » dans un commentaire
+      if (!hote) continue;
       // Liens que l'on OUVRE (pas des requêtes) : cartes, médias, sources officielles, licence
       const lienOuvert = /google\.[a-z]+$|openstreetmap|w3\.org|wa\.me|ffbb|fff\.fr|ffhandball|ffvolley|github/.test(hote);
       assert.ok(hote === 'docs.google.com' || lienOuvert, `${f} : ${url}`);

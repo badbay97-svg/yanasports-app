@@ -25,6 +25,7 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 | Données | Football, futsal, handball (Prénationale), basketball et volley-ball affichés ; athlétisme pas encore (aucune donnée) | ✅ |
 | Étape 1 (déc. 2026) | Audit de la feuille (`outils/audit.mjs` et page « Vérifier la feuille ») ; lecture de secours des onglets sans lien publié ; forfaits comptés comme défaite à 0 point ; propositions pour les onglets Equipes et Alias (`donnees-a-coller/`) | ✅ |
 | Étape 2 (déc. 2026) | Charte Yanasports : couleurs, police Barlow Condensed, logotype, pictogrammes des sports, bandeau « Événement à venir », nouvelles cartes de match, colonne Forme et zones du classement, thème sombre vert nuit ; captures avant/après dans `captures/` | ✅ |
+| Étape 3 (déc. 2026) | Photos : outil `outils/preparer-photos.mjs` (recadrage WebP, métadonnées et GPS retirés), catalogue `photos/catalogue.json`, colonnes `photo` et `credit_photo`, voile vert nuit, motif de la charte quand il n'y a pas de photo. Aucune photo pour l'instant | ✅ |
 
 ## Organisation des fichiers
 
@@ -42,6 +43,7 @@ sw.js                 fonctionnement sans connexion (service worker)
 icons/                icônes de l'application (aux couleurs de la charte)
 fonts/                police des titres Barlow Condensed (licence libre OFL, fichier OFL.txt)
 charte/               logo officiel de Yanasports, à déposer (voir charte/LISEZMOI.md)
+photos/               photos de l'association : web/ (publiées), catalogue.json ; originaux/ reste sur l'ordinateur (voir photos/LISEZMOI.md)
 logos/                logos des équipes (vide : rien sans accord), voir logos/LISEZMOI.md
 captures/             captures d'écran avant / après chaque étape (390 × 844)
 js/app.js             démarrage et navigation
@@ -52,6 +54,7 @@ js/vues-verification.js page « Vérifier la feuille » (chargée seulement à s
 js/evenement.js       bandeau « Événement à venir » et compte à rebours
 js/pictos.js          pictogrammes des sports et dessins des pages vides
 js/html.js            fabrication sûre du HTML (textes de la feuille échappés)
+js/photos.js          choix de la bonne taille de photo, balise <img>, crédit
 js/favoris.js         équipes suivies (enregistrées sur le téléphone)
 js/composants.js      cartes de match, d'article, de sportif
 js/donnees.js         lecture des onglets, alias, alertes
@@ -68,6 +71,8 @@ docs/MISE-EN-LIGNE.md choisir l'hébergeur, activer GitHub Pages, brancher un no
 docs/TESTS.md         liste de tests sur iPhone, Android, mode avion, connexion lente
 outils/audit.mjs      audit de la feuille → rapports/audit-AAAA-MM-JJ.md (lecture seule)
 outils/proposer-equipes.mjs  propositions pour les onglets Equipes et Alias → donnees-a-coller/
+outils/preparer-photos.mjs   photos/originaux/ → photos/web/ + catalogue + donnees-a-coller/photos.csv (demande « npm install » une fois)
+package.json          outils seulement (« sharp » pour les photos) : l'application n'a aucune dépendance
 outils/controle.mjs   contrôle de l'onglet Matchs en ligne de commande (lecture seule)
 rapports/             rapports d'audit
 donnees-a-coller/     fichiers proposés à importer dans la feuille (à vérifier d'abord), voir LISEZMOI.md

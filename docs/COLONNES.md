@@ -93,6 +93,7 @@ Un championnat, une coupe ou une série de meetings, pour une saison.
 | `departage` | non | Critères pour départager les égalités, dans l'ordre, séparés par `;` (liste ci-dessous). | `points;particulier;difference` |
 | `source_id` | non | Source par défaut des matchs de cette compétition (onglet Sources). | `src-ligue-foot` |
 | `ordre` | non | Ordre d'affichage. | `1` |
+| `photo` | non | Nom d'une photo du dossier `photos/` (colonne `photo` de `donnees-a-coller/photos.csv`, ex. `gold-cup-2025`). Jamais une adresse web. Vide : photo de décor du même sport, sinon motif de la charte. Format 16:9 en haut de la page du sport ; sert aussi de fond à la tuile du sport sur l’accueil (première compétition qui a une photo). Voir [photos/LISEZMOI.md](../photos/LISEZMOI.md). | `r1-finale-2026` |
 
 **Barèmes par défaut** (utilisés si les colonnes `pts_…` sont vides) :
 
@@ -134,6 +135,8 @@ Pour remplir cet onglet sans tout taper : `donnees-a-coller/Equipes.csv` propose
 | `ville` | non | Commune. | `Cayenne` |
 | `logo_url` | non | `oui` si le fichier `logos/<id_equipe>.png` existe (logo autorisé, moins de 30 Ko), ou le nom exact du fichier. Sinon : pastille avec les initiales. | `oui` |
 | `couleur` | non | Couleur de la pastille (code à 6 chiffres). | `#1d741b` |
+| `photo` | non | Nom d'une photo du dossier `photos/` (colonne `photo` de `donnees-a-coller/photos.csv`, ex. `gold-cup-2025`). Jamais une adresse web. Vide : pas de photo (jamais de photo de décor ici : on ne montre pas d’autres personnes à leur place). Voir [photos/LISEZMOI.md](../photos/LISEZMOI.md). | `equipe-a-2026` |
+| `credit_photo` | conseillé avec une photo | Nom du photographe : « © nom » s'affiche sous la photo. Vide : rien ne s'affiche. | `Photographe exemple` |
 
 Autres noms de colonnes acceptés : `id`, `nom`, `sport_id`, `commune`, `logo`, `id_lieu` (ou `lieu_id`).
 
@@ -246,10 +249,12 @@ Titres d'articles avec un lien vers le site du média. **Seul le titre** est rep
 | `url` | oui | Adresse de l'article (commence par `https://`). | `https://example.com/article-1` |
 | `sport_id` | non | Sport concerné (vide = tous sports). | `football` |
 | `a_la_une` | non | `oui` pour l'afficher sur l'accueil (les 3 plus récents). | `oui` |
+| `photo` | non | Nom d'une photo du dossier `photos/` (colonne `photo` de `donnees-a-coller/photos.csv`, ex. `gold-cup-2025`). Jamais une adresse web. Vide : photo de décor du même sport, sinon motif de la charte. Voir [photos/LISEZMOI.md](../photos/LISEZMOI.md). | `une-futsal` |
+| `credit_photo` | conseillé avec une photo | Nom du photographe : « © nom » s'affiche sous la photo. Vide : rien ne s'affiche. | `Photographe exemple` |
 
 ## 9. `Sportifs`
 
-Fiches des sportifs guyanais qui jouent hors de Guyane (page Ailleurs). **Chaque ligne devient une fiche** : l'association choisit qui elle fiche. Pas de photo. Pas de données personnelles sensibles (pas de date de naissance complète, pas d'adresse).
+Fiches des sportifs guyanais qui jouent hors de Guyane (page Ailleurs). **Chaque ligne devient une fiche** : l'association choisit qui elle fiche. Photo facultative : seulement une photo que l'association a le droit d'utiliser (accord du sportif et du photographe), déposée dans `photos/`. Pas de données personnelles sensibles (pas de date de naissance complète, pas d'adresse).
 
 | Colonne | Obligatoire | Description | Exemple |
 |---|---|---|---|
@@ -272,6 +277,8 @@ Fiches des sportifs guyanais qui jouent hors de Guyane (page Ailleurs). **Chaque
 | `prochain_heure_guyane` | non | Heure du coup d'envoi **en heure de Guyane** (HH:MM). | `16:00` |
 | `prochain_adversaire` | non | Adversaire. | `Club Y` |
 | `lien_direct` | non | Lien officiel pour suivre le match (ligue, club). | `https://…` |
+| `photo` | non | Nom d'une photo du dossier `photos/` (colonne `photo` de `donnees-a-coller/photos.csv`, ex. `gold-cup-2025`). Jamais une adresse web. Vide : pas de photo (jamais de photo de décor ici : on ne montre pas d’autres personnes à leur place). Voir [photos/LISEZMOI.md](../photos/LISEZMOI.md). | `alex-exemple` |
+| `credit_photo` | conseillé avec une photo | Nom du photographe : « © nom » s'affiche sous la photo. Vide : rien ne s'affiche. | `Photographe exemple` |
 
 ## 10. `Rencontres`
 

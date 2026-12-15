@@ -1,0 +1,6 @@
+# Photos d'origine : restent sur l'ordinateur (métadonnées, position GPS). Seules les versions de photos/web/ sont publiées.
+photos/originaux/
+# Outil d'images installé par « npm install » (jamais utilisé par l'application elle-même)
+node_modules/
+.DS_Store
+Thumbs.db

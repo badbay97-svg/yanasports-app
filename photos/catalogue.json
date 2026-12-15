@@ -1,0 +1,4 @@
+{
+  "_aide": "Fichier écrit par outils/preparer-photos.mjs. Vous pouvez modifier à la main : « alt » (description de la photo pour les personnes aveugles, sans nommer quelqu’un que vous ne connaissez pas), « credit » (auteur, si la feuille n’en donne pas) et « cadrage » (attention, centre, haut, bas, gauche, droite), puis relancer l’outil. Le reste est recalculé.",
+  "photos": {}
+}
