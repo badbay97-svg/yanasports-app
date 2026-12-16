@@ -74,6 +74,8 @@ const TEXTES = [
   ['texte secondaire sur une carte', 'texte-2', 'surface'],
   ['texte secondaire sur le fond de page', 'texte-2', 'fond'],
   ['texte secondaire sur gris clair', 'texte-2', 'surface-2'],
+  ['ligne de source et lien discret (bas des pages de compétition)', 'texte-2', 'fond'],
+  ['source en dernière ligne d’une fiche', 'texte-2', 'surface'],
   ['lien sur le fond de page', 'lien', 'fond'],
   ['lien sur une carte', 'lien', 'surface'],
   ['bouton plein', 'bouton-texte', 'bouton-fond'],

@@ -33,12 +33,49 @@ export function libelleJournee(j) {
   return m ? `Journée ${m[1]}` : j;
 }
 
-// Ligne « Source : … · mis à jour … »
-// Toujours affichée sous un score : si la feuille ne précise rien, on le dit.
-export function ligneSource(source, maj, classe = 'cm-source') {
-  const quand = !maj ? 'date de mise à jour non précisée'
-    : maj.jourSeul ? `mis à jour le ${T.dateCourte(maj)}` : `mis à jour ${T.quandRelatif(maj)}`;
-  return h`<div class="${classe}">Source : ${source ? source.nom : 'non précisée'} · ${quand}</div>`;
+// ── Sources : discrètes ──
+// Les cartes n'affichent plus de source. Une seule ligne, tout en bas de chaque page de compétition
+// (« Scores : FFF · mis à jour le 15 déc. »), et une dernière ligne en petit sur la fiche d'un match.
+// Les données ne changent pas : m.source et m.maj restent dans le modèle et dans l'audit.
+export const FRAICHEUR_JOURS = 3; // même seuil que js/audit.js (vérifié par tests/sources.test.mjs), sans charger l'audit
+
+// Nom court d'une source : colonne nom_court (ou config/sources.json), sinon le sigle de fédération (FFF, FFBB…)
+export function nomCourtSource(source) {
+  if (!source) return '';
+  if (source.nomCourt) return source.nomCourt;
+  const sigle = /\bFF[A-Za-zÀ-ÿ]*\b/.exec(source.nom || '');
+  return sigle ? sigle[0] : (source.nom || '');
+}
+
+// « mis à jour le 15 déc. », et « · relevé il y a plus de 3 jours » seulement quand c'est le cas
+export function texteMaj(maj, maintenant = T.maintenant()) {
+  if (!maj) return 'date de mise à jour non précisée';
+  const ecart = T.ecartJours(T.cleJour(maj), T.cleJour(maintenant));
+  return `mis à jour le ${T.jourEtMois(maj)}${ecart !== null && ecart > FRAICHEUR_JOURS ? ` · relevé il y a plus de ${FRAICHEUR_JOURS} jours` : ''}`;
+}
+
+// La plus récente des dates de mise à jour
+export const majLaPlusRecente = liste => liste.reduce((max, x) => (x && (!max || x > max) ? x : max), null);
+
+// Ligne du bas d'une page de compétition. libelle : « Scores : FFF » ou « Classement calculé d’après les scores ».
+// lien : site officiel du sport, en fin de ligne, discret.
+export function piedSource(libelle, maj, lien = null) {
+  const u = lien && lienSur(lien.url);
+  return h`<p class="pied-source"><span>${libelle} · ${texteMaj(maj)}</span>${u ? h`<a class="lien-discret" href="${u}" target="_blank" rel="noopener noreferrer">Site officiel<span class="visuellement-cache"> (${lien.nom}, ouvre un autre site)</span></a>` : ''}</p>`;
+}
+
+// « Scores : FFF, FFBB » d'après les sources des matchs (ou des épreuves) affichés
+export function libelleSources(prefixe, elements) {
+  const noms = [...new Set(elements.map(x => nomCourtSource(x.source)).filter(Boolean))];
+  return `${prefixe} : ${noms.length ? noms.join(', ') : 'source non précisée'}`;
+}
+
+// Fiche d'un match ou d'un sportif : source en dernière ligne, en petit (« FFF · relevé le 15 déc. »)
+export function ligneSourceFiche(source, maj) {
+  const quand = !maj ? 'date non précisée' : maj.jourSeul ? `relevé le ${T.jourEtMois(maj)}` : `mis à jour le ${T.jourEtMois(maj)} à ${T.heure(maj)}`;
+  const u = source && lienSur(source.url);
+  return h`<div class="fiche-source"><dt>Source</dt><dd><span>${source ? source.nom : 'non précisée'} · ${quand}</span>${u
+    ? h`<a class="lien-discret" href="${u}" target="_blank" rel="noopener noreferrer">Site<span class="visuellement-cache"> de ${source.nom} (ouvre un autre site)</span></a>` : ''}</dd></div>`;
 }
 
 // Équipes suivies : une étoile ★ (et un texte pour les lecteurs d'écran) devant leur nom.
@@ -132,7 +169,6 @@ export function carteMatch(m, { avecCompetition = true, avecDate = true } = {}) 
     </div>
     ${vainqueurTexte ? h`<span class="visuellement-cache">Vainqueur : ${vainqueurTexte.equipe ? vainqueurTexte.equipe.nom : vainqueurTexte.texte}.</span>` : ''}
     ${bas ? h`<div class="cm-bas">${bas}</div>` : ''}
-    ${montrer || m.statut === 'a_rejouer' ? ligneSource(m.source, m.maj) : ''}
   </a>`;
 }
 
@@ -145,7 +181,6 @@ export function carteRencontre(r) {
     <div class="cm-bas">${r.date ? T.dateEtHeure(r.date) : 'Date à préciser'}${r.lieu ? ` · ${r.lieu.nom} (${r.lieu.commune})` : ''}</div>
     ${r.resultats ? h`<p style="margin:6px 0">${r.resultats}</p>` : ''}
     ${lienSur(r.lien) ? h`<p style="margin:2px 0">${lienExterne(r.lien, 'Voir les résultats complets', 'lien-tactile')}</p>` : ''}
-    ${ligneSource(r.source, r.maj)}
   </div>`;
 }
 

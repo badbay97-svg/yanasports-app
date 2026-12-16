@@ -61,6 +61,8 @@ export function decalerJour(cle, n) {
 
 export function heure(d) { const g = enGuyane(d); return `${deux(g.heure)}:${deux(g.minute)}`; }
 export function dateCourte(d) { const g = enGuyane(d); return `${JOURS_COURTS[g.jourSemaine]} ${g.jour} ${MOIS_COURTS[g.mois]}`; }
+// « 15 déc. » (pied de page des compétitions)
+export function jourEtMois(d) { const g = enGuyane(d); return `${g.jour} ${MOIS_COURTS[g.mois]}`; }
 export function dateLongue(d) { const g = enGuyane(d); return `${JOURS[g.jourSemaine]} ${g.jour} ${MOIS[g.mois]} ${g.annee}`; }
 export function dateEtHeure(d) { return `${dateCourte(d)} à ${heure(d)}`; }
 

@@ -328,7 +328,6 @@ details.plus-de-matchs > .liste { margin-top: 6px; }
 .cm-heure { font-family: var(--police-titre); font-weight: 700; font-size: 1.7rem; line-height: 1; font-variant-numeric: tabular-nums; }
 .cm-jour, .cm-tab { font-size: .75rem; color: var(--texte-2); margin-top: 3px; white-space: nowrap; }
 .cm-bas { font-size: .82rem; color: var(--texte-2); text-align: center; }
-.cm-source { font-size: .75rem; color: var(--texte-2); margin-top: 6px; border-top: 1px solid var(--surface-2); padding-top: 5px; }
 .inconnue { color: var(--alerte-texte); }
 
 /* Étiquettes de statut : toujours un MOT, jamais la couleur seule */
@@ -597,3 +596,19 @@ img.photo { background-color: var(--surface-2); }
 /* Accueil : photo au-delà des 3 premières visibles à l'ouverture (grand écran), montrée au premier défilement */
 img.photo-differee { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) { img.photo { transition: opacity .3s ease; } }
+
+/* ── Sources : une seule ligne discrète en bas des pages de compétition (12 px, texte atténué ≥ 4,5:1) ── */
+.pied-source {
+  font-size: .75rem; line-height: 1.4; color: var(--texte-2);
+  margin: 24px 2px 4px; padding-top: 4px; border-top: 1px solid var(--surface-2);
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: .9em;
+}
+.pied-source > span { padding: 8px 0; }
+/* Lien discret : petit texte, mais zone de toucher de 44 px de haut */
+a.lien-discret { color: var(--texte-2); text-decoration: underline; text-underline-offset: 2px; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+a.lien-discret:hover { color: var(--texte); }
+/* Fiche d'un match ou d'un sportif : la source en dernière ligne, en petit */
+.fm-infos > .fiche-source dt, .fm-infos > .fiche-source dd { font-size: .75rem; font-weight: 400; color: var(--texte-2); }
+.fm-infos > .fiche-source { align-items: center; padding: 0; }
+.fm-infos > .fiche-source dd { display: flex; flex-wrap: wrap; align-items: center; column-gap: .9em; }
+.fm-infos > .fiche-source dd > span { padding: 8px 0; }

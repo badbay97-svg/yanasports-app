@@ -2,7 +2,7 @@
 
 import * as T from './temps.js';
 import { calculerClassement, comparerAvecOfficiel, matchCompte, pointsDuMatch } from './classement.js';
-import { h, brut, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, ligneSource, grouper, etoile, estFavori, resultatEnAttente, lienExterne, lienSur } from './composants.js';
+import { h, brut, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, piedSource, libelleSources, majLaPlusRecente, grouper, etoile, estFavori, resultatEnAttente, lienSur } from './composants.js';
 import { picto, etatVide } from './pictos.js';
 import { choisirEvenement, banniereEvenement } from './evenement.js';
 import { photoDe, photoDecor, photoOuDecor, imgPhoto, creditPhoto } from './photos.js';
@@ -144,9 +144,10 @@ export function vueSport(M, etat, route) {
   const titre = sport.nom;
   if (!comp || !sportDisponible(M, sport)) return { titre, retour: '#/sports', onglet: 'sports', contenu: etatVide(
     `Pas encore de données pour ${/^[aeiouyéèh]/i.test(sport.nom) ? 'l’' : 'le '}${sport.nom.toLowerCase()}. Les matchs et les résultats arriveront ici dès qu’ils seront dans la feuille de l’association.`,
-    { dessin: sport.id, sport: sport.id, lien: M.sourcesSport && M.sourcesSport.get(sport.id)
-      ? lienExterne(M.sourcesSport.get(sport.id).url, `Site officiel (${M.sourcesSport.get(sport.id).nom})`, 'lien-tactile') : null }) };
+    { dessin: sport.id, sport: sport.id }) };
 
+  // Site officiel du sport (config/sources.json), sinon celui de la compétition : en bas de page, discret
+  const siteOfficiel = (M.sourcesSport && M.sourcesSport.get(sport.id)) || comp.source || null;
   const adresse = (c, v) => `#/sport/${encodeURIComponent(sport.id)}?c=${encodeURIComponent(c.id)}${v ? `&v=${v}` : ''}`;
   const choixCompetition = comps.length > 1 ? h`
     <nav class="puces" aria-label="Choix de la compétition">
@@ -167,7 +168,8 @@ export function vueSport(M, etat, route) {
     const passees = r.filter(x => !aVenir.includes(x)).reverse();
     return { titre, retour: '#/sports', onglet: 'sports', contenu: h`${entete}
       <h3 class="sous-titre">À venir</h3>${liste(aVenir, carteRencontre, 'Aucune épreuve à venir.')}
-      <h3 class="sous-titre">Résultats</h3>${liste(passees, carteRencontre, 'Aucun résultat pour le moment.', 'classement')}` };
+      <h3 class="sous-titre">Résultats</h3>${liste(passees, carteRencontre, 'Aucun résultat pour le moment.', 'classement')}
+      ${r.length ? piedSource(libelleSources('Résultats', r), majLaPlusRecente(r.map(x => x.maj)), siteOfficiel) : ''}` };
   }
 
   const vues = comp.type === 'coupe'
@@ -179,11 +181,13 @@ export function vueSport(M, etat, route) {
   </nav>`;
 
   const matchs = M.matchs.filter(m => m.competition === comp).sort(parDate);
+  // Chaque onglet renvoie son contenu et la ligne de source du bas de page (aucune si l'onglet est vide)
   let corps;
   if (v === 'matchs') corps = vueMatchsAVenir(matchs);
   else if (v === 'resultats') corps = vueResultats(matchs);
   else corps = vueClassement(M, comp, matchs, (etat.paquet && etat.paquet.config && etat.paquet.config.zones) || {});
-  return { titre, retour: '#/sports', onglet: 'sports', contenu: h`${entete}${segments}${corps}` };
+  const pied = corps.pied ? piedSource(corps.pied.libelle, corps.pied.maj, siteOfficiel) : '';
+  return { titre, retour: '#/sports', onglet: 'sports', contenu: h`${entete}${segments}${corps.html}${pied}` };
 }
 
 // Regroupe par journée (J1, J2…) ou, si la journée n'est pas renseignée, par jour.
@@ -203,18 +207,26 @@ function vueMatchsAVenir(matchs) {
     || (m.statut === 'a_venir' && !resultatEnAttente(m))
     || (m.statut === 'forfait' && m.date && m.date.getTime() > maintenantMs()));
   const reportes = matchs.filter(m => ['reporte', 'remis', 'a_rejouer'].includes(m.statut));
-  return h`
+  const affiches = [...aVenir, ...reportes];
+  return {
+    html: h`
     ${aVenir.length ? parJournee(aVenir, { avecCompetition: false }) : etatVide('Aucun match à venir dans cette compétition.')}
     ${reportes.length ? h`<h3 class="sous-titre">Matchs reportés, remis ou à rejouer</h3>
-      <div class="liste">${reportes.map(m => carteMatch(m, { avecCompetition: false }))}</div>` : ''}`;
+      <div class="liste">${reportes.map(m => carteMatch(m, { avecCompetition: false }))}</div>` : ''}`,
+    pied: affiches.length ? piedScores(affiches) : null,
+  };
 }
+
+// « Scores : FFF · mis à jour le 15 déc. » : sources et date la plus récente des matchs affichés
+const piedScores = ms => ({ libelle: libelleSources('Scores', ms), maj: majLaPlusRecente(ms.map(m => m.maj)) });
 
 // Résultats : du plus récent au plus ancien, y compris les scores pas encore saisis
 function vueResultats(matchs) {
   const joues = matchs.filter(m => resultatEnAttente(m)
     || ['termine', 'annule', 'interrompu'].includes(m.statut)
     || (m.statut === 'forfait' && (!m.date || m.date.getTime() <= maintenantMs()))).reverse();
-  return joues.length ? parJournee(joues, { avecCompetition: false }) : etatVide('Aucun résultat pour le moment.', { dessin: 'classement' });
+  return joues.length ? { html: parJournee(joues, { avecCompetition: false }), pied: piedScores(joues) }
+    : { html: etatVide('Aucun résultat pour le moment.', { dessin: 'classement' }), pied: null };
 }
 
 // ══ CLASSEMENT ═════════════════════════════════════════════
@@ -294,8 +306,7 @@ function vueClassement(M, comp, matchs, configZones = {}) {
   const forme = formes(matchs, comp.regle, avant);
   const zones = ((configZones.competitions || {})[comp.nom]) || ((configZones.competitions || {})[comp.id]) || [];
   const comptes = matchs.filter(m => matchCompte(m, avant));
-  const majCalcul = comptes.reduce((max, m) => (m.maj && (!max || m.maj > max)) ? m.maj : max, null);
-  const sourcesCalcul = [...new Set(comptes.map(m => m.source?.nom).filter(Boolean))].join(', ');
+  const majCalcul = majLaPlusRecente(comptes.map(m => m.maj));
   const officiel = M.officiels.get(comp.id);
   const NOMS_REGLES = { points: 'points du barème', forfait: 'traitement des forfaits', departage: 'départage des égalités' };
   const aConfirmer = (comp.regle.aConfirmer || []).map(x => NOMS_REGLES[x] || x);
@@ -321,26 +332,25 @@ function vueClassement(M, comp, matchs, configZones = {}) {
 
   const blocCalcule = (legende) => h`
     ${avertissement}
-    ${tableau(calcule, { legende, sansNuls, unite, forme, zones })}
-    <p class="cm-source">Calculé à partir de ${comptes.length} match${comptes.length > 1 ? 's' : ''} terminé${comptes.length > 1 ? 's' : ''}. Source des scores : ${sourcesCalcul || 'non précisée'}${!majCalcul ? '' : majCalcul.jourSeul ? ` · relevé le ${T.dateCourte(majCalcul).replace(/\.$/, '')}` : ` · dernier score mis à jour ${T.quandRelatif(majCalcul)}`}.</p>`;
+    ${tableau(calcule, { legende, sansNuls, unite, forme, zones })}`;
+  const piedCalcul = { libelle: 'Classement calculé d’après les scores', maj: majCalcul };
 
-  if (!calcule.length && !officiel) return etatVide('Pas encore de classement : aucun match dans le calendrier.', { dessin: 'classement' });
+  if (!calcule.length && !officiel) return { html: etatVide('Pas encore de classement : aucun match dans le calendrier.', { dessin: 'classement' }), pied: null };
 
   if (officiel && officiel.length) {
     const ecarts = comparerAvecOfficiel(officiel, calcule);
     const o0 = officiel[0];
-    return h`
+    return { pied: { libelle: libelleSources('Classement officiel', [o0]), maj: o0.maj }, html: h`
       ${tableau(officiel, { legende: 'Classement officiel', sansNuls, unite, forme, zones })}
-      ${ligneSource(o0.source, o0.maj)}
       ${ecarts.length
         ? h`<div class="encart encart-alerte" role="note"><strong>⚠ Écart avec notre calcul à partir des matchs.</strong>
             Le classement officiel reste affiché en priorité. Différences relevées :
             <ul>${ecarts.map(x => h`<li>${x}</li>`)}</ul></div>`
         : h`<div class="encart encart-ok">✓ Conforme à notre calcul à partir des matchs.</div>`}
       <details><summary>Voir le classement calculé à partir des matchs</summary>${blocCalcule('Classement calculé')}</details>
-      ${legendeAbbr}`;
+      ${legendeAbbr}` };
   }
-  return h`${blocCalcule(`Classement ${sport ? sport.nom.toLowerCase() : ''} (calculé)`)}${legendeAbbr}`;
+  return { html: h`${blocCalcule(`Classement ${sport ? sport.nom.toLowerCase() : ''} (calculé)`)}${legendeAbbr}`, pied: piedCalcul };
 }
 
 export function vueIntrouvable() {

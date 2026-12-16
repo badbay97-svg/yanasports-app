@@ -308,7 +308,7 @@ export function construireModele(textes, options = {}) {
   };
 
   // Sources et lieux
-  const sources = parId(t.Sources.map(s => ({ id: s.id, nom: s.nom || s.id, type: s.type, url: s.url })));
+  const sources = parId(t.Sources.map(s => ({ id: s.id, nom: s.nom || s.id, nomCourt: (s.nom_court || '').trim(), type: s.type, url: s.url })));
   const lieux = parId(t.Lieux.map(l => ({
     id: l.id, nom: l.nom, commune: l.commune, adresse: l.adresse,
     lat: nombre(l.latitude), lon: nombre(l.longitude),
@@ -441,7 +441,7 @@ export function construireModele(textes, options = {}) {
   // Source affichée par défaut, selon le sport (config/sources.json)
   const sourcesSport = new Map(Object.entries((options.sources && options.sources.sources_par_sport) || {})
     .filter(([, x]) => x && x.nom)
-    .map(([sp, x]) => [sp, { id: `sport-${sp}`, nom: x.nom, url: x.url, maj: lireJour(x.maj) }]));
+    .map(([sp, x]) => [sp, { id: `sport-${sp}`, nom: x.nom, nomCourt: x.nom_court || '', url: x.url, maj: lireJour(x.maj) }]));
 
   // Matchs
   const matchs = [];

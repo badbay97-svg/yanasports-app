@@ -4,7 +4,7 @@ import * as T from './temps.js';
 import { CONFIG } from './config.js';
 import { STATUTS } from './donnees.js';
 import { calculerClassement } from './classement.js';
-import { h, badge, badgeMatch, carteMatch, etoile, estFavori, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, couleursDuMatch } from './composants.js';
+import { h, badge, badgeMatch, carteMatch, etoile, estFavori, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, couleursDuMatch, ligneSourceFiche } from './composants.js';
 import { picto, etatVide } from './pictos.js';
 import { photoDe, imgPhoto, creditPhoto } from './photos.js';
 
@@ -147,8 +147,7 @@ export function vueMatch(M, etat, route) {
           : 'Non précisé'}</dd></div>
         <div><dt>Statut</dt><dd>${badgeMatch(m)}</dd></div>
         ${m.detail ? h`<div><dt>Détail</dt><dd>${m.detail}</dd></div>` : ''}
-        <div><dt>Source</dt><dd>${m.source ? (lienSur(m.source.url) ? lienExterne(m.source.url, m.source.nom, 'lien-tactile') : m.source.nom) : 'Non précisée'}</dd></div>
-        <div><dt>Mise à jour</dt><dd>${!m.maj ? 'Non précisée' : m.maj.jourSeul ? `Relevé le ${T.dateLongue(m.maj)}` : `${T.dateLongue(m.maj)} à ${T.heure(m.maj)}`}</dd></div>
+        ${ligneSourceFiche(m.source, m.maj)}
       </dl>
 
       <div class="fm-actions">
