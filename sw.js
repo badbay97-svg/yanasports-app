@@ -11,7 +11,7 @@ const COQUILLE = [
   'js/donnees.js', 'js/evenement.js', 'js/favoris.js', 'js/html.js', 'js/photos.js', 'js/pictos.js', 'js/temps.js',
   'js/vues.js', 'js/vues-match.js', 'js/vues-plus.js', 'js/vues-verification.js',
   'config/sources.json', 'config/regles-classement.json', 'config/calendriers-attendus.json',
-  'config/evenements.json', 'config/zones-classement.json', 'photos/catalogue.json',
+  'config/evenements.json', 'config/zones-classement.json', 'config/contact.json', 'photos/catalogue.json',
   'fonts/barlow-condensed-700-latin.woff2',
   'charte/logo-80.webp', 'charte/logo-160.webp',
   'icons/icone-180.png', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone-masquable-512.png',

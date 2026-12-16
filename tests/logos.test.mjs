@@ -1,0 +1,247 @@
+// Logos des clubs : rapprochement des noms de fichiers, contrôle des fichiers, collecte (avec un FAUX réseau :
+// aucun site n'est contacté), préparation, refus, et affichage de la pastille dans l'application.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { rapprocher, typeReel, nettoyerSvg, lireRefus, cleNom, initiales, lireCsv, ecrireCsv } from '../outils/logos-commun.mjs';
+import { collecter, pagesCompetition, controlerImage, lirePage, clubSurPage, imagesCandidates, creerReseau, federationDe, pageBloquee, ERREURS_MAX_SOURCE } from '../outils/collecter-logos.mjs';
+
+const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]);
+const JPG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 16]);
+const WEBP = Buffer.concat([Buffer.from('RIFF'), Buffer.from([0, 0, 0, 0]), Buffer.from('WEBPVP8 ')]);
+
+// ── Rapprochement des noms ──
+const EQUIPES = [
+  { id: 'football-m-asc-le-geldar-de-kourou', nom: 'ASC Le Geldar de Kourou', sport: 'football', alias: ['Geldar'] },
+  { id: 'futsal-m-asc-le-geldar-de-kourou', nom: 'ASC Le Geldar de Kourou', sport: 'futsal', alias: [] },
+  { id: 'handball-f-asc-ara-de-macouria', nom: 'ASC Ara de Macouria', sport: 'handball', alias: [] },
+  { id: 'handball-m-asc-ara-de-macouria', nom: 'ASC Ara de Macouria', sport: 'handball', alias: [] },
+  { id: 'football-m-as-et-matoury', nom: 'AS Étoile Matoury', nomCourt: 'Étoile Matoury', sport: 'football', alias: [] },
+  { id: 'basketball-f-asc-tours', nom: 'ASC Tours', sport: 'basketball', alias: [] },
+];
+
+test('rapprochement : nom de fichier égal à l’identifiant → certain', () => {
+  const r = rapprocher('handball-f-asc-ara-de-macouria.png', EQUIPES);
+  assert.equal(r.etat, 'certain');
+  assert.deepEqual(r.equipes, ['handball-f-asc-ara-de-macouria']);
+});
+test('rapprochement : accents, casse, points, tirets, « logo », « ASC » ignorés → certain, équipes F et M du club', () => {
+  const r = rapprocher('Logo_A.S.C.-ARA-de-Macouria.PNG', EQUIPES);
+  assert.equal(r.etat, 'certain');
+  assert.deepEqual(r.equipes.sort(), ['handball-f-asc-ara-de-macouria', 'handball-m-asc-ara-de-macouria']);
+});
+test('rapprochement : nom court reconnu → certain', () => {
+  const r = rapprocher('etoile matoury.jpg', EQUIPES);
+  assert.equal(r.etat, 'certain');
+  assert.deepEqual(r.equipes, ['football-m-as-et-matoury']);
+});
+test('rapprochement : même club dans deux sports → ambigu ; le mot de sport tranche', () => {
+  assert.equal(rapprocher('blason geldar de kourou.png', EQUIPES).etat, 'ambigu');
+  const r = rapprocher('geldar-kourou-futsal.png', EQUIPES);
+  assert.equal(r.etat, 'certain');
+  assert.deepEqual(r.equipes, ['futsal-m-asc-le-geldar-de-kourou']);
+});
+test('rapprochement : ressemblance partielle → douteux (jamais appliqué) ; rien de commun → aucun', () => {
+  const r = rapprocher('ara kourou.png', EQUIPES);
+  assert.equal(r.etat, 'douteux');
+  assert.deepEqual(r.equipes, []);
+  assert.ok(r.candidats.length >= 1);
+  assert.equal(rapprocher('photo-vacances.png', EQUIPES).etat, 'aucun');
+  assert.equal(rapprocher('logo.png', EQUIPES).etat, 'aucun');
+});
+test('cleNom et initiales', () => {
+  assert.equal(cleNom('A.S.C. Le Géldar de Kourou'), 'geldar kourou');
+  assert.equal(initiales('ASC Ara de Macouria'), 'AM');
+});
+
+// ── Fichiers ──
+test('vrai type lu dans les premiers octets, jamais d’après le nom', () => {
+  assert.equal(typeReel(PNG), 'png');
+  assert.equal(typeReel(JPG), 'jpg');
+  assert.equal(typeReel(WEBP), 'webp');
+  assert.equal(typeReel(Buffer.from('<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg"></svg>')), 'svg');
+  assert.equal(typeReel(Buffer.from('<html><body>pas une image</body></html>')), null);
+  assert.equal(typeReel(Buffer.from('MZ\x90\x00 programme')), null);
+  assert.equal(typeReel(Buffer.from('GIF89a')), null);
+});
+test('SVG avec script, gestionnaire d’événement, image ou lien externe → refusé', () => {
+  const svg = c => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">${c}</svg>`;
+  assert.equal(nettoyerSvg(svg('<script>alert(1)</script>')), null);
+  assert.equal(nettoyerSvg(svg('<circle r="4" onload="alert(1)"/>')), null);
+  assert.equal(nettoyerSvg(svg('<image href="https://exemple.org/x.png"/>')), null);
+  assert.equal(nettoyerSvg(svg('<a href="#x"><circle r="4"/></a>')), null);
+  assert.equal(nettoyerSvg(svg('<style>@import url(https://exemple.org/a.css)</style>')), null);
+  assert.equal(nettoyerSvg(svg('<foreignObject><div/></foreignObject>')), null);
+  assert.equal(nettoyerSvg('<!DOCTYPE svg [<!ENTITY x "y">]>' + svg('')), null);
+  const propre = nettoyerSvg(svg('<!-- note --><metadata>auteur</metadata><use href="#a"/><circle id="a" r="4" fill="#123"/>'));
+  assert.ok(propre && !propre.includes('note') && !propre.includes('auteur') && propre.includes('<circle'));
+});
+test('contrôle d’une image : type, poids, largeur, SVG', async () => {
+  const dims = largeur => async () => ({ width: largeur });
+  assert.equal((await controlerImage(Buffer.from('<html></html>'), dims(500))).ok, false);
+  assert.match((await controlerImage(PNG, dims(64))).raison, /trop petite/);
+  assert.match((await controlerImage(Buffer.concat([PNG, Buffer.alloc(2 * 1024 * 1024)]), dims(500))).raison, /2 Mo/);
+  assert.match((await controlerImage(PNG, async () => { throw new Error('x'); })).raison, /illisible/);
+  const ok = await controlerImage(PNG, dims(256));
+  assert.equal(ok.ok, true);
+  assert.equal(ok.ext, 'png');
+  assert.equal((await controlerImage(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script/></svg>'), dims(0))).ok, false);
+  assert.equal((await controlerImage(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><rect/></svg>'), dims(0))).ext, 'svg');
+});
+test('refus de la planche : refus.csv lu, lignes vides ignorées', () => {
+  const r = lireRefus('equipe,refus\nfootball-m-a,refus\nfootball-m-b,\nfootball-m-c,x\n');
+  assert.deepEqual([...r].sort(), ['football-m-a', 'football-m-c']);
+});
+test('CSV : écriture puis lecture (virgules et guillemets)', () => {
+  const t = ecrireCsv(['a', 'b'], [{ a: 'x, "y"', b: 'z' }]);
+  assert.deepEqual(lireCsv(t), [{ a: 'x, "y"', b: 'z' }]);
+});
+
+// ── Collecte avec un faux réseau ──
+const FED = 'https://www.ffhandball.fr/competitions/guyane/';
+const PAGE_CLUB = 'https://www.ffhandball.fr/clubs/asc-ara-de-macouria/';
+const IMG = 'https://www.ffhandball.fr/medias/ara.png';
+function fauxReseau(pages) {
+  const appels = [];
+  return {
+    appels,
+    get requetes() { return appels.length; },
+    async lire(url) {
+      appels.push(url);
+      const p = pages[url];
+      if (!p) return { statut: 404, url, corps: Buffer.from('introuvable'), type: 'text/html' };
+      if (p === 'refus') throw Object.assign(new Error('fetch failed'), { cause: { code: 'ECONNREFUSED' } });
+      return { statut: p.statut || 200, url: p.url || url, corps: Buffer.isBuffer(p.corps) ? p.corps : Buffer.from(p.corps), type: '' };
+    },
+  };
+}
+const equipeAra = { id_equipe: 'handball-f-asc-ara-de-macouria', equipe: 'ASC Ara de Macouria', sport: 'Handball', sport_id: 'handball' };
+const pageFed = `<html><head><title>Régional Guyane</title></head><body><img src="/bandeau.png" alt="FFHandball">
+  <a href="/clubs/asc-ara-de-macouria/">ASC Ara de Macouria</a><a href="/clubs/autre/">HBC Autre</a><a href="https://pub.example.com/">Partenaire</a></body></html>`;
+const pageClub = `<html><head><title>ASC Ara de Macouria — club</title><meta property="og:image" content="/medias/og.jpg"></head>
+  <body><img src="/bandeau.png" alt="FFHandball"><img src="/medias/ara.png" alt="Logo ASC Ara de Macouria"><p>Club de handball de Macouria</p></body></html>`;
+
+function options(reseau, extra = {}) {
+  const ecrits = {};
+  return {
+    ecrits,
+    o: {
+      equipes: [equipeAra], departs: { handball: FED }, pages: [], reseau, etat: {}, dossier: '/faux/logos/originaux',
+      deposes: new Set(), echeance: Infinity, maintenant: () => new Date('2026-12-16T10:00:00Z'),
+      lireDimensions: async () => ({ width: 300 }), ecrireFichier: (f, d) => { ecrits[f] = d; }, ...extra,
+    },
+  };
+}
+
+test('collecte : page de compétition → page du club (nom vérifié) → logo au nom du club, provenance notée', async () => {
+  const reseau = fauxReseau({ [FED]: { corps: pageFed }, [PAGE_CLUB]: { corps: pageClub }, [IMG]: { corps: PNG } });
+  const { o, ecrits } = options(reseau);
+  await collecter(o);
+  assert.deepEqual(Object.keys(ecrits), ['/faux/logos/originaux/handball-f-asc-ara-de-macouria.png']);
+  assert.equal(o.etat.trouves.length, 1);
+  const t = o.etat.trouves[0];
+  assert.equal(t.page, PAGE_CLUB);
+  assert.equal(t.image, IMG);
+  assert.equal(t.source, 'web : www.ffhandball.fr');
+  assert.equal(t.date, '2026-12-16');
+  assert.ok(!reseau.appels.some(u => u.includes('pub.example.com') || u.includes('/clubs/autre/')), 'aucun lien hors club ni hors fédération suivi');
+  assert.ok(!reseau.appels.includes('https://www.ffhandball.fr/bandeau.png'), 'image de la page de départ écartée');
+});
+test('collecte : nom du club absent de la page → rien téléchargé, introuvable avec la raison', async () => {
+  const reseau = fauxReseau({ [FED]: { corps: pageFed }, [PAGE_CLUB]: { corps: '<title>Autre chose</title><img src="/medias/ara.png" alt="logo">' }, [IMG]: { corps: PNG } });
+  const { o, ecrits } = options(reseau);
+  await collecter(o);
+  assert.deepEqual(ecrits, {});
+  assert.equal(o.etat.equipes[equipeAra.id_equipe].resultat, 'introuvable');
+  assert.match(o.etat.equipes[equipeAra.id_equipe].raison, /nom du club ne figure pas/);
+  assert.ok(!reseau.appels.includes(IMG));
+});
+test('collecte : fichier qui n’est pas une image ou trop petit → refusé', async () => {
+  for (const [corps, dims, motif] of [[Buffer.from('<html>pas une image</html>'), 300, /premiers octets/], [PNG, 60, /trop petite/]]) {
+    const reseau = fauxReseau({ [FED]: { corps: pageFed }, [PAGE_CLUB]: { corps: pageClub }, [IMG]: { corps }, 'https://www.ffhandball.fr/medias/og.jpg': { corps } });
+    const { o, ecrits } = options(reseau, { lireDimensions: async () => ({ width: dims }) });
+    await collecter(o);
+    assert.deepEqual(ecrits, {});
+    assert.match(o.etat.equipes[equipeAra.id_equipe].raison, motif);
+  }
+});
+test('collecte : fichier déjà déposé par l’association → jamais remplacé, aucune requête', async () => {
+  const reseau = fauxReseau({});
+  const { o, ecrits } = options(reseau, { deposes: new Set([equipeAra.id_equipe]) });
+  await collecter(o);
+  assert.deepEqual(ecrits, {});
+  assert.equal(reseau.appels.length, 0);
+});
+test('collecte : page de connexion (réseau social) → on passe sans insister', async () => {
+  const FB = 'https://www.facebook.com/araMacouria';
+  const reseau = fauxReseau({ [FED]: { statut: 403, corps: 'interdit' }, [FB]: { url: 'https://www.facebook.com/login/?next=x', corps: '<title>Facebook</title>' } });
+  const { o, ecrits } = options(reseau, { pages: [{ id_equipe: equipeAra.id_equipe, type: 'facebook', url: FB }] });
+  await collecter(o);
+  assert.deepEqual(ecrits, {});
+  assert.equal(o.etat.sources['web : facebook'].refus, 1);
+  assert.equal(reseau.appels.filter(u => u.includes('facebook')).length, 1);
+});
+test('collecte : page de compétition inaccessible lue une seule fois ; source abandonnée après 5 erreurs de suite ; reprise', async () => {
+  const equipes = Array.from({ length: 8 }, (_, i) => ({ ...equipeAra, id_equipe: `handball-m-club-${i}`, equipe: `Club ${i}` }));
+  const pages = equipes.map((e, i) => ({ id_equipe: e.id_equipe, type: 'club', url: `https://clubs.exemple.gf/club-${i}` }));
+  const reseau = fauxReseau({ [FED]: 'refus' });
+  const { o } = options(reseau, { equipes, pages });
+  await collecter(o);
+  assert.equal(reseau.appels.filter(u => u === FED).length, 1, 'page de compétition en panne : pas redemandée');
+  assert.equal(o.etat.sources['web : clubs.exemple.gf'].arretee, true);
+  assert.equal(reseau.appels.filter(u => u.includes('clubs.exemple.gf')).length, ERREURS_MAX_SOURCE, 'plus aucune requête après l’abandon');
+  assert.ok(Object.values(o.etat.equipes).every(e => e.resultat === 'introuvable'));
+  const avant = reseau.appels.length;
+  await collecter(o); // reprise : tout est déjà fait
+  assert.equal(reseau.appels.length, avant);
+});
+test('collecte : 3 pages au plus par équipe ; arrêt propre à l’échéance', async () => {
+  const liens = Array.from({ length: 6 }, (_, i) => `<a href="/clubs/ara-${i}/">ASC Ara de Macouria</a>`).join('');
+  const reseau = fauxReseau({ [FED]: { corps: liens } });
+  const { o } = options(reseau);
+  await collecter(o);
+  assert.equal(reseau.appels.filter(u => u.includes('/clubs/')).length, 3);
+  const { o: o2 } = options(fauxReseau({}), { echeance: 0 });
+  const r = await collecter(o2);
+  assert.equal(r.arretEcheance, true);
+});
+test('collecte : sport sans site de fédération reconnu ni page officielle → aucune requête', async () => {
+  const reseau = fauxReseau({});
+  const { o } = options(reseau, { departs: { handball: 'https://www.exemple-tiers.com/logos/' } });
+  await collecter(o);
+  assert.equal(reseau.appels.length, 0);
+  assert.match(o.etat.equipes[equipeAra.id_equipe].raison, /aucune page officielle/);
+});
+test('collecte : club absent de la page de départ → page de SA compétition (une seule lecture pour toutes les équipes)', async () => {
+  const COMPET = 'https://www.ffhandball.fr/competitions/guyane/excellence-feminine/';
+  const depart = '<a href="/competitions/guyane/excellence-feminine/">Excellence féminine</a><a href="/competitions/guyane/u13/">U13</a>';
+  const reseau = fauxReseau({ [FED]: { corps: depart }, [COMPET]: { corps: pageFed }, [PAGE_CLUB]: { corps: pageClub }, [IMG]: { corps: PNG } });
+  const autre = { ...equipeAra, id_equipe: 'handball-f-autre', equipe: 'HBC Inconnu', competitions: 'Excellence féminine' };
+  const { o, ecrits } = options(reseau, { equipes: [{ ...equipeAra, competitions: 'Excellence féminine' }, autre] });
+  await collecter(o);
+  assert.equal(Object.keys(ecrits).length, 1);
+  assert.equal(reseau.appels.filter(u => u === COMPET).length, 1);
+  assert.ok(!reseau.appels.some(u => u.includes('/u13/')));
+  assert.deepEqual(pagesCompetition({ competitions: 'Régional 1 ; Coupe de Guyane' }, [{ url: 'a', texte: 'Coupe de Guyane' }, { url: 'b', texte: 'Régional 1' }, { url: 'c', texte: 'Régional 2' }]), ['a', 'b']);
+});
+test('réseau : une requête par seconde au plus et User-Agent clair', async () => {
+  let t = 0;
+  const attentes = [], entetes = [];
+  const r = creerReseau({
+    userAgent: 'Yanasports', horloge: () => t, attendre: async ms => { attentes.push(ms); t += ms; },
+    fetchFn: async (url, init) => { entetes.push(init.headers['User-Agent']); return new Response('ok'); },
+  });
+  await r.lire('https://a/'); await r.lire('https://b/');
+  assert.deepEqual(attentes, [1000]);
+  assert.deepEqual(entetes, ['Yanasports', 'Yanasports']);
+});
+test('lecture de page, fédérations, blocage', () => {
+  const p = lirePage(pageClub, PAGE_CLUB);
+  assert.equal(p.ogImage, 'https://www.ffhandball.fr/medias/og.jpg');
+  assert.ok(clubSurPage(equipeAra, p));
+  assert.deepEqual(imagesCandidates(equipeAra, p, new Set(['https://www.ffhandball.fr/bandeau.png'])), [IMG, 'https://www.ffhandball.fr/medias/og.jpg']);
+  assert.equal(federationDe('https://epreuves.fff.fr/competition/x').nom, 'FFF');
+  assert.equal(federationDe('https://fff.fr.exemple.com/'), null);
+  assert.ok(pageBloquee({ statut: 200, url: 'https://www.instagram.com/accounts/login/' }));
+  assert.ok(pageBloquee({ statut: 429, url: 'x' }));
+  assert.ok(!pageBloquee({ statut: 200, url: 'https://club.fr/' }, '<p>Bienvenue</p>'));
+});
