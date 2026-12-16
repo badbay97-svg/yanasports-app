@@ -8,8 +8,8 @@ const lire = chemin => fs.readFileSync(new URL(chemin, racine), 'utf8');
 const sw = lire('sw.js');
 const coquille = [...sw.match(/const COQUILLE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
 
-test('Version du cache : yanasports-v5', () => {
-  assert.match(sw, /const CACHE = 'yanasports-v5'/);
+test('Version du cache : yanasports-v6', () => {
+  assert.match(sw, /const CACHE = 'yanasports-v6'/);
 });
 
 test('Chaque fichier de l’application est gardé pour le hors-ligne', () => {

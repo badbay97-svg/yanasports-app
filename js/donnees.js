@@ -188,10 +188,11 @@ export async function chargerReglages() {
   // Fichiers facultatifs : l'application fonctionne sans eux
   const facultatif = f => lire(f).catch(() => ({}));
   // Photos : catalogue écrit par outils/preparer-photos.mjs (en démonstration : photos fictives de donnees/)
-  const [sources, regles, attendus, evenements, zones, photos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
+  // Contact (config/contact.json) : adresse de la phrase sur les logos (page Plus), cachée tant qu'elle est vide
+  const [sources, regles, attendus, evenements, zones, photos, contact] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
     facultatif('config/calendriers-attendus.json'), facultatif('config/evenements.json'), facultatif('config/zones-classement.json'),
-    facultatif(modeDemo() ? 'photos/demo/catalogue.json' : 'photos/catalogue.json')]);
-  return { sources, regles, attendus, evenements, zones, photos };
+    facultatif(modeDemo() ? 'photos/demo/catalogue.json' : 'photos/catalogue.json'), facultatif('config/contact.json')]);
+  return { sources, regles, attendus, evenements, zones, photos, contact };
 }
 
 // Lit un onglet.

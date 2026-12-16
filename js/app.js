@@ -205,6 +205,7 @@ function utiliser(paquet) {
   etat.paquet = paquet;
   const config = paquet.config || {};
   etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources, evenements: config.evenements, photos: config.photos });
+  etat.contact = config.contact || {};
   definirCatalogue(etat.modele.photos);
   if (etat.modele.alertes.length) console.warn('Alertes sur les données :', etat.modele.alertes);
 }

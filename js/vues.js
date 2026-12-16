@@ -2,7 +2,7 @@
 
 import * as T from './temps.js';
 import { calculerClassement, comparerAvecOfficiel, matchCompte, pointsDuMatch } from './classement.js';
-import { h, brut, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, piedSource, libelleSources, majLaPlusRecente, grouper, etoile, estFavori, resultatEnAttente, lienSur } from './composants.js';
+import { h, brut, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, piedSource, libelleSources, majLaPlusRecente, grouper, etoile, estFavori, resultatEnAttente, lienSur, fichierLogo, miniLogo } from './composants.js';
 import { picto, etatVide } from './pictos.js';
 import { choisirEvenement, banniereEvenement } from './evenement.js';
 import { photoDe, photoDecor, photoOuDecor, imgPhoto, creditPhoto } from './photos.js';
@@ -263,6 +263,8 @@ function zoneDe(zones, rang) {
 
 function tableau(lignes, { legende, sansNuls, unite, forme = null, zones = [] }) {
   const zonesUtiles = (zones || []).filter(z => Number.isFinite(z.de) && NOMS_ZONES[z.type]);
+  // Petits logos seulement si au moins une équipe du classement en a un (sinon la colonne reste étroite)
+  const logos = lignes.some(l => l.equipe && fichierLogo(l.equipe));
   return h`<div class="tableau-defilant"><table class="classement">
     <caption>${legende}</caption>
     <thead><tr>
@@ -283,7 +285,7 @@ function tableau(lignes, { legende, sansNuls, unite, forme = null, zones = [] })
       return h`<tr${classes ? brut(` class="${classes}"`) : ''}>
         <td class="col-rang">${l.rang ?? ''}${zone ? h`<span class="visuellement-cache"> (${zone.nom || NOMS_ZONES[zone.type]})</span>` : ''}</td>
         <th scope="row" class="col-equipe">${l.equipe
-          ? h`<a href="#/equipe/${encodeURIComponent(l.equipe.id)}">${etoile(l.equipe)}${l.equipe.nomCourt || l.equipe.nom}</a>`
+          ? h`<a href="#/equipe/${encodeURIComponent(l.equipe.id)}"${logos ? brut(' class="avec-mini-logo"') : ''}>${logos ? miniLogo(l.equipe) : ''}<span>${etoile(l.equipe)}${l.equipe.nomCourt || l.equipe.nom}</span></a>`
           : h`<span class="inconnue">⚠ ${l.texte} <small>(non reconnue)</small></span>`}</th>
         <td class="col-pts">${l.points ?? ''}</td>
         <td>${l.joues ?? ''}</td><td>${l.gagnes ?? ''}</td>

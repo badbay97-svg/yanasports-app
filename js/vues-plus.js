@@ -216,9 +216,20 @@ export function vuePlus(M, etat, route) {
       </section>
 
       ${logoPage(h`<strong>${CONFIG.nom}</strong><br><span class="note">Application gratuite de l’association.</span>`)}
+      ${mentionLogos(etat)}
       <p class="pied">Heures affichées : heure de Guyane.<br>
         <a class="lien-discret" href="#/plus/sources">Sources des données</a></p>`,
   };
+}
+
+// Logos des clubs : à qui ils appartiennent, et comment demander leur retrait.
+// L'adresse vient de config/contact.json ; tant qu'elle est vide, la phrase n'est pas affichée.
+export function mentionLogos(etat) {
+  const adresse = String((etat && etat.contact && etat.contact.adresse) || '').trim();
+  if (!adresse) return '';
+  const courriel = /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(adresse);
+  return h`<p class="pied mention-logos">Logos : propriété de leurs clubs et fédérations, utilisés pour identifier les équipes. Retrait sur simple demande à ${courriel
+    ? h`<a class="lien-discret" href="mailto:${adresse}?subject=${encodeURIComponent('Retrait d’un logo')}">${adresse}</a>` : adresse}.</p>`;
 }
 
 // Logo officiel en grand (À propos, Plus) : le texte alternatif est vide, le nom est écrit à côté

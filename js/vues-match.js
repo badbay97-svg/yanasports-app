@@ -98,7 +98,7 @@ export function vueMatch(M, etat, route) {
   const couleurs = couleursDuMatch(m);
   const cote = (c, cle, role) => h`<div class="fm-cote">
       ${c.equipe
-        ? h`<a class="fm-equipe avec-pastille${g === cle ? ' gagnant' : ''}" href="#/equipe/${enc(c.equipe.id)}">${pastille(c.equipe, '', 64, couleurs[cle])}<span>${etoile(c.equipe)}${c.equipe.nom}</span></a>`
+        ? h`<a class="fm-equipe avec-pastille${g === cle ? ' gagnant' : ''}" href="#/equipe/${enc(c.equipe.id)}">${pastille(c.equipe, '', 64, couleurs[cle], { prioritaire: true })}<span>${etoile(c.equipe)}${c.equipe.nom}</span></a>`
         : h`<span class="fm-equipe inconnue">⚠ ${c.texte}<small>équipe non reconnue</small></span>`}
       <span class="fm-role">${role}</span>
     </div>`;
@@ -198,7 +198,7 @@ export function vueEquipe(M, etat, route) {
   return {
     titre: eq.nom, onglet: 'sports', retour: `#/sport/${enc(eq.sportId)}`,
     contenu: h`
-      <div class="fe-entete${photoEq ? ' avec-photo' : ''}" data-sport="${eq.sportId}">${photoEq ? imgPhoto(photoEq, { classe: 'bande-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true }) : ''}${pastille(eq, '', 64)}
+      <div class="fe-entete${photoEq ? ' avec-photo' : ''}" data-sport="${eq.sportId}">${photoEq ? imgPhoto(photoEq, { classe: 'bande-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true }) : ''}${pastille(eq, '', 96, null, { prioritaire: true })}
         <div><p class="fe-nom">${eq.nom}</p>
         <p class="fe-detail">${sport ? h`${picto(sport.id, 16)}${sport.nom}` : ''}${eq.categorie === 'feminin' ? ' féminin' : ''}${eq.commune ? ` · ${eq.commune}` : ''}${eq.lieu ? ` · ${eq.lieu.nom}` : ''}</p></div>${creditPhoto(photoEq)}</div>
       <div class="fm-actions">${boutonSuivre(eq)}</div>

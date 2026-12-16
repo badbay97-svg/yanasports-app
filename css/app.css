@@ -58,6 +58,8 @@
   --vide-rond: #c9e265;
   --vide-picto: #0b2e17;
   --focus: #0b5fa5;
+  --logo-fond: #ffffff;   /* rond des logos de club : toujours clair */
+  --logo-bord: #7d8a79;
   --zone-montee: #1d741b;
   --zone-barrage: #0b5fa5;
   --zone-descente: #c4122f;
@@ -117,6 +119,8 @@
     --vide-rond: #1a4a29;
     --vide-picto: #c9e265;
     --focus: #fffc2b;
+    --logo-fond: #ffffff;
+    --logo-bord: #b9c8b4;
     --zone-montee: #c9e265;
     --zone-barrage: #8cc8f5;
     --zone-descente: #ff8a99;
@@ -495,12 +499,19 @@ details summary { cursor: pointer; min-height: 44px; display: flex; align-items:
 /* ── Pastilles d'équipe (logo ou initiales) ── */
 .pastille {
   position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+  width: 44px; height: 44px; border-radius: 50%; overflow: hidden; box-sizing: border-box;
+  background: var(--fond-pastille, var(--vert));
   color: #ffffff; font-family: var(--police-titre); font-size: 1.05rem; font-weight: 700; letter-spacing: .02em; line-height: 1;
   box-shadow: 0 0 0 2px var(--surface);
 }
 .pastille-64 { width: 64px; height: 64px; font-size: 1.5rem; box-shadow: 0 0 0 3px rgba(255, 255, 255, .9); }
-.pastille img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #ffffff; }
+.pastille-96 { width: 96px; height: 96px; font-size: 2.2rem; box-shadow: 0 0 0 3px rgba(255, 255, 255, .9); }
+/* Avec logo : rond clair, trait fin, 4 px de marge ; les initiales restent dessous, invisibles,
+   et reviennent si le fichier manque (la classe avec-logo est alors retirée) */
+.pastille.avec-logo { background: var(--logo-fond); border: 1px solid var(--logo-bord); color: transparent; }
+.pastille img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: contain; }
+.mini-logo { display: inline-block; vertical-align: middle; width: 24px; height: 24px; margin-right: 6px; flex: none; }
+.mini-logo img { display: block; width: 24px; height: 24px; object-fit: contain; border-radius: 4px; background: var(--logo-fond); }
 .pastille-inconnue { background: var(--neutre-fond); color: var(--neutre-texte); }
 
 /* ── Message passager (« Lien copié »…) ─── */

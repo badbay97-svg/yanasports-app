@@ -290,3 +290,85 @@ test('planche : logo ou initiales, badge « web » et case « refuser » seuleme
   assert.match(html, /onerror=/, 'fichier absent : pas d’image cassée');
   assert.ok(!/src="https?:/.test(html), 'aucune image chargée depuis un autre site');
 });
+
+// ── Affichage dans l'application ──
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { pastille, fichierLogo, miniLogo, carteMatch } from '../js/composants.js';
+import { mentionLogos } from '../js/vues-plus.js';
+const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+test('fichier du logo : nom de fichier, « oui » → .webp, démonstration ; rien d’autre', () => {
+  assert.equal(fichierLogo({ id: 'football-m-a', logo: 'football-m-a.webp' }), 'logos/football-m-a.webp');
+  assert.equal(fichierLogo({ id: 'football-m-a', logo: 'oui' }), 'logos/football-m-a.webp');
+  assert.equal(fichierLogo({ id: 'fb-a', logo: 'demo/fb-a.svg' }), 'logos/demo/fb-a.svg');
+  for (const l of ['', 'non', 'https://exemple.org/logo.png', '../secret.png', 'a b.png', 'x.gif', 'javascript:alert(1)', 'autre/x.png', '.webp']) {
+    assert.equal(fichierLogo({ id: 'football-m-a', logo: l }), null, l);
+  }
+});
+test('pastille sans logo : initiales sur la couleur de l’équipe, aucune image', () => {
+  const html = String(pastille({ id: 'football-m-a', nom: 'ASC Ara de Macouria' }));
+  assert.match(html, /^<span class="pastille" style="--fond-pastille:#[0-9a-f]{6}" aria-hidden="true">AM<\/span>$/);
+  assert.ok(!html.includes('<img'));
+});
+test('pastille avec logo : rond clair, alt = nom, taille, chargement différé, repli sur les initiales si le fichier manque', () => {
+  const html = String(pastille({ id: 'football-m-a', nom: 'ASC Ara de Macouria', logo: 'football-m-a.webp' }));
+  assert.match(html, /class="pastille avec-logo"/);
+  assert.match(html, />AM<img /, 'initiales gardées dessous pour le repli');
+  assert.match(html, /src="logos\/football-m-a\.webp"/);
+  assert.match(html, /alt="ASC Ara de Macouria"/);
+  assert.match(html, /width="36" height="36"/);
+  assert.match(html, /loading="lazy"/);
+  assert.ok(!html.includes('srcset="'), '44 px : le fichier de 96 px suffit');
+  assert.match(html, /onerror="[^"]*classList\.remove\(&#39;avec-logo&#39;\)[^"]*this\.remove\(\)/);
+  const grand = String(pastille({ id: 'football-m-a', nom: 'Club', logo: 'football-m-a.webp' }, '', 96, null, { prioritaire: true }));
+  assert.match(grand, /class="pastille pastille-96 avec-logo"/);
+  assert.match(grand, /srcset="logos\/football-m-a\.webp 96w, logos\/football-m-a-192\.webp 192w" sizes="88px"/);
+  assert.match(grand, /width="88" height="88"/);
+  assert.ok(!grand.includes('loading="lazy"'), 'en haut de page : chargé tout de suite');
+  assert.match(grand, /removeAttribute\(&#39;srcset&#39;\)/, '192 px absent : on garde le 96 px');
+  const svg = String(pastille({ id: 'fb-a', nom: 'Équipe A', logo: 'demo/fb-a.svg' }, '', 64));
+  assert.ok(!svg.includes('srcset="'));
+});
+test('nom d’équipe échappé dans le texte alternatif', () => {
+  const html = String(pastille({ id: 'x', nom: 'Club "<b>"', logo: 'x.webp' }));
+  assert.ok(!html.includes('<b>'));
+});
+test('classement : petit logo seulement s’il existe, place vide sinon', () => {
+  assert.match(String(miniLogo({ id: 'a', nom: 'A', logo: 'a.webp' })), /<span class="mini-logo" aria-hidden="true"><img src="logos\/a\.webp" alt="A" width="24" height="24" loading="lazy"/);
+  assert.equal(String(miniLogo({ id: 'b', nom: 'B' })), '<span class="mini-logo" aria-hidden="true"></span>');
+});
+test('carte de match : pastilles avec logo ou initiales', () => {
+  const eq = (id, logo) => ({ id, nom: `Club ${id}`, logo, sportId: 'football' });
+  const m = { id: 'm1', statut: 'a_venir', competition: { nom: 'R1', nomCourt: 'R1', sportId: 'football' }, domicile: { equipe: eq('a', 'a.webp') }, exterieur: { equipe: eq('b', '') } };
+  const html = String(carteMatch(m));
+  assert.equal((html.match(/class="pastille avec-logo"/g) || []).length, 1);
+  assert.equal((html.match(/<img /g) || []).length, 1);
+});
+test('mention sur les logos : cachée tant que l’adresse est vide', () => {
+  assert.equal(mentionLogos({ contact: { adresse: '' } }), '');
+  assert.equal(mentionLogos({}), '');
+  const html = String(mentionLogos({ contact: { adresse: 'contact@exemple.org' } }));
+  assert.match(html, /Logos : propriété de leurs clubs et fédérations, utilisés pour identifier les équipes\. Retrait sur simple demande à <a class="lien-discret" href="mailto:contact@exemple\.org\?subject=/);
+  assert.match(String(mentionLogos({ contact: { adresse: 'Yanasports, BP 1, Cayenne' } })), /demande à Yanasports, BP 1, Cayenne\.<\/p>/);
+  const cfg = JSON.parse(fs.readFileSync(path.join(racine, 'config/contact.json'), 'utf8'));
+  assert.equal(typeof cfg.adresse, 'string');
+});
+test('dossier logos/ : moins de 3 Mo, logos de démonstration propres, aucune image hors logos/ ni originaux sur GitHub', () => {
+  let total = 0;
+  const parcourir = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+    const c = path.join(d, f.name);
+    if (f.isDirectory()) { if (f.name !== 'originaux') parcourir(c); } else total += fs.statSync(c).size;
+  } };
+  parcourir(path.join(racine, 'logos'));
+  assert.ok(total < 3 * 1024 * 1024, `${(total / 1024 / 1024).toFixed(2)} Mo`);
+  for (const f of fs.readdirSync(path.join(racine, 'logos/demo')).filter(f => f.endsWith('.svg'))) {
+    assert.ok(nettoyerSvg(fs.readFileSync(path.join(racine, 'logos/demo', f), 'utf8')), f);
+  }
+  const ignore = fs.readFileSync(path.join(racine, '.gitignore'), 'utf8');
+  assert.match(ignore, /^logos\/originaux\/$/m);
+  for (const f of fs.readdirSync(path.join(racine, 'logos')).filter(f => /\.webp$/.test(f))) {
+    assert.ok(fs.statSync(path.join(racine, 'logos', f)).size <= 8 * 1024, `${f} : plus de 8 Ko`);
+  }
+});
