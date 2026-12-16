@@ -10,6 +10,17 @@ Sans logo, l'application affiche une pastille de couleur avec les initiales de l
 4. **Contrôler la planche** : ouvrez `logos/apercu.html`, cochez « refuser » sous un logo du web qui n'est pas le bon, téléchargez `refus.csv` et mettez-le dans `logos/`. Les doutes sont listés dans `a-verifier.csv` : réglez-les dans `correspondances.csv` (colonnes `fichier,equipe`).
 5. **Relancer** `node outils/preparer-logos.mjs`, puis envoyez les changements sur GitHub.
 
+## Football et futsal : logos officiels de la FFF
+
+`node outils/collecter-logos-fff.mjs` interroge le champ « Nom du club » du site des épreuves de la FFF (Ligue de Guyane), puis télécharge le logo officiel du club, tel quel, dans `logos/originaux/<id_equipe>.jpg`. Il avance lentement exprès : une requête toutes les 6 à 10 secondes.
+
+1. `node outils/collecter-logos-fff.mjs --test` : une seule recherche (« Agouado »). Le résultat attendu est « clCod 548358 ».
+2. `node outils/collecter-logos-fff.mjs --reprendre --max 60` : une série de 60 requêtes au plus. Relancez la même commande jusqu'à ce qu'il affiche « tous les clubs traités ».
+3. Les clubs douteux sont dans `a-verifier-fff.csv`. Écrivez votre choix dans `choix-fff.csv` (colonnes `club,clCod`, ou `aucun`), puis relancez l'étape 2.
+4. Préparez et contrôlez comme pour les autres logos (étapes 3 à 5 ci-dessus).
+
+En cas de refus du site (403), l'outil s'arrête, attend 15 minutes puis 60 minutes, et finit par donner l'heure à laquelle réessayer. Journal : `COLLECTE-FFF.md`. Progression : `progression-fff.json`. Aucun club introuvable sur la FFF : `introuvables-fff.csv`.
+
 ## Bon à savoir
 
 - `logos/originaux/` reste sur votre PC : il n'est jamais envoyé sur GitHub.

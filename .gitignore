@@ -7,3 +7,5 @@ Thumbs.db
 # Logos des clubs : fichiers d'origine (déposés ou collectés) et état de la collecte, jamais publiés
 logos/originaux/
 logos/.etat-collecte.json
+# Réponses brutes de l'API de la FFF (collecte des logos) : restent sur l'ordinateur
+logos/cache-fff/

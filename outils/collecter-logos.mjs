@@ -33,7 +33,8 @@ export const INTERVALLE_MS = 1000;
 export const ERREURS_MAX_SOURCE = 5;
 export const PAGES_MAX_EQUIPE = 3;
 export const DUREE_MAX_MIN = 240;
-export const COLONNES_SOURCES = ['equipe', 'fichier', 'page', 'image', 'date', 'source'];
+// nom_officiel et clCod : remplis par collecter-logos-fff.mjs (logos de la FFF), gardés ici
+export const COLONNES_SOURCES = ['equipe', 'fichier', 'page', 'image', 'date', 'source', 'nom_officiel', 'clCod'];
 export const COLONNES_INTROUVABLES = ['equipe', 'nom', 'sport', 'raison'];
 export const COLONNES_PAGES = ['id_equipe', 'type', 'url'];
 
