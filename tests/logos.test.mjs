@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { rapprocher, typeReel, nettoyerSvg, lireRefus, cleNom, initiales, lireCsv, ecrireCsv, attribuerFichiers, majColonneLogo, pageApercu } from '../outils/logos-commun.mjs';
-import { collecter, pagesCompetition, controlerImage, lirePage, clubSurPage, imagesCandidates, creerReseau, federationDe, pageBloquee, ERREURS_MAX_SOURCE } from '../outils/collecter-logos.mjs';
+import { collecter, pagesCompetition, versFormatAccepte, controlerImage, lirePage, clubSurPage, imagesCandidates, creerReseau, federationDe, pageBloquee, ERREURS_MAX_SOURCE } from '../outils/collecter-logos.mjs';
 
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]);
 const JPG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 16]);
@@ -370,5 +370,34 @@ test('dossier logos/ : moins de 3 Mo, logos de démonstration propres, aucune im
   assert.match(ignore, /^logos\/originaux\/$/m);
   for (const f of fs.readdirSync(path.join(racine, 'logos')).filter(f => /\.webp$/.test(f))) {
     assert.ok(fs.statSync(path.join(racine, 'logos', f)).size <= 8 * 1024, `${f} : plus de 8 Ko`);
+  }
+});
+
+test('collecte : image AVIF demandée en WebP au même serveur', async () => {
+  const AVIF = 'https://api.ffbb.com/assets/abc?height=300&fit=contain&format=avif';
+  const WEBP_URL = 'https://api.ffbb.com/assets/abc?height=300&fit=contain&format=webp';
+  const page = pageClub.replace('/medias/ara.png', AVIF);
+  const reseau = fauxReseau({ [FED]: { corps: pageFed }, [PAGE_CLUB]: { corps: page }, [WEBP_URL]: { corps: WEBP } });
+  const { o, ecrits } = options(reseau);
+  await collecter(o);
+  assert.ok(!reseau.appels.includes(AVIF));
+  assert.deepEqual(Object.keys(ecrits), ['/faux/logos/originaux/handball-f-asc-ara-de-macouria.webp']);
+  assert.equal(versFormatAccepte('https://x.fr/a.png?w=2'), 'https://x.fr/a.png?w=2');
+});
+test('collecte : même image pour plusieurs clubs (logo de la ligue, image par défaut) → refusée pour tous', async () => {
+  const GENERIQUE = 'https://www.ffhandball.fr/medias/defaut.png?h=300';
+  const clubs = [['asc-ara-de-macouria', 'ASC Ara de Macouria'], ['hbc-kourou', 'HBC Kourou'], ['us-matoury', 'US Matoury']];
+  const pages = { [FED]: { corps: clubs.map(([s, n]) => `<a href="/clubs/${s}/">${n}</a>`).join('') }, [GENERIQUE.replace('h=300', 'h=220')]: { corps: PNG }, [GENERIQUE]: { corps: PNG } };
+  for (const [s, n] of clubs) pages[`https://www.ffhandball.fr/clubs/${s}/`] = { corps: `<title>${n}</title><img src="${s === 'us-matoury' ? GENERIQUE.replace('h=300', 'h=220') : GENERIQUE}" alt="logo">` };
+  const equipes = clubs.map(([s, n]) => ({ ...equipeAra, id_equipe: `handball-f-${s}`, equipe: n }));
+  equipes.push({ ...equipeAra, id_equipe: 'handball-m-asc-ara-de-macouria' }); // même club, autre équipe : pas un doublon
+  const supprimes = [];
+  const { o } = options(fauxReseau(pages), { equipes, supprimerFichier: f => supprimes.push(f) });
+  await collecter(o);
+  assert.equal(o.etat.trouves.length, 0);
+  assert.equal(supprimes.length, 2, 'les deux équipes d’Ara, prises avant de voir le doublon, sont retirées');
+  for (const e of equipes) {
+    assert.equal(o.etat.equipes[e.id_equipe].resultat, 'introuvable');
+    assert.match(o.etat.equipes[e.id_equipe].raison, /image générique/);
   }
 });

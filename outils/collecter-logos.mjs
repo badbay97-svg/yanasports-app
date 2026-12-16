@@ -54,7 +54,7 @@ const decoder = t => String(t || '').replace(/&amp;/g, '&').replace(/&quot;/g, '
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
 const attribut = (balise, nom) => { const m = new RegExp(`\\s${nom}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i').exec(balise); return m ? decoder(m[2] ?? m[3] ?? m[4] ?? '') : ''; };
 export function lirePage(html, adresse) {
-  const abs = u => { try { return new URL(u, adresse).href; } catch { return null; } };
+  const abs = u => { if (!String(u || '').trim()) return null; try { return new URL(u, adresse).href; } catch { return null; } };
   const texte = decoder(String(html).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
   const titre = decoder((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html) || [])[1] || '').trim();
   const meta = nom => { for (const [b] of String(html).matchAll(/<meta\b[^>]*>/gi)) if ([attribut(b, 'property'), attribut(b, 'name')].includes(nom)) return attribut(b, 'content'); return ''; };
@@ -65,7 +65,7 @@ export function lirePage(html, adresse) {
   const images = [...String(html).matchAll(/<img\b[^>]*>/gi)].map(([b]) => ({
     url: abs(attribut(b, 'src') || attribut(b, 'data-src')), alt: attribut(b, 'alt'), classe: attribut(b, 'class'), balise: b,
   })).filter(i => i.url && /^https?:/.test(i.url));
-  return { texte, titre, ogImage: abs(meta('og:image')) || null, ogTitre: decoder(meta('og:title')), liens, images };
+  return { texte, titre, ogImage: meta('og:image') ? abs(meta('og:image')) : null, ogTitre: decoder(meta('og:title')), liens, images };
 }
 
 // Le club figure-t-il sur la page ? Tous ses mots significatifs, ou sa ville et son sport.
@@ -95,6 +95,17 @@ export function pagesCompetition(equipe, liens) {
     return mots.has('guyane') ? 1 : 0;
   };
   return [...new Set(liens.map(l => ({ url: l.url, s: score(l) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).map(x => x.url))];
+}
+// Adresse d'image sans ses réglages (?height=…) : sert à reconnaître une même image
+export const cleImage = url => { try { const u = new URL(url); return `${u.host}${u.pathname}`; } catch { return String(url); } };
+// Certains sites (FFBB) servent l'image en AVIF, format non accepté : on demande au MÊME serveur
+// la même image en WebP, réglage prévu par ce serveur (paramètre format=). Rien n'est contourné.
+export function versFormatAccepte(url) {
+  try {
+    const u = new URL(url);
+    if (/^avif$/i.test(u.searchParams.get('format') || '')) u.searchParams.set('format', 'webp');
+    return u.href;
+  } catch { return url; }
 }
 // Image du logo sur la page du club : texte alternatif au nom du club, ou image marquée « logo », sinon og:image.
 // Les images déjà présentes sur la page de départ (bandeau, logo de la fédération) sont écartées.
@@ -169,7 +180,7 @@ export const pageBloquee = (rep, texte = '') => rep.statut === 401 || rep.statut
 //   ecrireFichier (chemin, données), journal (texte) }
 export async function collecter(o) {
   const etat = o.etat;
-  etat.equipes ||= {}; etat.sources ||= {}; etat.trouves ||= []; etat.erreurs ||= [];
+  etat.equipes ||= {}; etat.sources ||= {}; etat.trouves ||= []; etat.erreurs ||= []; etat.imagesClubs ||= {}; etat.imagesCommunes ||= {};
   const sourceEtat = nom => (etat.sources[nom] ||= { requetes: 0, erreursDeSuite: 0, erreurs: 0, arretee: false, refus: 0, trouves: 0 });
   const cachePages = new Map();
   let arretEcheance = false;
@@ -199,7 +210,16 @@ export async function collecter(o) {
     return null;
   }
   async function essayerImages(equipe, nomSource, page, images) {
-    for (const url of images.slice(0, 2)) {
+    const club = cleNom(equipe.equipe);
+    for (const brute of images.slice(0, 2)) {
+      const url = versFormatAccepte(brute);
+      // Même image déjà prise pour un AUTRE club : c'est une image générique (logo de la ligue, image par défaut)
+      const cle = cleImage(url);
+      if (etat.imagesClubs[cle] && etat.imagesClubs[cle] !== club) {
+        etat.imagesCommunes[cle] = true;
+        etat.equipes[equipe.id_equipe].rejets.push(`${url} : même image que pour un autre club (image générique)`);
+        continue;
+      }
       let rep;
       try { rep = await o.reseau.lire(url); sourceEtat(nomSource).requetes++; }
       catch (e) { erreur(nomSource, url, `réseau : ${e.cause?.code || e.message}`); continue; }
@@ -207,6 +227,7 @@ export async function collecter(o) {
       if (rep.tropGros) { etat.equipes[equipe.id_equipe].rejets.push(`${url} : plus de 2 Mo`); continue; }
       const c = await controlerImage(rep.corps, o.lireDimensions);
       if (!c.ok) { etat.equipes[equipe.id_equipe].rejets.push(`${url} : ${c.raison}`); continue; }
+      etat.imagesClubs[cle] = club;
       return { ...c, image: rep.url || url, page: page.url };
     }
     return null;
@@ -282,6 +303,16 @@ export async function collecter(o) {
     o.journal?.(`${trouve ? '✓' : '·'} ${id}${trouve ? ` ← ${trouve.source}` : ` : ${suivi.raison}`}`);
     o.sauver?.();
   }
+  // Images retrouvées chez plusieurs clubs : aucune n'est gardée (fichiers téléchargés retirés)
+  for (const t of [...etat.trouves]) {
+    if (!etat.imagesCommunes[cleImage(t.image)]) continue;
+    o.supprimerFichier?.(path.join(o.dossier, path.basename(t.fichier)));
+    etat.trouves.splice(etat.trouves.indexOf(t), 1);
+    if (etat.sources[t.source]?.trouves > 0) etat.sources[t.source].trouves--;
+    Object.assign(etat.equipes[t.equipe], { resultat: 'introuvable', fichier: '', raison: `logo refusé : même image que pour d’autres clubs (image générique) — ${t.image}` });
+    o.journal?.(`✗ ${t.equipe} : image générique retirée`);
+  }
+  o.sauver?.();
   return { arretEcheance };
 }
 
@@ -323,12 +354,14 @@ async function principal() {
   const sauver = () => fs.writeFileSync(fichierEtat, JSON.stringify(etat, null, 2));
 
   const reseau = creerReseau({ userAgent });
+  const ecritsIci = new Set();
   console.log(`Collecte : ${equipes.length} équipe(s) sans logo, ${dureeMax} min au plus, User-Agent « ${userAgent} ».`);
   const { arretEcheance } = await collecter({
     equipes, departs, pages, reseau, etat, dossier, deposes, sauver,
     lireDimensions: buf => sharp(buf).metadata(),
     echeance: debut.getTime() + dureeMax * 60000, maintenant: () => new Date(),
-    ecrireFichier: (f, d) => { if (!fs.existsSync(f)) fs.writeFileSync(f, d); },
+    ecrireFichier: (f, d) => { if (!fs.existsSync(f)) { fs.writeFileSync(f, d); ecritsIci.add(f); } },
+    supprimerFichier: f => { if (ecritsIci.has(f) || fs.existsSync(f) && !deposes.has(path.basename(f).replace(/\.[^.]+$/, ''))) fs.rmSync(f, { force: true }); },
     journal: t => console.log(`  ${t}`),
   });
   sauver();
