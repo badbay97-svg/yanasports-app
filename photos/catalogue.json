@@ -1,5 +1,5 @@
 {
-  "_aide": "Fichier écrit par outils/preparer-photos.mjs. À modifier à la main, puis relancer l’outil : « sport » (sport visible), « plan » (portrait, action, groupe, public, lieu), « point_interet » (x et y en % : centre de ce qu’il faut garder au recadrage, visages et ballon compris), « qualite » (ok, petite, floue, sombre : floue ou petite = jamais en grand), « usages » (decor pour servir de décor du sport ; fiche, equipe, banniere, vignette sinon), « alt » (description factuelle, ex. « Match de basket, Pré-Nationale » ; jamais un nom deviné d’après un visage). Le crédit ne s’écrit pas ici mais dans la colonne credit_photo de la feuille.",
+  "_aide": "Fichier écrit par outils/preparer-photos.mjs. À modifier à la main, puis relancer l’outil : « sport » (sport visible), « plan » (portrait, action, groupe, public, lieu), « point_interet » (x et y en % : centre de ce qu’il faut garder au recadrage, visages et ballon compris), « qualite » (ok, petite, floue, sombre : floue ou petite = jamais en grand), « usages » (decor pour servir de décor du sport ; fiche, equipe, banniere, vignette sinon), « alt » (description factuelle, ex. « Match de basket, Pré-Nationale » ; jamais un nom deviné d’après un visage), « equipe_suggeree » et « sportif_suggere » (rattachement proposé d’après le nom du fichier : écrire le nom de la photo dans la colonne photo de Equipes ou Sportifs). Le crédit ne s’écrit pas ici mais dans la colonne credit_photo de la feuille.",
   "_sports": [
     "football",
     "futsal",
@@ -31,7 +31,9 @@
       ],
       "rattachement": null,
       "alt": "Joueur de football posant sur un terrain, ballon sous le bras",
-      "poids_ko": 218,
+      "equipe_suggeree": "LE GELDAR DE KOUROU · football (id : football-m-le-geldar-de-kourou)",
+      "sportif_suggere": "Mickael Colino",
+      "poids_ko": 194,
       "formats": {
         "16x9": [
           {
@@ -64,9 +66,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "LE GELDAR DE KOUROU · football (id : football-m-le-geldar-de-kourou)",
-      "sportif_suggere": "Mickael Colino"
+      }
     },
     "2-guy-anakaba-foot-geldar": {
       "original": "2-Guy Anakaba - foot geldar.jpg",
@@ -87,7 +87,9 @@
       ],
       "rattachement": null,
       "alt": "Joueur de football posant devant un but",
-      "poids_ko": 184,
+      "equipe_suggeree": "LE GELDAR DE KOUROU · football (id : football-m-le-geldar-de-kourou)",
+      "sportif_suggere": "Guy Anakaba",
+      "poids_ko": 175,
       "formats": {
         "16x9": [
           {
@@ -120,9 +122,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "LE GELDAR DE KOUROU · football (id : football-m-le-geldar-de-kourou)",
-      "sportif_suggere": "Guy Anakaba"
+      }
     },
     "3-victor-de-melo-montelo-foot-geldar": {
       "original": "3-Victor De Melo Montelo - foot geldar.jpg",
@@ -143,7 +143,9 @@
       ],
       "rattachement": null,
       "alt": "Gardien de but en maillot bleu et gants, sur un terrain",
-      "poids_ko": 236,
+      "equipe_suggeree": "LE GELDAR DE KOUROU · football (id : football-m-le-geldar-de-kourou)",
+      "sportif_suggere": "Victor De Melo Montelo",
+      "poids_ko": 215,
       "formats": {
         "16x9": [
           {
@@ -176,9 +178,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "LE GELDAR DE KOUROU · football (id : football-m-le-geldar-de-kourou)",
-      "sportif_suggere": "Victor De Melo Montelo"
+      }
     },
     "ara-handball-1": {
       "original": "Ara Handball (1).JPG",
@@ -198,7 +198,9 @@
       ],
       "rattachement": null,
       "alt": "Joueuse de handball, ballon sur l’épaule, devant un but",
-      "poids_ko": 267,
+      "equipe_suggeree": "ASC ARA DE MACOURIA · handball féminin (id : handball-f-asc-ara-de-macouria)",
+      "sportif_suggere": "",
+      "poids_ko": 275,
       "formats": {
         "16x9": [
           {
@@ -231,9 +233,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC ARA DE MACOURIA · handball féminin (id : handball-f-asc-ara-de-macouria)",
-      "sportif_suggere": ""
+      }
     },
     "ara-handball-2": {
       "original": "Ara Handball (2).JPG",
@@ -253,7 +253,9 @@
       ],
       "rattachement": null,
       "alt": "Joueuse de handball tendant le ballon, devant un but",
-      "poids_ko": 265,
+      "equipe_suggeree": "ASC ARA DE MACOURIA · handball féminin (id : handball-f-asc-ara-de-macouria)",
+      "sportif_suggere": "",
+      "poids_ko": 262,
       "formats": {
         "16x9": [
           {
@@ -286,9 +288,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC ARA DE MACOURIA · handball féminin (id : handball-f-asc-ara-de-macouria)",
-      "sportif_suggere": ""
+      }
     },
     "ara-handball-3": {
       "original": "Ara Handball (3).JPG",
@@ -308,7 +308,9 @@
       ],
       "rattachement": null,
       "alt": "Trois joueuses de handball devant un but",
-      "poids_ko": 291,
+      "equipe_suggeree": "ASC ARA DE MACOURIA · handball féminin (id : handball-f-asc-ara-de-macouria)",
+      "sportif_suggere": "",
+      "poids_ko": 299,
       "formats": {
         "16x9": [
           {
@@ -341,9 +343,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC ARA DE MACOURIA · handball féminin (id : handball-f-asc-ara-de-macouria)",
-      "sportif_suggere": ""
+      }
     },
     "ara-handball-4": {
       "original": "Ara Handball (4).JPG",
@@ -363,7 +363,9 @@
       ],
       "rattachement": null,
       "alt": "Cinq joueuses de handball devant un but",
-      "poids_ko": 333,
+      "equipe_suggeree": "ASC ARA DE MACOURIA · handball féminin (id : handball-f-asc-ara-de-macouria)",
+      "sportif_suggere": "",
+      "poids_ko": 332,
       "formats": {
         "16x9": [
           {
@@ -396,9 +398,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC ARA DE MACOURIA · handball féminin (id : handball-f-asc-ara-de-macouria)",
-      "sportif_suggere": ""
+      }
     },
     "ara-handball-5": {
       "original": "Ara Handball (5).JPG",
@@ -418,7 +418,9 @@
       ],
       "rattachement": null,
       "alt": "Deux joueuses de handball, l’une sur le dos de l’autre, devant un but",
-      "poids_ko": 275,
+      "equipe_suggeree": "ASC ARA DE MACOURIA · handball féminin (id : handball-f-asc-ara-de-macouria)",
+      "sportif_suggere": "",
+      "poids_ko": 291,
       "formats": {
         "16x9": [
           {
@@ -451,9 +453,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC ARA DE MACOURIA · handball féminin (id : handball-f-asc-ara-de-macouria)",
-      "sportif_suggere": ""
+      }
     },
     "athletisme-1": {
       "original": "Athlétisme (1).jpg",
@@ -472,7 +472,9 @@
       ],
       "rattachement": null,
       "alt": "Deux athlètes médaillées, pointes à la main, devant le drapeau de la Guyane",
-      "poids_ko": 297,
+      "equipe_suggeree": "",
+      "sportif_suggere": "",
+      "poids_ko": 304,
       "formats": {
         "16x9": [
           {
@@ -505,9 +507,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "",
-      "sportif_suggere": ""
+      }
     },
     "athletisme-2": {
       "original": "Athlétisme (2).jpg",
@@ -526,7 +526,9 @@
       ],
       "rattachement": null,
       "alt": "Athlète enveloppée du drapeau de la Guyane, regardant ses médailles",
-      "poids_ko": 227,
+      "equipe_suggeree": "",
+      "sportif_suggere": "",
+      "poids_ko": 222,
       "formats": {
         "16x9": [
           {
@@ -559,9 +561,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "",
-      "sportif_suggere": ""
+      }
     },
     "etoile-matoury-foot": {
       "original": "Etoile Matoury foot.JPG",
@@ -581,7 +581,9 @@
       ],
       "rattachement": null,
       "alt": "Match de football : des joueurs célèbrent un but",
-      "poids_ko": 292,
+      "equipe_suggeree": "A.S. ET. MATOURY · football (id : football-m-as-et-matoury)",
+      "sportif_suggere": "",
+      "poids_ko": 297,
       "formats": {
         "16x9": [
           {
@@ -614,9 +616,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "A.S. ET. MATOURY · football (id : football-m-as-et-matoury)",
-      "sportif_suggere": ""
+      }
     },
     "gardien-geldar-football": {
       "original": "Gardien Geldar football.png",
@@ -636,7 +636,9 @@
       ],
       "rattachement": null,
       "alt": "Gardien de but dans un vestiaire",
-      "poids_ko": 84,
+      "equipe_suggeree": "LE GELDAR DE KOUROU · football (id : football-m-le-geldar-de-kourou)",
+      "sportif_suggere": "",
+      "poids_ko": 76,
       "formats": {
         "16x9": [
           {
@@ -669,9 +671,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "LE GELDAR DE KOUROU · football (id : football-m-le-geldar-de-kourou)",
-      "sportif_suggere": ""
+      }
     },
     "geldar-handball-1": {
       "original": "geldar handball (1).jpg",
@@ -691,7 +691,9 @@
       ],
       "rattachement": null,
       "alt": "Deux joueurs de handball, l’un sur le dos de l’autre, devant un but",
-      "poids_ko": 279,
+      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
+      "sportif_suggere": "",
+      "poids_ko": 288,
       "formats": {
         "16x9": [
           {
@@ -724,9 +726,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
-      "sportif_suggere": ""
+      }
     },
     "geldar-handball-10": {
       "original": "geldar handball (10).jpg",
@@ -746,7 +746,9 @@
       ],
       "rattachement": null,
       "alt": "Joueur de handball souriant devant un but",
-      "poids_ko": 241,
+      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
+      "sportif_suggere": "",
+      "poids_ko": 239,
       "formats": {
         "16x9": [
           {
@@ -779,9 +781,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
-      "sportif_suggere": ""
+      }
     },
     "geldar-handball-11": {
       "original": "geldar handball (11).jpg",
@@ -801,7 +801,9 @@
       ],
       "rattachement": null,
       "alt": "Trois joueurs de handball, bras croisés, devant un but",
-      "poids_ko": 316,
+      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
+      "sportif_suggere": "",
+      "poids_ko": 307,
       "formats": {
         "16x9": [
           {
@@ -834,9 +836,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
-      "sportif_suggere": ""
+      }
     },
     "geldar-handball-2": {
       "original": "geldar handball (2).jpg",
@@ -856,7 +856,9 @@
       ],
       "rattachement": null,
       "alt": "Deux joueurs de handball se tapant dans la main",
-      "poids_ko": 296,
+      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
+      "sportif_suggere": "",
+      "poids_ko": 298,
       "formats": {
         "16x9": [
           {
@@ -889,9 +891,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
-      "sportif_suggere": ""
+      }
     },
     "geldar-handball-3": {
       "original": "geldar handball (3).jpg",
@@ -911,6 +911,8 @@
       ],
       "rattachement": null,
       "alt": "Joueurs et encadrement d’une équipe de handball, ballon et médaille",
+      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
+      "sportif_suggere": "",
       "poids_ko": 266,
       "formats": {
         "16x9": [
@@ -944,9 +946,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
-      "sportif_suggere": ""
+      }
     },
     "geldar-handball-4": {
       "original": "geldar handball (4).jpg",
@@ -966,7 +966,9 @@
       ],
       "rattachement": null,
       "alt": "Joueur de handball portant un drapeau, devant un but",
-      "poids_ko": 251,
+      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
+      "sportif_suggere": "",
+      "poids_ko": 249,
       "formats": {
         "16x9": [
           {
@@ -999,9 +1001,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
-      "sportif_suggere": ""
+      }
     },
     "geldar-handball-5": {
       "original": "geldar handball (5).jpg",
@@ -1021,7 +1021,9 @@
       ],
       "rattachement": null,
       "alt": "Équipe de handball réunie devant un but",
-      "poids_ko": 275,
+      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
+      "sportif_suggere": "",
+      "poids_ko": 272,
       "formats": {
         "16x9": [
           {
@@ -1054,9 +1056,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
-      "sportif_suggere": ""
+      }
     },
     "geldar-handball-6": {
       "original": "geldar handball (6).jpg",
@@ -1076,7 +1076,9 @@
       ],
       "rattachement": null,
       "alt": "Joueuse de handball lançant le ballon, devant un but",
-      "poids_ko": 259,
+      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball féminin (id : handball-f-asc-le-geldar-de-kourou)",
+      "sportif_suggere": "",
+      "poids_ko": 253,
       "formats": {
         "16x9": [
           {
@@ -1109,9 +1111,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball féminin (id : handball-f-asc-le-geldar-de-kourou)",
-      "sportif_suggere": ""
+      }
     },
     "geldar-handball-7": {
       "original": "geldar handball (7).jpg",
@@ -1131,7 +1131,9 @@
       ],
       "rattachement": null,
       "alt": "Gardienne de handball tendant le ballon",
-      "poids_ko": 203,
+      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball féminin (id : handball-f-asc-le-geldar-de-kourou)",
+      "sportif_suggere": "",
+      "poids_ko": 209,
       "formats": {
         "16x9": [
           {
@@ -1164,9 +1166,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball féminin (id : handball-f-asc-le-geldar-de-kourou)",
-      "sportif_suggere": ""
+      }
     },
     "geldar-handball-8": {
       "original": "geldar handball (8).jpg",
@@ -1186,7 +1186,9 @@
       ],
       "rattachement": null,
       "alt": "Joueur de handball armant un tir",
-      "poids_ko": 269,
+      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
+      "sportif_suggere": "",
+      "poids_ko": 274,
       "formats": {
         "16x9": [
           {
@@ -1219,9 +1221,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
-      "sportif_suggere": ""
+      }
     },
     "geldar-handball-9": {
       "original": "geldar handball (9).jpg",
@@ -1241,7 +1241,9 @@
       ],
       "rattachement": null,
       "alt": "Joueur de handball tenant le ballon, devant un but",
-      "poids_ko": 232,
+      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
+      "sportif_suggere": "",
+      "poids_ko": 245,
       "formats": {
         "16x9": [
           {
@@ -1274,9 +1276,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC LE GELDAR DE KOUROU · handball masculin (id : handball-m-asc-le-geldar-de-kourou)",
-      "sportif_suggere": ""
+      }
     },
     "gemima-joseph-1": {
       "original": "Gemima Joseph (1).jpg",
@@ -1296,6 +1296,8 @@
       ],
       "rattachement": null,
       "alt": "Athlète en position de départ, en studio",
+      "equipe_suggeree": "",
+      "sportif_suggere": "Gemima Joseph",
       "poids_ko": 48,
       "formats": {
         "4x5": [
@@ -1317,9 +1319,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "",
-      "sportif_suggere": "Gemima Joseph"
+      }
     },
     "gemima-joseph-2": {
       "original": "Gemima Joseph (2).jpg",
@@ -1339,7 +1339,9 @@
       ],
       "rattachement": null,
       "alt": "Athlète en studio, pointes à la main, drapeau de la Guyane sur l’épaule",
-      "poids_ko": 67,
+      "equipe_suggeree": "",
+      "sportif_suggere": "Gemima Joseph",
+      "poids_ko": 64,
       "formats": {
         "4x5": [
           {
@@ -1360,9 +1362,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "",
-      "sportif_suggere": "Gemima Joseph"
+      }
     },
     "gemima-joseph-3": {
       "original": "Gemima Joseph (3).jpg",
@@ -1382,7 +1382,9 @@
       ],
       "rattachement": null,
       "alt": "Portrait souriant en studio",
-      "poids_ko": 80,
+      "equipe_suggeree": "",
+      "sportif_suggere": "Gemima Joseph",
+      "poids_ko": 76,
       "formats": {
         "4x5": [
           {
@@ -1403,9 +1405,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "",
-      "sportif_suggere": "Gemima Joseph"
+      }
     },
     "la-tours-feminines-1": {
       "original": "La Tours féminines (1).JPG",
@@ -1425,7 +1425,9 @@
       ],
       "rattachement": null,
       "alt": "Joueuses de basket réunies, mains jointes",
-      "poids_ko": 162,
+      "equipe_suggeree": "ASC TOURS · basket féminin (id : basketball-f-asc-tours)",
+      "sportif_suggere": "",
+      "poids_ko": 181,
       "formats": {
         "16x9": [
           {
@@ -1458,9 +1460,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC TOURS · basket féminin (id : basketball-f-asc-tours)",
-      "sportif_suggere": ""
+      }
     },
     "la-tours-feminines-2": {
       "original": "La Tours féminines (2).JPG",
@@ -1480,6 +1480,8 @@
       ],
       "rattachement": null,
       "alt": "Entraîneur accroupi au bord du terrain de basket, entouré de joueuses",
+      "equipe_suggeree": "ASC TOURS · basket féminin (id : basketball-f-asc-tours)",
+      "sportif_suggere": "",
       "poids_ko": 162,
       "formats": {
         "16x9": [
@@ -1513,9 +1515,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC TOURS · basket féminin (id : basketball-f-asc-tours)",
-      "sportif_suggere": ""
+      }
     },
     "la-tours-feminines-3": {
       "original": "La Tours féminines (3).JPG",
@@ -1535,7 +1535,9 @@
       ],
       "rattachement": null,
       "alt": "Joueuse de basket applaudissant, panier en arrière-plan",
-      "poids_ko": 195,
+      "equipe_suggeree": "ASC TOURS · basket féminin (id : basketball-f-asc-tours)",
+      "sportif_suggere": "",
+      "poids_ko": 191,
       "formats": {
         "16x9": [
           {
@@ -1568,9 +1570,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "ASC TOURS · basket féminin (id : basketball-f-asc-tours)",
-      "sportif_suggere": ""
+      }
     },
     "selection-guyane-football": {
       "original": "Sélection Guyane Football.jpg",
@@ -1589,7 +1589,9 @@
       ],
       "rattachement": null,
       "alt": "Sélection de football alignée sur la pelouse, dans un stade",
-      "poids_ko": 99,
+      "equipe_suggeree": "",
+      "sportif_suggere": "",
+      "poids_ko": 97,
       "formats": {
         "4x5": [
           {
@@ -1610,9 +1612,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "",
-      "sportif_suggere": ""
+      }
     },
     "us-sinnamary-basket": {
       "original": "US Sinnamary Basket.JPG",
@@ -1632,6 +1632,8 @@
       ],
       "rattachement": null,
       "alt": "Match de basket féminin : tir sous le panier, tribunes pleines",
+      "equipe_suggeree": "US SINNAMARY · basket féminin (id : basketball-f-us-sinnamary)",
+      "sportif_suggere": "",
       "poids_ko": 286,
       "formats": {
         "16x9": [
@@ -1665,9 +1667,7 @@
             "hauteur": 160
           }
         ]
-      },
-      "equipe_suggeree": "US SINNAMARY · basket féminin (id : basketball-f-us-sinnamary)",
-      "sportif_suggere": ""
+      }
     }
   }
 }
