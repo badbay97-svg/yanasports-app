@@ -1,6 +1,20 @@
-# Rapport — logos des clubs (nuit du 16 au 17 décembre 2026)
+# Rapport — logos des clubs (nuit du 15 au 16 décembre 2026)
 
-*Rapport en cours d'écriture : il est complété à chaque partie.*
+## En bref
+
+| | |
+|---|---|
+| Équipes attendues | **148** (`logos/ATTENDUS.csv`) : 48 football, 38 futsal, 32 volley-ball, 16 handball, 14 basket-ball |
+| Logos trouvés | **0** : 0 sur les sites des fédérations, 0 sur des sites de clubs, 0 sur Facebook ou Instagram, 0 déposé par vous |
+| Rapprochements douteux | **0** (aucun fichier dans `logos/originaux/`) |
+| Équipes introuvables | **148**, toutes pour la même raison : « page de compétition inaccessible » (`logos/introuvables.csv`) |
+| Erreurs réseau | **4** : une par site fédéral (epreuves.fff.fr, ffhandball.fr, competitions.ffbb.com, ffvb.org), « adresse introuvable » |
+| Sites qui ont refusé l'accès | **aucun site n'a refusé** : c'est l'ordinateur de travail qui n'a pas accès à ces sites |
+| Durée totale | environ 25 minutes selon l'horloge de l'ordinateur de travail (collecte : moins d'une minute, 4 requêtes) |
+| Commits | 4, un par partie (A, B, C, D), plus ce rapport. **Rien n'a été envoyé sur GitHub.** |
+| Tests | 218 réussis, 0 échec (`node --test tests/*.test.mjs`) ; contrôle dans le navigateur : 65 sur 65 |
+
+**Ce qu'il vous reste à faire** : lancer la collecte et la préparation sur votre PC (voir `logos/LISEZMOI.md`), puis contrôler la planche `logos/apercu.html`. L'application est prête : dès qu'un logo est en place, il s'affiche. Sinon, les initiales restent.
 
 ## Décisions prises sans vous demander
 
@@ -32,8 +46,21 @@
 
 ## Collecte faite cette nuit (sur l'ordinateur de travail)
 
-J'ai lancé la collecte une fois, ici, le 16 décembre 2026 vers 01 h (heure de Paris). **Résultat : 0 logo trouvé.** L'ordinateur de travail n'a pas accès à Internet en dehors de la feuille Google et des dépôts de logiciels : les 4 sites fédéraux ont répondu « adresse introuvable » (ENOTFOUND). Cela fait **4 requêtes en tout** : une page en panne n'est demandée qu'une fois. Les 148 équipes sont donc dans `logos/introuvables.csv` avec la raison « page de compétition inaccessible ».
+J'ai lancé la collecte une fois, ici, le 16 décembre 2026 vers 2 h (heure de Paris). **Résultat : 0 logo trouvé.** L'ordinateur de travail n'a pas accès à Internet en dehors de la feuille Google et des dépôts de logiciels : les 4 sites fédéraux ont répondu « adresse introuvable » (ENOTFOUND). Cela fait **4 requêtes en tout** : une page en panne n'est demandée qu'une fois. Les 148 équipes sont donc dans `logos/introuvables.csv` avec la raison « page de compétition inaccessible ».
 
 **Ce n'est pas un refus des sites** : c'est la limite de cet ordinateur. La collecte doit être lancée **sur votre PC** (voir `logos/LISEZMOI.md`). Elle reprend tout depuis le début, car le fichier `logos/.etat-collecte.json` n'est pas envoyé sur GitHub.
 
 **À savoir avant de la lancer** : plusieurs sites fédéraux affichent leurs pages avec JavaScript, et l'outil ne lance jamais de programme venu du web : il lit seulement le texte des pages. Sur ces sites, il risque de ne pas voir les liens vers les clubs. Les équipes concernées iront dans `introuvables.csv` avec la raison « club introuvable sur les pages de compétition ». Le plus sûr reste alors de déposer vous-même les logos reçus des clubs, ou d'indiquer leur page officielle dans `logos/pages-officielles.csv`.
+
+## Ce qui a été fait, partie par partie
+
+- **A — liste des équipes** : `outils/preparer-logos.mjs` écrit `logos/ATTENDUS.csv` (équipe, nom court, sport, compétitions, fichier attendu, statut).
+- **B — collecte** : `outils/collecter-logos.mjs` (à lancer sur votre PC), `config/contact.json`, `logos/pages-officielles.csv`, `logos/SOURCES.csv`, `logos/introuvables.csv`, `logos/COLLECTE.md` (compte rendu de la dernière collecte).
+- **C — préparation** : rattachement des fichiers (`a-verifier.csv`, `correspondances.csv`), logos de 96 et 192 px, colonne `logo_url` de `donnees-a-coller/Equipes.csv`, refus (`refus.csv`), planche `logos/apercu.html`.
+- **D — affichage** : pastilles des cartes de match, de la fiche du match, de la page d'équipe et des classements ; phrase de la page Plus ; service worker v6 ; tests (`tests/logos.test.mjs`, contrastes) ; captures 390 × 844 en clair et en sombre dans `captures/apres/logos-*.png`, avec les logos fictifs de démonstration.
+
+## Points à vérifier par vous
+
+- **Adresse de contact** : `config/contact.json` est vide. La phrase « Retrait sur simple demande » ne s'affiche donc pas, et l'outil de collecte se présente simplement comme « Yanasports ».
+- **Résultat probable sur votre PC** : certains sites fédéraux construisent leurs pages avec JavaScript, et l'outil n'exécute jamais de programme venu du web. Il est donc possible que peu de logos soient trouvés. Dans ce cas, le plus simple et le plus sûr reste de déposer les logos reçus des clubs.
+- La feuille Google n'a pas été modifiée. `charte/logo.*` n'a pas été touché.

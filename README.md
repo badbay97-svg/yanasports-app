@@ -47,7 +47,7 @@ fonts/                police des titres Barlow Condensed (licence libre OFL, fic
 charte/               logo officiel de Yanasports (logo.png, jamais modifié) et ses versions légères (voir charte/LISEZMOI.md)
 photos/               photos de l'association : web/ (publiées), catalogue.json ; originaux/ reste sur l'ordinateur (voir photos/LISEZMOI.md)
 photos/demo/          photos FACTICES (formes abstraites) pour l'adresse ?demo seulement
-logos/                logos des équipes (vide : rien sans accord), voir logos/LISEZMOI.md
+logos/                logos des clubs (outils preparer-logos et collecter-logos, planche apercu.html), voir logos/LISEZMOI.md
 captures/             captures d'écran avant / après chaque étape (390 × 844)
 js/app.js             démarrage et navigation
 js/vues.js            les écrans (accueil, sports, classement)
