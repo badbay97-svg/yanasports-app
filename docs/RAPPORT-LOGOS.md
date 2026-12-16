@@ -64,3 +64,15 @@ J'ai lancé la collecte une fois, ici, le 16 décembre 2026 vers 2 h (heure de P
 - **Adresse de contact** : `config/contact.json` est vide. La phrase « Retrait sur simple demande » ne s'affiche donc pas, et l'outil de collecte se présente simplement comme « Yanasports ».
 - **Résultat probable sur votre PC** : certains sites fédéraux construisent leurs pages avec JavaScript, et l'outil n'exécute jamais de programme venu du web. Il est donc possible que peu de logos soient trouvés. Dans ce cas, le plus simple et le plus sûr reste de déposer les logos reçus des clubs.
 - La feuille Google n'a pas été modifiée. `charte/logo.*` n'a pas été touché.
+
+## Après la première collecte sur le PC (16 décembre 2026)
+
+Résultat sur le PC : 0 logo, 148 équipes introuvables, aucune erreur et aucun refus d'accès. Analyse :
+
+- **Basket (FFBB)** : les pages des clubs ont bien été trouvées. Les images y sont servies au format AVIF, que l'outil refusait. Correction : l'outil demande au même serveur la même image en WebP, un réglage que ce serveur prévoit. Autre point : la même image apparaissait pour 11 clubs. C'est une image générique (image par défaut ou logo de la ligue), pas leur logo. Correction : une image trouvée chez plusieurs clubs est maintenant refusée pour tous. J'ai aussi corrigé une erreur : une page sans image de partage était prise pour une image.
+- **Football et futsal (FFF)** : le site des épreuves construit ses pages avec JavaScript. Depuis l'ordinateur de travail, il renvoie même une page « Momentanément indisponible » : c'est un blocage des outils automatiques. **Je n'insiste pas** (règle : aucun contournement). Pas de collecte automatique possible pour ces 86 équipes.
+- **Handball (FFHandball)** : la page de la ligue ne contient pas la liste des compétitions ni des clubs. Elle les charge ensuite par un accès technique (API). J'applique la même règle que pour la FFBB : pas d'API. Pas de collecte automatique possible pour ces 16 équipes.
+- **Volley (FFvolley)** : les résultats régionaux sont sur un autre site officiel de la FFvolley (ffvbbeach.org, ligue de Guyane). Ces pages de résultats ne montrent en principe pas de logo de club. Je ne l'ai pas ajouté à l'outil.
+- Pour regarder ces sites, j'ai demandé et obtenu l'accès en lecture à epreuves.fff.fr, www.ffhandball.fr et www.ffvb.org depuis l'ordinateur de travail. J'ai lu une seule page par site.
+
+**Conséquence** : la collecte automatique ne peut servir que pour le basket. Pour les autres sports, il reste deux voies : les logos que les clubs vous envoient (à déposer dans `logos/originaux/`), ou l'adresse de leur site officiel dans `logos/pages-officielles.csv`.
