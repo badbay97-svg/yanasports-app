@@ -1,0 +1,66 @@
+# Quelle photo va où
+
+Le choix est écrit dans **`config/photos-choix.json`**. Pour changer une photo, on change une ligne de ce fichier :
+pas besoin de toucher au code. Dans une liste, la première photo qui respecte les règles est prise ; une liste vide `[]` = motif de la charte.
+Un emplacement absent du fichier = choix automatique (même sport, même équipe, jamais de doublon à l’écran).
+
+## Les règles (vérifiées par `tests/photos-choix.test.mjs`)
+
+1. **Barrages de la Gold Cup** : le bandeau prend `selection-guyane-football`. Tout match ou événement de la sélection de Guyane prend la même photo.
+   Un titre qui contient « Coupe de Guyane », « Championnat de Guyane » ou « Ligue de Guyane » n’est **pas** la sélection.
+2. **Une photo = un sport et une équipe.** Jamais de photo de handball sur le football, jamais une équipe féminine sur une compétition masculine.
+3. **Page d’une équipe** : seulement ses propres photos. Sans photo : motif de la charte (jamais la photo d’un autre club).
+4. **Tuile d’un sport** : la photo d’action ou de groupe la plus lisible. Sport sans photo : motif.
+5. **Variété** : jamais deux fois la même photo sur un écran ; les photos sombres ne vont pas sous du texte.
+6. **Un sportif nommé** (Mickael Colino, Guy Anakaba, Victor De Melo Montelo, Gemima Joseph) n’apparaît que sur sa fiche et sur la page de son équipe.
+   `gemima-joseph-3` (catégorie « autre ») : seulement sur la fiche de Gemima Joseph.
+7. Les photos de la page Ailleurs (Gemima Joseph) ne sont pas découpées pour servir ailleurs.
+
+## Tableau
+
+| Emplacement | Photo | Pourquoi |
+|---|---|---|
+| Bandeau d’accueil · Barrages de la Gold Cup | `selection-guyane-football` | Règle 1 : c’est la sélection |
+| Carte d’un match « Guyane » / « Sélection de Guyane » | `selection-guyane-football` (en haut de la carte, sans texte) | Règle 1 |
+| Tuile Football | `etoile-matoury-foot` | Joie d’un but, groupe, bien lisible |
+| Tuile Handball | `geldar-handball-11` | Trois joueurs face caméra, fond simple |
+| Tuile Basket-ball | `us-sinnamary-basket` | Action de match, tribunes |
+| Tuile Athlétisme | `athletisme-1` | Deux médaillées, drapeau de la Guyane |
+| Tuiles Futsal, Volley-ball | motif | Aucune photo de ces sports |
+| Bande Football (Régional 1, 2, 3, Coupe) | `etoile-matoury-foot` | Seule photo de match de football non nominative |
+| Bande Handball masculine | `geldar-handball-11`, puis `geldar-handball-3` | Équipe masculine |
+| Bande Handball féminine | `ara-handball-4`, puis `ara-handball-3` | Équipe féminine |
+| Bande Basket féminine | `us-sinnamary-basket`, puis `la-tours-feminines-1` | Équipes féminines |
+| Bande Basket masculine | motif | Aucune photo d’équipe masculine de basket |
+| Bande Football féminin | motif | Aucune photo de football féminin |
+| Bande Athlétisme | `athletisme-2`, puis `athletisme-1` | |
+| Bandes Futsal, Volley-ball | motif | Aucune photo |
+| Équipe Le Geldar · football | `1-mickael-colino-foot-geldar`, `2-guy-anakaba-foot-geldar`, `gardien-geldar-football` | Ses joueurs (règle 6 : leur propre équipe) |
+| Équipe AS Ét. Matoury · football | `etoile-matoury-foot` | Sa photo |
+| Équipe Le Geldar · handball masculin | `geldar-handball-3`, `-11`, `-2`, `-10`, `-8` | Ses photos, la plus lisible d’abord |
+| Équipe Le Geldar · handball féminin | `geldar-handball-6` | Sa photo |
+| Équipe ARA de Macouria · handball féminin | `ara-handball-4`, `-3`, `-5`, `-1`, `-2` | Ses photos |
+| Équipe ASC Tours · basket féminin | `la-tours-feminines-1`, `-3`, `-2` | Ses photos |
+| Équipe US Sinnamary · basket féminin | `us-sinnamary-basket` | Sa photo |
+| Toutes les autres équipes | motif | Pas de photo de ces clubs |
+| Fiche Gemima Joseph | `gemima-joseph-2`, `-1`, `-3` | Ses photos seulement |
+| Page Plus | `ara-handball-4`, puis `geldar-handball-3` | Photo de groupe, décor |
+| Page À propos | `athletisme-1`, puis `geldar-handball-11` | |
+| Écran vide Football | `etoile-matoury-foot` | |
+| Écran vide Handball | `geldar-handball-2`, puis `ara-handball-3` | |
+| Écran vide Basket-ball | `la-tours-feminines-3`, puis `us-sinnamary-basket` | |
+| Écran vide Athlétisme | `athletisme-2`, puis `athletisme-1` | |
+| Écrans vides Actus, Ailleurs, Futsal, Volley-ball | motif / dessin | Pas de photo adaptée |
+
+Quand deux emplacements du même écran voudraient la même photo, le second prend la suivante de sa liste
+(exemple : à l’accueil, le bandeau a la sélection, donc la tuile football ne peut pas la reprendre).
+
+## Emplacements sans photo adaptée (à combler si Miky a des photos)
+
+- Futsal, volley-ball : aucune photo.
+- Football féminin, basket masculin : aucune photo d’équipe de cette catégorie.
+- Les clubs autres que Le Geldar, ARA, ASC Tours, US Sinnamary et Ét. Matoury.
+- Actus et Ailleurs quand ils sont vides.
+
+Pour en ajouter : déposer la photo dans `photos/originaux/` avec un nom clair (ex. `cosma-futsal-1.jpg`), lancer
+`node outils/preparer-photos.mjs`, puis ajouter son nom dans la bonne liste de `config/photos-choix.json`.

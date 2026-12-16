@@ -1,0 +1,61 @@
+{
+  "_aide": "Quelle photo va où. Pour changer, remplacez un nom (celui de photos/catalogue.json). Lecture dans l’ordre : la première photo utilisable est prise. [] : motif de la charte. La colonne photo de la feuille passe avant. Explications : docs/PHOTOS-PLACEMENTS.md.",
+
+  "selection_guyane": {
+    "photo": "selection-guyane-football",
+    "sport": "football",
+    "evenement_si_titre_contient": ["Gold Cup", "Sélection", "Guyane"],
+    "evenement_sauf_si_titre_contient": ["Coupe de Guyane", "Championnat de Guyane", "Ligue de Guyane"],
+    "match_si_equipe": ["Guyane", "Sélection de Guyane", "Sélection guyanaise", "Guyane football"]
+  },
+
+  "evenements": {},
+
+  "tuiles": {
+    "football": ["etoile-matoury-foot", "selection-guyane-football"],
+    "handball": ["geldar-handball-11", "ara-handball-4", "geldar-handball-2", "ara-handball-3"],
+    "basketball": ["us-sinnamary-basket", "la-tours-feminines-1", "la-tours-feminines-3"],
+    "athletisme": ["athletisme-1", "athletisme-2"],
+    "futsal": [],
+    "volleyball": []
+  },
+
+  "bandes": {
+    "football": ["etoile-matoury-foot", "selection-guyane-football"],
+    "handball": ["geldar-handball-11", "geldar-handball-3", "ara-handball-4", "ara-handball-3"],
+    "basketball": ["us-sinnamary-basket", "la-tours-feminines-1"],
+    "athletisme": ["athletisme-2", "athletisme-1"],
+    "futsal": [],
+    "volleyball": []
+  },
+
+  "vides": {
+    "football": ["etoile-matoury-foot"],
+    "handball": ["geldar-handball-2", "ara-handball-3"],
+    "basketball": ["la-tours-feminines-3", "us-sinnamary-basket"],
+    "athletisme": ["athletisme-2", "athletisme-1"],
+    "futsal": [],
+    "volleyball": []
+  },
+
+  "equipes": {
+    "football-m-le-geldar-de-kourou": ["1-mickael-colino-foot-geldar", "2-guy-anakaba-foot-geldar", "gardien-geldar-football"],
+    "football-m-as-et-matoury": ["etoile-matoury-foot"],
+    "handball-m-asc-le-geldar-de-kourou": ["geldar-handball-3", "geldar-handball-11", "geldar-handball-2", "geldar-handball-10", "geldar-handball-8"],
+    "handball-f-asc-le-geldar-de-kourou": ["geldar-handball-6"],
+    "handball-f-asc-ara-de-macouria": ["ara-handball-4", "ara-handball-3", "ara-handball-5", "ara-handball-1", "ara-handball-2"],
+    "basketball-f-asc-tours": ["la-tours-feminines-1", "la-tours-feminines-3", "la-tours-feminines-2"],
+    "basketball-f-us-sinnamary": ["us-sinnamary-basket"]
+  },
+
+  "fiches": {
+    "Gemima Joseph": ["gemima-joseph-2", "gemima-joseph-1", "gemima-joseph-3"]
+  },
+
+  "pages": {
+    "plus": ["ara-handball-4", "geldar-handball-3"],
+    "a-propos": ["athletisme-1", "geldar-handball-11"],
+    "vide-journal": [],
+    "vide-monde": []
+  }
+}

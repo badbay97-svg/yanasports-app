@@ -6,7 +6,7 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 - **Données dans le Google Sheets de l'association**, lues (jamais modifiées) par les liens « Publier sur le Web » en CSV listés dans `config/sources.json`, avec une lecture de secours par la feuille partagée. Les bénévoles mettent à jour la feuille et l'application suit.
 - **Installable et hors ligne** : icône sur l'écran d'accueil, ouverture sans connexion avec le bandeau « Données du [date] ».
 - **Sans cookie, sans traceur, sans publicité, sans compte.** Les préférences (taille du texte, favoris) restent sur le téléphone.
-- **Légère** : environ 57 Ko compressés pour l'accueil, police et photos à part (60 Ko au plus, vérifié par les tests). Les autres pages se chargent quand on les ouvre.
+- **Légère** : environ 63 Ko compressés pour l'accueil, police et photos à part (64 Ko au plus, vérifié par les tests). Les autres pages se chargent quand on les ouvre.
 
 > Les données affichées sont celles de la feuille de l'association (accord confirmé par l'association le 8 décembre 2026).
 > Le dossier `donnees/` contient en plus des données **fictives** (Équipe A, Stade exemple…), utilisées pour les essais : ajoutez `?demo` à l'adresse pour les voir.
@@ -27,6 +27,7 @@ Application web mobile, gratuite et en français, pour suivre le sport en Guyane
 | Étape 2 (déc. 2026) | Charte Yanasports : couleurs, police Barlow Condensed, logotype, pictogrammes des sports, bandeau « Événement à venir », nouvelles cartes de match, colonne Forme et zones du classement, thème sombre vert nuit ; captures avant/après dans `captures/` | ✅ |
 | Étape 3 (déc. 2026) | Photos : outil `outils/preparer-photos.mjs` (recadrage WebP, métadonnées et GPS retirés), catalogue `photos/catalogue.json`, colonnes `photo` et `credit_photo`, voile vert nuit, motif de la charte quand il n'y a pas de photo. Aucune photo pour l'instant | ✅ |
 | Étape 4 (déc. 2026) | Onglet `Evenements` (modèle `modeles/Evenements.csv`, secours `config/evenements.json` : « Barrages de la Gold Cup », mars 2027) ; guide [docs/PUBLIER-LES-ONGLETS.md](docs/PUBLIER-LES-ONGLETS.md) ; données de démonstration enrichies avec photos factices (`?demo`) ; « © » sous chaque photo dont `credit_photo` est rempli ; 3 photos au plus visibles à l'ouverture de l'accueil | ✅ |
+| Photos 2 (déc. 2026) | Photos visibles : voile seulement sous le texte et dosé photo par photo, boutons en verre dépoli, visages gardés au-dessus du texte, photos 25 % plus hautes ; choix des photos par emplacement (`config/photos-choix.json`, [docs/PHOTOS-PLACEMENTS.md](docs/PHOTOS-PLACEMENTS.md)) ; découpes (`photos/web/decoupes/`) ; page d'essais `exemples/photos.html` ; compte rendu [docs/RAPPORT-PHOTOS-2.md](docs/RAPPORT-PHOTOS-2.md) | ✅ |
 | Étape 5 (déc. 2026) | 163 tests automatiques ; contrôle iPhone et Android simulés (installation, accessibilité, mode avion, connexion lente) consigné dans [docs/TESTS.md](docs/TESTS.md) ; liste de tests à faire sur les vrais téléphones | ✅ |
 
 ## Organisation des fichiers
@@ -77,6 +78,9 @@ docs/COMPTE-RENDU.md  compte rendu des étapes 1 à 5 (décembre 2026) : fait, �
 outils/audit.mjs      audit de la feuille → rapports/audit-AAAA-MM-JJ.md (lecture seule)
 outils/proposer-equipes.mjs  propositions pour les onglets Equipes et Alias → donnees-a-coller/
 outils/preparer-photos.mjs   photos/originaux/ → photos/web/ + catalogue + donnees-a-coller/photos.csv (demande « npm install » une fois)
+outils/detourer-photos.mjs   découpe (fond transparent) → photos/web/decoupes/ + image de contrôle dans captures/decoupes/
+config/photos-choix.json     quelle photo va où (une ligne à changer pour changer une photo)
+exemples/photos.html  page d'essais de mise en page des photos (A à H), hors application, non indexée
 package.json          outils seulement (« sharp » pour les photos) : l'application n'a aucune dépendance
 outils/controle.mjs   contrôle de l'onglet Matchs en ligne de commande (lecture seule)
 outils/controle-navigateur.mjs contrôle PWA et accessibilité dans un téléphone simulé (résultats dans docs/TESTS.md)
@@ -134,6 +138,7 @@ Le détail de chaque onglet est dans **[docs/COLONNES.md](docs/COLONNES.md)**. E
 | `node outils/audit.mjs` | audit de la feuille → `rapports/audit-AAAA-MM-JJ.md` |
 | `node outils/proposer-equipes.mjs` | propose des lignes pour les onglets `Equipes` et `Alias` → `donnees-a-coller/` (à vérifier avant de les coller) |
 | `node outils/preparer-photos.mjs` | prépare les photos de `photos/originaux/` → `photos/web/`, `photos/catalogue.json`, `donnees-a-coller/photos.csv` (une fois avant : `npm install`) |
+| `node outils/detourer-photos.mjs <noms>` | découpe des photos (une fois avant : `npm install --no-save @imgly/background-removal-node`) ; voir photos/LISEZMOI.md |
 | `node outils/controle.mjs` | contrôle de l'onglet `Matchs` |
 | `node --test tests/*.test.mjs` | tests automatiques |
 | `node outils/controle-navigateur.mjs` | contrôle iPhone et Android simulés : installation, accessibilité, mode avion, connexion lente (demande Playwright, facultatif ; voir docs/TESTS.md) |

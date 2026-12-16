@@ -16,13 +16,17 @@
 //                                  son usage, son poids et l'auteur trouvé dans le fichier (credit_suggere, jamais affiché)
 //
 // L'outil ne reconnaît personne : il ne lit pas les visages et ne nomme personne.
+// Voile : pour chaque photo, la luminosité de la zone où se pose le texte (bas de l'image, percentile 95)
+// est mesurée sur les images produites, et le voile vert nuit nécessaire est écrit dans le catalogue
+// (« voile » : 0,15 pour une photo sombre, jusqu'à 0,7 pour une photo très claire).
+//   node outils/preparer-photos.mjs --voiles     → mesure seulement, à partir de photos/web/ (sans les originaux)
 // Options (pour les essais) : --originaux DOSSIER --sortie DOSSIER --catalogue FICHIER --csv FICHIER --prefixe photos/web
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXTENSIONS, estLogo, idPhoto, planDecoupes, cadre, lireExif, fusionnerCatalogue, csvPhotos, creditSuggere,
-  LARGEUR_MIN_GRAND, FORMATS, texteUsage, conversionHeic, valeursParDefaut } from './photos-commun.mjs';
+  LARGEUR_MIN_GRAND, FORMATS, texteUsage, conversionHeic, valeursParDefaut, luminanceZoneTexte, voileNecessaire } from './photos-commun.mjs';
 
 const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -39,6 +43,38 @@ catch {
   console.error('L’outil d’images « sharp » n’est pas installé sur cet ordinateur.');
   console.error('Dans le dossier yanasports-app, lancez une fois :  npm install');
   process.exit(1);
+}
+
+// Luminosité de la zone de texte (percentile 95) sur chaque format produit : la plus forte compte
+async function mesurerVoile(fichiers) {
+  let y = 0;
+  for (const f of fichiers) {
+    if (!fs.existsSync(f)) continue;
+    const { data, info } = await sharp(f).resize({ width: 320, withoutEnlargement: true }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    y = Math.max(y, luminanceZoneTexte(data, info.width, info.height, info.channels));
+  }
+  return { luminance_texte: Math.round(y * 1000) / 1000, voile: voileNecessaire(y) };
+}
+const plusGrandes = formats => Object.values(formats || {}).map(v => v.slice().sort((a, b) => b.largeur - a.largeur)[0]).filter(Boolean)
+  .map(v => path.join(racine, v.fichier));
+
+// Mode --voiles : mesure à partir des images déjà publiées (photos/web/), sans les originaux
+if (args.includes('--voiles')) {
+  const cat = JSON.parse(fs.readFileSync(fichierCatalogue, 'utf8'));
+  for (const [id, p] of Object.entries(cat.photos)) {
+    const m = await mesurerVoile(plusGrandes(p.formats));
+    p.voile = m.voile; p.luminance_texte = m.luminance_texte;
+    console.log(`  ${id.padEnd(40)} luminosité du bas ${m.luminance_texte.toFixed(3)} → voile ${m.voile.toFixed(2)}${m.voile > 0.7 ? '  (au-dessus de 0,7 : photo très claire)' : ''}`);
+  }
+  // L'ordre des clés reste celui du catalogue ; voile et luminance_texte avant poids_ko et formats
+  for (const p of Object.values(cat.photos)) {
+    const { poids_ko, formats, ...reste } = p;
+    for (const k of Object.keys(p)) delete p[k];
+    Object.assign(p, reste, { poids_ko, formats });
+  }
+  fs.writeFileSync(fichierCatalogue, JSON.stringify(cat, null, 2) + '\n');
+  console.log(`Voiles écrits dans ${path.relative(process.cwd(), fichierCatalogue)}`);
+  process.exit(0);
 }
 
 if (!fs.existsSync(dossierOriginaux)) {
@@ -108,7 +144,7 @@ for (const chemin of originaux) {
   }
   const qualite = qualiteMesuree === 'petite' ? 'petite' : (['floue', 'sombre'].includes(avant.qualite) ? avant.qualite : qualiteMesuree);
 
-  const plan = planDecoupes(id, largeur, hauteur, { qualite });
+  const plan = planDecoupes(id, largeur, hauteur, { qualite, banniere: (avant.usages || []).includes('banniere') });
   const formats = {};
   let octets = 0;
   // Pixels redressés, décodés une seule fois (pas de double compression), sans aucune métadonnée
@@ -128,7 +164,8 @@ for (const chemin of originaux) {
     if (f.startsWith(`${id}-`) && !gardes.has(f) && /-(16x9|4x5|1x1)-\d+\.webp$/.test(f)) fs.unlinkSync(path.join(dossierWeb, f));
   }
   const poids_ko = Math.round(octets / 1024);
-  entrees.push({ id, original: chemin, largeur, hauteur, qualiteMesuree: qualite, formats, poids_ko });
+  const mesure = await mesurerVoile(Object.values(formats).map(v => v[0]).filter(Boolean).map(v => path.join(dossierWeb, path.basename(v.fichier))));
+  entrees.push({ id, original: chemin, largeur, hauteur, qualiteMesuree: qualite, formats, poids_ko, ...mesure });
 
   const remarques = [];
   if (qualite === 'petite') remarques.push(`photo petite (moins de ${LARGEUR_MIN_GRAND} px de large) : pas de grand format`);

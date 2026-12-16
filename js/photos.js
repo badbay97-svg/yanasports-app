@@ -1,18 +1,8 @@
-// Photos de l'association : uniquement les fichiers déposés dans photos/ et préparés par
-// outils/preparer-photos.mjs (WebP recadrés, métadonnées et position GPS retirées).
-// Aucune photo n'est prise sur Internet : une adresse « https://… » écrite dans la feuille est ignorée.
-//
-// Règles de cohérence (étape 3) :
-// - trois formats seulement : 16:9, 4:5, 1:1 ;
-// - une photo « petite » ou « floue » n'est jamais utilisée en 16:9 (grand format) ;
-// - une photo « sombre » n'est jamais utilisée dans un bandeau avec du texte dessus (option texteDessus) ;
-// - jamais la même photo deux fois sur un même écran ;
-// - photo de décor : toujours du sport concerné, choisie sans hasard (même sport, même jour → même photo),
-//   avec une rotation chaque jour ; sans photo exploitable : motif de la charte ;
-// - jamais de photo de décor sur une fiche nominative (sportif) ni sur la page d'une équipe ;
-// - « © nom » seulement si la colonne credit_photo de la feuille est remplie.
+// Photos de l'association : seulement les fichiers de photos/ préparés par outils/preparer-photos.mjs.
+// Aucune photo prise sur Internet. Règles (formats, qualité, voile local, cadrage, choix par emplacement,
+// sportifs nommés) : photos/LISEZMOI.md et docs/PHOTOS-PLACEMENTS.md ; vérifiées par tests/photos*.test.mjs.
 
-import { h } from './html.js';
+import { h, brut } from './html.js';
 import { numeroJour } from './temps.js';
 
 // Formats préparés par l'outil, et largeurs produites (jamais agrandies au-delà de l'original)
@@ -25,6 +15,28 @@ export const FORMATS = {
 export const SPORTS_PHOTO = ['football', 'futsal', 'basketball', 'handball', 'volleyball', 'aikido', 'athletisme', 'autre', 'inconnu'];
 const NOMS_SPORT = { football: 'football', futsal: 'futsal', basketball: 'basket', handball: 'handball', volleyball: 'volley', aikido: 'aïkido', athletisme: 'athlétisme' };
 const NOMS_PLAN = { action: 'Action de jeu', groupe: 'Photo de groupe', public: 'Public', lieu: 'Salle ou terrain', portrait: 'Portrait' };
+
+// Cadre au rapport voulu, centré sur le point d'intérêt (x, y en %), sans sortir de la photo (outil et application)
+export function cadre(largeur, hauteur, ratio, point = { x: 50, y: 50 }) {
+  const cl = Math.min(largeur, Math.floor(hauteur * ratio));
+  const ch = Math.min(hauteur, Math.round(cl / ratio));
+  const cx = (Number.isFinite(+point.x) ? +point.x : 50) / 100 * largeur;
+  const cy = (Number.isFinite(+point.y) ? +point.y : 50) / 100 * hauteur;
+  const left = Math.round(Math.min(Math.max(cx - cl / 2, 0), largeur - cl));
+  const top = Math.round(Math.min(Math.max(cy - ch / 2, 0), hauteur - ch));
+  return { left, top, width: cl, height: ch };
+}
+// Position du point d'intérêt (en %) dans l'image recadrée d'un format (16x9, 4x5, 1x1)
+export function pointDansFormat(p, format) {
+  const pi = (p && p.point_interet) || { x: 50, y: 50 };
+  if (!p || !(p.largeur > 0) || !(p.hauteur > 0) || !FORMATS[format]) return { x: +pi.x || 50, y: +pi.y || 50 };
+  const c = cadre(p.largeur, p.hauteur, FORMATS[format].ratio, pi);
+  const borne = v => Math.round(Math.min(100, Math.max(0, v)) * 10) / 10;
+  return { x: borne(((+pi.x / 100) * p.largeur - c.left) / c.width * 100), y: borne(((+pi.y / 100) * p.hauteur - c.top) / c.height * 100) };
+}
+// Voile local (catalogue, mesuré) ; sans mesure : pire cas (photo toute blanche)
+export const VOILE_DEFAUT = 0.76;
+export const voileDe = p => (p && Number.isFinite(+p.voile) && +p.voile > 0 ? Math.round(+p.voile * 100) / 100 : VOILE_DEFAUT);
 
 // « Gold Cup 2025.JPG » → « gold-cup-2025 » (le nom à écrire dans la colonne photo de la feuille)
 export function idPhoto(texte) {
@@ -50,11 +62,12 @@ export function texteAlternatif(p, contexte = '') {
 }
 
 // Photo prête à afficher, ou null. Seul le crédit de la feuille (colonne credit_photo) est affiché.
+// format : « 16x9 », ou une liste par ordre de préférence ([« 16x9 », « 4x5 »]).
 export function choisirPhoto(valeur, format, catalogue, { credit = '', contexte = '', texteDessus = false } = {}) {
   const v = String(valeur || '').trim();
   if (!v || estAdresseWeb(v) || !catalogue || !catalogue.photos) return null;
   const id = idPhoto(v);
-  return preparer(id, catalogue.photos[id], format, { credit, contexte, texteDessus });
+  return preparerParmi(id, catalogue.photos[id], format, { credit, contexte, texteDessus });
 }
 function preparer(id, p, format, { credit = '', contexte = '', texteDessus = false } = {}) {
   if (!p || !p.formats) return null;
@@ -66,18 +79,28 @@ function preparer(id, p, format, { credit = '', contexte = '', texteDessus = fal
   if (!variantes.length) return null;
   const grande = variantes[variantes.length - 1];
   return {
-    id, src: grande.fichier, largeur: grande.largeur, hauteur: grande.hauteur,
+    id, format, src: grande.fichier, largeur: grande.largeur, hauteur: grande.hauteur,
     srcset: variantes.map(x => `${x.fichier} ${x.largeur}w`).join(', '),
     alt: texteAlternatif(p, contexte), credit: String(credit || '').trim(), sport: p.sport || 'inconnu',
+    voile: voileDe(p), pi: pointDansFormat(p, format),
   };
 }
-
-// Balise <img> : dimensions (pas de saut de mise en page), couleur de fond d'attente, chargement différé
-// sauf l'image prioritaire (bandeau d'accueil), texte alternatif toujours présent.
-export function imgPhoto(p, { classe = '', sizes = '100vw', prioritaire = false } = {}) {
-  if (!p) return '';
-  return h`<img class="photo${classe ? ` ${classe}` : ''}" src="${p.src}" srcset="${p.srcset}" sizes="${sizes}" width="${p.largeur}" height="${p.hauteur}" alt="${p.alt}" decoding="async" ${prioritaire ? h`fetchpriority="high"` : h`loading="lazy"`}>`;
+// Premier format disponible dans l'ordre demandé (« 16x9 », ou [« 16x9 », « 4x5 »] pour un bandeau)
+function preparerParmi(id, p, formats, options) {
+  for (const f of [].concat(formats)) { const r = preparer(id, p, f, options); if (r) return r; }
+  return null;
 }
+
+// Balise <img> : dimensions, chargement différé (sauf bandeau d'accueil), alt (vide si décorative).
+// cible : où placer le point d'intérêt dans le cadre, en % (js/cadrage.js ; par défaut : le point lui-même).
+export function imgPhoto(p, { classe = '', sizes = '100vw', prioritaire = false, cible = null, decorative = false } = {}) {
+  if (!p) return '';
+  const pi = p.pi || { x: 50, y: 50 };
+  const c = cible || { x: 50, y: 50 };
+  return h`<img class="photo${classe ? ` ${classe}` : ''}" src="${p.src}" srcset="${p.srcset}" sizes="${sizes}" width="${p.largeur}" height="${p.hauteur}" alt="${decorative ? '' : p.alt}" decoding="async" ${prioritaire ? h`fetchpriority="high"` : h`loading="lazy"`} style="object-position:${pi.x}% ${pi.y}%" data-pi="${pi.x},${pi.y}" data-cible="${c.x},${c.y}">`;
+}
+// Style du bloc qui porte la photo : force du voile local (variable CSS --voile)
+export const styleVoile = p => (p ? brut(` style="--voile:${p.voile}"`) : '');
 
 // Crédit affiché sous la photo, seulement s'il vient de la colonne credit_photo
 export const creditPhoto = (p, classe = 'credit-photo') => (p && p.credit ? h`<span class="${classe}">© ${p.credit}</span>` : '');
@@ -101,29 +124,106 @@ export function photoDe(x, format, contexte = '', { texteDessus = false } = {}) 
 // Petit nombre stable tiré d'un texte (même emplacement → même décalage)
 const empreinte = t => [...String(t)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 
-// Photo de décor : du sport demandé (ou de n'importe quel sport si sportId est vide),
-// choisie par le jour et l'emplacement, jamais deux fois sur l'écran ; null → motif de la charte.
-export function photoDecor(sportId, format, emplacement = '', contexte = '', { texteDessus = false } = {}) {
-  if (!catalogueCourant) return null;
-  const candidats = Object.entries(catalogueCourant.photos)
-    .filter(([, p]) => Array.isArray(p.usages) && p.usages.includes('decor'))
-    .filter(([, p]) => (sportId ? p.sport === sportId : true))
-    .map(([id, p]) => preparer(id, p, format, { contexte, texteDessus }))
-    .filter(Boolean)
-    .sort((a, b) => a.id.localeCompare(b.id));
-  if (!candidats.length) return null;
-  const jour = numeroJour(ecran.jour) ?? 0;
-  const depart = (jour + empreinte(emplacement)) % candidats.length;
-  for (let k = 0; k < candidats.length; k++) {
-    const p = candidats[(depart + k) % candidats.length];
-    if (!ecran.utilisees.has(p.id)) return marquer(p);
-  }
-  return null;
-}
+// Photo de décor du sport (ou de tout sport si sportId est vide), même photo toute la journée, rotation
+// chaque jour, jamais deux fois sur l'écran ; null → motif de la charte
+export const photoDecor = (sportId, format, emplacement = '', contexte = '', { texteDessus = false } = {}) =>
+  photoEmplacement('', [], format, sportId ? { sport: sportId } : {}, { contexte, texteDessus, emplacement });
 
 // Photo de la ligne, sinon photo de décor du même sport
 export const photoOuDecor = (x, format, sportId, emplacement, contexte = '', options = {}) =>
   photoDe(x, format, contexte, options) || photoDecor(sportId, format, emplacement, contexte, options);
+
+// ── Choix par emplacement (config/photos-choix.json) : première photo admise de la liste ;
+// liste vide : motif ; emplacement absent : choix automatique ──
+let choix = null;
+export function definirChoix(c) { choix = c && typeof c === 'object' ? c : null; }
+export const choixCourant = () => choix;
+
+export const estNominative = p => !!(p && String(p.sportif_suggere || '').trim());
+// « … (id : handball-f-asc-ara-de-macouria) » → l'identifiant ; catégorie : catalogue, sinon « -f- » / « -m- »
+export const equipeDe = p => ((/\(id\s*:\s*([\w-]+)\)/.exec(String((p && p.equipe_suggeree) || '')) || [])[1] || '');
+export function categorieDe(p) {
+  if (!p) return '';
+  if (p.categorie === 'feminin' || p.categorie === 'masculin') return p.categorie;
+  const m = /^[a-z]+-([fm])-/.exec(equipeDe(p));
+  return m ? (m[1] === 'f' ? 'feminin' : 'masculin') : '';
+}
+const normaliserNom = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+// Une photo peut-elle servir ici ? lieu : { type, sport, categorie, equipe, sportif }
+export function photoAdmise(p, lieu = {}) {
+  if (!p) return false;
+  // Un sport par photo ; jamais « autre » ou « inconnu » en décor de sport ; catégorie respectée
+  if (lieu.sport && p.sport !== lieu.sport) return false;
+  if (['tuile', 'bande', 'vide', 'evenement', 'match'].includes(lieu.type) && ['autre', 'inconnu'].includes(p.sport)) return false;
+  if (lieu.categorie && categorieDe(p) && categorieDe(p) !== lieu.categorie) return false;
+  // Équipe : ses photos seulement. Fiche : la personne seulement. Ailleurs : ni nominative, ni réservée aux fiches
+  if (lieu.type === 'equipe') return equipeDe(p) === lieu.equipe;
+  if (lieu.type === 'fiche') return estNominative(p) && normaliserNom(p.sportif_suggere) === normaliserNom(lieu.sportif);
+  if (estNominative(p)) return false;
+  if (Array.isArray(p.usages) && p.usages.length && p.usages.every(u => u === 'fiche' || u === 'vignette') && lieu.type !== 'vignette') return false;
+  return true;
+}
+
+export function premiereAdmise(ids, formats, lieu, { contexte = '', texteDessus = false, credit = '' } = {}) {
+  if (!catalogueCourant || !Array.isArray(ids)) return null;
+  for (const id of ids) {
+    const brute = catalogueCourant.photos[id];
+    if (!photoAdmise(brute, lieu) || ecran.utilisees.has(id)) continue;
+    const p = preparerParmi(id, brute, formats, { contexte, texteDessus, credit });
+    if (p) return marquer(p);
+  }
+  return null;
+}
+
+export function listeChoix(type, ...cles) {
+  const t = choix && choix[type];
+  if (!t || typeof t !== 'object') return undefined;
+  for (const c of cles) if (c && Array.isArray(t[c])) return t[c];
+  return undefined;
+}
+
+const USAGES_AUTO = { equipes: ['equipe', 'decor'], fiches: ['fiche'], vignettes: ['decor', 'vignette'] };
+const LIEU = { evenements: 'evenement', tuiles: 'tuile', bandes: 'bande', equipes: 'equipe', fiches: 'fiche', pages: 'page', vides: 'vide', vignettes: 'vignette' };
+export function photoEmplacement(type, cles, formats, lieu, { contexte = '', texteDessus = false, auto = true, emplacement = '' } = {}) {
+  const liste = listeChoix(type, ...[].concat(cles));
+  const l = { type: LIEU[type] || type, ...lieu };
+  if (liste) return premiereAdmise(liste, formats, l, { contexte, texteDessus });
+  if (!auto || !catalogueCourant) return null;
+  // Automatique (mêmes règles) : photos admises, rotation du jour
+  const usages = USAGES_AUTO[type] || ['decor'];
+  const ids = Object.entries(catalogueCourant.photos).filter(([, p]) => (p.usages || []).some(u => usages.includes(u)) && photoAdmise(p, l)
+    && preparerParmi('', p, formats, { texteDessus })).map(([id]) => id).sort();
+  const depart = ids.length ? ((numeroJour(ecran.jour) ?? 0) + empreinte(emplacement || type)) % ids.length : 0;
+  return premiereAdmise([...ids.slice(depart), ...ids.slice(0, depart)], formats, l, { contexte, texteDessus });
+}
+
+// Événement ou match de la sélection de Guyane
+const contient = (texte, motifs) => { const t = normaliserNom(texte); return (motifs || []).some(m => t.includes(normaliserNom(m))); };
+export function estSelectionGuyane(objet) {
+  const s = choix && choix.selection_guyane;
+  if (!s || !objet) return false;
+  if (objet.titre !== undefined) { // événement
+    if (objet.sport && s.sport && objet.sport.id !== s.sport) return false;
+    return contient(objet.titre, s.evenement_si_titre_contient) && !contient(objet.titre, s.evenement_sauf_si_titre_contient);
+  }
+  const noms = [objet.domicile, objet.exterieur].map(c => c && (c.equipe ? c.equipe.nom : c.texte));
+  return noms.some(n => (s.match_si_equipe || []).map(normaliserNom).includes(normaliserNom(n)) || /^selection\b/.test(normaliserNom(n)));
+}
+
+// Bandeau d'un événement : feuille, sinon photo de la sélection, sinon « evenements », sinon décor du sport
+export function photoEvenement(e, formats = ['16x9', '4x5']) {
+  if (!e) return null;
+  const sport = e.sport ? e.sport.id : null;
+  const opts = { contexte: e.titre, texteDessus: true };
+  const deLaFeuille = photoDe(e, formats, e.titre, { texteDessus: true });
+  if (deLaFeuille) return deLaFeuille;
+  if (estSelectionGuyane(e)) {
+    const p = premiereAdmise([choix.selection_guyane.photo], formats, { type: 'evenement', sport }, opts);
+    if (p) return p;
+  }
+  return photoEmplacement('evenements', [e.titre, sport], formats, { sport }, { ...opts, emplacement: 'banniere' });
+}
 
 // Accueil : au plus 3 photos visibles à l'ouverture. Sur un grand écran (tablette), les photos suivantes
 // déjà à l'écran restent masquées (fond de la charte) jusqu'à ce que l'on fasse défiler la page.

@@ -6,7 +6,7 @@
 import { h, brut } from './html.js';
 import { lienSur } from './composants.js';
 import { picto } from './pictos.js';
-import { photoOuDecor, imgPhoto } from './photos.js';
+import { photoEvenement, imgPhoto, styleVoile } from './photos.js';
 import { cleJour, ecartJours, dateLongue, lireDateGuyane, lireJourCle } from './temps.js';
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -48,11 +48,13 @@ export function dateEvenement(e) {
   return `du ${j1} ${MOIS[m1 - 1]} ${a1} au ${j2} ${MOIS[m2 - 1]} ${a2}`;
 }
 
-// Le bandeau : photo de l'événement (colonne photo, format 16:9), sinon photo de décor de son sport,
-// sous un voile vert nuit ; sinon motif de la charte. Seule image chargée en priorité.
+// Le bandeau : photo de l'événement (colonne photo), sinon photo choisie dans config/photos-choix.json
+// (sélection de Guyane pour ses événements), sinon photo de décor de son sport ; sinon motif de la charte.
+// Photo bien visible : voile vert nuit seulement derrière le texte (bas du bandeau), d'une force propre à la photo ;
+// visages gardés au-dessus du texte (cadrage sur le point d'intérêt). Seule image chargée en priorité.
 export function banniereEvenement(e, { maintenant, sportsParId, photo } = {}) {
   if (!e) return '';
-  if (photo === undefined) photo = photoOuDecor(e, '16x9', e.sport ? e.sport.id : null, 'banniere', e.titre, { texteDessus: true });
+  if (photo === undefined) photo = photoEvenement(e);
   const compte = compteARebours(e, maintenant);
   if (compte && compte.etat === 'passe') return '';
   const sport = e.sport && sportsParId && sportsParId.get(e.sport.id) ? sportsParId.get(e.sport.id) : null;
@@ -61,15 +63,17 @@ export function banniereEvenement(e, { maintenant, sportsParId, photo } = {}) {
   const cible = lienExt || (sport ? `#/sport/${encodeURIComponent(sport.id)}` : null);
   const enCours = compte && (compte.etat === 'en_cours' || compte.etat === 'jour');
   const quand = [dateEvenement(e), e.lieu].filter(Boolean).join(' · ');
-  return h`<section class="banniere${photo ? ' avec-photo' : ' motif-charte'}" aria-labelledby="t-evenement"${e.sport ? brut(` data-sport="${e.sport.id}"`) : ''}>
-    ${photo ? imgPhoto(photo, { classe: 'banniere-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true }) : ''}
+  return h`<section class="banniere${photo ? ' avec-photo' : ' motif-charte'}" aria-labelledby="t-evenement"${e.sport ? brut(` data-sport="${e.sport.id}"`) : ''}${styleVoile(photo)}>
+    ${photo ? imgPhoto(photo, { classe: 'banniere-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true, cible: { x: 50, y: 30 } }) : ''}
     <div class="banniere-contenu">
       <p class="pilule-evenement">${picto(e.sport ? e.sport.id : 'calendrier', 16)}<span>${enCours ? 'Événement en cours' : 'Événement à venir'}${nomSport ? ` · ${nomSport}` : ''}</span></p>
       <h2 class="banniere-titre" id="t-evenement">${e.titre}</h2>
-      ${quand ? h`<p class="banniere-quand">${quand}</p>` : ''}
       <div class="banniere-bas">
-        ${compte && compte.texte ? h`<p class="compte"><span aria-hidden="true">${compte.texte}</span><span class="visuellement-cache">${compte.lu}</span></p>` : ''}
-        ${cible ? h`<a class="bouton bouton-jaune" href="${cible}"${lienExt ? brut(' target="_blank" rel="noopener noreferrer"') : ''}>Voir le programme${lienExt ? h`<span class="visuellement-cache"> (ouvre un autre site)</span>` : ''}</a>` : ''}
+        <div class="banniere-quand-bloc">
+          ${compte && compte.texte ? h`<p class="compte"><span aria-hidden="true">${compte.texte}</span><span class="visuellement-cache">${compte.lu}</span></p>` : ''}
+          ${quand ? h`<p class="banniere-quand">${quand}</p>` : ''}
+        </div>
+        ${cible ? h`<a class="bouton ${photo ? 'bouton-verre' : 'bouton-jaune'}" href="${cible}"${lienExt ? brut(' target="_blank" rel="noopener noreferrer"') : ''}>Voir le programme${lienExt ? h`<span class="visuellement-cache"> (ouvre un autre site)</span>` : ''}</a>` : ''}
       </div>
       ${photo && photo.credit ? h`<p class="credit">© ${photo.credit}</p>` : ''}
     </div>

@@ -3,15 +3,17 @@
 // et si le réseau ne répond pas, on sert la copie enregistrée sur le téléphone.
 // Seuls les fichiers de l'application sont concernés : les données de la feuille
 // sont gardées par l'application elle-même (bandeau « Données du … »).
+// Les photos (photos/web/) sont gardées dès qu'elles ont été vues : elles restent visibles hors connexion.
+// v6 (décembre 2026) : photos plus visibles (voile local, cadrage, choix des photos par emplacement).
 
-const CACHE = 'yanasports-v5';
+const CACHE = 'yanasports-v6';
 const COQUILLE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/audit.js', 'js/classement.js', 'js/composants.js', 'js/config.js', 'js/controle.js', 'js/csv.js',
-  'js/donnees.js', 'js/evenement.js', 'js/favoris.js', 'js/html.js', 'js/photos.js', 'js/pictos.js', 'js/temps.js',
+  'js/cadrage.js', 'js/donnees.js', 'js/evenement.js', 'js/favoris.js', 'js/html.js', 'js/photos.js', 'js/pictos.js', 'js/temps.js',
   'js/vues.js', 'js/vues-match.js', 'js/vues-plus.js', 'js/vues-verification.js',
   'config/sources.json', 'config/regles-classement.json', 'config/calendriers-attendus.json',
-  'config/evenements.json', 'config/zones-classement.json', 'photos/catalogue.json',
+  'config/evenements.json', 'config/zones-classement.json', 'config/photos-choix.json', 'photos/catalogue.json',
   'fonts/barlow-condensed-700-latin.woff2',
   'charte/logo-80.webp', 'charte/logo-160.webp',
   'icons/icone-180.png', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone-masquable-512.png',
@@ -31,6 +33,8 @@ self.addEventListener('activate', ev => {
 self.addEventListener('fetch', ev => {
   const req = ev.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // Page de test des photos (exemples/) : jamais gardée sur le téléphone
+  if (new URL(req.url).pathname.includes('/exemples/')) return;
   ev.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {

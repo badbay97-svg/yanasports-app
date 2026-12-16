@@ -188,10 +188,11 @@ export async function chargerReglages() {
   // Fichiers facultatifs : l'application fonctionne sans eux
   const facultatif = f => lire(f).catch(() => ({}));
   // Photos : catalogue écrit par outils/preparer-photos.mjs (en démonstration : photos fictives de donnees/)
-  const [sources, regles, attendus, evenements, zones, photos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
+  // Choix des photos par emplacement : config/photos-choix.json (voir docs/PHOTOS-PLACEMENTS.md)
+  const [sources, regles, attendus, evenements, zones, photos, photosChoix] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
     facultatif('config/calendriers-attendus.json'), facultatif('config/evenements.json'), facultatif('config/zones-classement.json'),
-    facultatif(modeDemo() ? 'photos/demo/catalogue.json' : 'photos/catalogue.json')]);
-  return { sources, regles, attendus, evenements, zones, photos };
+    facultatif(modeDemo() ? 'photos/demo/catalogue.json' : 'photos/catalogue.json'), facultatif('config/photos-choix.json')]);
+  return { sources, regles, attendus, evenements, zones, photos, photosChoix };
 }
 
 // Lit un onglet.

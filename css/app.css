@@ -61,11 +61,20 @@
   --zone-montee: #1d741b;
   --zone-barrage: #0b5fa5;
   --zone-descente: #c4122f;
-  /* Voile vert nuit sur les photos : opacité en haut, là où commence le texte, en bas.
-     Testé : texte blanc ≥ 4,5:1 même sur une photo toute blanche dès --voile-texte. */
-  --voile-haut: .2;
-  --voile-texte: .74;
-  --voile-bas: .96;
+  /* Voile vert nuit sur les photos : LOCAL, seulement derrière le texte (bas des bandeaux et des tuiles).
+     --voile : force propre à chaque photo (photos/catalogue.json, mesurée par outils/preparer-photos.mjs),
+     posée sur le bloc par l'application. Sans mesure : --voile-texte (pire cas, photo toute blanche).
+     Le haut et le centre de la photo restent à nu (--voile-haut). Contraste testé : tests/voile-photos.test.mjs.
+     --zone-texte : hauteur couverte en plein, depuis le bas. */
+  --voile-haut: 0;
+  --voile-texte: .76;
+  --voile-bas: .76;
+  --zone-texte: 42%;
+  --ombre-texte: 0 1px 2px rgba(0, 0, 0, .55), 0 0 12px rgba(11, 46, 23, .4);
+  /* Boutons et étiquettes posés sur une photo : verre dépoli vert nuit, fine bordure claire */
+  --verre-fond: rgba(11, 46, 23, .42);
+  --verre-bord: rgba(255, 255, 255, .35);
+  --verre-repli: rgba(11, 46, 23, .74);
 
   /* Couleur de chaque sport (bord des cartes, pictogrammes) */
   --sport-football: #1d741b;
@@ -250,12 +259,22 @@ details.plus-de-matchs > .liste { margin-top: 6px; }
   background: var(--vide-rond); color: var(--vide-picto);
 }
 
+/* Voile local (dégradé vert nuit), défini sur le bloc qui porte --voile : plein jusqu'à --plein (depuis le bas),
+   fondu jusqu'à --fin, rien au-dessus */
+.avec-photo {
+  --plein: var(--zone-texte); --fondu: calc(var(--zone-texte) + 12%); --fin: calc(var(--zone-texte) + 26%);
+  --degrade-voile: linear-gradient(0deg, rgba(11, 46, 23, var(--voile, var(--voile-texte))) 0, rgba(11, 46, 23, var(--voile, var(--voile-texte))) var(--plein),
+    rgba(11, 46, 23, calc(var(--voile, var(--voile-texte)) * .4)) var(--fondu), rgba(11, 46, 23, var(--voile-haut)) var(--fin));
+}
+
 /* ── Bandeau « Événement à venir » ───────── */
 .banniere {
   position: relative; overflow: hidden; display: flex; align-items: flex-end;
-  margin: -12px -12px 6px; min-height: 240px; padding: 20px 16px 18px;
+  margin: -12px -12px 6px; min-height: 240px; padding: 20px 16px 16px;
   background-color: var(--vert-nuit); color: #ffffff;
 }
+/* Avec une photo : 25 % plus haut, photo à nu en haut et au centre */
+.banniere.avec-photo { min-height: 300px; }
 .banniere.motif-charte {
   background-image:
     linear-gradient(180deg, rgba(11, 46, 23, var(--voile-haut)) 0%, rgba(11, 46, 23, var(--voile-texte)) 30%, rgba(11, 46, 23, var(--voile-bas)) 100%),
@@ -263,20 +282,20 @@ details.plus-de-matchs > .liste { margin-top: 6px; }
   background-size: cover; background-position: center;
 }
 .banniere-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.banniere.avec-photo::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(11, 46, 23, var(--voile-haut)) 0%, rgba(11, 46, 23, var(--voile-texte)) 30%, rgba(11, 46, 23, var(--voile-bas)) 100%);
-}
-/* Le texte du bandeau commence sous les 30 % du haut (là où le voile atteint --voile-texte) */
-.banniere-contenu { padding-top: 72px; }
+/* Bandeau : le voile suit le bloc de texte (même en grand texte), fondu sur 56 px au-dessus */
+.banniere.avec-photo { --plein: calc(100% - 56px); --fondu: calc(100% - 24px); --fin: 100%; }
+.banniere.avec-photo .banniere-contenu { width: calc(100% + 32px); margin: 0 -16px -16px; padding: 56px 16px 16px; background: var(--degrade-voile); }
+.banniere.motif-charte .banniere-contenu { padding-top: 72px; }
 .banniere-contenu { position: relative; z-index: 1; width: 100%; }
 .pilule-evenement {
   display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; padding: 4px 10px; border-radius: 999px;
   background: var(--jaune); color: var(--vert-nuit); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
 }
 .banniere-titre { margin: 0; font-size: 1.875rem; line-height: 1.05; text-transform: uppercase; color: #ffffff; }
-.banniere-quand { margin: 6px 0 0; font-size: .95rem; color: #ffffff; }
-.banniere-bas { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.banniere-quand { margin: 0; font-size: .95rem; color: #ffffff; }
+/* Date (et compte à rebours) à gauche, bouton dans le coin droit : rien au milieu de la photo */
+.banniere-bas { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 12px; margin-top: 6px; flex-wrap: wrap; }
+.banniere-quand-bloc { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .compte { margin: 0; font-family: var(--police-titre); font-weight: 700; font-size: 2.1rem; line-height: 1; color: var(--jaune); }
 .credit { margin: 8px 0 0; font-size: .72rem; color: #ffffff; text-align: right; }
 
@@ -380,10 +399,14 @@ details.plus-de-matchs > .liste { margin-top: 6px; }
   min-height: 104px; padding: 12px; border-radius: var(--rayon); text-decoration: none;
   background: var(--vert-nuit); color: #ffffff; border-bottom: 4px solid var(--accent, var(--citron));
 }
-.tuile-sport.avec-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 46, 23, var(--voile-texte)) 0%, rgba(11, 46, 23, var(--voile-bas)) 100%); }
+.tuile-sport.avec-photo { min-height: 130px; } /* 25 % plus haute avec une photo */
+.tuile-sport.avec-photo::after { content: ""; position: absolute; inset: 0; background: var(--degrade-voile); }
 .tuile-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tuile-picto, .tuile-nom, .tuile-detail { position: relative; z-index: 1; }
 .tuile-picto { position: absolute; top: 10px; right: 10px; color: var(--citron); }
+/* Avec une photo, le pictogramme descend dans le coin bas, sur le voile : le haut de la photo reste libre */
+.tuile-sport.avec-photo .tuile-picto { top: auto; bottom: 10px; }
+.tuile-sport.avec-photo .tuile-nom, .tuile-sport.avec-photo .tuile-detail { padding-right: 34px; }
 .tuile-nom { font-family: var(--police-titre); font-weight: 700; font-size: 1.4rem; line-height: 1; text-transform: uppercase; }
 .tuile-detail { font-size: .78rem; color: #ffffff; }
 .ligne-sport {
@@ -568,15 +591,37 @@ ul.alertes li.alerte { font-weight: 600; }
 
 /* ── Photos (dossier photos/, préparées par outils/preparer-photos.mjs) ──
    Toujours sous un voile vert nuit quand du texte est posé dessus (contraste testé). */
-.bande-sport.avec-photo, .fe-entete.avec-photo { position: relative; overflow: hidden; min-height: 150px; align-items: flex-end; }
+.bande-sport.avec-photo, .fe-entete.avec-photo { position: relative; overflow: hidden; min-height: 188px; align-items: flex-end; } /* +25 % */
 .bande-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-.bande-sport.avec-photo::after, .fe-entete.avec-photo::after {
-  content: ""; position: absolute; inset: 0; z-index: 0;
-  background: linear-gradient(180deg, rgba(11, 46, 23, var(--voile-texte)) 0%, rgba(11, 46, 23, var(--voile-bas)) 100%);
-}
+/* Voile local : seulement derrière le titre, en bas ; le haut de la photo reste à nu */
+.bande-sport.avec-photo::after, .fe-entete.avec-photo::after { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--degrade-voile); }
 .bande-sport.avec-photo > :not(.bande-photo), .fe-entete.avec-photo > :not(.bande-photo) { position: relative; z-index: 1; }
 .bande-sport.avec-photo > .credit-photo, .fe-entete.avec-photo > .credit-photo { position: absolute; z-index: 1; }
-.credit-photo { right: 8px; top: 6px; font-size: .7rem; line-height: 1.2; color: #ffffff; }
+/* Crédit : en bas à droite, sur le voile (jamais sur le haut de la photo, où sont les visages) */
+.credit-photo { right: 8px; bottom: 4px; font-size: .7rem; line-height: 1.2; color: #ffffff; }
+/* Pictogramme du sport sur photo : sur un rond vert nuit, lisible même sur une photo claire */
+.bande-sport.avec-photo .bande-picto { background: var(--verre-repli); border: 1px solid var(--verre-bord); }
+
+/* Titres posés sur une photo : ombre discrète en plus du voile */
+.avec-photo :is(.banniere-titre, .banniere-quand, .compte, .bande-titre, .fe-nom, .fe-detail, .tuile-nom, .tuile-detail, .credit, .credit-photo) { text-shadow: var(--ombre-texte); }
+
+/* Boutons et étiquettes sur photo : verre dépoli (vert nuit 42 %, flou 6 px, bordure claire 35 %).
+   Sans flou possible (vieux navigateur) : fond vert nuit plus soutenu. Cible tactile : 44 px. */
+.bouton-verre, .banniere.avec-photo .pilule-evenement {
+  background: var(--verre-fond); border: 1px solid var(--verre-bord);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.bouton-verre { color: #ffffff; min-height: 44px; padding: 0 16px; flex: none; }
+.bouton-verre::after { content: "›"; font-size: 1.25em; line-height: 1; margin-left: 2px; }
+.banniere.avec-photo .pilule-evenement { color: var(--jaune); }
+@supports not ((-webkit-backdrop-filter: blur(6px)) or (backdrop-filter: blur(6px))) {
+  .bouton-verre, .banniere.avec-photo .pilule-evenement { background: var(--verre-repli); }
+}
+
+/* Carte d'un match de la sélection de Guyane : sa photo en haut, sans texte dessus */
+.carte-match.avec-affiche { padding-top: 0; }
+.cm-affiche { display: block; margin: 0 -12px 8px -16px; height: 132px; overflow: hidden; background: var(--vert-nuit); }
+.cm-affiche-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
 .carte.avec-vignette { display: flex; gap: 12px; align-items: flex-start; }
 .carte-texte { flex: 1; min-width: 0; }
 .vignette-bloc { flex: none; width: 72px; display: flex; flex-direction: column; gap: 3px; }
