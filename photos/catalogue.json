@@ -1,4 +1,1606 @@
 {
-  "_aide": "Fichier écrit par outils/preparer-photos.mjs. Vous pouvez modifier à la main : « alt » (description de la photo pour les personnes aveugles, sans nommer quelqu’un que vous ne connaissez pas), « credit » (auteur, si la feuille n’en donne pas) et « cadrage » (attention, centre, haut, bas, gauche, droite), puis relancer l’outil. Le reste est recalculé.",
-  "photos": {}
+  "_aide": "Fichier écrit par outils/preparer-photos.mjs. À modifier à la main, puis relancer l’outil : « sport » (sport visible), « plan » (portrait, action, groupe, public, lieu), « point_interet » (x et y en % : centre de ce qu’il faut garder au recadrage, visages et ballon compris), « qualite » (ok, petite, floue, sombre : floue ou petite = jamais en grand), « usages » (decor pour servir de décor du sport ; fiche, equipe, banniere, vignette sinon), « alt » (description factuelle, ex. « Match de basket, Pré-Nationale » ; jamais un nom deviné d’après un visage). Le crédit ne s’écrit pas ici mais dans la colonne credit_photo de la feuille.",
+  "_sports": [
+    "football",
+    "futsal",
+    "basketball",
+    "handball",
+    "volleyball",
+    "aikido",
+    "athletisme",
+    "autre",
+    "inconnu"
+  ],
+  "photos": {
+    "1-mickael-colino-foot-geldar": {
+      "original": "1-Mickaël Colino - foot geldar.jpg",
+      "largeur": 4303,
+      "hauteur": 4303,
+      "orientation": "carre",
+      "sport": "football",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 218,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/1-mickael-colino-foot-geldar-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/1-mickael-colino-foot-geldar-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/1-mickael-colino-foot-geldar-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/1-mickael-colino-foot-geldar-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/1-mickael-colino-foot-geldar-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "2-guy-anakaba-foot-geldar": {
+      "original": "2-Guy Anakaba - foot geldar.jpg",
+      "largeur": 4225,
+      "hauteur": 4225,
+      "orientation": "carre",
+      "sport": "football",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 184,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/2-guy-anakaba-foot-geldar-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/2-guy-anakaba-foot-geldar-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/2-guy-anakaba-foot-geldar-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/2-guy-anakaba-foot-geldar-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/2-guy-anakaba-foot-geldar-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "3-victor-de-melo-montelo-foot-geldar": {
+      "original": "3-Victor De Melo Montelo - foot geldar.jpg",
+      "largeur": 4137,
+      "hauteur": 4137,
+      "orientation": "carre",
+      "sport": "football",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "sombre",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 236,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/3-victor-de-melo-montelo-foot-geldar-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/3-victor-de-melo-montelo-foot-geldar-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/3-victor-de-melo-montelo-foot-geldar-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/3-victor-de-melo-montelo-foot-geldar-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/3-victor-de-melo-montelo-foot-geldar-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "ara-handball-1": {
+      "original": "Ara Handball (1).JPG",
+      "largeur": 4005,
+      "hauteur": 4005,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 267,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/ara-handball-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/ara-handball-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/ara-handball-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/ara-handball-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/ara-handball-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "ara-handball-2": {
+      "original": "Ara Handball (2).JPG",
+      "largeur": 4164,
+      "hauteur": 4164,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 265,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/ara-handball-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/ara-handball-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/ara-handball-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/ara-handball-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/ara-handball-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "ara-handball-3": {
+      "original": "Ara Handball (3).JPG",
+      "largeur": 4913,
+      "hauteur": 3685,
+      "orientation": "paysage",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 291,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/ara-handball-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/ara-handball-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/ara-handball-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/ara-handball-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/ara-handball-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "ara-handball-4": {
+      "original": "Ara Handball (4).JPG",
+      "largeur": 6399,
+      "hauteur": 4266,
+      "orientation": "paysage",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 333,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/ara-handball-4-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/ara-handball-4-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/ara-handball-4-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/ara-handball-4-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/ara-handball-4-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "ara-handball-5": {
+      "original": "Ara Handball (5).JPG",
+      "largeur": 3608,
+      "hauteur": 3608,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 275,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/ara-handball-5-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/ara-handball-5-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/ara-handball-5-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/ara-handball-5-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/ara-handball-5-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "athletisme-1": {
+      "original": "Athlétisme (1).jpg",
+      "largeur": 9278,
+      "hauteur": 9278,
+      "orientation": "carre",
+      "sport": "athletisme",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 297,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/athletisme-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/athletisme-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/athletisme-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/athletisme-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/athletisme-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "athletisme-2": {
+      "original": "Athlétisme (2).jpg",
+      "largeur": 8716,
+      "hauteur": 11622,
+      "orientation": "portrait",
+      "sport": "athletisme",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 227,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/athletisme-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/athletisme-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/athletisme-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/athletisme-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/athletisme-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "etoile-matoury-foot": {
+      "original": "Etoile Matoury foot.JPG",
+      "largeur": 4854,
+      "hauteur": 3640,
+      "orientation": "paysage",
+      "sport": "football",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 292,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/etoile-matoury-foot-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/etoile-matoury-foot-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/etoile-matoury-foot-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/etoile-matoury-foot-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/etoile-matoury-foot-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "gardien-geldar-football": {
+      "original": "Gardien Geldar football.png",
+      "largeur": 4024,
+      "hauteur": 6024,
+      "orientation": "portrait",
+      "sport": "football",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 84,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/gardien-geldar-football-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/gardien-geldar-football-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/gardien-geldar-football-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/gardien-geldar-football-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/gardien-geldar-football-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "geldar-handball-1": {
+      "original": "geldar handball (1).jpg",
+      "largeur": 3827,
+      "hauteur": 3827,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "sombre",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 279,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/geldar-handball-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/geldar-handball-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/geldar-handball-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/geldar-handball-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/geldar-handball-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "geldar-handball-10": {
+      "original": "geldar handball (10).jpg",
+      "largeur": 3725,
+      "hauteur": 3725,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 241,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/geldar-handball-10-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/geldar-handball-10-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/geldar-handball-10-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/geldar-handball-10-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/geldar-handball-10-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "geldar-handball-11": {
+      "original": "geldar handball (11).jpg",
+      "largeur": 5482,
+      "hauteur": 4112,
+      "orientation": "paysage",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 316,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/geldar-handball-11-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/geldar-handball-11-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/geldar-handball-11-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/geldar-handball-11-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/geldar-handball-11-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "geldar-handball-2": {
+      "original": "geldar handball (2).jpg",
+      "largeur": 5623,
+      "hauteur": 4217,
+      "orientation": "paysage",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 296,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/geldar-handball-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/geldar-handball-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/geldar-handball-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/geldar-handball-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/geldar-handball-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "geldar-handball-3": {
+      "original": "geldar handball (3).jpg",
+      "largeur": 6182,
+      "hauteur": 4121,
+      "orientation": "paysage",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 266,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/geldar-handball-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/geldar-handball-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/geldar-handball-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/geldar-handball-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/geldar-handball-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "geldar-handball-4": {
+      "original": "geldar handball (4).jpg",
+      "largeur": 4640,
+      "hauteur": 4640,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "sombre",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 251,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/geldar-handball-4-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/geldar-handball-4-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/geldar-handball-4-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/geldar-handball-4-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/geldar-handball-4-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "geldar-handball-5": {
+      "original": "geldar handball (5).jpg",
+      "largeur": 5740,
+      "hauteur": 3827,
+      "orientation": "paysage",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "sombre",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 275,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/geldar-handball-5-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/geldar-handball-5-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/geldar-handball-5-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/geldar-handball-5-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/geldar-handball-5-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "geldar-handball-6": {
+      "original": "geldar handball (6).jpg",
+      "largeur": 3378,
+      "hauteur": 3378,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 259,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/geldar-handball-6-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/geldar-handball-6-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/geldar-handball-6-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/geldar-handball-6-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/geldar-handball-6-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "geldar-handball-7": {
+      "original": "geldar handball (7).jpg",
+      "largeur": 4069,
+      "hauteur": 4069,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "sombre",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 203,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/geldar-handball-7-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/geldar-handball-7-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/geldar-handball-7-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/geldar-handball-7-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/geldar-handball-7-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "geldar-handball-8": {
+      "original": "geldar handball (8).jpg",
+      "largeur": 3662,
+      "hauteur": 3662,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 269,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/geldar-handball-8-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/geldar-handball-8-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/geldar-handball-8-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/geldar-handball-8-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/geldar-handball-8-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "geldar-handball-9": {
+      "original": "geldar handball (9).jpg",
+      "largeur": 4322,
+      "hauteur": 4322,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "sombre",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 232,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/geldar-handball-9-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/geldar-handball-9-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/geldar-handball-9-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/geldar-handball-9-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/geldar-handball-9-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "gemima-joseph-1": {
+      "original": "Gemima Joseph (1).jpg",
+      "largeur": 1080,
+      "hauteur": 1080,
+      "orientation": "carre",
+      "sport": "inconnu",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "petite",
+      "usages": [],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 48,
+      "formats": {
+        "4x5": [
+          {
+            "fichier": "photos/web/gemima-joseph-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/gemima-joseph-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/gemima-joseph-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "gemima-joseph-2": {
+      "original": "Gemima Joseph (2).jpg",
+      "largeur": 1080,
+      "hauteur": 1620,
+      "orientation": "portrait",
+      "sport": "inconnu",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "petite",
+      "usages": [],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 67,
+      "formats": {
+        "4x5": [
+          {
+            "fichier": "photos/web/gemima-joseph-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/gemima-joseph-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/gemima-joseph-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "gemima-joseph-3": {
+      "original": "Gemima Joseph (3).jpg",
+      "largeur": 1080,
+      "hauteur": 1620,
+      "orientation": "portrait",
+      "sport": "inconnu",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "petite",
+      "usages": [],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 80,
+      "formats": {
+        "4x5": [
+          {
+            "fichier": "photos/web/gemima-joseph-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/gemima-joseph-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/gemima-joseph-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "la-tours-feminines-1": {
+      "original": "La Tours féminines (1).JPG",
+      "largeur": 4000,
+      "hauteur": 4000,
+      "orientation": "carre",
+      "sport": "inconnu",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 162,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/la-tours-feminines-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/la-tours-feminines-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/la-tours-feminines-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/la-tours-feminines-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/la-tours-feminines-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "la-tours-feminines-2": {
+      "original": "La Tours féminines (2).JPG",
+      "largeur": 4000,
+      "hauteur": 4000,
+      "orientation": "carre",
+      "sport": "inconnu",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 162,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/la-tours-feminines-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/la-tours-feminines-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/la-tours-feminines-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/la-tours-feminines-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/la-tours-feminines-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "la-tours-feminines-3": {
+      "original": "La Tours féminines (3).JPG",
+      "largeur": 3643,
+      "hauteur": 3643,
+      "orientation": "carre",
+      "sport": "inconnu",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 195,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/la-tours-feminines-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/la-tours-feminines-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/la-tours-feminines-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/la-tours-feminines-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/la-tours-feminines-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "selection-guyane-football": {
+      "original": "Sélection Guyane Football.jpg",
+      "largeur": 1080,
+      "hauteur": 1440,
+      "orientation": "portrait",
+      "sport": "football",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "petite",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 99,
+      "formats": {
+        "4x5": [
+          {
+            "fichier": "photos/web/selection-guyane-football-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/selection-guyane-football-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/selection-guyane-football-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "us-sinnamary-basket": {
+      "original": "US Sinnamary Basket.JPG",
+      "largeur": 6001,
+      "hauteur": 4501,
+      "orientation": "paysage",
+      "sport": "basketball",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 286,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    },
+    "yanasports-logo": {
+      "original": "Yanasports Logo.png",
+      "largeur": 910,
+      "hauteur": 860,
+      "orientation": "paysage",
+      "sport": "inconnu",
+      "plan": "",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "petite",
+      "usages": [],
+      "rattachement": null,
+      "alt": "",
+      "poids_ko": 46,
+      "formats": {
+        "4x5": [
+          {
+            "fichier": "photos/web/yanasports-logo-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/yanasports-logo-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/yanasports-logo-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ]
+      }
+    }
+  }
 }
