@@ -5,6 +5,10 @@ import { FORMATS, idPhoto, SPORTS_PHOTO } from '../js/photos.js';
 export { FORMATS, idPhoto };
 export const EXTENSIONS = /\.(jpe?g|png|webp|tiff?|avif|heic|heif)$/i;
 
+// Le logo de l'association n'est pas une photo : jamais dans le catalogue ni dans photos/web/.
+// (« yanasports-logo.png », même écrit « yanasports-logo.png.png » par Windows)
+export const estLogo = chemin => /^yanasports-logo\b/i.test(String(chemin || '').split('/').pop());
+
 // Poids maximum des fichiers produits (Ko) : bandeau 16:9 en 1200 px et vignettes carrées
 export const POIDS_MAX_KO = { '16x9-1200': 120, '1x1-480': 40, '1x1-160': 40 };
 // Une photo de moins de 1200 px de large est « petite » : jamais utilisée en grand format (16:9)
@@ -138,6 +142,9 @@ export function fusionnerCatalogue(ancien, entrees) {
       usages: Array.isArray(avant.usages) ? avant.usages : defaut.usages,
       rattachement: avant.rattachement !== undefined ? avant.rattachement : defaut.rattachement,
       alt: avant.alt || '',
+      // Rattachements proposés d'après le NOM du fichier (jamais d'après un visage), à recopier dans la feuille
+      equipe_suggeree: avant.equipe_suggeree || '',
+      sportif_suggere: avant.sportif_suggere || '',
       poids_ko: e.poids_ko ?? null,
       formats: e.formats,
     };
@@ -151,12 +158,13 @@ export const AIDE_CATALOGUE = 'Fichier écrit par outils/preparer-photos.mjs. À
   + '« point_interet » (x et y en % : centre de ce qu’il faut garder au recadrage, visages et ballon compris), '
   + '« qualite » (ok, petite, floue, sombre : floue ou petite = jamais en grand), '
   + '« usages » (decor pour servir de décor du sport ; fiche, equipe, banniere, vignette sinon), '
-  + '« alt » (description factuelle, ex. « Match de basket, Pré-Nationale » ; jamais un nom deviné d’après un visage). '
+  + '« alt » (description factuelle, ex. « Match de basket, Pré-Nationale » ; jamais un nom deviné d’après un visage), '
+  + '« equipe_suggeree » et « sportif_suggere » (rattachement proposé d’après le nom du fichier : écrire le nom de la photo dans la colonne photo de Equipes ou Sportifs). '
   + 'Le crédit ne s’écrit pas ici mais dans la colonne credit_photo de la feuille.';
 
 // donnees-a-coller/photos.csv : une ligne par photo, à recopier dans la feuille
 const champ = v => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-export const COLONNES_CSV = ['fichier_original', 'photo', 'usage', 'dimensions', 'poids_ko', 'credit_suggere', 'remarque'];
+export const COLONNES_CSV = ['fichier_original', 'photo', 'usage', 'equipe_suggeree', 'sportif_suggere', 'dimensions', 'poids_ko', 'credit_suggere', 'remarque'];
 export function csvPhotos(lignes) {
   return [COLONNES_CSV.join(','), ...lignes.map(l => COLONNES_CSV.map(c => champ(l[c] ?? '')).join(','))].join('\n') + '\n';
 }

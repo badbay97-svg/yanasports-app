@@ -3,7 +3,7 @@
 import * as T from './temps.js';
 import { CONFIG } from './config.js';
 import { normaliser } from './donnees.js';
-import { h, carteActu, carteSportif, lienExterne, lienSur, grouper, texteProchain } from './composants.js';
+import { h, carteActu, carteSportif, lienExterne, lienSur, grouper, texteProchain, ligneSourceFiche } from './composants.js';
 import { picto, etatVide } from './pictos.js';
 import { photoDe, photoDecor, imgPhoto, creditPhoto } from './photos.js';
 import { adresseAppli, lienSignalement } from './vues-match.js';
@@ -136,8 +136,7 @@ export function vueSportif(M, etat, route) {
         ${ligne('Ville et pays', lieu || 'Non précisé')}
         ${ligne('Commune d’origine', s.origine)}
         ${lienSur(s.lien) ? ligne('Fiche officielle', lienExterne(s.lien, 'Voir la fiche officielle', 'lien-tactile')) : ''}
-        <div><dt>Source</dt><dd>${s.source ? (lienSur(s.source.url) ? lienExterne(s.source.url, s.source.nom, 'lien-tactile') : s.source.nom) : 'Association Yanasports'}</dd></div>
-        <div><dt>Mise à jour</dt><dd>${s.maj ? T.dateLongue(s.maj) : 'Non précisée'}</dd></div>
+        ${ligneSourceFiche(s.source || { nom: 'Association Yanasports' }, s.maj)}
       </dl>
       <div class="fm-actions">
         <button type="button" class="bouton" data-action="partager" data-sportif="${s.id}">
@@ -203,7 +202,6 @@ export function vuePlus(M, etat, route) {
         <h2 id="t-infos">Informations</h2>
         <div class="liste">
           ${ligneMenu('#/plus/apropos', 'À propos', 'Ce que fait l’application, d’où viennent les données')}
-          ${ligneMenu('#/plus/sources', 'Sources des données', 'Qui fournit les résultats et les articles')}
           ${ligneMenu(lienSignalement('Signaler une erreur', 'Page ou match concerné :'), 'Signaler une erreur', `Par e-mail à ${CONFIG.emailSignalement}`, true)}
           ${ligneMenu('#/plus/mentions', 'Mentions légales', 'Éditeur, hébergement, contenus')}
           ${ligneMenu('#/plus/confidentialite', 'Confidentialité', 'Pas de compte, pas de cookie, pas de publicité')}
@@ -217,15 +215,20 @@ export function vuePlus(M, etat, route) {
         </div>
       </section>
 
-      <p class="pied">${CONFIG.nom} · application gratuite de l’association.<br>Heures affichées : heure de Guyane.</p>`,
+      ${logoPage(h`<strong>${CONFIG.nom}</strong><br><span class="note">Application gratuite de l’association.</span>`)}
+      <p class="pied">Heures affichées : heure de Guyane.<br>
+        <a class="lien-discret" href="#/plus/sources">Sources des données</a></p>`,
   };
 }
+
+// Logo officiel en grand (À propos, Plus) : le texte alternatif est vide, le nom est écrit à côté
+const logoPage = texte => h`<div class="logo-page"><span class="logo-tuile"><img class="logo-image" src="charte/logo-80.webp" srcset="charte/logo-80.webp 1x, charte/logo-160.webp 2x" sizes="85px" width="85" height="80" alt=""></span><p>${texte}</p></div>`;
 
 // Photo de décor en tête des pages Plus et À propos (n'importe quel sport, rotation par jour)
 const photoEnTete = emplacement => { const p = photoDecor(null, '16x9', emplacement); return p ? h`<figure class="photo-entete">${imgPhoto(p, { sizes: '(min-width: 720px) 720px, 100vw' })}</figure>` : ''; };
 
 function pageAPropos() {
-  return h`${photoEnTete('a-propos')}<div class="texte-long">
+  return h`${photoEnTete('a-propos')}${logoPage(h`<strong>${CONFIG.nom}</strong>`)}<div class="texte-long">
     <p><strong>${CONFIG.nom}</strong> est une application gratuite de l’association Yanasports, en Guyane.</p>
     <p>Elle rassemble :</p>
     <ul>
@@ -234,7 +237,7 @@ function pageAPropos() {
       <li>des fiches sur des sportifs guyanais qui jouent hors de Guyane.</li>
     </ul>
     <h2>D’où viennent les informations ?</h2>
-    <p>Les calendriers, scores et classements sont repris des sites officiels des fédérations et des ligues, puis vérifiés par des bénévoles de l’association. Sous chaque score, l’application indique sa source et la date de sa mise à jour.</p>
+    <p>Les calendriers, scores et classements sont repris des sites officiels des fédérations et des ligues, puis vérifiés par des bénévoles de l’association. En bas de chaque page de compétition, et sur la fiche de chaque match, l’application indique d’où viennent les scores et la date de leur mise à jour.</p>
     <p>${CONFIG.nom} est une application indépendante : elle n’est ni éditée ni validée par les ligues ou les fédérations. Une erreur ou un retard reste possible : <strong>seules les publications officielles font foi</strong>. Vous pouvez nous signaler une erreur depuis chaque fiche de match.</p>
     <h2>Les classements</h2>
     <p>Quand un classement officiel existe, il est affiché en premier. L’application recalcule aussi chaque classement à partir des matchs terminés et signale les écarts.</p>
@@ -245,6 +248,7 @@ function pageAPropos() {
       <li>Pas de compte, pas de publicité, pas de cookie.</li>
     </ul>
     <p>Contact : <a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a></p>
+    <p><a class="lien-discret" href="#/plus/sources">Sources des données</a></p>
   </div>`;
 }
 
@@ -254,7 +258,7 @@ function pageSources(M) {
   const medias = [...new Set(M.actus.map(a => (a.media || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
   return h`<div class="texte-long">
     <h2>Résultats et classements</h2>
-    <p>Ils sont repris des sites officiels ci-dessous, source citée. Chaque score affiche sa source et la date de sa mise à jour ; quand elles ne sont pas connues, c’est écrit. Seules les publications officielles font foi.</p>
+    <p>Ils sont repris des sites officiels ci-dessous, source citée. La source et la date de mise à jour sont rappelées en bas de chaque page de compétition et sur la fiche de chaque match ; quand elles ne sont pas connues, c’est écrit. Seules les publications officielles font foi.</p>
     ${parSport.length ? h`<ul>${parSport.map(s => h`<li><strong>${s.sport ? s.sport.nom : ''}</strong> : ${lienSur(s.url) ? lienExterne(s.url, s.nom) : s.nom}${s.maj ? ` · relevé le ${T.dateCourte(s.maj)}` : ''}${s.sport && !M.matchs.some(m => m.competition.sportId === s.sport.id) ? ' · bientôt dans l’application' : ''}</li>`)}</ul>` : ''}
     ${sources.length ? h`<ul>${sources.map(s => h`<li>${lienSur(s.url) ? lienExterne(s.url, s.nom) : s.nom}</li>`)}</ul>` : ''}
     <h2>Articles</h2>
@@ -282,7 +286,7 @@ function pageMentions() {
     <h2>Indépendance</h2>
     <p>${CONFIG.nom} est une application indépendante, éditée par l’association. Elle n’est ni éditée, ni validée, ni financée par les ligues ou les fédérations sportives.</p>
     <h2>Contenus</h2>
-    <p>Les calendriers, scores et classements proviennent des sites officiels des fédérations et des ligues, cités à côté de chaque donnée. Seules les publications officielles font foi.</p>
+    <p>Les calendriers, scores et classements proviennent des sites officiels des fédérations et des ligues, cités en bas de chaque page de compétition, sur chaque fiche de match et dans la page « Sources des données ». Seules les publications officielles font foi.</p>
     <p>Les titres d’articles renvoient vers le site de leur média, qui en reste propriétaire. L’application ne reprend pas le texte des articles.</p>
     <p>Pour demander une correction ou le retrait d’un contenu : <a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a>.</p>
   </div>`;

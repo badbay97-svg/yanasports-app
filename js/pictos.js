@@ -39,6 +39,3 @@ export function etatVide(texte, { dessin = 'calendrier', lien = null, sport = nu
     ${lien || ''}
   </div>`;
 }
-
-// Trait de pinceau du logotype (en attendant le fichier de la charte dans charte/)
-export const TRAIT_PINCEAU = brut('<svg class="logo-trait" aria-hidden="true" focusable="false" viewBox="0 0 120 14" preserveAspectRatio="none"><path d="M3 9.5C22 5.2 52 3.2 84 3.6c12 .2 24 1 33 2.2-1 1.4-4 2.4-9 2.6-24 .6-52 1.8-77 4.6-11 1.2-20 1.4-27 .6-3-.4-3.4-2.6-1-4.1z"/></svg>');

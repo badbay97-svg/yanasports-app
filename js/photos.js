@@ -5,6 +5,7 @@
 // Règles de cohérence (étape 3) :
 // - trois formats seulement : 16:9, 4:5, 1:1 ;
 // - une photo « petite » ou « floue » n'est jamais utilisée en 16:9 (grand format) ;
+// - une photo « sombre » n'est jamais utilisée dans un bandeau avec du texte dessus (option texteDessus) ;
 // - jamais la même photo deux fois sur un même écran ;
 // - photo de décor : toujours du sport concerné, choisie sans hasard (même sport, même jour → même photo),
 //   avec une rotation chaque jour ; sans photo exploitable : motif de la charte ;
@@ -49,15 +50,16 @@ export function texteAlternatif(p, contexte = '') {
 }
 
 // Photo prête à afficher, ou null. Seul le crédit de la feuille (colonne credit_photo) est affiché.
-export function choisirPhoto(valeur, format, catalogue, { credit = '', contexte = '' } = {}) {
+export function choisirPhoto(valeur, format, catalogue, { credit = '', contexte = '', texteDessus = false } = {}) {
   const v = String(valeur || '').trim();
   if (!v || estAdresseWeb(v) || !catalogue || !catalogue.photos) return null;
   const id = idPhoto(v);
-  return preparer(id, catalogue.photos[id], format, { credit, contexte });
+  return preparer(id, catalogue.photos[id], format, { credit, contexte, texteDessus });
 }
-function preparer(id, p, format, { credit = '', contexte = '' } = {}) {
+function preparer(id, p, format, { credit = '', contexte = '', texteDessus = false } = {}) {
   if (!p || !p.formats) return null;
   if (format === '16x9' && ['petite', 'floue'].includes(p.qualite)) return null;
+  if (texteDessus && p.qualite === 'sombre') return null; // texte illisible sur une photo sombre
   const variantes = (p.formats[format] || [])
     .filter(x => x && /^photos\/[\w./-]+\.webp$/.test(x.fichier || '') && !x.fichier.includes('..') && x.largeur > 0 && x.hauteur > 0)
     .sort((a, b) => a.largeur - b.largeur);
@@ -89,9 +91,10 @@ export function nouvelEcran(jourCle) { ecran = { jour: jourCle || null, utilisee
 const marquer = p => { if (p) ecran.utilisees.add(p.id); return p; };
 
 // Photo d'une ligne de la feuille (colonnes photo et credit_photo) ; null si absente ou déjà sur l'écran
-export function photoDe(x, format, contexte = '') {
+// options.texteDessus : bandeau avec du texte posé sur la photo (jamais une photo sombre)
+export function photoDe(x, format, contexte = '', { texteDessus = false } = {}) {
   if (!x) return null;
-  const p = choisirPhoto(x.photo, format, catalogueCourant, { credit: x.creditPhoto, contexte });
+  const p = choisirPhoto(x.photo, format, catalogueCourant, { credit: x.creditPhoto, contexte, texteDessus });
   return p && !ecran.utilisees.has(p.id) ? marquer(p) : null;
 }
 
@@ -100,12 +103,12 @@ const empreinte = t => [...String(t)].reduce((a, c) => (a * 31 + c.charCodeAt(0)
 
 // Photo de décor : du sport demandé (ou de n'importe quel sport si sportId est vide),
 // choisie par le jour et l'emplacement, jamais deux fois sur l'écran ; null → motif de la charte.
-export function photoDecor(sportId, format, emplacement = '', contexte = '') {
+export function photoDecor(sportId, format, emplacement = '', contexte = '', { texteDessus = false } = {}) {
   if (!catalogueCourant) return null;
   const candidats = Object.entries(catalogueCourant.photos)
     .filter(([, p]) => Array.isArray(p.usages) && p.usages.includes('decor'))
     .filter(([, p]) => (sportId ? p.sport === sportId : true))
-    .map(([id, p]) => preparer(id, p, format, { contexte }))
+    .map(([id, p]) => preparer(id, p, format, { contexte, texteDessus }))
     .filter(Boolean)
     .sort((a, b) => a.id.localeCompare(b.id));
   if (!candidats.length) return null;
@@ -119,8 +122,8 @@ export function photoDecor(sportId, format, emplacement = '', contexte = '') {
 }
 
 // Photo de la ligne, sinon photo de décor du même sport
-export const photoOuDecor = (x, format, sportId, emplacement, contexte = '') =>
-  photoDe(x, format, contexte) || photoDecor(sportId, format, emplacement, contexte);
+export const photoOuDecor = (x, format, sportId, emplacement, contexte = '', options = {}) =>
+  photoDe(x, format, contexte, options) || photoDecor(sportId, format, emplacement, contexte, options);
 
 // Accueil : au plus 3 photos visibles à l'ouverture. Sur un grand écran (tablette), les photos suivantes
 // déjà à l'écran restent masquées (fond de la charte) jusqu'à ce que l'on fasse défiler la page.

@@ -92,13 +92,7 @@ async function afficher({ nouvellePage = false, focus = null } = {}) {
   if (focus) { const el = document.querySelector(focus); if (el) el.focus({ preventScroll: true }); }
 }
 
-// ── En-tête : logo de la charte s'il est déposé, en-tête réduit quand on fait défiler ──
-if (/^charte\/[\w.-]+\.(svg|png|webp)$/i.test(CONFIG.logo || '')) {
-  const img = document.createElement('img');
-  img.src = CONFIG.logo; img.alt = ''; img.className = 'logo-image'; img.height = 40;
-  img.onload = () => $('logo').classList.add('avec-image');
-  $('logo').appendChild(img);
-}
+// ── En-tête réduit quand on fait défiler ──
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([e]) => $('entete').classList.toggle('reduit', !e.isIntersecting)).observe($('sentinelle'));
 }

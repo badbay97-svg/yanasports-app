@@ -8,8 +8,8 @@ const lire = chemin => fs.readFileSync(new URL(chemin, racine), 'utf8');
 const sw = lire('sw.js');
 const coquille = [...sw.match(/const COQUILLE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
 
-test('Version du cache : yanasports-v4', () => {
-  assert.match(sw, /const CACHE = 'yanasports-v4'/);
+test('Version du cache : yanasports-v5', () => {
+  assert.match(sw, /const CACHE = 'yanasports-v5'/);
 });
 
 test('Chaque fichier de l’application est gardé pour le hors-ligne', () => {
@@ -72,4 +72,38 @@ test('Accueil léger : 60 Ko compressés au plus (hors photos et police)', () =>
     ...fs.readdirSync(new URL('config/', racine)).filter(f => f.endsWith('.json')).map(f => `config/${f}`)];
   const total = fichiers.reduce((s, f) => s + zlib.gzipSync(fs.readFileSync(new URL(f, racine)), { level: 9 }).length, 0);
   assert.ok(total <= 60 * 1024, `${(total / 1024).toFixed(1)} Ko compressés`);
+});
+
+test('Logo officiel : source intacte, versions légères, icônes et en-tête', async () => {
+  const index = lire('index.html');
+  // En-tête : le logo, texte alternatif « Yanasports », plus de logotype en texte
+  assert.match(index, /<img class="logo-image" src="charte\/logo-80\.webp" srcset="charte\/logo-80\.webp 1x, charte\/logo-160\.webp 2x"[^>]* alt="Yanasports">/);
+  assert.doesNotMatch(index, /logo-texte|logo-trait|icone\.svg/);
+  assert.match(index, /rel="apple-touch-icon" href="icons\/icone-180\.png"/);
+  assert.match(index, /rel="icon" href="icons\/favicon-32\.png"/);
+  const m = JSON.parse(lire('manifest.webmanifest'));
+  assert.ok(m.icons.some(i => i.purpose === 'maskable' && i.sizes === '512x512'));
+  for (const f of ['charte/logo-80.webp', 'charte/logo-160.webp', 'icons/icone-180.png', 'icons/icone-masquable-512.png', 'icons/favicon-32.png', 'icons/favicon-48.png']) {
+    assert.ok(fs.existsSync(new URL(f, racine)), f);
+    assert.ok(coquille.includes(f), `${f} absent de sw.js`);
+  }
+  let sharp;
+  try { sharp = (await import('sharp')).default; } catch { return; } // outil d'images non installé : contrôle des tailles sauté
+  const source = await sharp(fs.readFileSync(new URL('charte/logo.png', racine))).metadata();
+  assert.deepEqual([source.width, source.height], [910, 860], 'logo source modifié');
+  const ratio = source.width / source.height;
+  for (const [f, h] of [['charte/logo-80.webp', 80], ['charte/logo-160.webp', 160]]) {
+    const x = await sharp(fs.readFileSync(new URL(f, racine))).metadata();
+    assert.equal(x.height, h, f);
+    assert.ok(Math.abs(x.width / x.height - ratio) < 0.02, `${f} : proportions`);
+  }
+  for (const [f, c] of [['icons/icone-180.png', 180], ['icons/icone-192.png', 192], ['icons/icone-512.png', 512], ['icons/icone-masquable-512.png', 512], ['icons/favicon-32.png', 32]]) {
+    const x = await sharp(fs.readFileSync(new URL(f, racine))).metadata();
+    assert.deepEqual([x.width, x.height], [c, c], f);
+  }
+  // Icône masquable : rien d'autre que le fond en dehors des 80 % du centre
+  const { data, info } = await sharp(fs.readFileSync(new URL('icons/icone-masquable-512.png', racine))).raw().toBuffer({ resolveWithObject: true });
+  const px = (x, y) => [...data.slice((y * info.width + x) * info.channels, (y * info.width + x) * info.channels + 3)].join();
+  const fond = px(0, 0);
+  for (let k = 0; k < 512; k += 4) for (const [x, y] of [[k, 50], [k, 461], [50, k], [461, k]]) assert.equal(px(x, y), fond, `masquable : pixel ${x},${y} hors zone sûre`);
 });

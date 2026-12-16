@@ -18,7 +18,7 @@ L'application lit directement la feuille de l'association (réglage `feuille.id`
 **Onglets absents** (Sports, Competitions, Classements, Rencontres, Sources, Evenements) : l'application fonctionne sans eux.
 - Sans `Sports` : les 6 sports habituels sont utilisés.
 - Sans `Competitions` : chaque nom de compétition trouvé dans `Matchs` devient une compétition, avec le barème par défaut de son sport. Un nom contenant « coupe » est une coupe (pas de classement). Un nom contenant « féminin » est une compétition féminine.
-- Sans `Sources` : sous chaque score s'affiche « Source : non précisée ».
+- Sans `Sources` : la source par défaut du sport (`config/sources.json`) est utilisée ; sinon « source non précisée » en bas de la page de compétition et sur la fiche du match.
 - Sans `Classements` : le classement est seulement calculé.
 - Sans `Evenements` : le bandeau « Événement à venir » de l'accueil vient du fichier `config/evenements.json` (aujourd'hui : « Barrages de la Gold Cup », mars 2027).
 
@@ -303,12 +303,13 @@ Fiches des sportifs guyanais qui jouent hors de Guyane (page Ailleurs). **Chaque
 
 ## 11. `Sources`
 
-D'où viennent les informations. Affichée sous chaque score et chaque classement.
+D'où viennent les informations. Rappelée discrètement : une seule ligne en bas de chaque page de compétition (« Scores : FFF · mis à jour le 15 déc. »), la dernière ligne de la fiche d'un match, et la page Plus › Sources des données.
 
 | Colonne | Obligatoire | Description | Exemple |
 |---|---|---|---|
 | `id` | oui | Identifiant. | `src-ligue-foot` |
-| `nom` | oui | Nom affiché. | `Ligue de football` |
+| `nom` | oui | Nom complet (fiche du match, page Sources des données). | `Ligue de football` |
+| `nom_court` | non | Nom court du bas de page. Si vide : le sigle de fédération trouvé dans `nom` (FFF, FFBB…), sinon `nom`. | `LFG` |
 | `type` | non | `ligue`, `club`, `media`, `association`… | `ligue` |
 | `url` | non | Site de la source. | `https://example.com` |
 

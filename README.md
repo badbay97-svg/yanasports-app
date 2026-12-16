@@ -44,7 +44,7 @@ manifest.webmanifest  nom et icônes pour l'installation sur le téléphone
 sw.js                 fonctionnement sans connexion (service worker)
 icons/                icônes de l'application (aux couleurs de la charte)
 fonts/                police des titres Barlow Condensed (licence libre OFL, fichier OFL.txt)
-charte/               logo officiel de Yanasports, à déposer (voir charte/LISEZMOI.md)
+charte/               logo officiel de Yanasports (logo.png, jamais modifié) et ses versions légères (voir charte/LISEZMOI.md)
 photos/               photos de l'association : web/ (publiées), catalogue.json ; originaux/ reste sur l'ordinateur (voir photos/LISEZMOI.md)
 photos/demo/          photos FACTICES (formes abstraites) pour l'adresse ?demo seulement
 logos/                logos des équipes (vide : rien sans accord), voir logos/LISEZMOI.md
@@ -91,14 +91,14 @@ tests/                tests automatiques (calculs, contrastes, règles V0, audit
 |---|---|---|
 | Vert nuit | `#0b2e17` | en-tête, bandeaux, fond du thème sombre |
 | Vert | `#1d741b` | boutons, liens, résultats gagnés |
-| Citron | `#c9e265` | « SPORTS » du logo, pictogrammes, équipe suivie |
+| Citron | `#c9e265` | pictogrammes, équipe suivie |
 | Jaune | `#fffc2b` | bandeau d'événement, compte à rebours (sur vert nuit) |
 | Bleu `#1a9df1`, rouge `#ff2440` | décor seulement | jamais de texte dessus ni en texte sur blanc ; pour du texte : bleu `#0b5fa5`, rouge `#c4122f` |
 
 - Interdits : jaune du site `#ffcf5a` sur vert `#1d741b` (4,0:1) et vert sur citron (4,1:1).
 - Titres en **Barlow Condensed** (licence libre OFL, fichier dans `fonts/`) ; texte courant avec la police du téléphone.
 - Tous les contrastes sont vérifiés par `tests/contrastes.test.mjs`, qui lit les couleurs dans `css/app.css`. Pour une nouvelle couleur, ajoutez son couple dans ce test.
-- Logo : en attendant le fichier officiel, l'en-tête affiche « YANA SPORTS » écrit avec la police des titres et un trait de pinceau. Pour le vrai logo, voir `charte/LISEZMOI.md`. Aucun slogan n'est affiché.
+- Logo : le logo officiel (`charte/logo.png`), tel quel dans une tuile blanche à coins arrondis, en en-tête, sur les pages À propos et Plus, et en icône de l'application. Voir `charte/LISEZMOI.md`. Aucun slogan n'est affiché.
 
 ## Les données
 
