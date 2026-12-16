@@ -21,7 +21,7 @@ Générés par `node outils/preparer-logo.mjs` (outil de développement, après 
 | `icons/favicon-32.png`, `icons/favicon-48.png` | onglet du navigateur |
 
 Les icônes carrées sont complétées par **le blanc du fond du logo**, jamais par une autre couleur.
-Après un changement de logo : relancer l'outil, puis changer le nom du cache dans `sw.js` (par exemple `yanasports-v6` → `v7`) pour que les téléphones prennent les nouvelles icônes.
+Après un changement de logo : relancer l'outil, puis changer le nom du cache dans `sw.js` (par exemple `yanasports-v7` → `v8`) pour que les téléphones prennent les nouvelles icônes.
 
 ## Changer de logo
 1. Remplacer `charte/logo.png` par le nouveau fichier (même nom ; `.jpg` ou `.webp` acceptés).

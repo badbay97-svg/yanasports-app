@@ -84,7 +84,7 @@ Gemima Joseph (page Ailleurs) : pas découpée, comme demandé.
 ## Ce qui est publié / ce qui ne l'est pas
 
 Publié sur https://badbay97-svg.github.io/yanasports-app/#/ : le nouveau voile, les boutons en verre, le cadrage des visages,
-les choix de photos, les 7 découpes, la page d'essais. Numéro de la publication : voir le message de fin de cette session (fusion dans `main`).
+les choix de photos, les 7 découpes, la page d'essais. Publication : commit `5ed4911` sur `main` (demande de fusion n° 2), vérifiée en ligne le 16 décembre 2026 : le bandeau des barrages montre bien la photo de la sélection.
 
 Pas publié : les originaux (`photos/originaux/` ne part jamais sur GitHub), les logos (autre session), aucune donnée personnelle.
 La feuille « yanasports-donnees » n'a pas été touchée.
