@@ -215,16 +215,20 @@ export function vuePlus(M, etat, route) {
         </div>
       </section>
 
-      <p class="pied">${CONFIG.nom} · application gratuite de l’association.<br>Heures affichées : heure de Guyane.<br>
+      ${logoPage(h`<strong>${CONFIG.nom}</strong><br><span class="note">Application gratuite de l’association.</span>`)}
+      <p class="pied">Heures affichées : heure de Guyane.<br>
         <a class="lien-discret" href="#/plus/sources">Sources des données</a></p>`,
   };
 }
+
+// Logo officiel en grand (À propos, Plus) : le texte alternatif est vide, le nom est écrit à côté
+const logoPage = texte => h`<div class="logo-page"><span class="logo-tuile"><img class="logo-image" src="charte/logo-80.webp" srcset="charte/logo-80.webp 1x, charte/logo-160.webp 2x" sizes="85px" width="85" height="80" alt=""></span><p>${texte}</p></div>`;
 
 // Photo de décor en tête des pages Plus et À propos (n'importe quel sport, rotation par jour)
 const photoEnTete = emplacement => { const p = photoDecor(null, '16x9', emplacement); return p ? h`<figure class="photo-entete">${imgPhoto(p, { sizes: '(min-width: 720px) 720px, 100vw' })}</figure>` : ''; };
 
 function pageAPropos() {
-  return h`${photoEnTete('a-propos')}<div class="texte-long">
+  return h`${photoEnTete('a-propos')}${logoPage(h`<strong>${CONFIG.nom}</strong>`)}<div class="texte-long">
     <p><strong>${CONFIG.nom}</strong> est une application gratuite de l’association Yanasports, en Guyane.</p>
     <p>Elle rassemble :</p>
     <ul>

@@ -80,7 +80,6 @@ const TEXTES = [
   ['lien sur une carte', 'lien', 'surface'],
   ['bouton plein', 'bouton-texte', 'bouton-fond'],
   ['titre de l’en-tête', 'entete-texte', 'entete-fond'],
-  ['« SPORTS » du logo', 'entete-accent', 'entete-fond'],
   ['pastille À venir, forme N', 'neutre-texte', 'neutre-fond'],
   ['pastille Terminé, forme V', 'fini-texte', 'fini-fond'],
   ['pastille En cours, forme D', 'direct-texte', 'direct-fond'],

@@ -4,7 +4,7 @@
 // Seuls les fichiers de l'application sont concernés : les données de la feuille
 // sont gardées par l'application elle-même (bandeau « Données du … »).
 
-const CACHE = 'yanasports-v4';
+const CACHE = 'yanasports-v5';
 const COQUILLE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/audit.js', 'js/classement.js', 'js/composants.js', 'js/config.js', 'js/controle.js', 'js/csv.js',
@@ -13,7 +13,9 @@ const COQUILLE = [
   'config/sources.json', 'config/regles-classement.json', 'config/calendriers-attendus.json',
   'config/evenements.json', 'config/zones-classement.json', 'photos/catalogue.json',
   'fonts/barlow-condensed-700-latin.woff2',
-  'icons/icone-192.png', 'icons/icone-512.png',
+  'charte/logo-80.webp', 'charte/logo-160.webp',
+  'icons/icone-180.png', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone-masquable-512.png',
+  'icons/favicon-32.png', 'icons/favicon-48.png',
 ];
 
 self.addEventListener('install', ev => {

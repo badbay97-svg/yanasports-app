@@ -40,7 +40,6 @@
   --bouton-texte: #ffffff;
   --entete-fond: #0b2e17;
   --entete-texte: #ffffff;
-  --entete-accent: #c9e265;
   --neutre-fond: #e9eedf;
   --neutre-texte: #0b2e17;
   --fini-fond: #1d741b;
@@ -165,7 +164,7 @@ h1, h2, h3, .titre-condense { font-family: var(--police-titre); font-weight: 700
 [data-sport="volleyball"] { --accent: var(--sport-volleyball); }
 [data-sport="athletisme"] { --accent: var(--sport-athletisme); }
 
-/* ── En-tête : bande vert nuit, logotype, trait de pinceau ── */
+/* ── En-tête : bande vert nuit, logo officiel ── */
 .entete {
   position: fixed; top: 0; left: 0; right: 0; z-index: 10;
   display: flex; align-items: center; gap: 6px;
@@ -189,18 +188,19 @@ h1, h2, h3, .titre-condense { font-family: var(--police-titre); font-weight: 700
   order: 3; flex: none; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px;
   color: var(--entete-texte); text-decoration: none;
 }
-.logo-texte { display: inline-flex; gap: .18em; font-family: var(--police-titre); font-weight: 700; font-size: 1rem; line-height: 1; letter-spacing: .02em; }
-.logo-sports { position: relative; color: var(--entete-accent); }
-.logo-trait { position: absolute; left: -4%; right: -4%; bottom: -.42em; width: 108%; height: .42em; fill: var(--jaune); transition: opacity var(--duree); }
-.logo-image { display: none; height: 32px; width: auto; }
-.logo.avec-image .logo-texte { display: none; }
-.logo.avec-image .logo-image { display: block; }
-/* Accueil : le logotype en grand, à gauche */
+/* Logo officiel (charte/logo.png, fond blanc) : posé tel quel dans une tuile blanche à coins arrondis, sans détourage */
+.logo-tuile { display: inline-flex; background: #ffffff; border-radius: 10px; padding: 3px 4px; transition: padding var(--duree) ease-out; }
+.logo-image { display: block; height: 40px; width: auto; transition: height var(--duree) ease-out; }
+.entete.reduit .logo-image { height: 32px; }
+.entete.reduit .logo-tuile { padding: 2px 3px; }
+/* Accueil : le logo à gauche, puis le nom de l'application */
 .entete.accueil .logo { order: 1; }
-.entete.accueil .logo-texte { font-size: 2.05rem; transition: font-size var(--duree) ease-out; }
-.entete.accueil .entete-titre { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.entete.accueil.reduit .logo-texte { font-size: 1.5rem; }
-.entete.accueil.reduit .logo-trait { opacity: 0; }
+.entete.accueil .entete-titre { margin-left: 6px; }
+/* Logo en grand (À propos, Plus) */
+.logo-page { display: flex; align-items: center; gap: 14px; margin: 16px 0 8px; }
+.logo-page .logo-tuile { padding: 6px 8px; border-radius: 14px; box-shadow: 0 0 0 1px var(--surface-2); }
+.logo-page .logo-image { height: 80px; }
+.logo-page p { margin: 0; }
 .sentinelle { position: absolute; top: 40px; left: 0; width: 1px; height: 1px; pointer-events: none; }
 
 /* ── Bandeau (hors ligne, erreur) ─────────── */
