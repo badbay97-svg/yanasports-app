@@ -172,7 +172,7 @@ export function vueMatch(M, etat, route) {
 export function vueEquipe(M, etat, route) {
   const eq = M.equipes.get(route.parties[1]);
   // Page d'une équipe : seulement sa propre photo (colonne photo), jamais une photo de décor d'un autre club
-  const photoEq = photoDe(eq, '16x9', eq && eq.nom);
+  const photoEq = photoDe(eq, '16x9', eq && eq.nom, { texteDessus: true });
   if (!eq) return { titre: 'Équipe introuvable', retour: '#/sports', onglet: 'sports',
     contenu: etatVide('Cette équipe n’existe pas.', { dessin: 'sifflet', lien: h`<a class="bouton" href="#/sports">Voir les sports</a>` }) };
   const sport = M.sportsParId.get(eq.sportId);

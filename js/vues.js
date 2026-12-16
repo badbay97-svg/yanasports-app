@@ -153,7 +153,7 @@ export function vueSport(M, etat, route) {
     <nav class="puces" aria-label="Choix de la compétition">
       ${comps.map(c => h`<a class="puce" href="${adresse(c)}" ${c === comp ? h`aria-current="page"` : ''}>${c.nomCourt}</a>`)}
     </nav>` : '';
-  const photoComp = photoOuDecor(comp, '16x9', sport.id, 'bande', comp.nom);
+  const photoComp = photoOuDecor(comp, '16x9', sport.id, 'bande', comp.nom, { texteDessus: true });
   const entete = h`<div class="bande-sport${photoComp ? ' avec-photo' : ''}" data-sport="${sport.id}">
       ${photoComp ? imgPhoto(photoComp, { classe: 'bande-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true }) : ''}
       <span class="bande-picto">${picto(sport.id, 32)}</span>

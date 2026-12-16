@@ -52,7 +52,7 @@ export function dateEvenement(e) {
 // sous un voile vert nuit ; sinon motif de la charte. Seule image chargée en priorité.
 export function banniereEvenement(e, { maintenant, sportsParId, photo } = {}) {
   if (!e) return '';
-  if (photo === undefined) photo = photoOuDecor(e, '16x9', e.sport ? e.sport.id : null, 'banniere', e.titre);
+  if (photo === undefined) photo = photoOuDecor(e, '16x9', e.sport ? e.sport.id : null, 'banniere', e.titre, { texteDessus: true });
   const compte = compteARebours(e, maintenant);
   if (compte && compte.etat === 'passe') return '';
   const sport = e.sport && sportsParId && sportsParId.get(e.sport.id) ? sportsParId.get(e.sport.id) : null;

@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { idPhoto, planDecoupes, cadre, lireExif, fusionnerCatalogue, csvPhotos, creditSuggere, sportDuNom, valeursParDefaut, texteUsage } from '../outils/photos-commun.mjs';
+import { estLogo, idPhoto, planDecoupes, cadre, lireExif, fusionnerCatalogue, csvPhotos, creditSuggere, sportDuNom, valeursParDefaut, texteUsage } from '../outils/photos-commun.mjs';
 import { choisirPhoto, imgPhoto, definirCatalogue, nouvelEcran, photoDe, photoDecor, photoOuDecor, estAdresseWeb, texteAlternatif, limiterPhotosVisibles } from '../js/photos.js';
 import { construireModele } from '../js/donnees.js';
 import { carteActu, carteSportif } from '../js/composants.js';
@@ -114,8 +114,8 @@ test('Catalogue : ce qui est écrit à la main est gardé quand l’outil repass
 });
 
 test('photos.csv : fichier, valeur à copier, usage, dimensions, poids, crédit suggéré', () => {
-  const csv = csvPhotos([{ fichier_original: 'A, b.jpg', photo: 'a-b', usage: 'décor', dimensions: '10 × 10', poids_ko: 3, credit_suggere: 'X "Y"', remarque: '' }]);
-  assert.equal(csv, 'fichier_original,photo,usage,dimensions,poids_ko,credit_suggere,remarque\n"A, b.jpg",a-b,décor,10 × 10,3,"X ""Y""",\n');
+  const csv = csvPhotos([{ fichier_original: 'A, b.jpg', photo: 'a-b', usage: 'décor', equipe_suggeree: 'CLUB', sportif_suggere: '', dimensions: '10 × 10', poids_ko: 3, credit_suggere: 'X "Y"', remarque: '' }]);
+  assert.equal(csv, 'fichier_original,photo,usage,equipe_suggeree,sportif_suggere,dimensions,poids_ko,credit_suggere,remarque\n"A, b.jpg",a-b,décor,CLUB,,10 × 10,3,"X ""Y""",\n');
   assert.match(texteUsage(CATALOGUE.photos['factice-vert-portrait']), /Sportifs › photo/);
   assert.match(texteUsage(CATALOGUE.photos['decor-basket-1']), /décor basketball/);
 });
@@ -422,3 +422,57 @@ test('Outil preparer-photos.mjs sur les photos factices : WebP sans métadonnée
       assert.ok(pixel(cx, cy) > 230, `carré blanc perdu au recadrage (${pixel(cx, cy)})`);
     } finally { fs.rmSync(dossier, { recursive: true, force: true }); }
   });
+
+// ── Photos réelles de l'association (photos/catalogue.json) ──
+const VRAI = JSON.parse(fs.readFileSync(path.join(racine, 'photos/catalogue.json'), 'utf8'));
+const PLANS = ['portrait', 'action', 'groupe', 'public', 'lieu'];
+const USAGES = ['decor', 'fiche', 'equipe', 'banniere', 'vignette'];
+
+test('Le logo n’est pas une photo : ni dans le catalogue, ni dans photos/web/', () => {
+  assert.ok(estLogo('yanasports-logo.png') && estLogo('yanasports-logo.png.png') && estLogo('photos/web/yanasports-logo-1x1-160.webp'));
+  assert.ok(!estLogo('ara-handball-1.jpg'));
+  assert.ok(!Object.keys(VRAI.photos).some(estLogo));
+  assert.ok(!fs.readdirSync(path.join(racine, 'photos/web')).some(estLogo));
+});
+
+test('Catalogue réel : chaque photo est décrite (sport, plan, point d’intérêt, usages, texte alternatif)', () => {
+  for (const [id, p] of Object.entries(VRAI.photos)) {
+    assert.ok(VRAI._sports.includes(p.sport) && p.sport !== 'inconnu', `${id} : sport`);
+    assert.ok(PLANS.includes(p.plan), `${id} : plan`);
+    assert.ok(p.point_interet.x >= 0 && p.point_interet.x <= 100 && p.point_interet.y >= 0 && p.point_interet.y <= 100, `${id} : point`);
+    assert.ok(p.usages.length && p.usages.every(u => USAGES.includes(u)), `${id} : usages`);
+    assert.ok(p.alt && p.alt.length > 10, `${id} : texte alternatif`);
+    // Une photo de décor montre un vrai sport (le décor doit être celui de la page)
+    if (p.usages.includes('decor')) assert.ok(!['autre', 'inconnu'].includes(p.sport), `${id} : décor sans sport`);
+    // Une petite photo : jamais en bandeau (pas de 16:9, pas d'usage bannière)
+    if (p.qualite === 'petite') { assert.ok(!p.formats['16x9'], `${id} : 16:9`); assert.ok(!p.usages.includes('banniere'), id); }
+    for (const v of Object.values(p.formats).flat()) assert.ok(fs.existsSync(path.join(racine, v.fichier)), v.fichier);
+  }
+});
+
+test('Catalogue réel : le texte alternatif ne nomme personne ; un nom suggéré vient du nom du fichier', () => {
+  for (const [id, p] of Object.entries(VRAI.photos)) {
+    if (p.sportif_suggere) for (const mot of p.sportif_suggere.split(/\s+/).filter(m => m.length > 3)) {
+      assert.ok(!p.alt.includes(mot), `${id} : nom dans le texte alternatif`);
+      assert.ok(id.includes(idPhoto(mot)), `${id} : ${mot} absent du nom du fichier`);
+    }
+  }
+});
+
+test('Photo sombre : jamais dans un bandeau avec du texte dessus', () => {
+  definirCatalogue(VRAI);
+  const sombres = Object.entries(VRAI.photos).filter(([, p]) => p.qualite === 'sombre').map(([id]) => id);
+  assert.ok(sombres.length);
+  for (const id of sombres) {
+    nouvelEcran('2026-12-16');
+    assert.equal(photoDe({ photo: id }, '16x9', '', { texteDessus: true }), null, id);
+    nouvelEcran('2026-12-16');
+    assert.ok(photoDe({ photo: id }, '1x1'), `${id} : reste possible en vignette`);
+  }
+  for (let j = 1; j <= 31; j++) for (const sport of ['football', 'handball', 'basketball', 'athletisme']) {
+    nouvelEcran(`2026-12-${String(j).padStart(2, '0')}`);
+    const p = photoDecor(sport, '16x9', 'bande', '', { texteDessus: true });
+    if (p) { assert.ok(!sombres.includes(p.id), `${sport} : ${p.id}`); assert.equal(p.sport, sport); }
+  }
+  definirCatalogue(null);
+});

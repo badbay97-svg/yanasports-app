@@ -21,7 +21,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EXTENSIONS, idPhoto, planDecoupes, cadre, lireExif, fusionnerCatalogue, csvPhotos, creditSuggere,
+import { EXTENSIONS, estLogo, idPhoto, planDecoupes, cadre, lireExif, fusionnerCatalogue, csvPhotos, creditSuggere,
   LARGEUR_MIN_GRAND, FORMATS, texteUsage, conversionHeic, valeursParDefaut } from './photos-commun.mjs';
 
 const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -55,6 +55,16 @@ for (const e of fs.readdirSync(dossierOriginaux, { withFileTypes: true })) {
   }
 }
 originaux.sort();
+// Le logo (yanasports-logo…) n'est pas une photo : copié tel quel dans charte/ s'il n'y est pas encore, jamais recadré
+for (const chemin of originaux.filter(estLogo)) {
+  const ext = (/\.(png|jpe?g|svg|webp)$/i.exec(chemin) || ['.png'])[0].toLowerCase().replace('.jpeg', '.jpg');
+  const cible = path.join(racine, 'charte', `logo${ext}`);
+  if (!fs.readdirSync(path.join(racine, 'charte')).some(f => /^logo\.(png|jpe?g|svg|webp)$/i.test(f))) {
+    fs.copyFileSync(path.join(dossierOriginaux, chemin), cible);
+    console.log(`Logo copié sans modification : ${path.relative(process.cwd(), cible)} (puis : node outils/preparer-logo.mjs)`);
+  }
+}
+originaux.splice(0, originaux.length, ...originaux.filter(c => !estLogo(c)));
 if (!originaux.length) { console.log('Aucune photo dans photos/originaux/ (formats lus : JPG, PNG, WEBP, TIFF, AVIF, HEIC).'); process.exit(0); }
 fs.mkdirSync(dossierWeb, { recursive: true });
 
@@ -128,8 +138,12 @@ for (const chemin of originaux) {
 }
 
 const catalogue = fusionnerCatalogue(ancien, entrees);
+// Anciennes entrées du logo : retirées du catalogue et de photos/web/
+for (const id of Object.keys(catalogue.photos).filter(estLogo)) delete catalogue.photos[id];
+for (const f of fs.readdirSync(dossierWeb)) if (estLogo(f)) fs.unlinkSync(path.join(dossierWeb, f));
 const lignes = lignesCsv.map(l => ({
-  fichier_original: l.chemin, photo: l.id, usage: texteUsage(catalogue.photos[l.id]), dimensions: l.dimensions,
+  fichier_original: l.chemin, photo: l.id, usage: texteUsage(catalogue.photos[l.id]),
+  equipe_suggeree: catalogue.photos[l.id].equipe_suggeree, sportif_suggere: catalogue.photos[l.id].sportif_suggere, dimensions: l.dimensions,
   poids_ko: l.poids_ko, credit_suggere: l.credit_suggere, remarque: l.remarques.join(' ; '),
 }));
 fs.mkdirSync(path.dirname(fichierCatalogue), { recursive: true });

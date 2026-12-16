@@ -55,6 +55,11 @@ Chaque photo a une fiche. Modifiez ces lignes si besoin, puis relancez `node out
 - **`qualite`** : `ok`, `petite` (calculé), `floue` ou `sombre`. Une photo `petite` ou `floue` n'est jamais utilisée en grand.
 - **`usages`** : `decor` pour qu'elle serve de décor de son sport ; sinon `fiche`, `equipe`, `banniere`, `vignette`.
 - **`alt`** : description courte et factuelle lue aux personnes aveugles, par exemple « Match de basket, Pré-Nationale ». **Jamais un nom deviné d'après un visage.** Vide : l'application écrit « Action de jeu, basket — Pré-Nationale masculine » d'après le sport, le plan et la page.
+- **`equipe_suggeree`**, **`sportif_suggere`** : rattachement proposé **d'après le nom du fichier** (`geldar-handball-…` → ASC LE GELDAR DE KOUROU), jamais d'après un visage. Ce n'est qu'une proposition : la photo n'apparaît sur la page d'une équipe ou la fiche d'un sportif que si son nom est écrit dans la colonne `photo` de la feuille (voir 4). L'identifiant entre parenthèses est celui de l'équipe dans l'application.
+
+**Le logo** (`yanasports-logo…`) n'est pas une photo : l'outil le laisse de côté (ni catalogue, ni `photos/web/`). S'il n'y a pas encore de logo dans `charte/`, il l'y copie tel quel. Voir `charte/LISEZMOI.md`.
+
+**Photo `sombre`** : jamais dans un bandeau avec du texte posé dessus (bandeau d'événement, bandeau de compétition, en-tête d'équipe) ; possible en vignette, en tuile ou en tête de la page Plus.
 
 ## 4. Relier une photo dans la feuille
 
@@ -66,7 +71,9 @@ Si `photo` est vide (ou le nom inconnu), l'application choisit **une photo de d�
 
 ## 5. Publier
 
-Envoyez sur GitHub le dossier `photos/web/` et le fichier `photos/catalogue.json` (bouton **Add file › Upload files**), jamais `photos/originaux/`.
+Envoyez sur GitHub le dossier `photos/web/` et le fichier `photos/catalogue.json` (bouton **Add file › Upload files**, ou `git add photos/web photos/catalogue.json`, `git commit`, `git push`), jamais `photos/originaux/`.
+
+Après une modification de `point_interet`, **relancez l'outil sur l'ordinateur qui a les originaux** : c'est lui qui refait les recadrages de `photos/web/`. Sans cela, les anciens recadrages restent en ligne.
 
 ## Règles d'affichage (automatiques)
 
