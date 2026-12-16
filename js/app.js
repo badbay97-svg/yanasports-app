@@ -2,10 +2,10 @@
 
 import * as T from './temps.js';
 import { CONFIG } from './config.js';
-import { construireModele, telechargerTout, lireMemoire, ecrireMemoire } from './donnees.js';
+import { construireModele, telechargerTout, lireMemoire, ecrireMemoire, modeDemo } from './donnees.js';
 import { h, definirFavoris } from './composants.js';
 import { lireFavoris, basculerFavori } from './favoris.js';
-import { definirCatalogue, nouvelEcran, limiterPhotosVisibles } from './photos.js';
+import { definirCatalogue, definirChoix, nouvelEcran, limiterPhotosVisibles } from './photos.js';
 import { vueAccueil, vueSports, vueSport, vueIntrouvable } from './vues.js';
 
 const etat = { modele: null, paquet: null, horsLigne: false, chargement: false, favoris: lireFavoris(), installation: null };
@@ -88,6 +88,8 @@ async function afficher({ nouvellePage = false, focus = null } = {}) {
   });
   if (nouvellePage) { window.scrollTo(0, 0); $('titre').focus({ preventScroll: true }); }
   else window.scrollTo(0, defilement);
+  // Photos cadrées sur leur point d'intérêt à toutes les largeurs (chargé après l'affichage : l'image a déjà une bonne position)
+  import('./cadrage.js').then(m => m.suivreCadrage($('contenu'))).catch(() => {});
   if (vue.accueil) limiterPhotosVisibles($('contenu'), 3); // pas plus de 3 photos visibles à l'ouverture
   if (focus) { const el = document.querySelector(focus); if (el) el.focus({ preventScroll: true }); }
 }
@@ -206,6 +208,7 @@ function utiliser(paquet) {
   const config = paquet.config || {};
   etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources, evenements: config.evenements, photos: config.photos });
   definirCatalogue(etat.modele.photos);
+  definirChoix(modeDemo() ? null : config.photosChoix); // config/photos-choix.json (pas en démonstration)
   if (etat.modele.alertes.length) console.warn('Alertes sur les données :', etat.modele.alertes);
 }
 

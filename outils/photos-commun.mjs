@@ -1,8 +1,8 @@
 // Fonctions de l'outil preparer-photos.mjs qui n'ont pas besoin de sharp (testées par tests/photos.test.mjs).
 
-import { FORMATS, idPhoto, SPORTS_PHOTO } from '../js/photos.js';
+import { FORMATS, idPhoto, SPORTS_PHOTO, cadre } from '../js/photos.js';
 
-export { FORMATS, idPhoto };
+export { FORMATS, idPhoto, cadre };
 export const EXTENSIONS = /\.(jpe?g|png|webp|tiff?|avif|heic|heif)$/i;
 
 // Le logo de l'association n'est pas une photo : jamais dans le catalogue ni dans photos/web/.
@@ -10,7 +10,7 @@ export const EXTENSIONS = /\.(jpe?g|png|webp|tiff?|avif|heic|heif)$/i;
 export const estLogo = chemin => /^yanasports-logo\b/i.test(String(chemin || '').split('/').pop());
 
 // Poids maximum des fichiers produits (Ko) : bandeau 16:9 en 1200 px et vignettes carrées
-export const POIDS_MAX_KO = { '16x9-1200': 120, '1x1-480': 40, '1x1-160': 40 };
+export const POIDS_MAX_KO = { '16x9-1200': 120, '4x5-1080': 160, '1x1-480': 40, '1x1-160': 40 };
 // Une photo de moins de 1200 px de large est « petite » : jamais utilisée en grand format (16:9)
 export const LARGEUR_MIN_GRAND = 1200;
 
@@ -39,10 +39,12 @@ export function sportDuNom(chemin) {
 // Pour chaque format : le plus grand cadre au bon rapport qui tient dans la photo ;
 // une largeur plus grande que ce cadre est ramenée à sa taille (jamais d'agrandissement).
 // Photo petite ou floue : pas de format 16:9 (jamais en grand).
-export function planDecoupes(id, largeur, hauteur, { qualite = 'ok' } = {}) {
+// Photo choisie pour un bandeau (usage « banniere ») : le 4:5 existe aussi en 1080 px (net sur les grands téléphones).
+export function planDecoupes(id, largeur, hauteur, { qualite = 'ok', banniere = false } = {}) {
   const plan = [];
-  for (const [format, { ratio, largeurs }] of Object.entries(FORMATS)) {
+  for (const [format, { ratio, largeurs: base }] of Object.entries(FORMATS)) {
     if (format === '16x9' && (qualite === 'petite' || qualite === 'floue')) continue;
+    const largeurs = format === '4x5' && banniere ? [1080, ...base] : base;
     const maxLargeur = Math.min(largeur, Math.floor(hauteur * ratio));
     const vues = new Set();
     for (const cible of largeurs) {
@@ -56,16 +58,7 @@ export function planDecoupes(id, largeur, hauteur, { qualite = 'ok' } = {}) {
   return plan;
 }
 
-// Cadre (zone gardée) au rapport voulu, centré sur le point d'intérêt (x, y en %), sans sortir de la photo.
-export function cadre(largeur, hauteur, ratio, point = { x: 50, y: 50 }) {
-  const cl = Math.min(largeur, Math.floor(hauteur * ratio));
-  const ch = Math.min(hauteur, Math.round(cl / ratio));
-  const cx = (Number.isFinite(+point.x) ? +point.x : 50) / 100 * largeur;
-  const cy = (Number.isFinite(+point.y) ? +point.y : 50) / 100 * hauteur;
-  const left = Math.round(Math.min(Math.max(cx - cl / 2, 0), largeur - cl));
-  const top = Math.round(Math.min(Math.max(cy - ch / 2, 0), hauteur - ch));
-  return { left, top, width: cl, height: ch };
-}
+// cadre() : voir js/photos.js (même calcul dans l'outil et dans l'application)
 
 export const orientationDe = (l, hh) => (l > hh * 1.05 ? 'paysage' : hh > l * 1.05 ? 'portrait' : 'carre');
 
@@ -145,6 +138,13 @@ export function fusionnerCatalogue(ancien, entrees) {
       // Rattachements proposés d'après le NOM du fichier (jamais d'après un visage), à recopier dans la feuille
       equipe_suggeree: avant.equipe_suggeree || '',
       sportif_suggere: avant.sportif_suggere || '',
+      // Catégorie (masculin, feminin) si elle ne se déduit pas de l'équipe suggérée ; écrite à la main
+      ...(avant.categorie ? { categorie: avant.categorie } : {}),
+      // Voile local derrière le texte, mesuré sur les images produites (voir voileNecessaire)
+      ...(e.voile !== undefined ? { voile: e.voile, luminance_texte: e.luminance_texte }
+        : avant.voile !== undefined ? { voile: avant.voile, luminance_texte: avant.luminance_texte } : {}),
+      // Découpe (fond retiré) faite par outils/detourer-photos.mjs, gardée telle quelle
+      ...(avant.decoupe ? { decoupe: avant.decoupe, decoupe_depuis: avant.decoupe_depuis } : {}),
       poids_ko: e.poids_ko ?? null,
       formats: e.formats,
     };
@@ -159,7 +159,10 @@ export const AIDE_CATALOGUE = 'Fichier écrit par outils/preparer-photos.mjs. À
   + '« qualite » (ok, petite, floue, sombre : floue ou petite = jamais en grand), '
   + '« usages » (decor pour servir de décor du sport ; fiche, equipe, banniere, vignette sinon), '
   + '« alt » (description factuelle, ex. « Match de basket, Pré-Nationale » ; jamais un nom deviné d’après un visage), '
-  + '« equipe_suggeree » et « sportif_suggere » (rattachement proposé d’après le nom du fichier : écrire le nom de la photo dans la colonne photo de Equipes ou Sportifs). '
+  + '« equipe_suggeree » et « sportif_suggere » (rattachement proposé d’après le nom du fichier : écrire le nom de la photo dans la colonne photo de Equipes ou Sportifs ; une photo avec un sportif_suggere n’apparaît que sur sa fiche et sur la page de son équipe), '
+  + '« categorie » (masculin ou feminin, si l’équipe suggérée ne le dit pas), '
+  + '« voile » et « luminance_texte » (mesurés par l’outil : force du voile vert nuit derrière le texte, de 0,15 pour une photo sombre à 0,7 et plus pour une photo très claire), '
+  + '« decoupe » (sportif détouré par outils/detourer-photos.mjs). '
   + 'Le crédit ne s’écrit pas ici mais dans la colonne credit_photo de la feuille.';
 
 // donnees-a-coller/photos.csv : une ligne par photo, à recopier dans la feuille
@@ -187,3 +190,58 @@ export const creditSuggere = exif => (exif ? (exif.auteur || exif.copyright || '
 // Commandes pour convertir un HEIC que sharp ne sait pas lire
 export const conversionHeic = f => `macOS : sips -s format jpeg "${f}" --out "${f.replace(/\.hei[cf]$/i, '.jpg')}"  ·  `
   + `Windows/Linux (ImageMagick) : magick "${f}" "${f.replace(/\.hei[cf]$/i, '.jpg')}"`;
+
+// ── Voile local derrière le texte posé sur une photo ──
+// Le texte (blanc) occupe le bas des bandeaux et des tuiles. On mesure la luminosité de cette zone
+// (percentile 95 : ses parties les plus claires, pas la moyenne), puis on calcule le voile vert nuit
+// juste nécessaire pour que le texte blanc garde un contraste d'au moins 4,5:1 (norme WCAG AA).
+// Zone mesurée : de 40 % de la hauteur jusqu'en bas (le texte n'occupe que les 42 % du bas, mais le cadrage
+// sur le point d'intérêt peut faire monter ou descendre l'image : la mesure couvre ce déplacement).
+export const ZONE_TEXTE_HAUT = 0.4;
+export const VOILE_MIN = 0.15;
+export const VOILE_MAX_HABITUEL = 0.7; // au-delà, seulement si le contraste l'exige (photo très claire)
+export const CONTRASTE_TEXTE = 4.5;
+const VERT_NUIT = [11, 46, 23];
+const lineaire = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+// Luminance relative (0 = noir, 1 = blanc) d'une couleur sRGB 0–255
+export const luminance = (r, g, b) => 0.2126 * lineaire(r) + 0.7152 * lineaire(g) + 0.0722 * lineaire(b);
+// Gris sRGB (0–255) de luminance Y
+export function grisDeLuminance(y) {
+  const c = y <= 0.03928 / 12.92 ? y * 12.92 : 1.055 * y ** (1 / 2.4) - 0.055;
+  return Math.max(0, Math.min(255, c * 255));
+}
+// Luminance du fond obtenu en posant le voile vert nuit (opacité alpha) sur une zone de luminance Y
+export function luminanceVoilee(y, alpha) {
+  const g = grisDeLuminance(y);
+  return luminance(...VERT_NUIT.map(v => alpha * v + (1 - alpha) * g));
+}
+export const contrasteBlanc = yFond => 1.05 / (yFond + 0.05);
+// Textes posés sur le voile : blanc (titres, dates) et jaune #fffc2b (compte à rebours)
+export const TEXTES_SUR_PHOTO = { blanc: luminance(255, 255, 255), jaune: luminance(255, 252, 43) };
+export const contrasteSur = (yTexte, yFond) => (Math.max(yTexte, yFond) + 0.05) / (Math.min(yTexte, yFond) + 0.05);
+// Voile juste nécessaire pour le blanc ET le jaune (arrondi au 0,05 supérieur, petite marge), au moins VOILE_MIN
+export function voileNecessaire(yP95) {
+  for (let a = VOILE_MIN; a <= 1.0001; a += 0.01) {
+    const fond = luminanceVoilee(yP95, a);
+    if (Object.values(TEXTES_SUR_PHOTO).every(t => contrasteSur(t, fond) >= CONTRASTE_TEXTE + 0.05)) return Math.min(1, Math.ceil((a - 1e-9) * 20) / 20);
+  }
+  return 1;
+}
+// Percentile p (0–100) d'une liste de valeurs
+export function percentile(valeurs, p) {
+  if (!valeurs.length) return 0;
+  const t = Float64Array.from(valeurs).sort();
+  return t[Math.min(t.length - 1, Math.max(0, Math.ceil((p / 100) * t.length) - 1))];
+}
+// Pixels RGB(A) bruts → luminance au percentile 95 de la zone de texte
+export function luminanceZoneTexte(data, largeur, hauteur, canaux) {
+  const debut = Math.floor(hauteur * ZONE_TEXTE_HAUT);
+  const vals = [];
+  for (let y = debut; y < hauteur; y++) {
+    for (let x = 0; x < largeur; x++) {
+      const i = (y * largeur + x) * canaux;
+      vals.push(luminance(data[i], data[i + 1], data[i + 2]));
+    }
+  }
+  return percentile(vals, 95);
+}

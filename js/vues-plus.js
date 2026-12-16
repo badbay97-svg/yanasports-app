@@ -5,7 +5,7 @@ import { CONFIG } from './config.js';
 import { normaliser } from './donnees.js';
 import { h, carteActu, carteSportif, lienExterne, lienSur, grouper, texteProchain, ligneSourceFiche } from './composants.js';
 import { picto, etatVide } from './pictos.js';
-import { photoDe, photoDecor, imgPhoto, creditPhoto } from './photos.js';
+import { photoDe, photoEmplacement, imgPhoto, creditPhoto } from './photos.js';
 import { adresseAppli, lienSignalement } from './vues-match.js';
 import { sportifsDuWeekEnd } from './vues.js';
 
@@ -103,8 +103,10 @@ export function texteSportif(s) {
 
 export function vueSportif(M, etat, route) {
   const s = M.sportifs.find(x => x.id === route.parties[1]);
-  // Fiche nominative : seulement la photo rattachée au sportif dans la feuille, jamais une photo de décor
-  const photoS = photoDe(s, '4x5', s && s.nom);
+  // Fiche nominative : la photo de la feuille, sinon les photos de CETTE personne (config/photos-choix.json « fiches »,
+  // ou photos du catalogue à son nom) ; jamais une photo de décor
+  const photoS = s && (photoDe(s, '4x5', s.nom)
+    || photoEmplacement('fiches', [s.id, s.nom], '4x5', { sportif: s.nom }, { contexte: s.nom, auto: true }));
   if (!s) return { titre: 'Fiche introuvable', onglet: 'ailleurs', retour: '#/ailleurs',
     contenu: etatVide('Cette fiche n’existe pas ou a été retirée.', { dessin: 'monde', lien: h`<a class="bouton" href="#/ailleurs">Voir tous les sportifs</a>` }) };
 
@@ -224,8 +226,9 @@ export function vuePlus(M, etat, route) {
 // Logo officiel en grand (À propos, Plus) : le texte alternatif est vide, le nom est écrit à côté
 const logoPage = texte => h`<div class="logo-page"><span class="logo-tuile"><img class="logo-image" src="charte/logo-80.webp" srcset="charte/logo-80.webp 1x, charte/logo-160.webp 2x" sizes="85px" width="85" height="80" alt=""></span><p>${texte}</p></div>`;
 
-// Photo de décor en tête des pages Plus et À propos (n'importe quel sport, rotation par jour)
-const photoEnTete = emplacement => { const p = photoDecor(null, '16x9', emplacement); return p ? h`<figure class="photo-entete">${imgPhoto(p, { sizes: '(min-width: 720px) 720px, 100vw' })}</figure>` : ''; };
+// Photo en tête des pages Plus et À propos : config/photos-choix.json « pages », sinon décor (rotation par jour).
+// Aucun texte posé dessus : photo entière, sans voile.
+const photoEnTete = emplacement => { const p = photoEmplacement('pages', [emplacement], '16x9', {}, { emplacement }); return p ? h`<figure class="photo-entete">${imgPhoto(p, { sizes: '(min-width: 720px) 720px, 100vw', decorative: true })}</figure>` : ''; };
 
 function pageAPropos() {
   return h`${photoEnTete('a-propos')}${logoPage(h`<strong>${CONFIG.nom}</strong>`)}<div class="texte-long">

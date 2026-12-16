@@ -3,7 +3,7 @@
 import * as T from './temps.js';
 import { STATUTS } from './donnees.js';
 import { picto } from './pictos.js';
-import { photoDe, imgPhoto, creditPhoto } from './photos.js';
+import { photoDe, photoEmplacement, premiereAdmise, estSelectionGuyane, choixCourant, imgPhoto, creditPhoto } from './photos.js';
 
 import { h, brut } from './html.js';
 export { h, brut };
@@ -159,8 +159,13 @@ export function carteMatch(m, { avecCompetition = true, avecDate = true } = {}) 
     : (montrer || attente) && avecDate && avecCompetition ? `${T.dateCourte(m.date)} · ${T.heure(m.date)}` : '';
   const bas = [quand, m.lieu && m.lieu.nom, precision(m)].filter(Boolean).join(' · ');
   const vainqueurTexte = g ? (g === 'dom' ? m.domicile : m.exterieur) : null;
+  // Match de la sélection de Guyane : sa photo en haut de la carte (config/photos-choix.json « selection_guyane »),
+  // sans texte posé dessus
+  const sel = estSelectionGuyane(m) && choixCourant().selection_guyane;
+  const affiche = sel ? premiereAdmise([sel.photo], ['16x9', '4x5', '1x1'], { type: 'match', sport: sportId }) : null;
 
-  return h`<a class="carte-match st-${st.style}" data-sport="${sportId}" href="#/match/${encodeURIComponent(m.id)}">
+  return h`<a class="carte-match st-${st.style}${affiche ? ' avec-affiche' : ''}" data-sport="${sportId}" href="#/match/${encodeURIComponent(m.id)}">
+    ${affiche ? h`<span class="cm-affiche">${imgPhoto(affiche, { classe: 'cm-affiche-photo', sizes: '(min-width: 720px) 680px, 92vw', cible: { x: 50, y: 38 }, decorative: true })}</span>` : ''}
     <div class="cm-haut"><span class="cm-contexte">${haut}</span>${badgeMatch(m)}</div>
     <div class="cm-corps">
       ${cote(m.domicile, 'dom')}
@@ -210,7 +215,7 @@ export function texteProchain(p) {
 export function carteSportif(s) {
   const lieu = [s.ville, s.pays].filter(Boolean).join(', ');
   const aVenir = s.prochain && T.cleJour(s.prochain.date) >= T.cleJour(T.maintenant());
-  const p = photoDe(s, '1x1', s.nom);
+  const p = photoDe(s, '1x1', s.nom) || photoEmplacement('fiches', [s.id, s.nom], '1x1', { sportif: s.nom }, { contexte: s.nom });
   return h`<a class="carte${p ? ' avec-vignette' : ''}" href="#/sportif/${encodeURIComponent(s.id || '')}">
     ${vignette(p)}<div class="carte-texte">
     <div class="carte-meta carte-sport">${s.sport ? h`${picto(s.sport.id, 16)}${s.sport.nom}` : 'Sport non précisé'}${s.poste ? ` · ${s.poste}` : ''}</div>

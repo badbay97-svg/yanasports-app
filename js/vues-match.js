@@ -6,7 +6,7 @@ import { STATUTS } from './donnees.js';
 import { calculerClassement } from './classement.js';
 import { h, badge, badgeMatch, carteMatch, etoile, estFavori, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, couleursDuMatch, ligneSourceFiche } from './composants.js';
 import { picto, etatVide } from './pictos.js';
-import { photoDe, imgPhoto, creditPhoto } from './photos.js';
+import { photoDe, photoEmplacement, imgPhoto, creditPhoto, styleVoile } from './photos.js';
 
 const enc = encodeURIComponent;
 const nomDe = cote => cote.equipe ? cote.equipe.nom : cote.texte;
@@ -171,8 +171,10 @@ export function vueMatch(M, etat, route) {
 // ══ PAGE D'UNE ÉQUIPE ════════════════════════════════════════
 export function vueEquipe(M, etat, route) {
   const eq = M.equipes.get(route.parties[1]);
-  // Page d'une équipe : seulement sa propre photo (colonne photo), jamais une photo de décor d'un autre club
-  const photoEq = photoDe(eq, '16x9', eq && eq.nom, { texteDessus: true });
+  // Page d'une équipe : sa photo (colonne photo de la feuille), sinon SES photos (config/photos-choix.json « equipes »,
+  // ou photos du catalogue suggérées pour cette équipe). Jamais la photo d'une autre équipe, jamais un décor.
+  const photoEq = eq && (photoDe(eq, ['16x9', '4x5'], eq.nom, { texteDessus: true })
+    || photoEmplacement('equipes', [eq.id], ['16x9', '4x5'], { sport: eq.sportId, equipe: eq.id }, { contexte: eq.nom, texteDessus: true, auto: true, emplacement: `equipe-${eq.id}` }));
   if (!eq) return { titre: 'Équipe introuvable', retour: '#/sports', onglet: 'sports',
     contenu: etatVide('Cette équipe n’existe pas.', { dessin: 'sifflet', lien: h`<a class="bouton" href="#/sports">Voir les sports</a>` }) };
   const sport = M.sportsParId.get(eq.sportId);
@@ -198,7 +200,7 @@ export function vueEquipe(M, etat, route) {
   return {
     titre: eq.nom, onglet: 'sports', retour: `#/sport/${enc(eq.sportId)}`,
     contenu: h`
-      <div class="fe-entete${photoEq ? ' avec-photo' : ''}" data-sport="${eq.sportId}">${photoEq ? imgPhoto(photoEq, { classe: 'bande-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true }) : ''}${pastille(eq, '', 64)}
+      <div class="fe-entete${photoEq ? ' avec-photo' : ''}" data-sport="${eq.sportId}"${styleVoile(photoEq)}>${photoEq ? imgPhoto(photoEq, { classe: 'bande-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true, cible: { x: 50, y: 30 } }) : ''}${pastille(eq, '', 64)}
         <div><p class="fe-nom">${eq.nom}</p>
         <p class="fe-detail">${sport ? h`${picto(sport.id, 16)}${sport.nom}` : ''}${eq.categorie === 'feminin' ? ' féminin' : ''}${eq.commune ? ` · ${eq.commune}` : ''}${eq.lieu ? ` · ${eq.lieu.nom}` : ''}</p></div>${creditPhoto(photoEq)}</div>
       <div class="fm-actions">${boutonSuivre(eq)}</div>

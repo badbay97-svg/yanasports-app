@@ -5,7 +5,7 @@ import { calculerClassement, comparerAvecOfficiel, matchCompte, pointsDuMatch } 
 import { h, brut, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, piedSource, libelleSources, majLaPlusRecente, grouper, etoile, estFavori, resultatEnAttente, lienSur } from './composants.js';
 import { picto, etatVide } from './pictos.js';
 import { choisirEvenement, banniereEvenement } from './evenement.js';
-import { photoDe, photoDecor, photoOuDecor, imgPhoto, creditPhoto } from './photos.js';
+import { photoDe, photoEmplacement, imgPhoto, creditPhoto, styleVoile } from './photos.js';
 
 const parDate = (a, b) => (a.date?.getTime() ?? Infinity) - (b.date?.getTime() ?? Infinity);
 const liste = (elements, rendu, siVide, dessin = 'calendrier') => elements.length
@@ -87,7 +87,7 @@ export function vueAccueil(M, etat) {
 }
 
 // Carte « À la une » : petite image à gauche (photo, sinon pictogramme du sport), titre à droite (2 lignes)
-export function carteUne(a, photo = photoOuDecor(a, '1x1', a.sport ? a.sport.id : null, 'une')) {
+export function carteUne(a, photo = photoDe(a, '1x1') || (a.sport ? photoEmplacement('vignettes', [a.sport.id], '1x1', { sport: a.sport.id }, { emplacement: 'une' }) : null)) {
   return h`<a class="carte-une" href="${lienSur(a.url) || '#/actus'}" target="_blank" rel="noopener noreferrer"${a.sport ? brut(` data-sport="${a.sport.id}"`) : ''}>
     <span class="vignette-bloc"><span class="une-visuel">${photo ? imgPhoto(photo, { sizes: '88px' }) : picto(a.sport ? a.sport.id : 'journal', 32)}</span>${creditPhoto(photo, 'credit-vignette')}</span>
     <span class="une-texte">
@@ -97,11 +97,13 @@ export function carteUne(a, photo = photoOuDecor(a, '1x1', a.sport ? a.sport.id 
   </a>`;
 }
 
-// Tuile d'un sport : fond vert nuit, pictogramme, nom ; photo de la première compétition qui en a une, sous un voile
-export function tuileSport(M, s, photo = photoDe(M.competitions.find(c => c.sportId === s.id && c.photo), '1x1') || photoDecor(s.id, '1x1', `tuile-${s.id}`)) {
+// Tuile d'un sport : fond vert nuit, pictogramme, nom ; photo de la première compétition qui en a une,
+// sinon celle de config/photos-choix.json (« tuiles »), sinon motif. Voile local derrière le nom seulement.
+export function tuileSport(M, s, photo = photoDe(M.competitions.find(c => c.sportId === s.id && c.photo), '1x1')
+  || photoEmplacement('tuiles', [s.id], '1x1', { sport: s.id }, { emplacement: `tuile-${s.id}` })) {
   const n = M.matchs.filter(m => m.competition.sportId === s.id && m.statut === 'a_venir' && !resultatEnAttente(m)).length;
-  return h`<a class="tuile-sport${photo ? ' avec-photo' : ''}" data-sport="${s.id}" href="#/sport/${encodeURIComponent(s.id)}">
-    ${photo ? imgPhoto(photo, { classe: 'tuile-photo', sizes: '(min-width: 720px) 340px, 50vw' }) : ''}
+  return h`<a class="tuile-sport${photo ? ' avec-photo' : ''}" data-sport="${s.id}" href="#/sport/${encodeURIComponent(s.id)}"${styleVoile(photo)}>
+    ${photo ? imgPhoto(photo, { classe: 'tuile-photo', sizes: '(min-width: 720px) 340px, 50vw', cible: { x: 50, y: 34 }, decorative: true }) : ''}
     <span class="tuile-picto">${picto(s.id, 28)}</span>
     <span class="tuile-nom">${s.nom}</span>
     ${n ? h`<span class="tuile-detail">${n} match${n > 1 ? 's' : ''} à venir</span>` : ''}
@@ -153,9 +155,12 @@ export function vueSport(M, etat, route) {
     <nav class="puces" aria-label="Choix de la compétition">
       ${comps.map(c => h`<a class="puce" href="${adresse(c)}" ${c === comp ? h`aria-current="page"` : ''}>${c.nomCourt}</a>`)}
     </nav>` : '';
-  const photoComp = photoOuDecor(comp, '16x9', sport.id, 'bande', comp.nom, { texteDessus: true });
-  const entete = h`<div class="bande-sport${photoComp ? ' avec-photo' : ''}" data-sport="${sport.id}">
-      ${photoComp ? imgPhoto(photoComp, { classe: 'bande-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true }) : ''}
+  // Photo de la compétition (feuille), sinon config/photos-choix.json (« bandes ») : même sport, même catégorie
+  const photoComp = photoDe(comp, ['16x9', '4x5'], comp.nom, { texteDessus: true })
+    || photoEmplacement('bandes', [comp.id, sport.id], ['16x9', '4x5'], { sport: sport.id, categorie: comp.categorie || '' },
+      { contexte: comp.nom, texteDessus: true, emplacement: 'bande' });
+  const entete = h`<div class="bande-sport${photoComp ? ' avec-photo' : ''}" data-sport="${sport.id}"${styleVoile(photoComp)}>
+      ${photoComp ? imgPhoto(photoComp, { classe: 'bande-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true, cible: { x: 50, y: 32 } }) : ''}
       <span class="bande-picto">${picto(sport.id, 32)}</span>
       <h2 class="bande-titre">${comp.nom}${comp.saison ? h` <span class="bande-saison">saison ${comp.saison}</span>` : ''}</h2>
       ${creditPhoto(photoComp)}

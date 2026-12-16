@@ -444,8 +444,12 @@ test('Catalogue réel : chaque photo est décrite (sport, plan, point d’intér
     assert.ok(p.alt && p.alt.length > 10, `${id} : texte alternatif`);
     // Une photo de décor montre un vrai sport (le décor doit être celui de la page)
     if (p.usages.includes('decor')) assert.ok(!['autre', 'inconnu'].includes(p.sport), `${id} : décor sans sport`);
-    // Une petite photo : jamais en bandeau (pas de 16:9, pas d'usage bannière)
-    if (p.qualite === 'petite') { assert.ok(!p.formats['16x9'], `${id} : 16:9`); assert.ok(!p.usages.includes('banniere'), id); }
+    // Une petite photo : jamais en 16:9. Exception voulue par l'association (décembre 2026) : la photo de la sélection
+    // de Guyane sert au bandeau des barrages, en 4:5 seulement (cadrée sur le point d'intérêt), jamais en 16:9.
+    if (p.qualite === 'petite') {
+      assert.ok(!p.formats['16x9'], `${id} : 16:9`);
+      if (p.usages.includes('banniere')) assert.ok(p.formats['4x5'] && p.largeur >= 1000, `${id} : bandeau en 4:5 seulement, original de 1000 px au moins`);
+    }
     for (const v of Object.values(p.formats).flat()) assert.ok(fs.existsSync(path.join(racine, v.fichier)), v.fichier);
   }
 });

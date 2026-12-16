@@ -3,7 +3,7 @@
 // Couleur : celle du texte autour (currentColor) ; l'accent du sport vient de la feuille de style.
 
 import { h, brut } from './html.js';
-import { photoDecor, imgPhoto } from './photos.js';
+import { photoEmplacement, imgPhoto } from './photos.js';
 
 const TRACES = {
   football: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9zM12 7.6V3.2M16.2 10.6l4.2-1.4M14.6 15.5l2.6 3.6M9.4 15.5l-2.6 3.6M7.8 10.6 3.6 9.2',
@@ -29,12 +29,14 @@ export function picto(nom, taille = 24, classe = 'picto') {
 }
 
 // État vide illustré : un pictogramme dans un rond citron, une phrase courte, un lien éventuel.
-// photo : par défaut, photo de décor du sport (s'il est donné) à la place du dessin ; 'tous' = décor de n'importe
-// quel sport (pages sans sport : Actus, Ailleurs) ; false = jamais (accueil, pages d'erreur).
+// photo : par défaut, photo du sport (s'il est donné ; config/photos-choix.json « vides ») à la place du dessin ;
+// 'tous' = pages sans sport (Actus, Ailleurs) : seulement la photo réglée dans « pages » (vide-journal, vide-monde) ;
+// false = jamais (accueil, pages d'erreur).
 export function etatVide(texte, { dessin = 'calendrier', lien = null, sport = null, photo = true } = {}) {
-  const decor = photo === 'tous' ? photoDecor(null, '16x9', `vide-${dessin}`) : (photo && sport ? photoDecor(sport, '16x9', `vide-${sport}`) : null);
+  const decor = photo === 'tous' ? photoEmplacement('pages', [`vide-${dessin}`], '16x9', {}, { auto: false })
+    : (photo && sport ? photoEmplacement('vides', [sport], '16x9', { sport }, { emplacement: `vide-${sport}` }) : null);
   return h`<div class="etat-vide${decor ? ' avec-photo' : ''}"${sport ? brut(` data-sport="${sport}"`) : ''}>
-    ${decor ? imgPhoto(decor, { classe: 'etat-vide-photo', sizes: '(min-width: 720px) 680px, 92vw' }) : h`<span class="etat-vide-rond">${picto(dessin, 32)}</span>`}
+    ${decor ? imgPhoto(decor, { classe: 'etat-vide-photo', sizes: '(min-width: 720px) 680px, 92vw', decorative: true }) : h`<span class="etat-vide-rond">${picto(dessin, 32)}</span>`}
     <p>${texte}</p>
     ${lien || ''}
   </div>`;
