@@ -164,3 +164,130 @@ export function initiales(nom) {
 
 // Équipes de démonstration (dossier donnees/) : jamais dans la liste des logos attendus
 export const estEquipeDemo = e => /\(exemple\)|^Équipe [A-Z]$|^Éq\. [A-Z]$/i.test(e.nom || '') || /^(fb|bb|hb|vb|fs)-[a-z]$/.test(e.id || '');
+
+// ── Attribution des fichiers de logos/originaux/ aux équipes ──
+// fichiers : noms de fichiers ; equipes : [{ id, nom, nomCourt, sport, alias }] ;
+// correspondances : [{ fichier, equipe }] (logos/correspondances.csv, rempli par l'association : equipe = identifiant ou nom exact).
+// Ordre de priorité pour une équipe : fichier nommé exactement par son identifiant (déposé ou collecté),
+// puis correspondance écrite par l'association, puis rapprochement certain. Deux fichiers « certains » pour
+// la même équipe, sans fichier à son identifiant : aucun n'est pris, les deux vont à vérifier.
+// Résultat : { parEquipe: Map(id → { fichier, comment }), aVerifier: [{ fichier, etat, equipes_candidates, score }] }
+export function attribuerFichiers(fichiers, equipes, correspondances = []) {
+  const ids = new Set(equipes.map(e => e.id));
+  const parNom = new Map();
+  for (const e of equipes) for (const n of [e.nom, e.nomCourt, ...(e.alias || [])].filter(Boolean)) {
+    const k = String(n).trim().toLowerCase();
+    if (!parNom.has(k)) parNom.set(k, new Set());
+    parNom.get(k).add(e.id);
+  }
+  const parEquipe = new Map();
+  const aVerifier = [];
+  const certains = new Map(); // id → [fichiers]
+  const base = f => f.replace(/\.[^.]+$/, '');
+  const corr = new Map(correspondances.filter(c => c.fichier && c.equipe).map(c => [c.fichier.trim(), c.equipe.trim()]));
+  for (const f of [...fichiers].sort()) {
+    if (ids.has(base(f))) { parEquipe.set(base(f), { fichier: f, comment: 'nom = identifiant' }); continue; }
+  }
+  for (const f of [...fichiers].sort()) {
+    if (ids.has(base(f))) continue;
+    if (corr.has(f)) {
+      const v = corr.get(f);
+      const cibles = ids.has(v) ? [v] : [...(parNom.get(v.toLowerCase()) || [])];
+      if (!cibles.length) { aVerifier.push({ fichier: f, etat: 'correspondance inconnue', equipes_candidates: v, score: '' }); continue; }
+      for (const id of cibles) if (!parEquipe.has(id)) parEquipe.set(id, { fichier: f, comment: 'correspondances.csv' });
+      continue;
+    }
+    const r = rapprocher(f, equipes);
+    if (r.etat === 'certain') { for (const id of r.equipes) (certains.get(id) || certains.set(id, []).get(id)).push(f); continue; }
+    if (r.etat === 'douteux' || r.etat === 'ambigu') {
+      aVerifier.push({ fichier: f, etat: r.etat, equipes_candidates: r.candidats.slice(0, 5).map(c => c.id).join(' ; '), score: r.candidats.slice(0, 5).map(c => c.score).join(' ; ') });
+    } else aVerifier.push({ fichier: f, etat: 'aucune équipe', equipes_candidates: '', score: '' });
+  }
+  const signales = new Set();
+  for (const [id, fs] of certains) {
+    if (parEquipe.has(id)) continue;
+    if (fs.length === 1) { parEquipe.set(id, { fichier: fs[0], comment: 'rapprochement certain' }); continue; }
+    for (const f of fs) if (!signales.has(f)) { signales.add(f); aVerifier.push({ fichier: f, etat: 'plusieurs fichiers pour la même équipe', equipes_candidates: id, score: '1' }); }
+  }
+  return { parEquipe, aVerifier };
+}
+
+// ── Colonne du logo dans un CSV de l'onglet Equipes ──
+// Remplit la colonne `logo_url` (nom utilisé par la feuille) ou `logo` ; l'ajoute (`logo`) si aucune n'existe.
+// logos : Map(id → nom de fichier, ou '' pour vider). Les autres colonnes et lignes ne changent pas.
+export function majColonneLogo(texte, logos) {
+  const lignes = lireCsv(texte);
+  const entetes = String(texte || '').replace(/^﻿/, '').split(/\r?\n/)[0].split(',').map(x => x.trim().replace(/^"|"$/g, ''));
+  let col = ['logo_url', 'logo'].find(c => entetes.includes(c));
+  if (!col) { col = 'logo'; entetes.push(col); }
+  const idCol = entetes.includes('id_equipe') ? 'id_equipe' : 'id';
+  let changes = 0;
+  for (const l of lignes) {
+    if (!logos.has(l[idCol])) { l[col] ??= ''; continue; }
+    const v = logos.get(l[idCol]);
+    if ((l[col] || '') !== v) changes++;
+    l[col] = v;
+  }
+  return { texte: ecrireCsv(entetes, lignes), colonne: col, changes };
+}
+
+// ── Planche de contrôle logos/apercu.html (page autonome, ouverte sur l'ordinateur) ──
+// lignes : [{ id, nom, sport, fichier ('' sans logo), couleur, initiales, source ('' = déposé), page, refuse }]
+const esc = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export function pageApercu(lignes, { date = '' } = {}) {
+  const avec = lignes.filter(l => l.fichier).length;
+  const web = lignes.filter(l => l.fichier && l.source).length;
+  const refusAnciens = lignes.filter(l => l.refuse).map(l => l.id);
+  const carte = l => {
+    const pastille = l.fichier
+      ? `<span class="pastille logo"><img src="${esc(l.fichier)}" alt="${esc(l.nom)}" width="88" height="88" onerror="this.parentNode.classList.add('casse');this.remove()"></span>`
+      : `<span class="pastille" style="background:${esc(l.couleur)}" aria-hidden="true">${esc(l.initiales)}</span>`;
+    const source = l.fichier
+      ? (l.source ? `<span class="badge">web</span> ${l.page ? `<a href="${esc(l.page)}" rel="noopener noreferrer" target="_blank">${esc(l.source.replace(/^web : /, ''))}</a>` : esc(l.source)}` : 'déposé par l’association')
+      : (l.refuse ? 'logo refusé : initiales' : 'pas de logo : initiales');
+    const refus = l.fichier && l.source
+      ? `<label class="refus"><input type="checkbox" value="${esc(l.id)}"> refuser</label>` : '';
+    return `<li class="carte${l.fichier ? '' : ' sans'}">${pastille}<div><strong>${esc(l.nom)}</strong><br><span class="petit">${esc(l.sport)} · ${esc(l.id)}</span><br><span class="petit">${source}</span>${refus}</div></li>`;
+  };
+  return `<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planche de contrôle des logos — Yanasports</title>
+<style>
+body{font:16px/1.4 system-ui,sans-serif;margin:0;padding:16px;background:#f6f7f5;color:#14211a}
+h1{font-size:1.4rem;margin:0 0 4px}.petit{font-size:.85rem;color:#3d4a42}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.carte{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #c9d1cc;border-radius:12px;padding:10px}
+.carte.sans{opacity:.85}
+.pastille{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.6rem;box-sizing:border-box}
+.pastille.logo{background:#fff;border:1px solid #c9d1cc;padding:4px;overflow:hidden}.pastille.logo img{width:100%;height:100%;object-fit:contain}
+.pastille.casse::after{content:"fichier absent";color:#a1122a;font-size:.8rem}
+.badge{background:#0b5fa5;color:#fff;border-radius:6px;padding:1px 6px;font-size:.8rem;font-weight:700}
+a{color:#0b5fa5}.refus{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;color:#a1122a;font-weight:600}
+.refus input{width:24px;height:24px}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:#1d741b;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.barre{position:sticky;top:0;background:#f6f7f5;padding:8px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #c9d1cc}
+@media (prefers-color-scheme:dark){body,.barre{background:#101814;color:#e8eee9}.carte{background:#1a241e;border-color:#3a4a40}.petit{color:#b9c6bd}a{color:#8cc4ff}.refus{color:#ff9aa8}}
+</style></head><body>
+<h1>Planche de contrôle des logos</h1>
+<p class="petit">${lignes.length} équipes · ${avec} avec logo (dont ${web} venus du web) · ${lignes.length - avec} avec initiales${date ? ` · préparée le ${esc(date)}` : ''}</p>
+<p>Les logos sont <strong>acceptés par défaut</strong>. Cochez « refuser » sous un logo venu du web qui n’est pas le bon, puis cliquez le bouton : un fichier <code>refus.csv</code> est téléchargé. Mettez-le dans le dossier <code>logos/</code> et relancez <code>node outils/preparer-logos.mjs</code> : le logo refusé disparaît et les initiales reviennent.</p>
+<div class="barre"><button type="button" id="telecharger">Télécharger refus.csv</button><span class="petit" id="compte" role="status"></span></div>
+<ul>
+${lignes.map(carte).join('\n')}
+</ul>
+<script>
+const anciens = ${JSON.stringify(refusAnciens)};
+const cases = [...document.querySelectorAll('.refus input')];
+const compte = () => { document.getElementById('compte').textContent = cases.filter(c => c.checked).length + ' logo(s) coché(s)' + (anciens.length ? ', ' + anciens.length + ' déjà refusé(s)' : ''); };
+cases.forEach(c => c.addEventListener('change', compte)); compte();
+document.getElementById('telecharger').addEventListener('click', () => {
+  const ids = [...new Set([...anciens, ...cases.filter(c => c.checked).map(c => c.value)])];
+  const texte = 'equipe,refus\\n' + ids.map(id => id + ',refus').join('\\n') + (ids.length ? '\\n' : '');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([texte], { type: 'text/csv' }));
+  a.download = 'refus.csv'; document.body.appendChild(a); a.click(); a.remove();
+});
+</script>
+</body></html>
+`;
+}

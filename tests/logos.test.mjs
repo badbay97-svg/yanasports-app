@@ -2,7 +2,7 @@
 // aucun site n'est contacté), préparation, refus, et affichage de la pastille dans l'application.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rapprocher, typeReel, nettoyerSvg, lireRefus, cleNom, initiales, lireCsv, ecrireCsv } from '../outils/logos-commun.mjs';
+import { rapprocher, typeReel, nettoyerSvg, lireRefus, cleNom, initiales, lireCsv, ecrireCsv, attribuerFichiers, majColonneLogo, pageApercu } from '../outils/logos-commun.mjs';
 import { collecter, pagesCompetition, controlerImage, lirePage, clubSurPage, imagesCandidates, creerReseau, federationDe, pageBloquee, ERREURS_MAX_SOURCE } from '../outils/collecter-logos.mjs';
 
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]);
@@ -244,4 +244,49 @@ test('lecture de page, fédérations, blocage', () => {
   assert.ok(pageBloquee({ statut: 200, url: 'https://www.instagram.com/accounts/login/' }));
   assert.ok(pageBloquee({ statut: 429, url: 'x' }));
   assert.ok(!pageBloquee({ statut: 200, url: 'https://club.fr/' }, '<p>Bienvenue</p>'));
+});
+
+// ── Préparation : rattachement, colonne logo, planche ──
+test('rattachement : identifiant > correspondances.csv > rapprochement certain ; doutes à vérifier', () => {
+  const { parEquipe, aVerifier } = attribuerFichiers(
+    ['basketball-f-asc-tours.png', 'tours-vieux.png', 'blason ara de macouria.png', 'geldar.png', 'mystere.jpg', 'ara kourou.png'],
+    EQUIPES, [{ fichier: 'mystere.jpg', equipe: 'AS Étoile Matoury' }, { fichier: 'geldar.png', equipe: 'futsal-m-asc-le-geldar-de-kourou' }]);
+  assert.equal(parEquipe.get('basketball-f-asc-tours').fichier, 'basketball-f-asc-tours.png');
+  assert.equal(parEquipe.get('football-m-as-et-matoury').fichier, 'mystere.jpg');
+  assert.equal(parEquipe.get('futsal-m-asc-le-geldar-de-kourou').fichier, 'geldar.png');
+  assert.equal(parEquipe.has('football-m-asc-le-geldar-de-kourou'), false, 'la correspondance ne vaut que pour l’équipe nommée');
+  assert.equal(parEquipe.get('handball-f-asc-ara-de-macouria').fichier, 'blason ara de macouria.png');
+  assert.deepEqual(aVerifier.map(a => [a.fichier, a.etat]).sort(), [['ara kourou.png', 'douteux'], ['tours-vieux.png', 'douteux']]);
+});
+test('rattachement : deux fichiers certains pour la même équipe → aucun pris, les deux à vérifier', () => {
+  const { parEquipe, aVerifier } = attribuerFichiers(['ASC Tours.png', 'logo asc tours.jpg'], EQUIPES);
+  assert.equal(parEquipe.has('basketball-f-asc-tours'), false);
+  assert.equal(aVerifier.length, 2);
+  assert.equal(attribuerFichiers(['x.png'], EQUIPES, [{ fichier: 'x.png', equipe: 'Club inconnu' }]).aVerifier[0].etat, 'correspondance inconnue');
+});
+test('colonne du logo : logo_url gardé (nom de la feuille), sinon colonne logo ajoutée ; le reste ne bouge pas', () => {
+  const avant = 'id_equipe,nom_officiel,ville,logo_url\nfootball-m-a,Club A,Cayenne,\nfootball-m-b,"Club, B",Kourou,ancien.png\n';
+  const r = majColonneLogo(avant, new Map([['football-m-a', 'football-m-a.webp'], ['football-m-b', '']]));
+  assert.equal(r.colonne, 'logo_url');
+  assert.equal(r.texte, 'id_equipe,nom_officiel,ville,logo_url\nfootball-m-a,Club A,Cayenne,football-m-a.webp\nfootball-m-b,"Club, B",Kourou,\n');
+  const sans = majColonneLogo('id_equipe,nom_officiel\nfootball-m-a,Club A\n', new Map([['football-m-a', 'football-m-a.svg']]));
+  assert.equal(sans.colonne, 'logo');
+  assert.equal(sans.texte, 'id_equipe,nom_officiel,logo\nfootball-m-a,Club A,football-m-a.svg\n');
+});
+test('planche : logo ou initiales, badge « web » et case « refuser » seulement pour un logo venu du web, refus déjà faits gardés', () => {
+  const html = pageApercu([
+    { id: 'football-m-a', nom: 'Club <A>', sport: 'Football', fichier: 'football-m-a.webp', couleur: '#1d741b', initiales: 'CA', source: 'web : epreuves.fff.fr', page: 'https://epreuves.fff.fr/club/1' },
+    { id: 'football-m-b', nom: 'Club B', sport: 'Football', fichier: 'football-m-b.webp', couleur: '#0b5fa5', initiales: 'CB', source: '' },
+    { id: 'football-m-c', nom: 'Club C', sport: 'Football', fichier: '', couleur: '#c4122f', initiales: 'CC', source: '', refuse: true },
+  ]);
+  assert.match(html, /<img src="football-m-a\.webp" alt="Club &lt;A&gt;"/);
+  assert.ok(!html.includes('Club <A>'), 'nom échappé');
+  assert.equal((html.match(/class="badge">web</g) || []).length, 1);
+  assert.equal((html.match(/type="checkbox"/g) || []).length, 1);
+  assert.match(html, /value="football-m-a"/);
+  assert.match(html, />CC</);
+  assert.match(html, /const anciens = \["football-m-c"\]/);
+  assert.match(html, /refus\.csv/);
+  assert.match(html, /onerror=/, 'fichier absent : pas d’image cassée');
+  assert.ok(!/src="https?:/.test(html), 'aucune image chargée depuis un autre site');
 });

@@ -9,7 +9,7 @@ L'application lit directement la feuille de l'association (réglage `feuille.id`
 | Onglet | Vos colonnes | Remarques |
 |---|---|---|
 | `Matchs` | `competition`, `date`, `heure_guyane`, `domicile`, `exterieur`, `score_dom`, `score_ext`, `statut`, `tour_journee`, `sport` | La compétition est reconnue par son **nom** et son **sport**. Pas besoin de colonne `id`. |
-| `Equipes` | `id_equipe`, `nom_officiel`, `nom_court`, `sport`, `categorie`, `ville`, `logo_url` | `categorie` : `masculin` ou `féminin` (voir plus bas). `logo_url` n'est pas affiché (aucun logo sans accord). |
+| `Equipes` | `id_equipe`, `nom_officiel`, `nom_court`, `sport`, `categorie`, `ville`, `logo_url` | `categorie` : `masculin` ou `féminin` (voir plus bas). `logo_url` (ou `logo`) : nom du fichier du logo, rempli par `outils/preparer-logos.mjs` (voir [logos/LISEZMOI.md](../logos/LISEZMOI.md)). |
 | `Alias` | `alias`, `id_equipe`, `source` | |
 | `Lieux` | `id_lieu`, `nom`, `ville`, `adresse`, `latitude`, `longitude` | |
 | `Sportifs_exterieur` | `id_sportif`, `nom`, `prenom`, `sport`, `club_actuel`, `pays`, `ville`, `competition`, `declaration_ecrite_recue`, `date_declaration`, `photo_autorisee`, `statut`, `derniere_maj` | **Chaque ligne devient une fiche** : c'est l'association qui choisit qui elle fiche. Pour cacher une fiche sans l'effacer, écrivez `masqué` (ou `brouillon`) dans `statut`. `declaration_ecrite_recue`, `date_declaration` et `photo_autorisee` restent pour votre suivi : l'application ne les lit pas. Aucune photo n'est affichée. |
@@ -136,7 +136,7 @@ Pour remplir cet onglet sans tout taper : `donnees-a-coller/Equipes.csv` propose
 | `sport` | oui | Sport (`football`, `futsal`, `handball`, `basketball`, `volleyball`). | `futsal` |
 | `categorie` | non | `masculin` ou `feminin`. Vide = masculin. | `masculin` |
 | `ville` | non | Commune. | `Cayenne` |
-| `logo_url` | non | `oui` si le fichier `logos/<id_equipe>.png` existe (logo autorisé, moins de 30 Ko), ou le nom exact du fichier. Sinon : pastille avec les initiales. | `oui` |
+| `logo_url` (ou `logo`) | non | Colonne du logo : nom du fichier dans `logos/`, ex. `football-m-us-matoury.webp` (ou `.svg`). **Remplie par l'outil** `node outils/preparer-logos.mjs` dans `donnees-a-coller/Equipes.csv` : copiez cette colonne dans l'onglet Equipes. `oui` = `logos/<id_equipe>.webp`. Vide, ou fichier absent : pastille avec les initiales (jamais d'image cassée). La feuille garde le nom `logo_url` ; `logo` est accepté aussi. | `football-m-us-matoury.webp` |
 | `couleur` | non | Couleur de la pastille (code à 6 chiffres). | `#1d741b` |
 | `photo` | non | Nom d'une photo du dossier `photos/` (colonne `photo` de `donnees-a-coller/photos.csv`, ex. `gold-cup-2025`). Jamais une adresse web. Vide : pas de photo (jamais de photo de décor ici : on ne montre pas d’autres personnes à leur place). Voir [photos/LISEZMOI.md](../photos/LISEZMOI.md). | `equipe-a-2026` |
 | `credit_photo` | conseillé avec une photo | Nom du photographe : « © nom » s'affiche sous la photo. Vide : rien ne s'affiche. | `Photographe exemple` |
