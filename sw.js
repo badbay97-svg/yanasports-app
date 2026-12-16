@@ -6,7 +6,7 @@
 // Les photos (photos/web/) sont gardées dès qu'elles ont été vues : elles restent visibles hors connexion.
 // v6 (décembre 2026) : photos plus visibles (voile local, cadrage, choix des photos par emplacement).
 
-const CACHE = 'yanasports-v6';
+const CACHE = 'yanasports-v7';
 const COQUILLE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/audit.js', 'js/classement.js', 'js/composants.js', 'js/config.js', 'js/controle.js', 'js/csv.js',
