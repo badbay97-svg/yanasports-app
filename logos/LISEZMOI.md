@@ -1,13 +1,31 @@
-# Logos des équipes
+# Logos des clubs
 
-Ce dossier est vide pour l'instant : **aucun logo n'est téléchargé sans l'accord de l'association.**
+Sans logo, l'application affiche une pastille de couleur avec les initiales de l'équipe : jamais d'image cassée.
 
-Sans logo, l'application affiche une pastille de couleur avec les initiales de l'équipe.
+## En 5 étapes (dans le dossier `yanasports-app`, sur votre PC)
 
-## Ajouter un logo (avec l'accord du club)
-1. Fichier **PNG** (ou JPG, WEBP, SVG), **carré**, **moins de 30 Ko** (100 × 100 pixels suffisent).
-2. Nommez-le avec l'identifiant de l'équipe (colonne `id` de l'onglet Equipes), ex. `football-m-us-matoury.png`.
-3. Déposez-le dans ce dossier `logos/` sur GitHub (bouton **Add file › Upload files**).
-4. Dans l'onglet **Equipes**, colonne `logo` : écrivez `oui` (ou le nom exact du fichier).
+1. **Déposer** : mettez les logos reçus des clubs dans `logos/originaux/`, avec n'importe quel nom (« Logo ASC Tours.png » suffit).
+2. **Collecter** : `node outils/collecter-logos.mjs` cherche les logos manquants sur les pages officielles (fédérations, et pages de `pages-officielles.csv`), puis note la provenance dans `SOURCES.csv` et les échecs dans `introuvables.csv`.
+3. **Préparer** : `node outils/preparer-logos.mjs` rattache chaque fichier à son équipe, fabrique les logos légers et remplit `donnees-a-coller/Equipes.csv` (à coller dans l'onglet Equipes).
+4. **Contrôler la planche** : ouvrez `logos/apercu.html`, cochez « refuser » sous un logo du web qui n'est pas le bon, téléchargez `refus.csv` et mettez-le dans `logos/`. Les doutes sont listés dans `a-verifier.csv` : réglez-les dans `correspondances.csv` (colonnes `fichier,equipe`).
+5. **Relancer** `node outils/preparer-logos.mjs`, puis envoyez les changements sur GitHub.
 
-Affichage : 40 × 40 pixels sur la fiche d'un match et la page d'une équipe.
+## Football et futsal : logos officiels de la FFF
+
+`node outils/collecter-logos-fff.mjs` interroge le champ « Nom du club » du site des épreuves de la FFF (Ligue de Guyane), puis télécharge le logo officiel du club, tel quel, dans `logos/originaux/<id_equipe>.jpg`. Il avance lentement exprès : une requête toutes les 6 à 10 secondes.
+
+1. `node outils/collecter-logos-fff.mjs --test` : une seule recherche (« Agouado »). Le résultat attendu est « clCod 548358 ».
+2. `node outils/collecter-logos-fff.mjs --reprendre --max 60` : une série de 60 requêtes au plus. Relancez la même commande jusqu'à ce qu'il affiche « tous les clubs traités ».
+3. Les clubs douteux sont dans `a-verifier-fff.csv`. Écrivez votre choix dans `choix-fff.csv` (colonnes `club,clCod`, ou `aucun`), puis relancez l'étape 2.
+4. Préparez et contrôlez comme pour les autres logos (étapes 3 à 5 ci-dessus).
+
+En cas de refus du site (403), l'outil s'arrête, attend 15 minutes puis 60 minutes, et finit par donner l'heure à laquelle réessayer. Journal : `COLLECTE-FFF.md`. Progression : `progression-fff.json`. Aucun club introuvable sur la FFF : `introuvables-fff.csv`.
+
+## Bon à savoir
+
+- `logos/originaux/` reste sur votre PC : il n'est jamais envoyé sur GitHub.
+- Fichiers acceptés : PNG, JPG, WebP ou SVG, 2 Mo au plus. Un SVG avec un script ou un lien externe est refusé.
+- Le plus sûr pour l'outil : nommer le fichier avec l'identifiant de l'équipe (colonne `id_equipe` de `ATTENDUS.csv`), ex. `football-m-us-matoury.png`.
+- Un logo de club n'est pas le logo de l'application (`charte/logo.png`).
+- `demo/` : écussons fictifs pour la démonstration seulement.
+- Phrase « Retrait sur simple demande » de la page Plus : écrivez votre adresse dans `config/contact.json`.

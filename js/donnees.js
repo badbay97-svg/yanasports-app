@@ -189,10 +189,13 @@ export async function chargerReglages() {
   const facultatif = f => lire(f).catch(() => ({}));
   // Photos : catalogue écrit par outils/preparer-photos.mjs (en démonstration : photos fictives de donnees/)
   // Choix des photos par emplacement : config/photos-choix.json (voir docs/PHOTOS-PLACEMENTS.md)
-  const [sources, regles, attendus, evenements, zones, photos, photosChoix] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
+  // Contact (config/contact.json) : adresse de la phrase sur les logos (page Plus), cachée tant qu'elle est vide
+  // Logos des clubs : logos/logos.json (identifiant de l'équipe → fichier), écrit par outils/preparer-logos.mjs
+  const [sources, regles, attendus, evenements, zones, photos, photosChoix, contact, logos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
     facultatif('config/calendriers-attendus.json'), facultatif('config/evenements.json'), facultatif('config/zones-classement.json'),
-    facultatif(modeDemo() ? 'photos/demo/catalogue.json' : 'photos/catalogue.json'), facultatif('config/photos-choix.json')]);
-  return { sources, regles, attendus, evenements, zones, photos, photosChoix };
+    facultatif(modeDemo() ? 'photos/demo/catalogue.json' : 'photos/catalogue.json'), facultatif('config/photos-choix.json'), facultatif('config/contact.json'),
+    modeDemo() ? {} : facultatif('logos/logos.json')]);
+  return { sources, regles, attendus, evenements, zones, photos, photosChoix, contact, logos };
 }
 
 // Lit un onglet.
@@ -393,10 +396,13 @@ export function construireModele(textes, options = {}) {
   };
 
   // Équipes et index des noms (par sport et catégorie) : nom, nom court, identifiant et alias.
+  // Logo : colonne logo_url de l'onglet Equipes, sinon logos/logos.json (options.logos)
+  const logosListe = (options.logos && typeof options.logos === 'object') ? options.logos : {};
+  const logoListe = id => (Object.hasOwn(logosListe, id) && typeof logosListe[id] === 'string') ? logosListe[id] : '';
   const equipes = parId(t.Equipes.filter(e => e.id).map(e => ({
     id: e.id, sportId: sportDe(e.sport_id), nom: e.nom || e.id, nomCourt: e.nom_court || e.nom || e.id,
     categorie: lireCategorie(e.categorie), commune: e.commune, lieu: lieux.get(e.lieu_id) || null, ligne: e._ligne,
-    logo: (e.logo || '').trim(), couleur: (e.couleur || '').trim(),
+    logo: (e.logo || '').trim() || logoListe(e.id), couleur: (e.couleur || '').trim(),
     photo: lirePhoto(e, 'Equipes', e.nom || e.id), creditPhoto: (e.credit_photo || '').trim(),
   })));
   const index = new Map(); // « sport|catégorie|nom normalisé » → équipe
@@ -434,6 +440,7 @@ export function construireModele(textes, options = {}) {
     // Onglet Equipes vide : l'équipe est créée à partir de son nom (page d'équipe quand même).
     const eq = { id: `${comp.sportId}-${categorie === 'feminin' ? 'f' : 'm'}-${cleSimple(texte).replace(/_/g, '-')}`,
       sportId: comp.sportId, nom: texte.trim(), nomCourt: texte.trim(), categorie, automatique: true };
+    const logo = logoListe(eq.id); if (logo) eq.logo = logo;
     equipes.set(eq.id, eq);
     index.set(`${eq.sportId}|${categorie}|${normaliser(texte)}`, eq);
     return eq;

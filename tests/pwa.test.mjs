@@ -8,8 +8,8 @@ const lire = chemin => fs.readFileSync(new URL(chemin, racine), 'utf8');
 const sw = lire('sw.js');
 const coquille = [...sw.match(/const COQUILLE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
 
-test('Version du cache : yanasports-v7', () => {
-  assert.match(sw, /const CACHE = 'yanasports-v7'/);
+test('Version du cache : yanasports-v8', () => {
+  assert.match(sw, /const CACHE = 'yanasports-v8'/);
 });
 
 test('Page de test des photos (exemples/) : jamais mise en cache, jamais indexée, jamais liée depuis l’application', () => {
@@ -69,7 +69,8 @@ test('Police : fichier local de moins de 40 Ko et sa licence OFL', () => {
 import zlib from 'node:zlib';
 // Limite relevée de 60 à 64 Ko en décembre 2026 (photos plus visibles : choix des photos par emplacement,
 // voile local propre à chaque photo, cadrage sur le point d'intérêt — environ 4 Ko compressés de plus).
-test('Accueil léger : 64 Ko compressés au plus (hors photos et police)', () => {
+// Puis à 66 Ko (logos des clubs : image, repli sur les initiales, mini-logos des classements — environ 1,5 Ko).
+test('Accueil léger : 66 Ko compressés au plus (hors photos et police)', () => {
   // Modules chargés au démarrage : app.js et ses imports statiques (les autres pages se chargent à l'ouverture)
   const vus = new Set();
   const suivre = f => {
@@ -81,7 +82,7 @@ test('Accueil léger : 64 Ko compressés au plus (hors photos et police)', () =>
   const fichiers = ['index.html', 'css/app.css', 'manifest.webmanifest', ...vus,
     ...fs.readdirSync(new URL('config/', racine)).filter(f => f.endsWith('.json')).map(f => `config/${f}`)];
   const total = fichiers.reduce((s, f) => s + zlib.gzipSync(fs.readFileSync(new URL(f, racine)), { level: 9 }).length, 0);
-  assert.ok(total <= 64 * 1024, `${(total / 1024).toFixed(1)} Ko compressés`);
+  assert.ok(total <= 66 * 1024, `${(total / 1024).toFixed(1)} Ko compressés`);
 });
 
 test('Logo officiel : source intacte, versions légères, icônes et en-tête', async () => {

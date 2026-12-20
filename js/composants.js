@@ -251,17 +251,36 @@ export function couleursDuMatch(m) {
   }
   return { dom, ext };
 }
+// Fichier du logo (dossier logos/, fabriqué par outils/preparer-logos.mjs) : colonne logo_url (ou logo) de l'onglet Equipes.
+// « oui » = logos/<id>.webp ; sinon le nom du fichier. En démonstration : logos/demo/ (logos fictifs).
 export function fichierLogo(equipe) {
   const l = String((equipe && equipe.logo) || '').trim();
   if (!l || /^(non|no|0|false)$/i.test(l)) return null;
-  if (/^(oui|yes|1|x|vrai|true)$/i.test(l)) return `logos/${equipe.id}.png`;
-  return /^[\w.-]+\.(png|jpe?g|webp|svg)$/i.test(l) ? `logos/${l}` : null;
+  if (/^(oui|yes|1|x|vrai|true)$/i.test(l)) return /^[\w.-]+$/.test(String(equipe.id || '')) ? `logos/${equipe.id}.webp` : null;
+  return /^(demo\/)?[\w-][\w.-]*\.(png|jpe?g|webp|svg)$/i.test(l) ? `logos/${l}` : null;
 }
-export function pastille(equipe, texte = '', taille = 44, couleur = null) {
+// Image du logo : jamais d'image cassée. Si la version 192 px manque, on garde la 96 px ;
+// si le fichier manque, l'image est retirée et les initiales réapparaissent (classe avec-logo enlevée).
+const SI_ERREUR = "if(this.srcset){this.removeAttribute('srcset')}else{this.parentNode.classList.remove('avec-logo');this.remove()}";
+export function imgLogo(fichier, nom, affiche, { prioritaire = false } = {}) {
+  const grand = affiche > 48 && /\.webp$/i.test(fichier) && !/-192\.webp$/i.test(fichier) ? fichier.replace(/\.webp$/i, '-192.webp') : null;
+  return h`<img src="${fichier}"${grand ? brut(` srcset="${fichier} 96w, ${grand} 192w" sizes="${affiche}px"`) : ''} alt="${nom}" width="${affiche}" height="${affiche}"${prioritaire ? '' : brut(' loading="lazy"')} decoding="async" onerror="${SI_ERREUR}">`;
+}
+// Pastille d'une équipe (44 px ; 64 sur la fiche d'un match ; 96 sur la page d'une équipe) : le logo sur un rond clair
+// bordé d'un trait fin, 4 px de marge intérieure ; sans logo, les initiales sur la couleur de l'équipe.
+// Le nom est toujours écrit à côté : la pastille est cachée aux lecteurs d'écran (pas de double lecture).
+export function pastille(equipe, texte = '', taille = 44, couleur = null, { prioritaire = false } = {}) {
   const nom = equipe ? equipe.nom : texte;
   const logo = fichierLogo(equipe);
-  return h`<span class="pastille${taille !== 44 ? ` pastille-${taille}` : ''}" style="background:${couleur || couleurEquipe(equipe || { nom })}" aria-hidden="true">${initiales(nom)}${logo
-    ? h`<img src="${logo}" alt="" width="${taille}" height="${taille}" loading="lazy" onerror="this.remove()">` : ''}</span>`;
+  const classes = `pastille${taille !== 44 ? ` pastille-${taille}` : ''}${logo ? ' avec-logo' : ''}`;
+  return h`<span class="${classes}" style="--fond-pastille:${couleur || couleurEquipe(equipe || { nom })}" aria-hidden="true">${initiales(nom)}${logo
+    ? imgLogo(logo, nom, taille - 8, { prioritaire }) : ''}</span>`;
+}
+// Petit logo dans un classement (24 px), seulement si l'équipe en a un ; sinon une place vide de même largeur
+// (colonnes alignées). Jamais d'initiales ici : le nom est juste à côté et la colonne doit rester étroite.
+export function miniLogo(equipe) {
+  const logo = fichierLogo(equipe);
+  return h`<span class="mini-logo" aria-hidden="true">${logo ? imgLogo(logo, equipe.nom, 24) : ''}</span>`;
 }
 
 // « Bientôt disponible »
