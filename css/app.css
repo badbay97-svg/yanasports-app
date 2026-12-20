@@ -201,8 +201,8 @@ h1, h2, h3, .titre-condense { font-family: var(--police-titre); font-weight: 700
   order: 3; flex: none; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px;
   color: var(--entete-texte); text-decoration: none;
 }
-/* Logo officiel (charte/logo.png, fond blanc) : posé tel quel dans une tuile blanche à coins arrondis, sans détourage */
-.logo-tuile { display: inline-flex; background: #ffffff; border-radius: 10px; padding: 3px 4px; transition: padding var(--duree) ease-out; }
+/* Logo officiel sans fond (charte/logo-transparent.png) : posé directement sur l'en-tête ou la page */
+.logo-tuile { display: inline-flex; padding: 3px 4px; transition: padding var(--duree) ease-out; }
 .logo-image { display: block; height: 40px; width: auto; transition: height var(--duree) ease-out; }
 .entete.reduit .logo-image { height: 32px; }
 .entete.reduit .logo-tuile { padding: 2px 3px; }
@@ -211,7 +211,7 @@ h1, h2, h3, .titre-condense { font-family: var(--police-titre); font-weight: 700
 .entete.accueil .entete-titre { margin-left: 6px; }
 /* Logo en grand (À propos, Plus) */
 .logo-page { display: flex; align-items: center; gap: 14px; margin: 16px 0 8px; }
-.logo-page .logo-tuile { padding: 6px 8px; border-radius: 14px; box-shadow: 0 0 0 1px var(--surface-2); }
+.logo-page .logo-tuile { padding: 0; }
 .logo-page .logo-image { height: 80px; }
 .logo-page p { margin: 0; }
 .sentinelle { position: absolute; top: 40px; left: 0; width: 1px; height: 1px; pointer-events: none; }

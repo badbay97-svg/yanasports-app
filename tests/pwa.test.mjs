@@ -8,8 +8,8 @@ const lire = chemin => fs.readFileSync(new URL(chemin, racine), 'utf8');
 const sw = lire('sw.js');
 const coquille = [...sw.match(/const COQUILLE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
 
-test('Version du cache : yanasports-v8', () => {
-  assert.match(sw, /const CACHE = 'yanasports-v8'/);
+test('Version du cache : yanasports-v9', () => {
+  assert.match(sw, /const CACHE = 'yanasports-v9'/);
 });
 
 test('Page de test des photos (exemples/) : jamais mise en cache, jamais indexée, jamais liée depuis l’application', () => {
@@ -102,11 +102,15 @@ test('Logo officiel : source intacte, versions légères, icônes et en-tête', 
   try { sharp = (await import('sharp')).default; } catch { return; } // outil d'images non installé : contrôle des tailles sauté
   const source = await sharp(fs.readFileSync(new URL('charte/logo.png', racine))).metadata();
   assert.deepEqual([source.width, source.height], [910, 860], 'logo source modifié');
-  const ratio = source.width / source.height;
+  // En-tête : emblème sans fond (charte/logo-transparent.png), coins transparents
+  const emblemeSource = await sharp(fs.readFileSync(new URL('charte/logo-transparent.png', racine))).metadata();
+  const ratio = emblemeSource.width / emblemeSource.height;
   for (const [f, h] of [['charte/logo-80.webp', 80], ['charte/logo-160.webp', 160]]) {
     const x = await sharp(fs.readFileSync(new URL(f, racine))).metadata();
     assert.equal(x.height, h, f);
     assert.ok(Math.abs(x.width / x.height - ratio) < 0.02, `${f} : proportions`);
+    const coin = await sharp(fs.readFileSync(new URL(f, racine))).ensureAlpha().extract({ left: 0, top: 0, width: 1, height: 1 }).raw().toBuffer();
+    assert.equal(coin[3], 0, `${f} : fond transparent`);
   }
   for (const [f, c] of [['icons/icone-180.png', 180], ['icons/icone-192.png', 192], ['icons/icone-512.png', 512], ['icons/icone-masquable-512.png', 512], ['icons/favicon-32.png', 32]]) {
     const x = await sharp(fs.readFileSync(new URL(f, racine))).metadata();

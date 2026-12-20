@@ -5,6 +5,7 @@
 //   Une seule fois : npm install      puis :  node outils/preparer-logo.mjs
 //
 // Produit, sans redessiner, recolorer ni déformer le logo (proportions gardées, aucun détourage) :
+//   (charte/logo-transparent.png, emblème sans fond fourni par l'association, sert aux deux premières s'il existe)
 //   charte/logo-80.webp, charte/logo-160.webp   en-tête (40 px de haut, et 80 px pour les écrans denses), À propos, Plus
 //   icons/icone-180.png                          icône de l'écran d'accueil de l'iPhone
 //   icons/icone-192.png, icons/icone-512.png     icônes de l'application (Android)
@@ -42,9 +43,12 @@ const ecrire = async (pipeline, relatif) => {
   sorties.push(`${relatif} (${Math.round(fs.statSync(fichier).size / 1024)} Ko)`);
 };
 
+// En-tête : la version sans fond de l'association si elle est là ; les icônes gardent le logo sur fond blanc
+const transparent = path.join(racine, 'charte/logo-transparent.png');
+const sourceEntete = fs.existsSync(transparent) ? fs.readFileSync(transparent) : avant;
 // Versions légères pour l'en-tête : hauteur fixe, largeur proportionnelle (aucune déformation)
 for (const hauteur of [80, 160]) {
-  await ecrire(sharp(avant).resize({ height: hauteur }).webp({ quality: 90, effort: 6 }), `charte/logo-${hauteur}.webp`);
+  await ecrire(sharp(sourceEntete).resize({ height: hauteur }).webp({ quality: 90, effort: 6 }), `charte/logo-${hauteur}.webp`);
 }
 
 // Icône carrée : le logo entier, centré, dans part × part du carré, complété par la couleur de son propre fond
