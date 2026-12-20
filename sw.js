@@ -6,8 +6,9 @@
 // Les photos (photos/web/) sont gardées dès qu'elles ont été vues : elles restent visibles hors connexion.
 // v6 (décembre 2026) : photos plus visibles (voile local, cadrage, choix des photos par emplacement).
 // v8 : logos des clubs, source « Yanasports ».
+// v9 : logo de l'application sans fond blanc.
 
-const CACHE = 'yanasports-v8';
+const CACHE = 'yanasports-v9';
 // Logos des clubs (logos/) : même règle, réseau d'abord ; chaque logo affiché une fois reste
 // disponible hors connexion. Un logo jamais vu ni joignable : l'image échoue et les initiales s'affichent.
 const COQUILLE = [

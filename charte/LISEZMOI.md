@@ -4,7 +4,9 @@
 `charte/logo.png` est **le logo officiel de l'association** (910 × 860 px, fond blanc), déposé par l'association.
 **Ce fichier n'est jamais modifié** : ni redessiné, ni recoloré, ni détouré, ni déformé.
 
-Il est affiché tel quel, dans une **tuile blanche à coins arrondis** posée sur le bandeau vert nuit (son fond blanc fait partie du logo) :
+`charte/logo-transparent.png` est le même emblème **sans fond**, tiré du PNG transparent fourni par l'association (nom « YANASPORTS » retiré, car il est déjà écrit à côté).
+
+L'emblème sans fond est posé directement sur le bandeau vert et sur les pages ; les icônes gardent le logo sur fond blanc (un téléphone n'accepte pas d'icône transparente) :
 - en-tête de chaque page : 40 px de haut (32 px quand l'en-tête se réduit), texte alternatif « Yanasports » ;
 - pages À propos et Plus : 80 px de haut ;
 - icônes de l'application et de l'onglet du navigateur.

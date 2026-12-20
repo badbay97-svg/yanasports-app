@@ -102,7 +102,7 @@ tests/                tests automatiques (calculs, contrastes, règles V0, audit
 - Interdits : jaune du site `#ffcf5a` sur vert `#1d741b` (4,0:1) et vert sur citron (4,1:1).
 - Titres en **Barlow Condensed** (licence libre OFL, fichier dans `fonts/`) ; texte courant avec la police du téléphone.
 - Tous les contrastes sont vérifiés par `tests/contrastes.test.mjs`, qui lit les couleurs dans `css/app.css`. Pour une nouvelle couleur, ajoutez son couple dans ce test.
-- Logo : le logo officiel (`charte/logo.png`), tel quel dans une tuile blanche à coins arrondis, en en-tête, sur les pages À propos et Plus, et en icône de l'application. Voir `charte/LISEZMOI.md`. Aucun slogan n'est affiché.
+- Logo : l’emblème officiel sans fond (`charte/logo-transparent.png`) en en-tête et sur les pages À propos et Plus ; le logo sur fond blanc (`charte/logo.png`) en icône de l’application. Voir `charte/LISEZMOI.md`. Aucun slogan n'est affiché.
 
 ## Les données
 
