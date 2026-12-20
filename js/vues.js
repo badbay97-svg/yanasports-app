@@ -2,7 +2,7 @@
 
 import * as T from './temps.js';
 import { calculerClassement, comparerAvecOfficiel, matchCompte, pointsDuMatch } from './classement.js';
-import { h, brut, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, piedSource, libelleSources, majLaPlusRecente, grouper, etoile, estFavori, resultatEnAttente, lienSur } from './composants.js';
+import { h, brut, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, piedSource, libelleSources, majLaPlusRecente, grouper, etoile, estFavori, resultatEnAttente, lienSur, fichierLogo, miniLogo } from './composants.js';
 import { picto, etatVide } from './pictos.js';
 import { choisirEvenement, banniereEvenement } from './evenement.js';
 import { photoDe, photoEmplacement, imgPhoto, creditPhoto, styleVoile } from './photos.js';
@@ -148,8 +148,6 @@ export function vueSport(M, etat, route) {
     `Pas encore de données pour ${/^[aeiouyéèh]/i.test(sport.nom) ? 'l’' : 'le '}${sport.nom.toLowerCase()}. Les matchs et les résultats arriveront ici dès qu’ils seront dans la feuille de l’association.`,
     { dessin: sport.id, sport: sport.id }) };
 
-  // Site officiel du sport (config/sources.json), sinon celui de la compétition : en bas de page, discret
-  const siteOfficiel = (M.sourcesSport && M.sourcesSport.get(sport.id)) || comp.source || null;
   const adresse = (c, v) => `#/sport/${encodeURIComponent(sport.id)}?c=${encodeURIComponent(c.id)}${v ? `&v=${v}` : ''}`;
   const choixCompetition = comps.length > 1 ? h`
     <nav class="puces" aria-label="Choix de la compétition">
@@ -174,7 +172,7 @@ export function vueSport(M, etat, route) {
     return { titre, retour: '#/sports', onglet: 'sports', contenu: h`${entete}
       <h3 class="sous-titre">À venir</h3>${liste(aVenir, carteRencontre, 'Aucune épreuve à venir.')}
       <h3 class="sous-titre">Résultats</h3>${liste(passees, carteRencontre, 'Aucun résultat pour le moment.', 'classement')}
-      ${r.length ? piedSource(libelleSources('Résultats', r), majLaPlusRecente(r.map(x => x.maj)), siteOfficiel) : ''}` };
+      ${r.length ? piedSource(libelleSources('Résultats', r), majLaPlusRecente(r.map(x => x.maj))) : ''}` };
   }
 
   const vues = comp.type === 'coupe'
@@ -191,7 +189,7 @@ export function vueSport(M, etat, route) {
   if (v === 'matchs') corps = vueMatchsAVenir(matchs);
   else if (v === 'resultats') corps = vueResultats(matchs);
   else corps = vueClassement(M, comp, matchs, (etat.paquet && etat.paquet.config && etat.paquet.config.zones) || {});
-  const pied = corps.pied ? piedSource(corps.pied.libelle, corps.pied.maj, siteOfficiel) : '';
+  const pied = corps.pied ? piedSource(corps.pied.libelle, corps.pied.maj) : '';
   return { titre, retour: '#/sports', onglet: 'sports', contenu: h`${entete}${segments}${corps.html}${pied}` };
 }
 
@@ -268,6 +266,8 @@ function zoneDe(zones, rang) {
 
 function tableau(lignes, { legende, sansNuls, unite, forme = null, zones = [] }) {
   const zonesUtiles = (zones || []).filter(z => Number.isFinite(z.de) && NOMS_ZONES[z.type]);
+  // Petits logos seulement si au moins une équipe du classement en a un (sinon la colonne reste étroite)
+  const logos = lignes.some(l => l.equipe && fichierLogo(l.equipe));
   return h`<div class="tableau-defilant"><table class="classement">
     <caption>${legende}</caption>
     <thead><tr>
@@ -288,7 +288,7 @@ function tableau(lignes, { legende, sansNuls, unite, forme = null, zones = [] })
       return h`<tr${classes ? brut(` class="${classes}"`) : ''}>
         <td class="col-rang">${l.rang ?? ''}${zone ? h`<span class="visuellement-cache"> (${zone.nom || NOMS_ZONES[zone.type]})</span>` : ''}</td>
         <th scope="row" class="col-equipe">${l.equipe
-          ? h`<a href="#/equipe/${encodeURIComponent(l.equipe.id)}">${etoile(l.equipe)}${l.equipe.nomCourt || l.equipe.nom}</a>`
+          ? h`<a href="#/equipe/${encodeURIComponent(l.equipe.id)}"${logos ? brut(' class="avec-mini-logo"') : ''}>${logos ? miniLogo(l.equipe) : ''}<span>${etoile(l.equipe)}${l.equipe.nomCourt || l.equipe.nom}</span></a>`
           : h`<span class="inconnue">⚠ ${l.texte} <small>(non reconnue)</small></span>`}</th>
         <td class="col-pts">${l.points ?? ''}</td>
         <td>${l.joues ?? ''}</td><td>${l.gagnes ?? ''}</td>

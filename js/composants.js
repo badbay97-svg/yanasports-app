@@ -35,8 +35,11 @@ export function libelleJournee(j) {
 
 // ── Sources : discrètes ──
 // Les cartes n'affichent plus de source. Une seule ligne, tout en bas de chaque page de compétition
-// (« Scores : FFF · mis à jour le 15 déc. »), et une dernière ligne en petit sur la fiche d'un match.
-// Les données ne changent pas : m.source et m.maj restent dans le modèle et dans l'audit.
+// (« Scores : Yanasports · mis à jour le 15 déc. »), et une dernière ligne en petit sur la fiche d'un match.
+// Décembre 2026 : la source affichée est toujours « Yanasports » (l'association rassemble et vérifie les données),
+// sans lien vers un autre site. Les données ne changent pas : m.source (source_id) et m.maj restent dans
+// le modèle et dans l'audit, pour l'usage interne.
+export const SOURCE_AFFICHEE = 'Yanasports';
 export const FRAICHEUR_JOURS = 3; // même seuil que js/audit.js (vérifié par tests/sources.test.mjs), sans charger l'audit
 
 // Nom court d'une source : colonne nom_court (ou config/sources.json), sinon le sigle de fédération (FFF, FFBB…)
@@ -57,25 +60,20 @@ export function texteMaj(maj, maintenant = T.maintenant()) {
 // La plus récente des dates de mise à jour
 export const majLaPlusRecente = liste => liste.reduce((max, x) => (x && (!max || x > max) ? x : max), null);
 
-// Ligne du bas d'une page de compétition. libelle : « Scores : FFF » ou « Classement calculé d’après les scores ».
-// lien : site officiel du sport, en fin de ligne, discret.
-export function piedSource(libelle, maj, lien = null) {
-  const u = lien && lienSur(lien.url);
-  return h`<p class="pied-source"><span>${libelle} · ${texteMaj(maj)}</span>${u ? h`<a class="lien-discret" href="${u}" target="_blank" rel="noopener noreferrer">Site officiel<span class="visuellement-cache"> (${lien.nom}, ouvre un autre site)</span></a>` : ''}</p>`;
+// Ligne du bas d'une page de compétition : « Scores : Yanasports · mis à jour le 15 déc. ».
+export function piedSource(libelle, maj) {
+  return h`<p class="pied-source"><span>${libelle} · ${texteMaj(maj)}</span></p>`;
 }
 
-// « Scores : FFF, FFBB » d'après les sources des matchs (ou des épreuves) affichés
-export function libelleSources(prefixe, elements) {
-  const noms = [...new Set(elements.map(x => nomCourtSource(x.source)).filter(Boolean))];
-  return `${prefixe} : ${noms.length ? noms.join(', ') : 'source non précisée'}`;
+// « Scores : Yanasports » (la source interne des matchs n'est pas affichée)
+export function libelleSources(prefixe) {
+  return `${prefixe} : ${SOURCE_AFFICHEE}`;
 }
 
-// Fiche d'un match ou d'un sportif : source en dernière ligne, en petit (« FFF · relevé le 15 déc. »)
-export function ligneSourceFiche(source, maj) {
+// Fiche d'un match ou d'un sportif : source en dernière ligne, en petit (« Yanasports · relevé le 15 déc. »)
+export function ligneSourceFiche(maj) {
   const quand = !maj ? 'date non précisée' : maj.jourSeul ? `relevé le ${T.jourEtMois(maj)}` : `mis à jour le ${T.jourEtMois(maj)} à ${T.heure(maj)}`;
-  const u = source && lienSur(source.url);
-  return h`<div class="fiche-source"><dt>Source</dt><dd><span>${source ? source.nom : 'non précisée'} · ${quand}</span>${u
-    ? h`<a class="lien-discret" href="${u}" target="_blank" rel="noopener noreferrer">Site<span class="visuellement-cache"> de ${source.nom} (ouvre un autre site)</span></a>` : ''}</dd></div>`;
+  return h`<div class="fiche-source"><dt>Source</dt><dd><span>${SOURCE_AFFICHEE} · ${quand}</span></dd></div>`;
 }
 
 // Équipes suivies : une étoile ★ (et un texte pour les lecteurs d'écran) devant leur nom.
@@ -251,17 +249,36 @@ export function couleursDuMatch(m) {
   }
   return { dom, ext };
 }
+// Fichier du logo (dossier logos/, fabriqué par outils/preparer-logos.mjs) : colonne logo_url (ou logo) de l'onglet Equipes.
+// « oui » = logos/<id>.webp ; sinon le nom du fichier. En démonstration : logos/demo/ (logos fictifs).
 export function fichierLogo(equipe) {
   const l = String((equipe && equipe.logo) || '').trim();
   if (!l || /^(non|no|0|false)$/i.test(l)) return null;
-  if (/^(oui|yes|1|x|vrai|true)$/i.test(l)) return `logos/${equipe.id}.png`;
-  return /^[\w.-]+\.(png|jpe?g|webp|svg)$/i.test(l) ? `logos/${l}` : null;
+  if (/^(oui|yes|1|x|vrai|true)$/i.test(l)) return /^[\w.-]+$/.test(String(equipe.id || '')) ? `logos/${equipe.id}.webp` : null;
+  return /^(demo\/)?[\w-][\w.-]*\.(png|jpe?g|webp|svg)$/i.test(l) ? `logos/${l}` : null;
 }
-export function pastille(equipe, texte = '', taille = 44, couleur = null) {
+// Image du logo : jamais d'image cassée. Si la version 192 px manque, on garde la 96 px ;
+// si le fichier manque, l'image est retirée et les initiales réapparaissent (classe avec-logo enlevée).
+const SI_ERREUR = "if(this.srcset){this.removeAttribute('srcset')}else{this.parentNode.classList.remove('avec-logo');this.remove()}";
+export function imgLogo(fichier, nom, affiche, { prioritaire = false } = {}) {
+  const grand = affiche > 48 && /\.webp$/i.test(fichier) && !/-192\.webp$/i.test(fichier) ? fichier.replace(/\.webp$/i, '-192.webp') : null;
+  return h`<img src="${fichier}"${grand ? brut(` srcset="${fichier} 96w, ${grand} 192w" sizes="${affiche}px"`) : ''} alt="${nom}" width="${affiche}" height="${affiche}"${prioritaire ? '' : brut(' loading="lazy"')} decoding="async" onerror="${SI_ERREUR}">`;
+}
+// Pastille d'une équipe (44 px ; 64 sur la fiche d'un match ; 96 sur la page d'une équipe) : le logo sur un rond clair
+// bordé d'un trait fin, 4 px de marge intérieure ; sans logo, les initiales sur la couleur de l'équipe.
+// Le nom est toujours écrit à côté : la pastille est cachée aux lecteurs d'écran (pas de double lecture).
+export function pastille(equipe, texte = '', taille = 44, couleur = null, { prioritaire = false } = {}) {
   const nom = equipe ? equipe.nom : texte;
   const logo = fichierLogo(equipe);
-  return h`<span class="pastille${taille !== 44 ? ` pastille-${taille}` : ''}" style="background:${couleur || couleurEquipe(equipe || { nom })}" aria-hidden="true">${initiales(nom)}${logo
-    ? h`<img src="${logo}" alt="" width="${taille}" height="${taille}" loading="lazy" onerror="this.remove()">` : ''}</span>`;
+  const classes = `pastille${taille !== 44 ? ` pastille-${taille}` : ''}${logo ? ' avec-logo' : ''}`;
+  return h`<span class="${classes}" style="--fond-pastille:${couleur || couleurEquipe(equipe || { nom })}" aria-hidden="true">${initiales(nom)}${logo
+    ? imgLogo(logo, nom, taille - 8, { prioritaire }) : ''}</span>`;
+}
+// Petit logo dans un classement (24 px), seulement si l'équipe en a un ; sinon une place vide de même largeur
+// (colonnes alignées). Jamais d'initiales ici : le nom est juste à côté et la colonne doit rester étroite.
+export function miniLogo(equipe) {
+  const logo = fichierLogo(equipe);
+  return h`<span class="mini-logo" aria-hidden="true">${logo ? imgLogo(logo, equipe.nom, 24) : ''}</span>`;
 }
 
 // « Bientôt disponible »

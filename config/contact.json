@@ -1,0 +1,4 @@
+{
+  "_aide": "Adresse de contact de l'association. Elle sert à deux choses : (1) la phrase « Logos : propriété de leurs clubs… Retrait sur simple demande à … » de la page Plus (cachée tant que l'adresse est vide) ; (2) l'en-tête de politesse de l'outil de collecte des logos (outils/collecter-logos.mjs). Laisser \"\" si vous ne voulez pas la publier.",
+  "adresse": ""
+}

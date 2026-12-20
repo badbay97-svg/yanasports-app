@@ -52,17 +52,17 @@ test('Cartes de match et de rencontre : aucune ligne de source', () => {
   for (const r of M.rencontres) assert.doesNotMatch(String(carteRencontre(r)), MOT_SOURCE);
 });
 
-test('Page de compétition : une seule ligne de source, tout en bas, courte, avec le site officiel', () => {
+test('Page de compétition : une seule ligne de source, tout en bas, courte, « Yanasports », sans lien vers un autre site', () => {
   for (const v of ['matchs', 'resultats', 'classement']) {
     const t = html(vueSport(M, etat, route('sport/football', `c=foot-r1&v=${v}`)));
     assert.equal(nbPieds(t), 1, v);
     assert.match(t.trim(), /<p class="pied-source">[\s\S]*<\/p>$/, `${v} : la ligne doit être la dernière`);
     assert.match(t, /mis à jour le \d{1,2} [a-zéû]+\.?/, v);
-    assert.match(t, /class="lien-discret"[^>]*>Site officiel/, v);
+    assert.doesNotMatch(t, /Site officiel|FFF|FFBB|FFHandball|FFvolley/, v);
     assert.doesNotMatch(t, /Calculé à partir de|Source des scores|Source :/, v);
   }
   const matchs = html(vueSport(M, etat, route('sport/football', 'c=foot-r1&v=matchs')));
-  assert.match(matchs, /<p class="pied-source"><span>Scores : /);
+  assert.match(matchs, /<p class="pied-source"><span>Scores : Yanasports · /);
 });
 
 test('Classement calculé : « Classement calculé d’après les scores · mis à jour le … »', () => {
@@ -82,7 +82,8 @@ test('Fiche de match : la source reste, en dernière ligne des détails', () => 
   const m = M.matchs.find(x => x.statut === 'termine');
   const t = html(vueMatch(M, etat, route(`match/${m.id}`)));
   const dl = t.slice(t.indexOf('<dl class="fm-infos">'), t.indexOf('</dl>'));
-  assert.match(dl, /<div class="fiche-source"><dt>Source<\/dt>[\s\S]*<\/div>\s*$/);
+  assert.match(dl, /<div class="fiche-source"><dt>Source<\/dt><dd><span>Yanasports · [\s\S]*<\/div>\s*$/);
+  assert.doesNotMatch(dl.slice(dl.indexOf("fiche-source")), /FFF|FFBB|href=/);
 });
 
 test('Fiche d’un sportif : source en dernière ligne, en petit', () => {

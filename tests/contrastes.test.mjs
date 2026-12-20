@@ -136,6 +136,14 @@ for (const [nomTheme, theme] of Object.entries(THEMES)) {
     assert.ok(contraste(theme.jaune, theme['entete-fond']) >= 3);
     assert.ok(contraste(theme.jaune, theme['vert-nuit']) >= 3);
   });
+  test(`Rond des logos de club visible et bordé (${nomTheme}, ≥ 3:1)`, () => {
+    // Le rond clair se détache de la carte : par sa couleur (thème sombre) ou par son trait fin (thème clair)
+    for (const f of ['surface', 'fond', 'surface-2']) {
+      const c = Math.max(contraste(theme['logo-fond'], theme[f]), contraste(theme['logo-bord'], theme[f]));
+      assert.ok(c >= 3, `rond du logo sur ${f} : ${c.toFixed(2)}:1`);
+    }
+    assert.equal(theme['logo-fond'], '#ffffff', 'rond toujours clair, même en thème sombre');
+  });
   test(`Pictogramme des états vides (${nomTheme}, ≥ 3:1)`, () => {
     assert.ok(contraste(theme['vide-picto'], theme['vide-rond']) >= 3);
   });
