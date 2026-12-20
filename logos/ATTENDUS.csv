@@ -1,106 +1,106 @@
 id_equipe,equipe,nom_court,sport,categorie,competitions,fichier_attendu,statut,logo,original
 basketball-f-asc-matoury-88,ASC Matoury 88,,Basketball,feminin,Coupe féminine,basketball-f-asc-matoury-88,manquant,,
 basketball-f-asc-tours,ASC Tours,,Basketball,feminin,Coupe féminine ; Pré-Nationale féminine,basketball-f-asc-tours,manquant,,
-basketball-f-asl-sport-guyanais,ASL Sport Guyanais,,Basketball,feminin,Coupe de la CTG féminine ; Coupe féminine ; Pré-Nationale féminine,basketball-f-asl-sport-guyanais,manquant,,
-basketball-f-us-sinnamary,US Sinnamary,,Basketball,feminin,Coupe de la CTG féminine ; Coupe féminine ; Pré-Nationale féminine,basketball-f-us-sinnamary,manquant,,
+basketball-f-asl-sport-guyanais,ASL Sport Guyanais,,Basketball,feminin,Coupe de la CTG féminine ; Coupe féminine ; Pré-Nationale féminine,basketball-f-asl-sport-guyanais,present,basketball-f-asl-sport-guyanais.webp,basketball-f-asl-sport-guyanais.png
+basketball-f-us-sinnamary,US Sinnamary,,Basketball,feminin,Coupe de la CTG féminine ; Coupe féminine ; Pré-Nationale féminine,basketball-f-us-sinnamary,present,basketball-f-us-sinnamary.webp,basketball-f-us-sinnamary.jpg
 basketball-f-usl-montjoly,USL Montjoly,,Basketball,feminin,Coupe féminine ; Pré-Nationale féminine,basketball-f-usl-montjoly,manquant,,
 basketball-m-asam,Asam,,Basketball,masculin,Coupe de la CTG masculine ; Pré-Nationale masculine,basketball-m-asam,manquant,,
 basketball-m-asc-le-cygne,ASC le Cygne,,Basketball,masculin,Coupe de la CTG masculine ; Pré-Nationale masculine,basketball-m-asc-le-cygne,manquant,,
 basketball-m-asc-matoury-88,ASC Matoury 88,,Basketball,masculin,Coupe de la CTG masculine ; Pré-Nationale masculine,basketball-m-asc-matoury-88,manquant,,
 basketball-m-asc-rou-kou,ASC Rou..kou,,Basketball,masculin,Coupe de la CTG masculine ; Pré-Nationale masculine,basketball-m-asc-rou-kou,manquant,,
 basketball-m-asc-tours,ASC Tours,,Basketball,masculin,Coupe de la CTG masculine ; Pré-Nationale masculine,basketball-m-asc-tours,manquant,,
-basketball-m-asl-sport-guyanais,ASL Sport Guyanais,,Basketball,masculin,Coupe de la CTG masculine ; Pré-Nationale masculine,basketball-m-asl-sport-guyanais,manquant,,
+basketball-m-asl-sport-guyanais,ASL Sport Guyanais,,Basketball,masculin,Coupe de la CTG masculine ; Pré-Nationale masculine,basketball-m-asl-sport-guyanais,present,basketball-m-asl-sport-guyanais.webp,basketball-m-asl-sport-guyanais.png
 basketball-m-cos-maroni-basket-ball,Cos Maroni Basket Ball,,Basketball,masculin,Coupe de la CTG masculine ; Pré-Nationale masculine,basketball-m-cos-maroni-basket-ball,manquant,,
 basketball-m-union-sportive-amerique-du-sud,Union Sportive Amerique du Sud,,Basketball,masculin,Pré-Nationale masculine,basketball-m-union-sportive-amerique-du-sud,manquant,,
 basketball-m-usl-montjoly,USL Montjoly,,Basketball,masculin,Coupe de la CTG masculine ; Pré-Nationale masculine,basketball-m-usl-montjoly,manquant,,
-football-f-as-et-matoury,AS Et. Matoury,,Football,feminin,Féminin Régional 1,football-f-as-et-matoury,manquant,,
-football-f-asc-agouado,ASC Agouado,,Football,feminin,Féminin Régional 1,football-f-asc-agouado,manquant,,
+football-f-as-et-matoury,AS Et. Matoury,,Football,feminin,Féminin Régional 1,football-f-as-et-matoury,present,football-f-as-et-matoury.webp,football-f-as-et-matoury.jpg
+football-f-asc-agouado,ASC Agouado,,Football,feminin,Féminin Régional 1,football-f-asc-agouado,present,football-f-asc-agouado.webp,football-f-asc-agouado.jpg
 football-f-ascfk,ASCFK,,Football,feminin,Féminin Régional 1,football-f-ascfk,manquant,,
-football-f-asco,ASCO,,Football,feminin,Féminin Régional 1,football-f-asco,manquant,,
-football-f-loyola-oc,Loyola OC,,Football,feminin,Féminin Régional 1,football-f-loyola-oc,manquant,,
-football-f-yana-sport-elite,Yana Sport Elite,,Football,feminin,Féminin Régional 1,football-f-yana-sport-elite,manquant,,
-football-m-aj-de-balata,AJ de Balata,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-aj-de-balata,manquant,,
-football-m-aom,AOM,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-aom,manquant,,
-football-m-as-des-vampires,AS des Vampires,,Football,masculin,Coupe de Guyane,football-m-as-des-vampires,manquant,,
-football-m-as-et-matoury,AS Et. Matoury,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-as-et-matoury,manquant,,
-football-m-as-grand-santi,AS Grand Santi,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-as-grand-santi,manquant,,
-football-m-as-joyeuse-montjoly,AS Joyeuse Montjoly,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-as-joyeuse-montjoly,manquant,,
-football-m-as-saint-laurent,AS Saint Laurent,,Football,masculin,Coupe de Guyane,football-m-as-saint-laurent,manquant,,
-football-m-as-toto-noto,AS Toto-Noto,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-as-toto-noto,manquant,,
-football-m-asc-316,ASC 316,,Football,masculin,Coupe de Guyane,football-m-asc-316,manquant,,
-football-m-asc-agouado,ASC Agouado,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-asc-agouado,manquant,,
-football-m-asc-armire,ASC Armire,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-asc-armire,manquant,,
-football-m-asc-karib,ASC Karib,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-asc-karib,manquant,,
-football-m-asc-pyitonon,ASC Pyitonon,,Football,masculin,Coupe de Guyane,football-m-asc-pyitonon,manquant,,
-football-m-asc-remire,ASC Remire,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-asc-remire,manquant,,
-football-m-asc-remire-2,ASC Remire 2,,Football,masculin,Régional 3,football-m-asc-remire-2,manquant,,
-football-m-asco,ASCO,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-asco,manquant,,
-football-m-ascs-cogneau,ASCS Cogneau,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-ascs-cogneau,manquant,,
+football-f-asco,ASCO,,Football,feminin,Féminin Régional 1,football-f-asco,present,football-f-asco.webp,football-f-asco.jpg
+football-f-loyola-oc,Loyola OC,,Football,feminin,Féminin Régional 1,football-f-loyola-oc,present,football-f-loyola-oc.webp,football-f-loyola-oc.png
+football-f-yana-sport-elite,Yana Sport Elite,,Football,feminin,Féminin Régional 1,football-f-yana-sport-elite,present,football-f-yana-sport-elite.webp,football-f-yana-sport-elite.jpg
+football-m-aj-de-balata,AJ de Balata,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-aj-de-balata,present,football-m-aj-de-balata.webp,football-m-aj-de-balata.jpg
+football-m-aom,AOM,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-aom,present,football-m-aom.webp,football-m-aom.png
+football-m-as-des-vampires,AS des Vampires,,Football,masculin,Coupe de Guyane,football-m-as-des-vampires,present,football-m-as-des-vampires.webp,football-m-as-des-vampires.jpg
+football-m-as-et-matoury,AS Et. Matoury,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-as-et-matoury,present,football-m-as-et-matoury.webp,football-m-as-et-matoury.jpg
+football-m-as-grand-santi,AS Grand Santi,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-as-grand-santi,present,football-m-as-grand-santi.webp,football-m-as-grand-santi.jpg
+football-m-as-joyeuse-montjoly,AS Joyeuse Montjoly,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-as-joyeuse-montjoly,present,football-m-as-joyeuse-montjoly.webp,football-m-as-joyeuse-montjoly.jpg
+football-m-as-saint-laurent,AS Saint Laurent,,Football,masculin,Coupe de Guyane,football-m-as-saint-laurent,present,football-m-as-saint-laurent.webp,football-m-as-saint-laurent.jpg
+football-m-as-toto-noto,AS Toto-Noto,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-as-toto-noto,present,football-m-as-toto-noto.webp,football-m-as-toto-noto.jpg
+football-m-asc-316,ASC 316,,Football,masculin,Coupe de Guyane,football-m-asc-316,present,football-m-asc-316.webp,football-m-asc-316.webp
+football-m-asc-agouado,ASC Agouado,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-asc-agouado,present,football-m-asc-agouado.webp,football-m-asc-agouado.jpg
+football-m-asc-armire,ASC Armire,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-asc-armire,present,football-m-asc-armire.webp,football-m-asc-armire.jpg
+football-m-asc-karib,ASC Karib,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-asc-karib,present,football-m-asc-karib.webp,football-m-asc-karib.png
+football-m-asc-pyitonon,ASC Pyitonon,,Football,masculin,Coupe de Guyane,football-m-asc-pyitonon,present,football-m-asc-pyitonon.webp,football-m-asc-pyitonon.png
+football-m-asc-remire,ASC Remire,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-asc-remire,present,football-m-asc-remire.webp,football-m-asc-remire.png
+football-m-asc-remire-2,ASC Remire 2,,Football,masculin,Régional 3,football-m-asc-remire-2,present,football-m-asc-remire-2.webp,football-m-asc-remire-2.png
+football-m-asco,ASCO,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-asco,present,football-m-asco.webp,football-m-asco.jpg
+football-m-ascs-cogneau,ASCS Cogneau,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-ascs-cogneau,present,football-m-ascs-cogneau.webp,football-m-ascs-cogneau.jpg
 football-m-ascs-maripasoula,ASCS Maripasoula,,Football,masculin,Coupe de Guyane,football-m-ascs-maripasoula,manquant,,
-football-m-asl-sport-guyanais,ASL Sport Guyanais,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-asl-sport-guyanais,manquant,,
-football-m-asl-sport-guyanais-2,ASL Sport Guyanais 2,,Football,masculin,Régional 3,football-m-asl-sport-guyanais-2,manquant,,
+football-m-asl-sport-guyanais,ASL Sport Guyanais,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-asl-sport-guyanais,present,football-m-asl-sport-guyanais.webp,football-m-asl-sport-guyanais.png
+football-m-asl-sport-guyanais-2,ASL Sport Guyanais 2,,Football,masculin,Régional 3,football-m-asl-sport-guyanais-2,present,football-m-asl-sport-guyanais-2.webp,football-m-asl-sport-guyanais-2.png
 football-m-association-alawone,Association Alawone,,Football,masculin,Coupe de Guyane,football-m-association-alawone,manquant,,
 football-m-celtic-sa,Celtic SA,,Football,masculin,Coupe de Guyane,football-m-celtic-sa,manquant,,
-football-m-cosma-foot,COSMA Foot,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-cosma-foot,manquant,,
-football-m-csc-de-cayenne,CSC de Cayenne,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-csc-de-cayenne,manquant,,
-football-m-dynamo-de-soula,Dynamo de Soula,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-dynamo-de-soula,manquant,,
-football-m-e-filante-iracoubo,E. Filante Iracoubo,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-e-filante-iracoubo,manquant,,
-football-m-ej-balate,EJ Balate,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-ej-balate,manquant,,
-football-m-fc-charvein,FC Charvein,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-fc-charvein,manquant,,
-football-m-fc-family,FC Family,,Football,masculin,Coupe de Guyane,football-m-fc-family,manquant,,
-football-m-fc-oyapock,FC Oyapock,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-fc-oyapock,manquant,,
-football-m-fenix-fc,Fenix FC,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-fenix-fc,manquant,,
-football-m-le-geldar-de-kourou,Le Geldar de Kourou,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-le-geldar-de-kourou,manquant,,
+football-m-cosma-foot,COSMA Foot,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-cosma-foot,present,football-m-cosma-foot.webp,football-m-cosma-foot.jpg
+football-m-csc-de-cayenne,CSC de Cayenne,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-csc-de-cayenne,present,football-m-csc-de-cayenne.webp,football-m-csc-de-cayenne.jpg
+football-m-dynamo-de-soula,Dynamo de Soula,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-dynamo-de-soula,present,football-m-dynamo-de-soula.webp,football-m-dynamo-de-soula.jpg
+football-m-e-filante-iracoubo,E. Filante Iracoubo,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-e-filante-iracoubo,present,football-m-e-filante-iracoubo.webp,football-m-e-filante-iracoubo.png
+football-m-ej-balate,EJ Balate,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-ej-balate,present,football-m-ej-balate.webp,football-m-ej-balate.jpg
+football-m-fc-charvein,FC Charvein,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-fc-charvein,present,football-m-fc-charvein.webp,football-m-fc-charvein.png
+football-m-fc-family,FC Family,,Football,masculin,Coupe de Guyane,football-m-fc-family,present,football-m-fc-family.webp,football-m-fc-family.jpg
+football-m-fc-oyapock,FC Oyapock,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-fc-oyapock,present,football-m-fc-oyapock.webp,football-m-fc-oyapock.jpg
+football-m-fenix-fc,Fenix FC,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-fenix-fc,present,football-m-fenix-fc.webp,football-m-fenix-fc.jpg
+football-m-le-geldar-de-kourou,Le Geldar de Kourou,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-le-geldar-de-kourou,present,football-m-le-geldar-de-kourou.webp,football-m-le-geldar-de-kourou.jpg
 football-m-loya-fc,Loya FC,,Football,masculin,Régional 3,football-m-loya-fc,manquant,,
-football-m-loyola-oc,Loyola OC,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-loyola-oc,manquant,,
-football-m-olympique-de-cayenne,Olympique de Cayenne,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-olympique-de-cayenne,manquant,,
-football-m-rc-maroni,RC Maroni,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-rc-maroni,manquant,,
-football-m-sc-kourou,SC Kourou,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-sc-kourou,manquant,,
-football-m-us-macouria,US Macouria,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-us-macouria,manquant,,
-football-m-us-matoury,US Matoury,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-us-matoury,manquant,,
-football-m-us-sinnamary,US Sinnamary,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-us-sinnamary,manquant,,
+football-m-loyola-oc,Loyola OC,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-loyola-oc,present,football-m-loyola-oc.webp,football-m-loyola-oc.png
+football-m-olympique-de-cayenne,Olympique de Cayenne,,Football,masculin,Coupe de Guyane ; Régional 2,football-m-olympique-de-cayenne,present,football-m-olympique-de-cayenne.webp,football-m-olympique-de-cayenne.png
+football-m-rc-maroni,RC Maroni,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-rc-maroni,present,football-m-rc-maroni.webp,football-m-rc-maroni.jpg
+football-m-sc-kourou,SC Kourou,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-sc-kourou,present,football-m-sc-kourou.webp,football-m-sc-kourou.jpg
+football-m-us-macouria,US Macouria,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-us-macouria,present,football-m-us-macouria.webp,football-m-us-macouria.jpg
+football-m-us-matoury,US Matoury,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-us-matoury,present,football-m-us-matoury.webp,football-m-us-matoury.jpg
+football-m-us-sinnamary,US Sinnamary,,Football,masculin,Coupe de Guyane ; Régional 1,football-m-us-sinnamary,present,football-m-us-sinnamary.webp,football-m-us-sinnamary.jpg
 football-m-us-st-elie,US St-Elie,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-us-st-elie,manquant,,
-football-m-yana-sport-elite,Yana Sport Elite,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-yana-sport-elite,manquant,,
-futsal-f-aask,AASK,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-aask,manquant,,
-futsal-f-as-golden-stars,AS Golden Stars,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-as-golden-stars,manquant,,
+football-m-yana-sport-elite,Yana Sport Elite,,Football,masculin,Coupe de Guyane ; Régional 3,football-m-yana-sport-elite,present,football-m-yana-sport-elite.webp,football-m-yana-sport-elite.jpg
+futsal-f-aask,AASK,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-aask,present,futsal-f-aask.webp,futsal-f-aask.jpg
+futsal-f-as-golden-stars,AS Golden Stars,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-as-golden-stars,present,futsal-f-as-golden-stars.webp,futsal-f-as-golden-stars.jpg
 futsal-f-ascjq,ASCJQ,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-ascjq,manquant,,
-futsal-f-br-kourou-3,BR Kourou 3,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-br-kourou-3,manquant,,
-futsal-f-fc-family-2,FC Family 2,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-fc-family-2,manquant,,
+futsal-f-br-kourou-3,BR Kourou 3,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-br-kourou-3,present,futsal-f-br-kourou-3.webp,futsal-f-br-kourou-3.jpg
+futsal-f-fc-family-2,FC Family 2,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-fc-family-2,present,futsal-f-fc-family-2.webp,futsal-f-fc-family-2.jpg
 futsal-f-fc-soula-2,FC Soula 2,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-fc-soula-2,manquant,,
-futsal-f-fenix-fc,Fenix FC,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-fenix-fc,manquant,,
+futsal-f-fenix-fc,Fenix FC,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-fenix-fc,present,futsal-f-fenix-fc.webp,futsal-f-fenix-fc.jpg
 futsal-f-loya-fc-2,Loya FC 2,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-loya-fc-2,manquant,,
-futsal-f-montjoly-fc-3,Montjoly FC 3,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-montjoly-fc-3,manquant,,
-futsal-f-nst51-futsal-3,NST51 Futsal 3,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-nst51-futsal-3,manquant,,
-futsal-f-regina-ac-2,Regina AC 2,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-regina-ac-2,manquant,,
-futsal-f-yana-sport-elite-2,Yana Sport Elite 2,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-yana-sport-elite-2,manquant,,
-futsal-m-aask,AASK,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-aask,manquant,,
-futsal-m-afc-cayenne,AFC Cayenne,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-afc-cayenne,manquant,,
-futsal-m-as-et-matoury-2,AS Et. Matoury 2,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-as-et-matoury-2,manquant,,
-futsal-m-as-golden-stars,AS Golden Stars,,Futsal,masculin,Futsal Régional 1,futsal-m-as-golden-stars,manquant,,
+futsal-f-montjoly-fc-3,Montjoly FC 3,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-montjoly-fc-3,present,futsal-f-montjoly-fc-3.webp,futsal-f-montjoly-fc-3.jpg
+futsal-f-nst51-futsal-3,NST51 Futsal 3,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-nst51-futsal-3,present,futsal-f-nst51-futsal-3.webp,futsal-f-nst51-futsal-3.jpg
+futsal-f-regina-ac-2,Regina AC 2,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-regina-ac-2,present,futsal-f-regina-ac-2.webp,futsal-f-regina-ac-2.jpg
+futsal-f-yana-sport-elite-2,Yana Sport Elite 2,,Futsal,feminin,Futsal féminin Régional 1,futsal-f-yana-sport-elite-2,present,futsal-f-yana-sport-elite-2.webp,futsal-f-yana-sport-elite-2.jpg
+futsal-m-aask,AASK,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-aask,present,futsal-m-aask.webp,futsal-m-aask.jpg
+futsal-m-afc-cayenne,AFC Cayenne,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-afc-cayenne,present,futsal-m-afc-cayenne.webp,futsal-m-afc-cayenne.jpg
+futsal-m-as-et-matoury-2,AS Et. Matoury 2,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-as-et-matoury-2,present,futsal-m-as-et-matoury-2.webp,futsal-m-as-et-matoury-2.jpg
+futsal-m-as-golden-stars,AS Golden Stars,,Futsal,masculin,Futsal Régional 1,futsal-m-as-golden-stars,present,futsal-m-as-golden-stars.webp,futsal-m-as-golden-stars.jpg
 futsal-m-as-mortin-2,AS Mortin 2,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-as-mortin-2,manquant,,
-futsal-m-asc-agouado,ASC Agouado,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-asc-agouado,manquant,,
+futsal-m-asc-agouado,ASC Agouado,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-asc-agouado,present,futsal-m-asc-agouado.webp,futsal-m-asc-agouado.jpg
 futsal-m-asc-arc-en-ciel,ASC Arc-en-Ciel Guyanais,Arc-en-Ciel,Futsal,masculin,Futsal Régional 1,futsal-m-asc-arc-en-ciel,manquant,,
 futsal-m-asc-koute-mo,ASC Koute Mo,,Futsal,masculin,Futsal Régional 2,futsal-m-asc-koute-mo,manquant,,
-futsal-m-asc-lcm,ASC LCM,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-asc-lcm,manquant,,
-futsal-m-asc-phoenix,ASC Phoenix,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-asc-phoenix,manquant,,
+futsal-m-asc-lcm,ASC LCM,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-asc-lcm,present,futsal-m-asc-lcm.webp,futsal-m-asc-lcm.jpg
+futsal-m-asc-phoenix,ASC Phoenix,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-asc-phoenix,present,futsal-m-asc-phoenix.webp,futsal-m-asc-phoenix.jpg
 futsal-m-ascjq,ASCJQ,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-ascjq,manquant,,
-futsal-m-br-kourou,BR Kourou,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-br-kourou,manquant,,
-futsal-m-br-kourou-4,BR Kourou 4,,Futsal,masculin,Futsal Régional 2,futsal-m-br-kourou-4,manquant,,
-futsal-m-dialyz-team-2,Dialyz Team 2,,Futsal,masculin,Futsal Régional 2,futsal-m-dialyz-team-2,manquant,,
-futsal-m-fc-family,FC Family,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-fc-family,manquant,,
-futsal-m-fc-oyapock,FC Oyapock,,Futsal,masculin,Futsal Régional 2,futsal-m-fc-oyapock,manquant,,
+futsal-m-br-kourou,BR Kourou,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-br-kourou,present,futsal-m-br-kourou.webp,futsal-m-br-kourou.jpg
+futsal-m-br-kourou-4,BR Kourou 4,,Futsal,masculin,Futsal Régional 2,futsal-m-br-kourou-4,present,futsal-m-br-kourou-4.webp,futsal-m-br-kourou-4.jpg
+futsal-m-dialyz-team-2,Dialyz Team 2,,Futsal,masculin,Futsal Régional 2,futsal-m-dialyz-team-2,present,futsal-m-dialyz-team-2.webp,futsal-m-dialyz-team-2.jpg
+futsal-m-fc-family,FC Family,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-fc-family,present,futsal-m-fc-family.webp,futsal-m-fc-family.jpg
+futsal-m-fc-oyapock,FC Oyapock,,Futsal,masculin,Futsal Régional 2,futsal-m-fc-oyapock,present,futsal-m-fc-oyapock.webp,futsal-m-fc-oyapock.jpg
 futsal-m-fc-soula,FC Soula,,Futsal,masculin,Futsal Régional 1,futsal-m-fc-soula,manquant,,
 futsal-m-legacy-sc,Legacy SC,,Futsal,masculin,Futsal Régional 2,futsal-m-legacy-sc,manquant,,
 futsal-m-loya-fc,Loya FC,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-loya-fc,manquant,,
-futsal-m-montjoly-fc,Montjoly Futsal Club,Montjoly FC,Futsal,masculin,Futsal Régional 1,futsal-m-montjoly-fc,manquant,,
-futsal-m-montjoly-fc-2,Montjoly FC 2,,Futsal,masculin,Futsal Régional 2,futsal-m-montjoly-fc-2,manquant,,
-futsal-m-nst51-futsal,NST51 Futsal,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-nst51-futsal,manquant,,
-futsal-m-regina-ac,Regina AC,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-regina-ac,manquant,,
-futsal-m-ruban-noir,Le Ruban Noir,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-ruban-noir,manquant,,
-futsal-m-yana-sport-elite,Yana Sport Elite,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-yana-sport-elite,manquant,,
+futsal-m-montjoly-fc,Montjoly Futsal Club,Montjoly FC,Futsal,masculin,Futsal Régional 1,futsal-m-montjoly-fc,present,futsal-m-montjoly-fc.webp,futsal-m-montjoly-fc.jpg
+futsal-m-montjoly-fc-2,Montjoly FC 2,,Futsal,masculin,Futsal Régional 2,futsal-m-montjoly-fc-2,present,futsal-m-montjoly-fc-2.webp,futsal-m-montjoly-fc-2.jpg
+futsal-m-nst51-futsal,NST51 Futsal,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-nst51-futsal,present,futsal-m-nst51-futsal.webp,futsal-m-nst51-futsal.jpg
+futsal-m-regina-ac,Regina AC,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-regina-ac,present,futsal-m-regina-ac.webp,futsal-m-regina-ac.jpg
+futsal-m-ruban-noir,Le Ruban Noir,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-ruban-noir,present,futsal-m-ruban-noir.webp,futsal-m-ruban-noir.jpg
+futsal-m-yana-sport-elite,Yana Sport Elite,,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 2,futsal-m-yana-sport-elite,present,futsal-m-yana-sport-elite.webp,futsal-m-yana-sport-elite.jpg
 futsal-m-zenith,Zénith Piratsky,Zénith,Futsal,masculin,Coupe de Guyane futsal ; Futsal Régional 1,futsal-m-zenith,manquant,,
 handball-f-asc-ara-de-macouria,ASC Ara de Macouria,,Handball,feminin,Excellence féminine ; Prénationale féminine,handball-f-asc-ara-de-macouria,manquant,,
-handball-f-asc-le-geldar-de-kourou,ASC le Geldar de Kourou,,Handball,feminin,Excellence féminine ; Prénationale féminine,handball-f-asc-le-geldar-de-kourou,manquant,,
+handball-f-asc-le-geldar-de-kourou,ASC le Geldar de Kourou,,Handball,feminin,Excellence féminine ; Prénationale féminine,handball-f-asc-le-geldar-de-kourou,present,handball-f-asc-le-geldar-de-kourou.webp,handball-f-asc-le-geldar-de-kourou.jpg
 handball-f-association-jeunesse-sportive-educative,Association Jeunesse Sportive Educative,,Handball,feminin,Prénationale féminine,handball-f-association-jeunesse-sportive-educative,manquant,,
 handball-f-association-remire-hand-ball-king,Association Remire Hand Ball King,,Handball,feminin,Prénationale féminine,handball-f-association-remire-hand-ball-king,manquant,,
 handball-f-cosma-hand,Cosma Hand,,Handball,feminin,Prénationale féminine,handball-f-cosma-hand,manquant,,
@@ -108,7 +108,7 @@ handball-f-femina-handball-club,Femina Handball Club,,Handball,feminin,Excellenc
 handball-f-union-sportive-de-matoury,Union Sportive de Matoury,,Handball,feminin,Excellence féminine ; Prénationale féminine,handball-f-union-sportive-de-matoury,manquant,,
 handball-f-union-sportive-et-litteraire-de-montjoly-handball,Union Sportive et Litteraire de Montjoly Handball,,Handball,feminin,Prénationale féminine,handball-f-union-sportive-et-litteraire-de-montjoly-handball,manquant,,
 handball-m-asc-ara-de-macouria,ASC Ara de Macouria,,Handball,masculin,Excellence masculine ; Prénationale masculine,handball-m-asc-ara-de-macouria,manquant,,
-handball-m-asc-le-geldar-de-kourou,ASC le Geldar de Kourou,,Handball,masculin,Excellence masculine ; Prénationale masculine,handball-m-asc-le-geldar-de-kourou,manquant,,
+handball-m-asc-le-geldar-de-kourou,ASC le Geldar de Kourou,,Handball,masculin,Excellence masculine ; Prénationale masculine,handball-m-asc-le-geldar-de-kourou,present,handball-m-asc-le-geldar-de-kourou.webp,handball-m-asc-le-geldar-de-kourou.jpg
 handball-m-association-jeunesse-sportive-educative,Association Jeunesse Sportive Educative,,Handball,masculin,Excellence masculine ; Prénationale masculine,handball-m-association-jeunesse-sportive-educative,manquant,,
 handball-m-association-montabo-athletic-club,Association Montabo Athletic Club,,Handball,masculin,Prénationale masculine,handball-m-association-montabo-athletic-club,manquant,,
 handball-m-association-remire-hand-ball-king,Association Remire Hand Ball King,,Handball,masculin,Excellence masculine ; Prénationale masculine,handball-m-association-remire-hand-ball-king,manquant,,
