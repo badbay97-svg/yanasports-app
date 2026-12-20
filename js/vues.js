@@ -148,8 +148,6 @@ export function vueSport(M, etat, route) {
     `Pas encore de données pour ${/^[aeiouyéèh]/i.test(sport.nom) ? 'l’' : 'le '}${sport.nom.toLowerCase()}. Les matchs et les résultats arriveront ici dès qu’ils seront dans la feuille de l’association.`,
     { dessin: sport.id, sport: sport.id }) };
 
-  // Site officiel du sport (config/sources.json), sinon celui de la compétition : en bas de page, discret
-  const siteOfficiel = (M.sourcesSport && M.sourcesSport.get(sport.id)) || comp.source || null;
   const adresse = (c, v) => `#/sport/${encodeURIComponent(sport.id)}?c=${encodeURIComponent(c.id)}${v ? `&v=${v}` : ''}`;
   const choixCompetition = comps.length > 1 ? h`
     <nav class="puces" aria-label="Choix de la compétition">
@@ -174,7 +172,7 @@ export function vueSport(M, etat, route) {
     return { titre, retour: '#/sports', onglet: 'sports', contenu: h`${entete}
       <h3 class="sous-titre">À venir</h3>${liste(aVenir, carteRencontre, 'Aucune épreuve à venir.')}
       <h3 class="sous-titre">Résultats</h3>${liste(passees, carteRencontre, 'Aucun résultat pour le moment.', 'classement')}
-      ${r.length ? piedSource(libelleSources('Résultats', r), majLaPlusRecente(r.map(x => x.maj)), siteOfficiel) : ''}` };
+      ${r.length ? piedSource(libelleSources('Résultats', r), majLaPlusRecente(r.map(x => x.maj))) : ''}` };
   }
 
   const vues = comp.type === 'coupe'
@@ -191,7 +189,7 @@ export function vueSport(M, etat, route) {
   if (v === 'matchs') corps = vueMatchsAVenir(matchs);
   else if (v === 'resultats') corps = vueResultats(matchs);
   else corps = vueClassement(M, comp, matchs, (etat.paquet && etat.paquet.config && etat.paquet.config.zones) || {});
-  const pied = corps.pied ? piedSource(corps.pied.libelle, corps.pied.maj, siteOfficiel) : '';
+  const pied = corps.pied ? piedSource(corps.pied.libelle, corps.pied.maj) : '';
   return { titre, retour: '#/sports', onglet: 'sports', contenu: h`${entete}${segments}${corps.html}${pied}` };
 }
 

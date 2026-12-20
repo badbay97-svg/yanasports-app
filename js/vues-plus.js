@@ -138,7 +138,7 @@ export function vueSportif(M, etat, route) {
         ${ligne('Ville et pays', lieu || 'Non précisé')}
         ${ligne('Commune d’origine', s.origine)}
         ${lienSur(s.lien) ? ligne('Fiche officielle', lienExterne(s.lien, 'Voir la fiche officielle', 'lien-tactile')) : ''}
-        ${ligneSourceFiche(s.source || { nom: 'Association Yanasports' }, s.maj)}
+        ${ligneSourceFiche(s.maj)}
       </dl>
       <div class="fm-actions">
         <button type="button" class="bouton" data-action="partager" data-sportif="${s.id}">
@@ -225,12 +225,12 @@ export function vuePlus(M, etat, route) {
 }
 
 // Logos des clubs : à qui ils appartiennent, et comment demander leur retrait.
-// L'adresse vient de config/contact.json ; tant qu'elle est vide, la phrase n'est pas affichée.
+// L'adresse vient de config/contact.json, sinon l'adresse de contact de l'association (js/config.js).
 export function mentionLogos(etat) {
-  const adresse = String((etat && etat.contact && etat.contact.adresse) || '').trim();
+  const adresse = String((etat && etat.contact && etat.contact.adresse) || CONFIG.emailSignalement || '').trim();
   if (!adresse) return '';
   const courriel = /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(adresse);
-  return h`<p class="pied mention-logos">Logos : propriété de leurs clubs et fédérations, utilisés pour identifier les équipes. Retrait sur simple demande à ${courriel
+  return h`<p class="pied mention-logos">Logos : propriété de leurs clubs, utilisés pour identifier les équipes. Retrait sur simple demande à ${courriel
     ? h`<a class="lien-discret" href="mailto:${adresse}?subject=${encodeURIComponent('Retrait d’un logo')}">${adresse}</a>` : adresse}.</p>`;
 }
 
@@ -251,8 +251,8 @@ function pageAPropos() {
       <li>des fiches sur des sportifs guyanais qui jouent hors de Guyane.</li>
     </ul>
     <h2>D’où viennent les informations ?</h2>
-    <p>Les calendriers, scores et classements sont repris des sites officiels des fédérations et des ligues, puis vérifiés par des bénévoles de l’association. En bas de chaque page de compétition, et sur la fiche de chaque match, l’application indique d’où viennent les scores et la date de leur mise à jour.</p>
-    <p>${CONFIG.nom} est une application indépendante : elle n’est ni éditée ni validée par les ligues ou les fédérations. Une erreur ou un retard reste possible : <strong>seules les publications officielles font foi</strong>. Vous pouvez nous signaler une erreur depuis chaque fiche de match.</p>
+    <p>Les calendriers, scores et classements sont rassemblés et vérifiés par les bénévoles de l’association Yanasports, à partir des informations des ligues, des fédérations et des clubs. En bas de chaque page de compétition, et sur la fiche de chaque match, l’application indique la date de leur mise à jour.</p>
+    <p>${CONFIG.nom} est une application indépendante : elle n’est ni éditée ni validée par les ligues ou les fédérations. Une erreur ou un retard reste possible ; les résultats officiels restent ceux homologués par les ligues et les fédérations. Vous pouvez nous signaler une erreur depuis chaque fiche de match.</p>
     <h2>Les classements</h2>
     <p>Quand un classement officiel existe, il est affiché en premier. L’application recalcule aussi chaque classement à partir des matchs terminés et signale les écarts.</p>
     <h2>Bon à savoir</h2>
@@ -267,19 +267,18 @@ function pageAPropos() {
 }
 
 function pageSources(M) {
-  const sources = [...M.sources.values()];
-  const parSport = [...(M.sourcesSport || new Map()).entries()].map(([id, s]) => ({ sport: M.sportsParId.get(id), ...s }));
   const medias = [...new Set(M.actus.map(a => (a.media || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
   return h`<div class="texte-long">
     <h2>Résultats et classements</h2>
-    <p>Ils sont repris des sites officiels ci-dessous, source citée. La source et la date de mise à jour sont rappelées en bas de chaque page de compétition et sur la fiche de chaque match ; quand elles ne sont pas connues, c’est écrit. Seules les publications officielles font foi.</p>
-    ${parSport.length ? h`<ul>${parSport.map(s => h`<li><strong>${s.sport ? s.sport.nom : ''}</strong> : ${lienSur(s.url) ? lienExterne(s.url, s.nom) : s.nom}${s.maj ? ` · relevé le ${T.dateCourte(s.maj)}` : ''}${s.sport && !M.matchs.some(m => m.competition.sportId === s.sport.id) ? ' · bientôt dans l’application' : ''}</li>`)}</ul>` : ''}
-    ${sources.length ? h`<ul>${sources.map(s => h`<li>${lienSur(s.url) ? lienExterne(s.url, s.nom) : s.nom}</li>`)}</ul>` : ''}
+    <p>Ils sont rassemblés et vérifiés par l’association Yanasports, à partir des informations des ligues, des fédérations et des clubs. La date de mise à jour est rappelée en bas de chaque page de compétition et sur la fiche de chaque match ; quand elle n’est pas connue, c’est écrit.</p>
+    <p>Une erreur ? Signalez-la depuis la fiche du match : nous corrigeons au plus vite.</p>
     <h2>Articles</h2>
     <p>L’application n’affiche que le titre des articles, avec un lien vers le site du média, qui en reste propriétaire.</p>
     ${medias.length ? h`<p>Médias cités : ${medias.join(', ')}.</p>` : ''}
     <h2>Fiches des sportifs</h2>
     <p>Elles sont rédigées par l’association. Pour corriger une fiche, utilisez le bouton « Signaler une erreur » de la fiche.</p>
+    <h2>Logos des clubs</h2>
+    <p>Les logos appartiennent à leurs clubs et servent seulement à reconnaître les équipes. Un club peut demander le retrait de son logo à <a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a>.</p>
   </div>`;
 }
 
@@ -300,7 +299,8 @@ function pageMentions() {
     <h2>Indépendance</h2>
     <p>${CONFIG.nom} est une application indépendante, éditée par l’association. Elle n’est ni éditée, ni validée, ni financée par les ligues ou les fédérations sportives.</p>
     <h2>Contenus</h2>
-    <p>Les calendriers, scores et classements proviennent des sites officiels des fédérations et des ligues, cités en bas de chaque page de compétition, sur chaque fiche de match et dans la page « Sources des données ». Seules les publications officielles font foi.</p>
+    <p>Les calendriers, scores et classements sont rassemblés et vérifiés par l’association Yanasports, à partir des informations des ligues, des fédérations et des clubs. Malgré notre attention, une erreur ou un retard reste possible ; les résultats officiels restent ceux homologués par les ligues et les fédérations.</p>
+    <p>Logos : propriété de leurs clubs, utilisés seulement pour identifier les équipes. Retrait sur simple demande à <a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a>.</p>
     <p>Les titres d’articles renvoient vers le site de leur média, qui en reste propriétaire. L’application ne reprend pas le texte des articles.</p>
     <p>Pour demander une correction ou le retrait d’un contenu : <a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a>.</p>
   </div>`;

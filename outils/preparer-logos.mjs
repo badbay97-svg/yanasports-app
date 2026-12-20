@@ -167,6 +167,11 @@ const lignes = equipes.map(e => ({
 }));
 fs.writeFileSync(R('logos/ATTENDUS.csv'), ecrireCsv(COLONNES_ATTENDUS, lignes));
 
+// ── 6 bis. logos/logos.json : liste lue par l'application (identifiant de l'équipe → fichier affiché).
+// L'application n'a donc pas besoin de la colonne logo_url de l'onglet Equipes (la feuille n'est jamais modifiée).
+const liste = Object.fromEntries([...logoFinal.entries()].sort(([a], [b]) => a.localeCompare(b)));
+fs.writeFileSync(R('logos/logos.json'), JSON.stringify(liste, null, 1) + '\n');
+
 // ── 7. donnees-a-coller/Equipes.csv : colonne du logo ──
 const csvEquipes = lireTexte('donnees-a-coller/Equipes.csv');
 let colonne = '';

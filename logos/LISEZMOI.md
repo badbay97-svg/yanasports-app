@@ -6,7 +6,7 @@ Sans logo, l'application affiche une pastille de couleur avec les initiales de l
 
 1. **Déposer** : mettez les logos reçus des clubs dans `logos/originaux/`, avec n'importe quel nom (« Logo ASC Tours.png » suffit).
 2. **Collecter** : `node outils/collecter-logos.mjs` cherche les logos manquants sur les pages officielles (fédérations, et pages de `pages-officielles.csv`), puis note la provenance dans `SOURCES.csv` et les échecs dans `introuvables.csv`.
-3. **Préparer** : `node outils/preparer-logos.mjs` rattache chaque fichier à son équipe, fabrique les logos légers et remplit `donnees-a-coller/Equipes.csv` (à coller dans l'onglet Equipes).
+3. **Préparer** : `node outils/preparer-logos.mjs` rattache chaque fichier à son équipe, fabrique les logos légers et écrit `logos/logos.json`, la liste que l'application lit directement. Rien à coller dans la feuille (elle n'est jamais modifiée).
 4. **Contrôler la planche** : ouvrez `logos/apercu.html`, cochez « refuser » sous un logo du web qui n'est pas le bon, téléchargez `refus.csv` et mettez-le dans `logos/`. Les doutes sont listés dans `a-verifier.csv` : réglez-les dans `correspondances.csv` (colonnes `fichier,equipe`).
 5. **Relancer** `node outils/preparer-logos.mjs`, puis envoyez les changements sur GitHub.
 

@@ -346,11 +346,11 @@ test('carte de match : pastilles avec logo ou initiales', () => {
   assert.equal((html.match(/class="pastille avec-logo"/g) || []).length, 1);
   assert.equal((html.match(/<img /g) || []).length, 1);
 });
-test('mention sur les logos : cachée tant que l’adresse est vide', () => {
-  assert.equal(mentionLogos({ contact: { adresse: '' } }), '');
-  assert.equal(mentionLogos({}), '');
+test('mention sur les logos : adresse de config/contact.json, sinon celle de l’association', () => {
+  assert.match(String(mentionLogos({ contact: { adresse: '' } })), /Retrait sur simple demande à <a class="lien-discret" href="mailto:yanasports973@gmail\.com/);
+  assert.match(String(mentionLogos({})), /mailto:yanasports973@gmail\.com/);
   const html = String(mentionLogos({ contact: { adresse: 'contact@exemple.org' } }));
-  assert.match(html, /Logos : propriété de leurs clubs et fédérations, utilisés pour identifier les équipes\. Retrait sur simple demande à <a class="lien-discret" href="mailto:contact@exemple\.org\?subject=/);
+  assert.match(html, /Logos : propriété de leurs clubs, utilisés pour identifier les équipes\. Retrait sur simple demande à <a class="lien-discret" href="mailto:contact@exemple\.org\?subject=/);
   assert.match(String(mentionLogos({ contact: { adresse: 'Yanasports, BP 1, Cayenne' } })), /demande à Yanasports, BP 1, Cayenne\.<\/p>/);
   const cfg = JSON.parse(fs.readFileSync(path.join(racine, 'config/contact.json'), 'utf8'));
   assert.equal(typeof cfg.adresse, 'string');
@@ -400,4 +400,21 @@ test('collecte : même image pour plusieurs clubs (logo de la ligue, image par d
     assert.equal(o.etat.equipes[e.id_equipe].resultat, 'introuvable');
     assert.match(o.etat.equipes[e.id_equipe].raison, /image générique/);
   }
+});
+
+// logos/logos.json : l'application trouve les logos sans la colonne logo_url de l'onglet Equipes (vide)
+import { construireModele } from '../js/donnees.js';
+test('logos/logos.json : logo des équipes créées depuis Matchs, rien d’autre ne change', () => {
+  const regles = JSON.parse(fs.readFileSync(path.join(racine, 'config/regles-classement.json'), 'utf8'));
+  const matchs = 'competition,sport,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut\nRégionale 1,football,2026-12-12,19:00,Le Club A,Le Club B,1,0,terminé\n';
+  const sans = construireModele({ Matchs: matchs }, { regles, sources: {} });
+  const ids = [...sans.equipes.keys()];
+  assert.equal(ids.length, 2);
+  assert.ok([...sans.equipes.values()].every(e => !e.logo));
+  const avec = construireModele({ Matchs: matchs }, { regles, sources: {}, logos: { [ids[0]]: `${ids[0]}.webp`, toString: 1 } });
+  assert.equal(avec.equipes.get(ids[0]).logo, `${ids[0]}.webp`);
+  assert.equal(fichierLogo(avec.equipes.get(ids[0])), `logos/${ids[0]}.webp`);
+  assert.ok(!avec.equipes.get(ids[1]).logo);
+  const liste = JSON.parse(fs.readFileSync(path.join(racine, 'logos/logos.json'), 'utf8'));
+  for (const [id, f] of Object.entries(liste)) assert.ok(fs.existsSync(path.join(racine, 'logos', f)), `${id} : ${f} manquant`);
 });

@@ -35,8 +35,11 @@ export function libelleJournee(j) {
 
 // ── Sources : discrètes ──
 // Les cartes n'affichent plus de source. Une seule ligne, tout en bas de chaque page de compétition
-// (« Scores : FFF · mis à jour le 15 déc. »), et une dernière ligne en petit sur la fiche d'un match.
-// Les données ne changent pas : m.source et m.maj restent dans le modèle et dans l'audit.
+// (« Scores : Yanasports · mis à jour le 15 déc. »), et une dernière ligne en petit sur la fiche d'un match.
+// Décembre 2026 : la source affichée est toujours « Yanasports » (l'association rassemble et vérifie les données),
+// sans lien vers un autre site. Les données ne changent pas : m.source (source_id) et m.maj restent dans
+// le modèle et dans l'audit, pour l'usage interne.
+export const SOURCE_AFFICHEE = 'Yanasports';
 export const FRAICHEUR_JOURS = 3; // même seuil que js/audit.js (vérifié par tests/sources.test.mjs), sans charger l'audit
 
 // Nom court d'une source : colonne nom_court (ou config/sources.json), sinon le sigle de fédération (FFF, FFBB…)
@@ -57,25 +60,20 @@ export function texteMaj(maj, maintenant = T.maintenant()) {
 // La plus récente des dates de mise à jour
 export const majLaPlusRecente = liste => liste.reduce((max, x) => (x && (!max || x > max) ? x : max), null);
 
-// Ligne du bas d'une page de compétition. libelle : « Scores : FFF » ou « Classement calculé d’après les scores ».
-// lien : site officiel du sport, en fin de ligne, discret.
-export function piedSource(libelle, maj, lien = null) {
-  const u = lien && lienSur(lien.url);
-  return h`<p class="pied-source"><span>${libelle} · ${texteMaj(maj)}</span>${u ? h`<a class="lien-discret" href="${u}" target="_blank" rel="noopener noreferrer">Site officiel<span class="visuellement-cache"> (${lien.nom}, ouvre un autre site)</span></a>` : ''}</p>`;
+// Ligne du bas d'une page de compétition : « Scores : Yanasports · mis à jour le 15 déc. ».
+export function piedSource(libelle, maj) {
+  return h`<p class="pied-source"><span>${libelle} · ${texteMaj(maj)}</span></p>`;
 }
 
-// « Scores : FFF, FFBB » d'après les sources des matchs (ou des épreuves) affichés
-export function libelleSources(prefixe, elements) {
-  const noms = [...new Set(elements.map(x => nomCourtSource(x.source)).filter(Boolean))];
-  return `${prefixe} : ${noms.length ? noms.join(', ') : 'source non précisée'}`;
+// « Scores : Yanasports » (la source interne des matchs n'est pas affichée)
+export function libelleSources(prefixe) {
+  return `${prefixe} : ${SOURCE_AFFICHEE}`;
 }
 
-// Fiche d'un match ou d'un sportif : source en dernière ligne, en petit (« FFF · relevé le 15 déc. »)
-export function ligneSourceFiche(source, maj) {
+// Fiche d'un match ou d'un sportif : source en dernière ligne, en petit (« Yanasports · relevé le 15 déc. »)
+export function ligneSourceFiche(maj) {
   const quand = !maj ? 'date non précisée' : maj.jourSeul ? `relevé le ${T.jourEtMois(maj)}` : `mis à jour le ${T.jourEtMois(maj)} à ${T.heure(maj)}`;
-  const u = source && lienSur(source.url);
-  return h`<div class="fiche-source"><dt>Source</dt><dd><span>${source ? source.nom : 'non précisée'} · ${quand}</span>${u
-    ? h`<a class="lien-discret" href="${u}" target="_blank" rel="noopener noreferrer">Site<span class="visuellement-cache"> de ${source.nom} (ouvre un autre site)</span></a>` : ''}</dd></div>`;
+  return h`<div class="fiche-source"><dt>Source</dt><dd><span>${SOURCE_AFFICHEE} · ${quand}</span></dd></div>`;
 }
 
 // Équipes suivies : une étoile ★ (et un texte pour les lecteurs d'écran) devant leur nom.
