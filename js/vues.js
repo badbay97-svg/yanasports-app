@@ -317,6 +317,7 @@ function vueClassement(M, comp, matchs, configZones = {}) {
   const aConfirmer = (comp.regle.aConfirmer || []).map(x => NOMS_REGLES[x] || x);
   const legendeAbbr = h`<p class="legende">Pts : points · J : joués · G : gagnés${sansNuls ? '' : ' · N : nuls'} · P : perdus · Diff : différence ${unite}. Barème : ${baremeTexte(comp.regle, sansNuls)}.
     ${aConfirmer.length ? h`<br><strong>À confirmer avec la ligue :</strong> ${aConfirmer.join(', ')}.` : ''}</p>`;
+  const encartBareme = comp.regle.note ? h`<div class="encart encart-info" role="note"><p><strong>À savoir sur les points.</strong> ${comp.regle.note}</p></div>` : '';
   // Matchs laissés hors du calcul : forfait sans équipe précisée, ou forfait « à rejouer »
   // (compétition réglée avec forfait_compte = false). On affiche l'écart au lieu de deviner.
   const sansCote = matchs.filter(m => m.statut === 'forfait' && !m.forfait);
@@ -336,6 +337,7 @@ function vueClassement(M, comp, matchs, configZones = {}) {
   </div>` : '';
 
   const blocCalcule = (legende) => h`
+    ${encartBareme}
     ${avertissement}
     ${tableau(calcule, { legende, sansNuls, unite, forme, zones })}`;
   const piedCalcul = { libelle: 'Classement calculé d’après les scores', maj: majCalcul };

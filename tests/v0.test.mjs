@@ -134,7 +134,7 @@ test('Prochain match d’un sportif : date et heure de Guyane', () => {
   assert.equal(p.adversaire, 'Club Y');
 });
 
-test('Colonne sport : « basket » et « volley » reconnus, avec leur barème', () => {
+test('Colonne sport : « basket » et « volley » reconnus, avec leur barème (volley féminin : 3 points toute victoire, 1 toute défaite)', () => {
   const B = construireModele({ Matchs: 'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n' +
     'Pré-Nationale masculine,19/09/2026,18:00,CLUB A,CLUB B,77,70,terminé,J1,basket\n' +
     'Volley senior féminin poule A,05/12/2026,17:00,CLUB C,CLUB D,3,2,terminé,J1,volley\n' +
@@ -145,7 +145,7 @@ test('Colonne sport : « basket » et « volley » reconnus, avec leur barème',
   assert.equal(B.matchs[1].competition.categorie, 'feminin');
   const v = B.matchs[1].competition;
   const cl = calculerClassement(B.matchs.filter(m => m.competition === v), v.regle, { avant: new Date('2026-12-31') });
-  assert.deepEqual(cl.map(l => [l.equipe.nom, l.points]), [['CLUB C', 2], ['CLUB D', 1], ['CLUB E', 0]]);
+  assert.deepEqual(cl.map(l => [l.equipe.nom, l.points]), [['CLUB C', 3], ['CLUB D', 1], ['CLUB E', 0]]);
   assert.equal(B.matchs[2].statut, 'a_venir');
   assert.equal(B.matchs[2].motif.type, 'a_verifier');
   assert.equal(B.alertes.length, 0);
