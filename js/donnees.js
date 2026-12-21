@@ -353,6 +353,7 @@ export function construireModele(textes, options = {}) {
       // Faut-il compter les forfaits ? (sinon : « à rejouer », non comptés)
       forfaitCompte: (c.forfait_compte ?? '') !== '' ? oui(c.forfait_compte) : (cfg.forfait_compte !== undefined ? !!cfg.forfait_compte : true),
       aConfirmer: Array.isArray(cfg.a_confirmer) ? cfg.a_confirmer : [],
+      note: typeof cfg.note === 'string' ? cfg.note : '',
     };
   };
   const competitionsListe = t.Competitions.filter(c => c.id || c.nom).map(c => {
