@@ -7,7 +7,10 @@
     "futsal":     { "victoire": 4, "nul": 2, "defaite": 1, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["departage"] },
     "handball":   { "victoire": 4, "nul": 2, "defaite": 1, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["departage"] },
     "basketball": { "victoire": 2, "nul": 1, "defaite": 1, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["points", "departage"] },
-    "volleyball": { "bareme": "volley", "victoire": 3, "victoire_courte": 2, "defaite_courte": 1, "defaite": 0, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "quotient", "particulier"], "a_confirmer": ["points", "departage"] }
+    "volleyball": { "bareme": "volley", "victoire": 3, "victoire_courte": 2, "defaite_courte": 1, "defaite": 0, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "quotient", "particulier"], "a_confirmer": ["departage"], "note": "Barème de la FFvolley : 3-0 ou 3-1, 3 points au vainqueur et 0 au perdant ; 3-2, 2 points au vainqueur et 1 au perdant ; forfait, 0 point. Vérifié sur les classements masculins de la ligue (relevé du 21 décembre 2026)." }
   },
-  "competitions": {}
+  "competitions": {
+    "Volley senior féminin poule A": { "bareme": "standard", "victoire": 3, "nul": 0, "defaite": 1, "forfait_points": 0, "departage": ["points", "quotient", "particulier"], "a_confirmer": ["departage"], "note": "Barème de la ligue de volley de Guyane pour les féminines : toute victoire rapporte 3 points, même sur le score de 3-2, et toute défaite 1 point ; forfait, 0 point. Constaté sur les classements de la ligue (relevé du 21 décembre 2026)." },
+    "Volley senior féminin poule B": { "bareme": "standard", "victoire": 3, "nul": 0, "defaite": 1, "forfait_points": 0, "departage": ["points", "quotient", "particulier"], "a_confirmer": ["departage"], "note": "Barème de la ligue de volley de Guyane pour les féminines : toute victoire rapporte 3 points, même sur le score de 3-2, et toute défaite 1 point ; forfait, 0 point. Constaté sur les classements de la ligue (relevé du 21 décembre 2026)." }
+  }
 }
