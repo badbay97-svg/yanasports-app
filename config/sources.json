@@ -23,10 +23,10 @@
   "competitions_masquees": ["Excellence masculine", "Excellence féminine"],
   "_aide_sources_par_sport": "Usage interne (audit) : site où les scores de chaque sport sont relevés. Depuis décembre 2026, l'application affiche toujours « Yanasports » comme source, sans lien vers ces sites. maj = date du dernier relevé (AAAA-MM-JJ), affichée en bas des pages (« mis à jour le … ») : à changer à chaque relevé.",
   "sources_par_sport": {
-    "football": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-08" },
-    "futsal": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-08" },
-    "handball": { "nom": "FFHandball", "nom_court": "FFHandball", "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/o-ligue-regionale-de-handball-de-guyane-27/", "maj": "2026-12-15" },
-    "basketball": { "nom": "FFBB", "nom_court": "FFBB", "url": "https://competitions.ffbb.com/ligues/guy", "maj": "2026-12-15" },
-    "volleyball": { "nom": "FFvolley", "nom_court": "FFvolley", "url": "https://www.ffvb.org/front/120-37-1-Championnats-Regionaux", "maj": "2026-12-15" }
+    "football": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-21" },
+    "futsal": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-21" },
+    "handball": { "nom": "FFHandball", "nom_court": "FFHandball", "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/o-ligue-regionale-de-handball-de-guyane-27/", "maj": "2026-12-21" },
+    "basketball": { "nom": "FFBB", "nom_court": "FFBB", "url": "https://competitions.ffbb.com/ligues/guy", "maj": "2026-12-21" },
+    "volleyball": { "nom": "FFvolley", "nom_court": "FFvolley", "url": "https://www.ffvb.org/front/120-37-1-Championnats-Regionaux", "maj": "2026-12-21" }
   }
 }
