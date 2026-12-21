@@ -21,6 +21,27 @@ L'application ne contient **aucun résultat**. À chaque ouverture, elle **lit v
 - `logo` : `oui` si un logo autorisé est déposé dans le dossier `logos/` (voir `logos/LISEZMOI.md`) ;
 - `couleur` : couleur de la pastille, ex. `#0b5137` (facultatif).
 
+## 1 bis. Noms des équipes : pas de numéro
+
+**Règle (décision de l'association, 21 décembre 2026).** On raisonne par club, sport et genre (féminin si le nom de la compétition contient « féminin », sinon masculin).
+
+1. Le club n'a **qu'une équipe** dans ce sport et ce genre : son nom **sans numéro**. `BR KOUROU 3` au futsal féminin s'affiche « BR KOUROU ».
+2. Le club a **une équipe première et une réserve** dans deux divisions : la première garde le nom, la réserve prend **2**. `BR KOUROU 4` au futsal Régional 2 s'affiche « BR KOUROU 2 ».
+3. **Volley** : la ligue numérote des équipes distinctes dans la même catégorie. Les numéros restent (`USLM 1`, `USLM 2`, `USLM 3`).
+
+**Pour un relevé des résultats : recopiez les noms des fédérations tels quels dans `Matchs`.** Ne renommez rien dans la feuille. La traduction se fait dans l'application, avec le fichier `config/clubs.json` : un nouveau relevé qui ramène « BR KOUROU 3 » donne toujours « BR KOUROU ». Les liens de matchs déjà partagés ne changent pas non plus.
+
+**Un nom numéroté nouveau** (nouvelle saison, nouvelle équipe) est affiché tel quel et signalé dans **Plus › Vérifier la feuille** : « Nom numéroté … pas encore classé ». Ajoutez alors une ligne dans `config/clubs.json`, partie `noms`, au bon sport et au bon genre :
+
+- numéro à retirer : `"BR KOUROU 3": "BR KOUROU"` ;
+- vraie réserve : `"MONTJOLY F.C. 2": "MONTJOLY F.C. 2"` (la même écriture des deux côtés).
+
+Si un nom affiché change, ajoutez aussi l'ancien et le nouvel identifiant dans `anciens_identifiants` : les personnes qui suivent l'équipe continuent de la suivre.
+
+**Clubs.** Les équipes qui portent le même nom sont réunies sur une page de club. Si un club s'écrit autrement selon le sport (`USLM` au volley, `USL MONTJOLY` au basket), la partie `clubs` du même fichier les réunit. La colonne facultative `club` de l'onglet `Equipes` passe avant ce fichier.
+
+**Onglet `Alias`.** Il reste vide pour l'instant : l'application ne s'en sert que si `Equipes` est rempli aussi. `donnees-a-coller/Alias.csv` contient déjà les écritures des fédérations, prêtes à importer avec `Equipes.csv`.
+
 ## 2. Les forfaits : défaite à 0 point
 
 **Règle (décision de l'association, 15 décembre 2026) :** un forfait compte comme une **défaite à 0 point** pour l'équipe qui a déclaré forfait. L'autre équipe gagne le match (4 points en football, futsal et handball).

@@ -4,6 +4,7 @@ import { csvEnObjets, entetesCSV } from './csv.js';
 import { lireDateUTC, lireDateGuyane, lireJourCle } from './temps.js';
 import { POINTS_PAR_DEFAUT } from './classement.js';
 import { idPhoto, estAdresseWeb } from './photos.js';
+import { lecteurDeNoms, reunirClubs } from './clubs.js';
 
 export const ONGLETS = ['Sports', 'Competitions', 'Equipes', 'Alias', 'Lieux', 'Matchs',
   'Classements', 'Actus', 'Sportifs', 'Rencontres', 'Sources', 'Evenements'];
@@ -190,13 +191,15 @@ export async function chargerReglages() {
   // Photos : catalogue écrit par outils/preparer-photos.mjs (en démonstration : photos fictives de donnees/)
   // Choix des photos par emplacement : config/photos-choix.json (voir docs/PHOTOS-PLACEMENTS.md)
   // Cadrage réglé à la main : config/photos-cadrage.json (voir docs/CADRAGE-PHOTOS.md)
+  // Noms des équipes et clubs : config/clubs.json (pas en démonstration ; voir docs/GUIDE-FEUILLE.md)
   // Contact (config/contact.json) : adresse de la phrase sur les logos (page Plus), cachée tant qu'elle est vide
   // Logos des clubs : logos/logos.json (identifiant de l'équipe → fichier), écrit par outils/preparer-logos.mjs
-  const [sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, logos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
+  const [sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, logos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
     facultatif('config/calendriers-attendus.json'), facultatif('config/evenements.json'), facultatif('config/zones-classement.json'),
     facultatif(modeDemo() ? 'photos/demo/catalogue.json' : 'photos/catalogue.json'), facultatif('config/photos-choix.json'), facultatif('config/photos-cadrage.json'), facultatif('config/contact.json'),
+    modeDemo() ? null : facultatif('config/clubs.json'),
     modeDemo() ? {} : facultatif('logos/logos.json')]);
-  return { sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, logos };
+  return { sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, logos };
 }
 
 // Lit un onglet.
@@ -268,7 +271,8 @@ export function ecrireMemoire(paquet) {
 // ── Construction du modèle ──────────────────────────────────
 // À partir des textes CSV, construit des objets reliés entre eux
 // et la liste des alertes (équipe inconnue, date illisible, etc.).
-// options = { regles: contenu de config/regles-classement.json, sources: contenu de config/sources.json }
+// options = { regles: contenu de config/regles-classement.json, sources: contenu de config/sources.json,
+//   clubs: contenu de config/clubs.json (noms affichés et clubs) }
 export function construireModele(textes, options = {}) {
   const t = {};
   for (const o of ONGLETS) {
@@ -404,7 +408,7 @@ export function construireModele(textes, options = {}) {
   const equipes = parId(t.Equipes.filter(e => e.id).map(e => ({
     id: e.id, sportId: sportDe(e.sport_id), nom: e.nom || e.id, nomCourt: e.nom_court || e.nom || e.id,
     categorie: lireCategorie(e.categorie), commune: e.commune, lieu: lieux.get(e.lieu_id) || null, ligne: e._ligne,
-    logo: (e.logo || '').trim() || logoListe(e.id), couleur: (e.couleur || '').trim(),
+    logo: (e.logo || '').trim() || logoListe(e.id), couleur: (e.couleur || '').trim(), clubEcrit: (e.club || '').trim(),
     photo: lirePhoto(e, 'Equipes', e.nom || e.id), creditPhoto: (e.credit_photo || '').trim(),
   })));
   const index = new Map(); // « sport|catégorie|nom normalisé » → équipe
@@ -428,9 +432,14 @@ export function construireModele(textes, options = {}) {
   // Équipe absente de l'onglet Equipes : créée à partir de son nom, pour que l'application
   // fonctionne sans cet onglet. Si l'onglet Equipes est rempli, elle est aussi signalée.
   const equipesListees = equipes.size > 0;
-  const equipeOuNouvelle = (texte, comp, onglet, ligne) => {
-    if (!normaliser(texte)) return null;
-    const trouvee = trouverEquipe(texte, comp.sportId, comp.categorie);
+  // Écriture de la fédération → nom affiché (« BR KOUROU 3 » → « BR KOUROU » au futsal féminin)
+  const configClubs = options.clubs && options.clubs.noms ? options.clubs : null;
+  const lireNom = lecteurDeNoms(configClubs, normaliser);
+  const equipeOuNouvelle = (ecriture, comp, onglet, ligne) => {
+    if (!normaliser(ecriture)) return null;
+    const { nom: texte, aClasser } = lireNom(ecriture, comp.sportId, comp.categorie);
+    if (aClasser) alerter(onglet, ligne, `Nom numéroté « ${ecriture} » (${comp.nom}) : pas encore classé dans config/clubs.json (réserve, ou numéro à retirer ?).`);
+    const trouvee = trouverEquipe(texte, comp.sportId, comp.categorie) || trouverEquipe(ecriture, comp.sportId, comp.categorie);
     if (trouvee) return trouvee;
     const categorie = comp.categorie || 'masculin';
     // Onglet Equipes rempli : on ne crée rien en silence, on signale.
@@ -458,7 +467,7 @@ export function construireModele(textes, options = {}) {
   for (const m of t.Matchs) {
     const comp = trouverCompetition(m, 'Matchs');
     if (!comp) { if (m.competition_id) alerter('Matchs', m._ligne, `Compétition inconnue « ${m.competition_id} ».`); continue; }
-    const cote = (texte) => ({ texte: texte || 'À définir', equipe: equipeOuNouvelle(texte, comp, 'Matchs', m._ligne) });
+    const cote = (texte) => ({ texte: (texte && lireNom(texte, comp.sportId, comp.categorie).nom) || 'À définir', equipe: equipeOuNouvelle(texte, comp, 'Matchs', m._ligne) });
     // Statut, avec ses précisions éventuelles
     const { statut: statutLu, tab, motif } = analyserStatut(m.statut);
     if (!statutLu) alerter('Matchs', m._ligne, `Statut inconnu « ${m.statut} ».`);
@@ -484,7 +493,8 @@ export function construireModele(textes, options = {}) {
     if (!date && m.date) ({ date, heureInconnue } = lireDateEtHeureGuyane(m.date, m.heure_guyane ?? m.heure));
     if (!date) alerter('Matchs', m._ligne, `Date illisible « ${m.date_utc || m.date || ''} » (${m.domicile} – ${m.exterieur}).`);
 
-    // Sans colonne id, on fabrique un identifiant stable : compétition + date + équipes
+    // Sans colonne id, on fabrique un identifiant stable : compétition + date + équipes (écriture de la feuille :
+    // les liens de matchs déjà partagés ne changent pas quand un nom affiché change)
     const id = m.id || cleSimple(`${comp.id} ${m.date_utc || m.date} ${m.domicile} ${m.exterieur}`).replace(/_/g, '-');
     matchs.push({
       id, competition: comp, sport: sports.get(comp.sportId) || null,
@@ -604,6 +614,8 @@ export function construireModele(textes, options = {}) {
       photo: lirePhoto(e, 'Evenements', e.titre), creditPhoto: (e.credit_photo || '').trim(), aLaUne: oui(e.a_la_une), _ligne: e._ligne };
   });
 
+  const clubs = reunirClubs(equipes.values(), configClubs, normaliser, new Map(sportsListe.map((s, i) => [s.id, i])));
+
   // Date de la dernière mise à jour des données (la plus récente des colonnes maj_utc)
   let derniereMaj = null;
   for (const x of [...matchs, ...rencontres, ...sportifs, ...[...officiels.values()].flat()]) {
@@ -618,5 +630,5 @@ export function construireModele(textes, options = {}) {
   }
 
   return { sports: sportsListe, sportsParId: sports, competitions: competitionsListe, competitionsParId: competitions,
-    competitionsMasquees: [...masquees.values()], equipes, equipesListees, lieux, sources, sourcesSport, matchs, matchsParId, officiels, actus, sportifs, rencontres, evenements, photos: catalogue, alertes, derniereMaj, trouverEquipe };
+    competitionsMasquees: [...masquees.values()], equipes, equipesListees, lieux, sources, sourcesSport, clubs, anciensIds: (configClubs && configClubs.anciens_identifiants) || {}, matchs, matchsParId, officiels, actus, sportifs, rencontres, evenements, photos: catalogue, alertes, derniereMaj, trouverEquipe };
 }

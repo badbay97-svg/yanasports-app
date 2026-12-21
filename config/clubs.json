@@ -1,0 +1,74 @@
+{
+  "_aide": "Noms des équipes et clubs. Règle (association, 21 décembre 2026) : un club n'a qu'une équipe par sport et par genre, donc pas de numéro ; une équipe réserve prend « 2 ». La feuille n'est pas modifiée : elle garde les écritures des fédérations, ce fichier les traduit. Mode d'emploi : docs/GUIDE-FEUILLE.md, partie « Noms des équipes ».",
+
+  "_aide_noms": "Écriture de la fédération (colonnes domicile et exterieur) → nom affiché, par sport et par genre. Une ligne identique des deux côtés confirme une équipe réserve. Un nom numéroté absent d'ici est affiché tel quel et signalé dans Plus › Vérifier la feuille.",
+  "noms": {
+    "football": {
+      "masculin": {
+        "A.S.C. REMIRE 2": "A.S.C. REMIRE 2",
+        "ASL SPORT GUYANAIS 2": "ASL SPORT GUYANAIS 2"
+      }
+    },
+    "futsal": {
+      "feminin": {
+        "BR KOUROU 3": "BR KOUROU",
+        "F.C. FAMILY 2": "F.C. FAMILY",
+        "FC SOULA 2": "FC SOULA",
+        "LOYA F.C. 2": "LOYA F.C.",
+        "MONTJOLY F.C. 3": "MONTJOLY F.C.",
+        "NST51 FUTSAL 3": "NST51 FUTSAL",
+        "REGINA A. C. 2": "REGINA A. C.",
+        "YANA SPORT ELITE 2": "YANA SPORT ELITE"
+      },
+      "masculin": {
+        "A.S MORTIN 2": "A.S MORTIN",
+        "A.S. ET. MATOURY 2": "A.S. ET. MATOURY",
+        "BR KOUROU 4": "BR KOUROU 2",
+        "DIALYZ TEAM 2": "DIALYZ TEAM",
+        "MONTJOLY F.C. 2": "MONTJOLY F.C. 2"
+      }
+    },
+    "volleyball": {
+      "feminin": {
+        "Ste Rose Phoenix": "TEAM STE Rose Phoenix",
+        "Ste Rose UNITED": "TEAM STE Rose UNITED"
+      },
+      "masculin": {
+        "VOLLEY-BALL CLUB DE KOUROU": "VBC KOUROU"
+      }
+    }
+  },
+
+  "_aide_numeros": "Sports où la fédération numérote des équipes distinctes dans la même catégorie : les numéros restent affichés.",
+  "numeros_officiels": ["volleyball"],
+
+  "_aide_clubs": "Clubs écrits de plusieurs façons selon le sport (nom affiché, sans le numéro). Les équipes qui portent le même nom sont déjà réunies sans rien écrire ici. id : ne le changez plus, les clubs suivis s'y réfèrent.",
+  "clubs": [
+    { "id": "asl-sport-guyanais", "nom": "ASL SPORT GUYANAIS", "ecritures": ["ASL SPORT GUYANAIS", "ASLSG"] },
+    { "id": "cosma", "nom": "COSMA", "ecritures": ["COSMA", "COSMA FOOT", "COSMA HAND", "COS MARONI BASKET BALL"] },
+    { "id": "csvbm", "nom": "CSVBM", "ecritures": ["CSVBM", "CSVBM ELITE", "CSVBM CHALLENGER"] },
+    { "id": "le-geldar-de-kourou", "nom": "LE GELDAR DE KOUROU", "ecritures": ["LE GELDAR DE KOUROU", "ASC LE GELDAR DE KOUROU"] },
+    { "id": "team-ste-rose", "nom": "TEAM STE ROSE", "ecritures": ["TEAM STE ROSE", "TEAM STE ROSE PHOENIX", "TEAM STE ROSE UNITED"] },
+    { "id": "us-matoury", "nom": "U.S. MATOURY", "ecritures": ["U.S. MATOURY", "UNION SPORTIVE DE MATOURY"] },
+    { "id": "usl-montjoly", "nom": "USL MONTJOLY", "ecritures": ["USL MONTJOLY", "USLM", "UNION SPORTIVE ET LITTERAIRE DE MONTJOLY HANDBALL"] }
+  ],
+
+  "_aide_anciens": "Anciens identifiants d'équipes → nouveaux : les équipes suivies et les liens déjà partagés continuent de marcher. Ne retirez pas de ligne.",
+  "anciens_identifiants": {
+    "futsal-f-br-kourou-3": "futsal-f-br-kourou",
+    "futsal-f-fc-family-2": "futsal-f-fc-family",
+    "futsal-f-fc-soula-2": "futsal-f-fc-soula",
+    "futsal-f-loya-fc-2": "futsal-f-loya-fc",
+    "futsal-f-montjoly-fc-3": "futsal-f-montjoly-fc",
+    "futsal-f-nst51-futsal-3": "futsal-f-nst51-futsal",
+    "futsal-f-regina-ac-2": "futsal-f-regina-ac",
+    "futsal-f-yana-sport-elite-2": "futsal-f-yana-sport-elite",
+    "futsal-m-as-mortin-2": "futsal-m-as-mortin",
+    "futsal-m-as-et-matoury-2": "futsal-m-as-et-matoury",
+    "futsal-m-br-kourou-4": "futsal-m-br-kourou-2",
+    "futsal-m-dialyz-team-2": "futsal-m-dialyz-team",
+    "volleyball-f-ste-rose-phoenix": "volleyball-f-team-ste-rose-phoenix",
+    "volleyball-f-ste-rose-united": "volleyball-f-team-ste-rose-united",
+    "volleyball-m-volley-ball-club-de-kourou": "volleyball-m-vbc-kourou"
+  }
+}

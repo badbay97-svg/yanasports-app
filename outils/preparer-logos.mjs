@@ -59,7 +59,7 @@ if (!nbLignes(matchsTexte)) remarques.push('Onglet Matchs non lu : les compétit
 
 // Toutes les compétitions comptent ici, même celles masquées dans l'application (le logo servira si elles reviennent)
 const M = construireModele({ Equipes: equipesTexte, Alias: aliasTexte, Matchs: matchsTexte },
-  { regles, sources: { ...sources, competitions_masquees: [] } });
+  { regles, clubs: lireJSON('config/clubs.json'), sources: { ...sources, competitions_masquees: [] } });
 
 // ── 2. Une ligne par équipe ──
 export const COLONNES_ATTENDUS = ['id_equipe', 'equipe', 'nom_court', 'sport', 'categorie', 'competitions', 'fichier_attendu', 'statut', 'logo', 'original'];

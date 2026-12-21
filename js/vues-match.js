@@ -4,7 +4,8 @@ import * as T from './temps.js';
 import { CONFIG } from './config.js';
 import { STATUTS } from './donnees.js';
 import { calculerClassement } from './classement.js';
-import { h, badge, badgeMatch, carteMatch, etoile, estFavori, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, couleursDuMatch, ligneSourceFiche } from './composants.js';
+import { h, badge, badgeMatch, carteMatch, etoile, estFavori, favorisCourants, libelleSection, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, couleursDuMatch, ligneSourceFiche } from './composants.js';
+import { clubSuivi } from './favoris.js';
 import { picto, etatVide } from './pictos.js';
 import { photoDe, photoEmplacement, imgPhoto, creditPhoto, styleVoile } from './photos.js';
 
@@ -49,10 +50,18 @@ export function lienSignalement(sujet, details) {
   return `mailto:${CONFIG.emailSignalement}?subject=${enc(sujet)}&body=${enc(corps)}`;
 }
 
-export function boutonSuivre(equipe) {
+// Un club à plusieurs équipes : le bouton dit laquelle (« Suivre BR KOUROU · futsal féminin »)
+export function boutonSuivre(equipe, M, court = '') {
   const suivie = estFavori(equipe);
+  const nom = M && equipe.club && equipe.club.equipes.length > 1 ? `${equipe.nom} · ${libelleSection(M, equipe).toLowerCase()}` : equipe.nom;
   return h`<button type="button" class="bouton ${suivie ? '' : 'secondaire'}" data-action="favori" data-equipe="${equipe.id}" aria-pressed="${suivie ? 'true' : 'false'}">
-    <span aria-hidden="true">${suivie ? '★' : '☆'}</span> ${suivie ? `${equipe.nom} : suivie` : `Suivre ${equipe.nom}`}
+    <span aria-hidden="true">${suivie ? '★' : '☆'}</span> ${court ? h`${suivie ? 'Équipe suivie' : court}<span class="visuellement-cache"> (${nom})</span>` : suivie ? `${nom} : suivie` : `Suivre ${nom}`}
+  </button>`;
+}
+function boutonSuivreClub(club) {
+  const suivi = clubSuivi(favorisCourants(), club);
+  return h`<button type="button" class="bouton ${suivi ? '' : 'secondaire'}" data-action="favori-club" data-club="${club.id}" aria-pressed="${suivi ? 'true' : 'false'}">
+    <span aria-hidden="true">${suivi ? '★' : '☆'}</span> ${suivi ? 'Club suivi' : club.equipes.length > 1 ? 'Suivre tout le club' : 'Suivre le club'}
   </button>`;
 }
 
@@ -162,53 +171,113 @@ export function vueMatch(M, etat, route) {
 
       ${equipesConnues.length ? h`<h2 class="sous-titre">Suivre une équipe</h2>
         <p class="note">Les équipes suivies apparaissent sur l’accueil. Ce choix reste sur votre téléphone.</p>
-        <div class="fm-actions">${equipesConnues.map(boutonSuivre)}</div>` : ''}
+        <div class="fm-actions">${equipesConnues.map(e => boutonSuivre(e, M))}</div>` : ''}
       </div>
     </article>`,
   };
 }
 
-// ══ PAGE D'UNE ÉQUIPE ════════════════════════════════════════
+// Matchs d'une liste, vus par une équipe : à venir (du plus proche au plus lointain), reportés, joués (du plus récent)
+function trierMatchs(sesMatchs) {
+  const ms = [...sesMatchs].sort((a, b) => (a.date?.getTime() ?? 0) - (b.date?.getTime() ?? 0));
+  const maintenant = T.maintenant();
+  const passe = m => !m.date || m.date <= maintenant;
+  return {
+    aVenir: ms.filter(m => m.statut === 'en_cours' || (m.statut === 'a_venir' && !resultatEnAttente(m)) || (m.statut === 'forfait' && !passe(m))),
+    reportes: ms.filter(m => ['reporte', 'remis', 'a_rejouer'].includes(m.statut)),
+    joues: ms.filter(m => resultatEnAttente(m) || ['termine', 'annule', 'interrompu'].includes(m.statut) || (m.statut === 'forfait' && passe(m))).reverse(),
+  };
+}
+const joue = (m, eq) => m.domicile.equipe === eq || m.exterieur.equipe === eq;
+// Place d'une équipe au classement d'une compétition ; null pour une coupe ou une équipe non classée
+function position(M, comp, eq) {
+  if (comp.type !== 'championnat') return null;
+  const officiel = M.officiels.get(comp.id);
+  const estOfficiel = !!(officiel && officiel.length);
+  const lignes = estOfficiel ? officiel : calculerClassement(M.matchs.filter(m => m.competition === comp), comp.regle, { avant: T.maintenant() });
+  const l = lignes.find(x => x.equipe === eq);
+  return l ? { comp, rang: l.rang, points: l.points, total: lignes.length, officiel: estOfficiel } : null;
+}
+const cartePosition = (p, titre) => h`<a class="carte" href="#/sport/${enc(p.comp.sportId)}?c=${enc(p.comp.id)}&v=classement">
+        <div class="carte-meta">${titre}</div>
+        <div class="carte-titre">${p.rang}${p.rang === 1 ? 'er' : 'e'} sur ${p.total} · ${p.points} pts</div>
+        <div class="carte-meta">${p.officiel ? 'Classement officiel' : 'Classement calculé à partir des matchs'} · voir le classement</div>
+      </a>`;
+const photoEquipe = eq => photoDe(eq, ['16x9', '4x5'], eq.nom, { texteDessus: true })
+  || photoEmplacement('equipes', [eq.id], ['16x9', '4x5'], { sport: eq.sportId, equipe: eq.id }, { contexte: eq.nom, texteDessus: true, auto: true, emplacement: `equipe-${eq.id}` });
+const imgEntete = p => p ? imgPhoto(p, { classe: 'bande-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true, cible: { x: 50, y: 30 } }) : '';
+
+// ══ PAGE D'UN CLUB ═══════════════════════════════════════════
+// Une partie par équipe (triées par sport, puis masculin et féminin), et dans chacune un bloc par compétition :
+// place au classement, prochains matchs, derniers résultats.
+export function vueClub(M, etat, route) {
+  const club = M.clubs.get(route.parties[1]);
+  if (!club) return { titre: 'Club introuvable', retour: '#/sports', onglet: 'sports',
+    contenu: etatVide('Ce club n’existe pas.', { dessin: 'sifflet', lien: h`<a class="bouton" href="#/sports">Voir les sports</a>` }) };
+  let photo = null;
+  for (const eq of club.equipes) if ((photo = photoEquipe(eq))) break;
+  const n = club.equipes.length;
+  const blocCompetition = (eq, comp) => {
+    const { aVenir, reportes, joues } = trierMatchs(M.matchs.filter(m => m.competition === comp && joue(m, eq)));
+    const p = position(M, comp, eq);
+    const liste = ms => h`<div class="liste">${ms.map(m => carteMatch(m, { avecCompetition: false }))}</div>`;
+    return h`<section class="club-competition"><h3><a href="#/sport/${enc(comp.sportId)}?c=${enc(comp.id)}">${comp.nom}</a></h3>
+      ${p ? cartePosition(p, 'Classement') : ''}
+      <h4>À venir</h4>${aVenir.length ? liste(aVenir.slice(0, 3)) : h`<p class="note">Pas de match à venir.</p>`}
+      ${reportes.length ? h`<h4>Reportés, remis ou à rejouer</h4>${liste(reportes)}` : ''}
+      ${joues.length ? h`<h4>Derniers résultats</h4>${liste(joues.slice(0, 3))}` : ''}</section>`;
+  };
+  const partie = eq => {
+    const comps = M.competitions.filter(c => c.sportId === eq.sportId && M.matchs.some(m => m.competition === c && joue(m, eq)))
+      .sort((a, b) => (a.type === 'coupe') - (b.type === 'coupe'));
+    // Deux équipes du club dans le même sport et le même genre : leur nom les distingue
+    const jumelles = club.equipes.filter(e => e.sportId === eq.sportId && e.categorie === eq.categorie).length > 1;
+    return h`<section class="club-section" data-sport="${eq.sportId}" aria-labelledby="s-${eq.id}">
+      <h2 id="s-${eq.id}">${picto(eq.sportId, 24)}<span>${libelleSection(M, eq)}${jumelles ? ` · ${eq.nom}` : ''}</span></h2>
+      ${n > 1 ? h`<div class="fm-actions">${boutonSuivre(eq, M, 'Suivre cette équipe')}<a class="bouton secondaire" href="#/equipe/${enc(eq.id)}">Tous ses matchs</a></div>` : ''}
+      ${comps.length ? comps.map(c => blocCompetition(eq, c)) : h`<p class="note">Pas de match enregistré.</p>`}</section>`;
+  };
+  const sports = [...new Set(club.equipes.map(e => libelleSection(M, e)))].join(' · ');
+  return {
+    titre: club.nom, onglet: 'sports', retour: '#/sports',
+    contenu: h`
+      <div class="fe-entete${photo ? ' avec-photo' : ''}"${styleVoile(photo)}>${imgEntete(photo)}${pastille({ id: club.id, nom: club.nom, logo: club.logo }, '', 96, null, { prioritaire: true })}
+        <div><p class="fe-nom">${club.nom}</p><p class="fe-detail">${n > 1 ? `${n} équipes · ` : ''}${sports}</p></div>${creditPhoto(photo)}</div>
+      <div class="fm-actions">${boutonSuivreClub(club)}</div>
+      ${club.equipes.map(partie)}`,
+  };
+}
+
+// ══ PAGE D'UNE ÉQUIPE (une section d'un club) ════════════════
 export function vueEquipe(M, etat, route) {
-  const eq = M.equipes.get(route.parties[1]);
+  // Ancien identifiant (équipe renommée, lien déjà partagé) : la page de la même équipe
+  const eq = M.equipes.get(route.parties[1]) || M.equipes.get(M.anciensIds[route.parties[1]]);
   // Page d'une équipe : sa photo (colonne photo de la feuille), sinon SES photos (config/photos-choix.json « equipes »,
   // ou photos du catalogue suggérées pour cette équipe). Jamais la photo d'une autre équipe, jamais un décor.
-  const photoEq = eq && (photoDe(eq, ['16x9', '4x5'], eq.nom, { texteDessus: true })
-    || photoEmplacement('equipes', [eq.id], ['16x9', '4x5'], { sport: eq.sportId, equipe: eq.id }, { contexte: eq.nom, texteDessus: true, auto: true, emplacement: `equipe-${eq.id}` }));
+  const photoEq = eq && photoEquipe(eq);
   if (!eq) return { titre: 'Équipe introuvable', retour: '#/sports', onglet: 'sports',
     contenu: etatVide('Cette équipe n’existe pas.', { dessin: 'sifflet', lien: h`<a class="bouton" href="#/sports">Voir les sports</a>` }) };
   const sport = M.sportsParId.get(eq.sportId);
-  const sesMatchs = M.matchs.filter(m => m.domicile.equipe === eq || m.exterieur.equipe === eq)
-    .sort((a, b) => (a.date?.getTime() ?? 0) - (b.date?.getTime() ?? 0));
-  const maintenant = T.maintenant();
-  const passe = m => !m.date || m.date <= maintenant;
-  const aVenir = sesMatchs.filter(m => m.statut === 'en_cours' || (m.statut === 'a_venir' && !resultatEnAttente(m)) || (m.statut === 'forfait' && !passe(m)));
-  const reportes = sesMatchs.filter(m => ['reporte', 'remis', 'a_rejouer'].includes(m.statut));
-  const joues = sesMatchs.filter(m => resultatEnAttente(m) || ['termine', 'annule', 'interrompu'].includes(m.statut) || (m.statut === 'forfait' && passe(m))).reverse();
+  const { aVenir, reportes, joues } = trierMatchs(M.matchs.filter(m => joue(m, eq)));
 
   // Position au classement de chaque championnat joué
-  const positions = [];
-  for (const comp of M.competitions.filter(c => c.type === 'championnat' && c.sportId === eq.sportId)) {
-    const ms = M.matchs.filter(m => m.competition === comp);
-    if (!ms.some(m => m.domicile.equipe === eq || m.exterieur.equipe === eq)) continue;
-    const officiel = M.officiels.get(comp.id);
-    const lignes = officiel && officiel.length ? officiel : calculerClassement(ms, comp.regle, { avant: maintenant });
-    const l = lignes.find(x => x.equipe === eq);
-    if (l) positions.push({ comp, rang: l.rang, points: l.points, total: lignes.length, officiel: !!(officiel && officiel.length) });
-  }
+  const positions = M.competitions.filter(c => c.sportId === eq.sportId && M.matchs.some(m => m.competition === c && joue(m, eq)))
+    .map(c => position(M, c, eq)).filter(Boolean);
+  const autres = eq.club.equipes.length - 1;
 
   return {
     titre: eq.nom, onglet: 'sports', retour: `#/sport/${enc(eq.sportId)}`,
     contenu: h`
-      <div class="fe-entete${photoEq ? ' avec-photo' : ''}" data-sport="${eq.sportId}"${styleVoile(photoEq)}>${photoEq ? imgPhoto(photoEq, { classe: 'bande-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true, cible: { x: 50, y: 30 } }) : ''}${pastille(eq, '', 96, null, { prioritaire: true })}
+      <div class="fe-entete${photoEq ? ' avec-photo' : ''}" data-sport="${eq.sportId}"${styleVoile(photoEq)}>${imgEntete(photoEq)}${pastille(eq, '', 96, null, { prioritaire: true })}
         <div><p class="fe-nom">${eq.nom}</p>
         <p class="fe-detail">${sport ? h`${picto(sport.id, 16)}${sport.nom}` : ''}${eq.categorie === 'feminin' ? ' féminin' : ''}${eq.commune ? ` · ${eq.commune}` : ''}${eq.lieu ? ` · ${eq.lieu.nom}` : ''}</p></div>${creditPhoto(photoEq)}</div>
-      <div class="fm-actions">${boutonSuivre(eq)}</div>
-      ${positions.map(p => h`<a class="carte" href="#/sport/${enc(p.comp.sportId)}?c=${enc(p.comp.id)}&v=classement">
-        <div class="carte-meta">${p.comp.nom}</div>
-        <div class="carte-titre">${p.rang}${p.rang === 1 ? 'er' : 'e'} sur ${p.total} · ${p.points} pts</div>
-        <div class="carte-meta">${p.officiel ? 'Classement officiel' : 'Classement calculé à partir des matchs'} · voir le classement</div>
-      </a>`)}
+      <div class="fm-actions">${boutonSuivre(eq, M)}</div>
+      ${autres ? h`<a class="carte" href="#/club/${enc(eq.club.id)}">
+        <div class="carte-meta">Club</div>
+        <div class="carte-titre">${eq.club.nom} : les ${autres + 1} équipes</div>
+        <div class="carte-meta">${[...new Set(eq.club.equipes.map(e => libelleSection(M, e)))].join(' · ')}</div>
+      </a>` : ''}
+      ${positions.map(p => cartePosition(p, p.comp.nom))}
       <h2 class="sous-titre">À venir</h2>
       ${aVenir.length ? h`<div class="liste">${aVenir.slice(0, 5).map(m => carteMatch(m))}</div>` : etatVide('Aucun match à venir.')}
       ${reportes.length ? h`<h2 class="sous-titre">Reportés, remis ou à rejouer</h2><div class="liste">${reportes.map(m => carteMatch(m))}</div>` : ''}

@@ -61,7 +61,7 @@ export function blocAffiches(M) {
     h`<div class="affiches" data-nombre="${matchs.length}" data-groupe-photos>${matchs.map(affiche)}</div>`) : '';
 }
 
-// Bande de vignettes carrées : une photo par équipe citée dans « vignettes_clubs », lien vers sa page.
+// Bande de vignettes carrées : une photo par équipe citée dans « vignettes_clubs », lien vers la page du club.
 // Une photo déjà à l'écran n'est pas reprise ; moins de 3 vignettes : bloc masqué.
 export function blocVignettes(M) {
   const c = choixCourant(), ids = c && Array.isArray(c.vignettes_clubs) ? c.vignettes_clubs : [];
@@ -71,5 +71,5 @@ export function blocVignettes(M) {
     return p ? { eq, p, sport: M.sportsParId.get(eq.sportId) } : null;
   }).filter(Boolean);
   return vignettes.length >= 3 ? bloc('t-clubs', 'Nos clubs en photos', h`<div class="vignettes-clubs" data-groupe-photos>${vignettes.map(({ eq, p, sport }) =>
-    h`<a class="vignette-club" href="#/equipe/${encodeURIComponent(eq.id)}">${imgPhoto(p, { sizes: '116px', decorative: true })}<b>${eq.nomCourt || eq.nom}</b><span>${sport ? sport.nom : ''}${eq.categorie ? ` ${eq.categorie === 'feminin' ? 'féminin' : 'masculin'}` : ''}</span></a>`)}</div>`) : '';
+    h`<a class="vignette-club" href="#/club/${encodeURIComponent(eq.club.id)}">${imgPhoto(p, { sizes: '116px', decorative: true })}<b>${eq.nomCourt || eq.nom}</b><span>${sport ? sport.nom : ''}${eq.categorie ? ` ${eq.categorie === 'feminin' ? 'féminin' : 'masculin'}` : ''}</span></a>`)}</div>`) : '';
 }

@@ -34,7 +34,8 @@ async function lireMatchs() {
 }
 
 const { texte, methode } = await lireMatchs();
-const M = construireModele({ Matchs: texte }, { regles, sources });
+const clubs = JSON.parse(fs.readFileSync(new URL('../config/clubs.json', import.meta.url), 'utf8'));
+const M = construireModele({ Matchs: texte }, { regles, sources, clubs });
 const ctrl = controlerMatchs(M.matchs);
 const proches = variantesProches([...M.equipes.values()]);
 const nonComptes = M.matchs.filter(m => m.statut === 'a_rejouer' || (m.statut === 'forfait' && !m.forfait));

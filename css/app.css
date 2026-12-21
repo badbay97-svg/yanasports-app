@@ -648,6 +648,14 @@ ul.alertes li.alerte { font-weight: 600; }
 .bande-decoupe .bande-titre { width: 42%; text-shadow: var(--ombre-texte); overflow-wrap: break-word; }
 .bande-decoupe .bande-picto { background: var(--verre-repli); }
 
+/* Cartes qui se suivent sur la page d'une équipe (club, classements) */
+.fm-actions ~ a.carte + a.carte { margin-top: 10px; }
+/* Page d'un club : une partie par équipe, un bloc par compétition */
+.club-section { margin-top: 22px; padding-top: 14px; border-top: 3px solid var(--accent, var(--bordure)); }
+.club-section h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.club-competition h3 { margin: 14px 0 6px; font-size: 1.05rem; }
+.club-competition h4 { margin: 10px 0 6px; font-size: .9rem; color: var(--texte-2); }
+
 /* Accueil : affiches de la semaine. Diagonale : photo à gauche, vert nuit à droite, heure ou score au croisement */
 .affiches, .vignettes-clubs { display: flex; gap: 10px; overflow-x: auto; margin: 0 -12px; padding: 0 12px 8px; scroll-snap-type: x mandatory; scroll-padding: 12px; }
 .affiche { position: relative; flex: 0 0 84%; max-width: 340px; height: 236px; overflow: hidden; border-radius: var(--rayon); scroll-snap-align: start; background: var(--vert-nuit); color: #ffffff; text-decoration: none; }

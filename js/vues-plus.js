@@ -3,7 +3,7 @@
 import * as T from './temps.js';
 import { CONFIG } from './config.js';
 import { normaliser } from './donnees.js';
-import { h, carteActu, carteSportif, lienExterne, lienSur, grouper, texteProchain, ligneSourceFiche } from './composants.js';
+import { h, carteActu, carteSportif, lienExterne, lienSur, grouper, texteProchain, ligneSourceFiche, estFavori, libelleSection } from './composants.js';
 import { picto, etatVide } from './pictos.js';
 import { photoDe, photoEmplacement, imgPhoto, creditPhoto } from './photos.js';
 import { adresseAppli, lienSignalement } from './vues-match.js';
@@ -171,7 +171,7 @@ export function vuePlus(M, etat, route) {
       <span><strong>${titre}</strong><span class="detail">${detail}</span></span>
       <span class="fleche" aria-hidden="true">${externe ? '↗' : '›'}</span>
     </a>`;
-  const suivies = [...(etat.favoris || [])].map(id => M.equipes.get(id)).filter(Boolean);
+  const suivies = [...M.equipes.values()].filter(estFavori);
 
   return {
     titre: 'Plus', onglet: 'plus',
@@ -186,7 +186,7 @@ export function vuePlus(M, etat, route) {
 
       ${suivies.length ? h`<section class="section" aria-labelledby="t-suivies">
         <h2 id="t-suivies">Mes équipes suivies</h2>
-        <div class="liste">${suivies.map(e => ligneMenu(`#/equipe/${enc(e.id)}`, `★ ${e.nom}`, (M.sportsParId.get(e.sportId) || {}).nom || ''))}</div>
+        <div class="liste">${suivies.map(e => ligneMenu(`#/equipe/${enc(e.id)}`, `★ ${e.nom}`, libelleSection(M, e)))}</div>
       </section>` : ''}
 
       <section class="section" aria-labelledby="t-installer">

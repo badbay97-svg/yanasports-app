@@ -1,0 +1,118 @@
+// Noms des équipes (pas de numéro), clubs à plusieurs équipes, page d'un club, équipes et clubs suivis.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+globalThis.location = globalThis.location || { search: '', origin: 'https://exemple.test', pathname: '/' };
+const { construireModele, normaliser } = await import('../js/donnees.js');
+const { calculerClassement } = await import('../js/classement.js');
+const { vueClub, vueEquipe } = await import('../js/vues-match.js');
+const { matchsDesFavoris } = await import('../js/vues.js');
+const { suivie, clubSuivi, changerEquipe, changerClub, renommer, cleClub } = await import('../js/favoris.js');
+const { forcerMaintenant, lireDateGuyane } = await import('../js/temps.js');
+
+const lire = f => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+const regles = JSON.parse(lire('config/regles-classement.json')), clubs = JSON.parse(lire('config/clubs.json'));
+const logos = JSON.parse(lire('logos/logos.json'));
+const TETE = 'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n';
+const MATCHS = `${TETE}Futsal Régional 1,2026-12-02,20:00,BR KOUROU,ZENITH,2,0,terminé,J1,futsal
+Futsal Régional 2,2026-12-03,20:00,BR KOUROU 4,MONTJOLY F.C. 2,1,3,terminé,J1,futsal
+Futsal Régional 2,2027-01-10,20:00,A.S. ET. MATOURY 2,BR KOUROU 4,,,à venir,J2,futsal
+Coupe de Guyane futsal,2026-12-09,20:00,A.S. ET. MATOURY 2,BR KOUROU,4,7,terminé,1/8,futsal
+Futsal féminin Régional 1,2026-12-04,20:00,BR KOUROU 3,MONTJOLY F.C. 3,1,3,terminé,J1,futsal
+Futsal Régional 1,2027-01-12,20:00,MONTJOLY F.C.,BR KOUROU,,,à venir,J2,futsal
+Régional 1,2026-12-05,15:45,A.S. ET. MATOURY,LOYOLA O.C,1,1,terminé,J1,football
+Volley senior féminin poule A,2026-12-05,15:00,USLM 1,USLM 3,3,0,terminé,J1,volley
+Volley senior féminin poule A,2026-12-06,15:00,TEAM STE Rose Phoenix,USLM 1,3,0,terminé,J2,volley
+Volley coupe de la Ligue féminine,2026-12-07,15:00,Ste Rose Phoenix,USLM 2,3,0,terminé,1/4,volley
+Pré-Nationale féminine,2026-12-07,15:00,USL MONTJOLY,ASC TOURS,60,50,terminé,J1,basket
+`;
+const M = construireModele({ Matchs: MATCHS }, { regles, sources: {}, clubs, logos });
+const vue = (f, id) => String(f(M, {}, { parties: ['x', id], params: new URLSearchParams() }).contenu);
+const maintenant = f => { forcerMaintenant(lireDateGuyane('2026-12-21T12:00')); try { return f(); } finally { forcerMaintenant(null); } };
+
+test('Règle 1 : une seule équipe par sport et par genre, donc pas de numéro, partout pareil', () => {
+  const f = M.equipes.get('futsal-f-br-kourou');
+  assert.equal(f.nom, 'BR KOUROU'); assert.equal(f.categorie, 'feminin');
+  const mat = M.matchs.filter(m => m.domicile.texte === 'A.S. ET. MATOURY' && m.competition.sportId === 'futsal');
+  assert.equal(mat.length, 2, 'championnat et coupe');
+  assert.equal(mat[0].domicile.equipe, mat[1].domicile.equipe);
+  assert.notEqual(mat[0].domicile.equipe, M.equipes.get('football-m-as-et-matoury'), 'un sport = une équipe');
+});
+test('Règle 2 : la réserve prend « 2 » et reste une équipe distincte au classement', () => {
+  const premiere = M.equipes.get('futsal-m-br-kourou'), reserve = M.equipes.get('futsal-m-br-kourou-2');
+  assert.equal(reserve.nom, 'BR KOUROU 2'); assert.notEqual(premiere, reserve);
+  assert.equal(M.equipes.get('futsal-m-montjoly-fc-2').nom, 'MONTJOLY F.C. 2');
+  const points = (nom, eq) => { const c = M.competitions.find(x => x.nom === nom);
+    return calculerClassement(M.matchs.filter(m => m.competition === c), c.regle).find(l => l.equipe === eq)?.points; };
+  assert.equal(points('Futsal Régional 1', premiere), 4);
+  assert.equal(points('Futsal Régional 2', reserve), 1);
+  assert.equal(points('Futsal Régional 2', premiere), undefined);
+});
+test('Règle 3 : volley, les numéros de la ligue restent ; écritures de la coupe et du championnat réunies', () => {
+  for (const n of [1, 2, 3]) assert.equal(M.equipes.get(`volleyball-f-uslm-${n}`).nom, `USLM ${n}`);
+  assert.equal([...M.equipes.keys()].filter(id => /rose/.test(id)).length, 1);
+  assert.ok(!M.alertes.some(a => /numéroté/.test(a.message)));
+});
+test('Numéro jamais classé : gardé et signalé ; ASC MATOURY 88 et A.S.C. 316 ne sont pas des numéros d’équipe', () => {
+  const N = construireModele({ Matchs: `${TETE}Futsal Régional 2,2026-12-02,20:00,LEGACY SC 5,ZENITH,2,0,terminé,J1,futsal\nRégional 1,2026-12-02,20:00,A.S.C. 316,ASC MATOURY 88,2,0,terminé,J1,football\n` }, { regles, sources: {}, clubs });
+  assert.ok(N.equipes.has('futsal-m-legacy-sc-5'));
+  assert.deepEqual(N.alertes.map(a => a.message.slice(0, 32)), ['Nom numéroté « LEGACY SC 5 » (Fu']);
+});
+test('Les identifiants de matchs suivent la feuille : les liens déjà partagés ne changent pas', () => {
+  const sans = construireModele({ Matchs: MATCHS }, { regles, sources: {} });
+  assert.deepEqual(M.matchs.map(m => m.id), sans.matchs.map(m => m.id));
+});
+test('config/clubs.json : cohérent (cibles, anciens identifiants, identifiants de clubs)', () => {
+  const slug = (sport, genre, nom) => `${sport}-${genre === 'feminin' ? 'f' : 'm'}-${normaliser(nom).replace(/ /g, '-')}`;
+  for (const [sport, genres] of Object.entries(clubs.noms)) for (const [genre, noms] of Object.entries(genres)) {
+    assert.ok(['masculin', 'feminin'].includes(genre));
+    const cibles = Object.values(noms).map(normaliser);
+    assert.equal(new Set(cibles).size, cibles.length, `${sport} ${genre} : deux écritures vers le même nom`);
+    for (const [ecriture, cible] of Object.entries(noms)) {
+      if (normaliser(ecriture) === normaliser(cible)) continue;
+      assert.equal(clubs.anciens_identifiants[slug(sport, genre, ecriture)], slug(sport, genre, cible), ecriture);
+    }
+  }
+  assert.equal(new Set(clubs.clubs.map(c => c.id)).size, clubs.clubs.length);
+  for (const [ancien, nouveau] of Object.entries(clubs.anciens_identifiants)) {
+    assert.ok(!(ancien in logos), `${ancien} : encore dans logos.json`);
+    assert.ok(nouveau in logos, `${nouveau} : logo perdu`);
+    assert.ok(!(nouveau in clubs.anciens_identifiants), 'pas de chaîne');
+  }
+});
+test('Club : une entrée, plusieurs équipes triées par sport puis genre ; colonne club prioritaire ; logo partagé', () => {
+  assert.deepEqual(M.clubs.get('br-kourou').equipes.map(e => e.id), ['futsal-m-br-kourou', 'futsal-m-br-kourou-2', 'futsal-f-br-kourou']);
+  assert.deepEqual(M.clubs.get('usl-montjoly').equipes.map(e => e.id), ['basketball-f-usl-montjoly', 'volleyball-f-uslm-1', 'volleyball-f-uslm-2', 'volleyball-f-uslm-3']);
+  const N = construireModele({ Matchs: TETE, Equipes: 'id_equipe,nom_officiel,sport,categorie,logo_url,club\na,Club A,football,masculin,oui,mon-club\nb,Section B,handball,feminin,,mon-club\nc,Club C,football,masculin,,\n' }, { regles, sources: {}, clubs });
+  assert.deepEqual([...N.clubs.keys()], ['mon-club', 'club-c']);
+  assert.equal(N.equipes.get('b').logo, 'a.webp'); assert.ok(!N.equipes.get('c').logo);
+});
+test('Page d’un club : un bloc par équipe et par compétition, même sans match à venir', () => maintenant(() => {
+  const html = vue(vueClub, 'br-kourou');
+  assert.equal((html.match(/class="club-section"/g) || []).length, 3);
+  assert.equal((html.match(/class="club-competition"/g) || []).length, 4);
+  for (const t of ['Futsal Régional 1', 'Futsal Régional 2', 'Coupe de Guyane futsal', 'Futsal féminin Régional 1', 'Derniers résultats', '1er sur']) assert.ok(html.includes(t), t);
+  assert.ok(html.includes('Pas de match à venir.'));
+  assert.doesNotMatch(html, /KOUROU [34]\b/);
+  assert.match(vue(vueClub, 'inconnu'), /n’existe pas/);
+}));
+test('Page d’une équipe : ancien lien toujours valable, lien vers le club s’il a plusieurs équipes', () => maintenant(() => {
+  assert.equal(vue(vueEquipe, 'futsal-f-br-kourou-3'), vue(vueEquipe, 'futsal-f-br-kourou'));
+  assert.match(vue(vueEquipe, 'futsal-f-br-kourou'), /#\/club\/br-kourou/);
+  assert.doesNotMatch(vue(vueEquipe, 'futsal-m-zenith'), /#\/club\//);
+}));
+test('Suivis : équipe renommée toujours suivie ; suivre un club suit toutes ses équipes', () => maintenant(() => {
+  const f = renommer(new Set(['futsal-f-br-kourou-3', 'football-m-as-et-matoury']), clubs.anciens_identifiants);
+  assert.deepEqual([...f], ['futsal-f-br-kourou', 'football-m-as-et-matoury']);
+  const br = M.clubs.get('br-kourou'), [un, deux, fem] = br.equipes;
+  let s = changerClub(new Set([fem.id, 'autre']), br);
+  assert.deepEqual([...s], ['autre', cleClub('br-kourou')]);
+  assert.ok(br.equipes.every(e => suivie(s, e)) && clubSuivi(s, br));
+  assert.equal(matchsDesFavoris(M, s).length, 5, 'dernier et prochain match de chaque équipe');
+  s = changerEquipe(s, deux); // une équipe retirée : les autres restent suivies
+  assert.ok(!suivie(s, deux) && suivie(s, un) && suivie(s, fem) && !clubSuivi(s, br));
+  s = changerEquipe(s, deux);
+  assert.ok(clubSuivi(s, br), 'toutes ses équipes suivies = club suivi');
+  s = changerClub(s, br);
+  assert.deepEqual([...s], ['autre']);
+}));

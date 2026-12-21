@@ -5,6 +5,7 @@ import { calculerClassement, comparerAvecOfficiel, matchCompte, pointsDuMatch } 
 import { h, brut, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, piedSource, libelleSources, majLaPlusRecente, grouper, etoile, estFavori, resultatEnAttente, lienSur, fichierLogo, miniLogo } from './composants.js';
 import { picto, etatVide } from './pictos.js';
 import { choisirEvenement, banniereEvenement } from './evenement.js';
+import { suivie } from './favoris.js';
 import { blocAffiches, blocVignettes } from './affiches.js';
 import { photoDe, photoEmplacement, photoDecoupe, imgPhoto, creditPhoto, styleVoile } from './photos.js';
 
@@ -377,9 +378,8 @@ export function vueIntrouvable() {
 export function matchsDesFavoris(M, favoris) {
   const choisis = new Set();
   const maintenant = T.maintenant().getTime();
-  for (const id of favoris) {
-    const eq = M.equipes.get(id);
-    if (!eq) continue;
+  for (const eq of M.equipes.values()) {
+    if (!suivie(favoris, eq)) continue; // équipe suivie, ou club suivi
     const ms = M.matchs.filter(m => m.date && (m.domicile.equipe === eq || m.exterieur.equipe === eq));
     const prochain = ms.filter(m => m.statut === 'en_cours' || (m.statut === 'a_venir' && m.date.getTime() >= maintenant - 3 * 3600e3))
       .sort((a, b) => a.date - b.date)[0];

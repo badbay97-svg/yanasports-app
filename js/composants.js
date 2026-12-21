@@ -3,6 +3,7 @@
 import * as T from './temps.js';
 import { STATUTS } from './donnees.js';
 import { picto } from './pictos.js';
+import { suivie } from './favoris.js';
 import { photoDe, photoEmplacement, premiereAdmise, estSelectionGuyane, choixCourant, imgPhoto, creditPhoto } from './photos.js';
 
 import { h, brut } from './html.js';
@@ -79,7 +80,10 @@ export function ligneSourceFiche(maj) {
 // Équipes suivies : une étoile ★ (et un texte pour les lecteurs d'écran) devant leur nom.
 let favoris = new Set();
 export function definirFavoris(f) { favoris = f; }
-export const estFavori = equipe => !!equipe && favoris.has(equipe.id);
+export const estFavori = equipe => suivie(favoris, equipe);
+export const favorisCourants = () => favoris;
+// « futsal féminin », « football » (le genre n'est écrit que pour les équipes féminines, comme ailleurs)
+export const libelleSection = (M, eq) => `${(M.sportsParId.get(eq.sportId) || {}).nom || eq.sportId}${eq.categorie === 'feminin' ? ' féminin' : ''}`;
 export const etoile = equipe => estFavori(equipe)
   ? h`<span class="etoile" aria-hidden="true">★ </span><span class="visuellement-cache">(équipe suivie) </span>` : '';
 

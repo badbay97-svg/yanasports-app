@@ -4,7 +4,7 @@ import * as T from './temps.js';
 import { CONFIG } from './config.js';
 import { construireModele, telechargerTout, lireMemoire, ecrireMemoire, modeDemo } from './donnees.js';
 import { h, definirFavoris } from './composants.js';
-import { lireFavoris, basculerFavori } from './favoris.js';
+import { lireFavoris, basculerFavori, basculerClub, mettreAJourFavoris } from './favoris.js';
 import { definirCatalogue, definirChoix, nouvelEcran, limiterPhotosVisibles } from './photos.js';
 import { vueAccueil, vueSports, vueSport, vueIntrouvable } from './vues.js';
 
@@ -37,6 +37,7 @@ const VUES = {
 const A_LA_DEMANDE = {
   match: ['./vues-match.js', 'vueMatch'],
   equipe: ['./vues-match.js', 'vueEquipe'],
+  club: ['./vues-match.js', 'vueClub'],
   actus: ['./vues-plus.js', 'vueActus'],
   ailleurs: ['./vues-plus.js', 'vueAilleurs'],
   sportif: ['./vues-plus.js', 'vueSportif'],
@@ -137,11 +138,20 @@ document.addEventListener('click', ev => {
   if (cible.dataset.action === 'favori') {
     const id = cible.dataset.equipe;
     const eq = etat.modele.equipes.get(id);
-    const suivie = basculerFavori(id);
+    if (!eq) return;
+    const suivie = basculerFavori(eq);
     etat.favoris = lireFavoris();
     definirFavoris(etat.favoris);
     afficher({ focus: `[data-action="favori"][data-equipe="${CSS.escape(id)}"]` });
-    annoncer(suivie ? `${eq ? eq.nom : 'Équipe'} ajoutée à vos équipes.` : `${eq ? eq.nom : 'Équipe'} retirée de vos équipes.`);
+    annoncer(suivie ? `${eq.nom} ajoutée à vos équipes.` : `${eq.nom} retirée de vos équipes.`);
+  } else if (cible.dataset.action === 'favori-club') {
+    const club = etat.modele.clubs.get(cible.dataset.club);
+    if (!club) return;
+    const suivi = basculerClub(club);
+    etat.favoris = lireFavoris();
+    definirFavoris(etat.favoris);
+    afficher({ focus: `[data-action="favori-club"][data-club="${CSS.escape(club.id)}"]` });
+    annoncer(suivi ? `${club.nom} : toutes les équipes du club sont suivies.` : `${club.nom} : le club n’est plus suivi.`);
   } else if (cible.dataset.action === 'partager') {
     const m = cible.dataset.match && etat.modele.matchsParId.get(cible.dataset.match);
     const s = cible.dataset.sportif && etat.modele.sportifs.find(x => x.id === cible.dataset.sportif);
@@ -206,7 +216,9 @@ function majBandeau() {
 function utiliser(paquet) {
   etat.paquet = paquet;
   const config = paquet.config || {};
-  etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources, evenements: config.evenements, photos: config.photos, logos: config.logos });
+  etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources, evenements: config.evenements, photos: config.photos, logos: config.logos, clubs: config.clubs });
+  etat.favoris = mettreAJourFavoris(etat.modele.anciensIds); // équipes renommées : toujours suivies
+  definirFavoris(etat.favoris);
   etat.contact = config.contact || {};
   definirCatalogue(etat.modele.photos, modeDemo() ? null : config.photosCadrage); // réglages à la main : config/photos-cadrage.json
   definirChoix(modeDemo() ? null : config.photosChoix); // config/photos-choix.json (pas en démonstration)
