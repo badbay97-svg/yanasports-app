@@ -7,8 +7,9 @@
 // v6 (décembre 2026) : photos plus visibles (voile local, cadrage, choix des photos par emplacement).
 // v8 : logos des clubs, source « Yanasports ».
 // v9 : logo de l'application sans fond blanc.
+// v12 : logos de clubs (138 équipes).
 
-const CACHE = 'yanasports-v11';
+const CACHE = 'yanasports-v12';
 // Logos des clubs (logos/) : même règle, réseau d'abord ; chaque logo affiché une fois reste
 // disponible hors connexion. Un logo jamais vu ni joignable : l'image échoue et les initiales s'affichent.
 const COQUILLE = [

@@ -1,0 +1,80 @@
+id_equipe,nom_officiel,sport,categorie,club
+volleyball-f-aecg,Aecg,volleyball,feminin,AECG
+volleyball-m-aecg-1,Aecg 1,volleyball,masculin,AECG
+volleyball-m-aecg-2,Aecg 2,volleyball,masculin,AECG
+volleyball-m-asjm,Asjm,volleyball,masculin,ASJM
+volleyball-f-aslsg-1,Aslsg 1,volleyball,feminin,ASL Sport Guyanais (ASLSG)
+volleyball-f-aslsg-2,Aslsg 2,volleyball,feminin,ASL Sport Guyanais (ASLSG)
+volleyball-m-aslsg-1,Aslsg 1,volleyball,masculin,ASL Sport Guyanais (ASLSG)
+volleyball-f-blue-birds,Blue Birds,volleyball,feminin,Blue Birds
+volleyball-m-blue-one,Blue One,volleyball,masculin,Blue One
+volleyball-f-cosma,Cosma,volleyball,feminin,Cosma
+volleyball-m-cosma,Cosma,volleyball,masculin,Cosma
+handball-f-cosma-hand,Cosma Hand,handball,feminin,Cosma
+handball-m-cosma-hand,Cosma Hand,handball,masculin,Cosma
+volleyball-f-cscc,CSCC,volleyball,feminin,CSCC
+volleyball-f-csvbm-challenger,CSVBM Challenger,volleyball,feminin,CSVBM
+volleyball-f-csvbm-elite,CSVBM Elite,volleyball,feminin,CSVBM
+volleyball-m-csvbm-1,CSVBM 1,volleyball,masculin,CSVBM
+volleyball-m-csvbm-2,CSVBM 2,volleyball,masculin,CSVBM
+volleyball-f-elite,Elite,volleyball,feminin,Elite
+volleyball-f-ste-rose-phoenix,Ste Rose Phoenix,volleyball,feminin,Sainte-Rose (Team Ste Rose)
+volleyball-f-ste-rose-united,Ste Rose United,volleyball,feminin,Sainte-Rose (Team Ste Rose)
+volleyball-f-team-ste-rose-phoenix,Team Ste Rose Phoenix,volleyball,feminin,Sainte-Rose (Team Ste Rose)
+volleyball-f-team-ste-rose-united,Team Ste Rose United,volleyball,feminin,Sainte-Rose (Team Ste Rose)
+volleyball-m-team-ste-rose,Team Ste Rose,volleyball,masculin,Sainte-Rose (Team Ste Rose)
+volleyball-f-staf-club,STAF Club,volleyball,feminin,STAF Club
+volleyball-m-staf-club,STAF Club,volleyball,masculin,STAF Club
+volleyball-f-uslm-1,Uslm 1,volleyball,feminin,USL Montjoly
+volleyball-f-uslm-2,Uslm 2,volleyball,feminin,USL Montjoly
+volleyball-f-uslm-3,Uslm 3,volleyball,feminin,USL Montjoly
+volleyball-m-uslm-1,Uslm 1,volleyball,masculin,USL Montjoly
+volleyball-m-uslm-2,Uslm 2,volleyball,masculin,USL Montjoly
+handball-f-union-sportive-et-litteraire-de-montjoly-handball,Union Sportive et Litteraire de Montjoly Handball,handball,feminin,USL Montjoly
+handball-m-union-sportive-et-litteraire-de-montjoly-handball,Union Sportive et Litteraire de Montjoly Handball,handball,masculin,USL Montjoly
+basketball-f-usl-montjoly,USL Montjoly,basketball,feminin,USL Montjoly
+basketball-m-usl-montjoly,USL Montjoly,basketball,masculin,USL Montjoly
+volleyball-f-vbc-kourou,VBC Kourou,volleyball,feminin,VBC Kourou
+volleyball-m-vbc-kourou,VBC Kourou,volleyball,masculin,VBC Kourou
+volleyball-m-volley-ball-club-de-kourou,Volley-Ball Club de Kourou,volleyball,masculin,VBC Kourou
+handball-f-asc-ara-de-macouria,ASC Ara de Macouria,handball,feminin,ASC Ara de Macouria
+handball-m-asc-ara-de-macouria,ASC Ara de Macouria,handball,masculin,ASC Ara de Macouria
+handball-f-association-jeunesse-sportive-educative,Association Jeunesse Sportive Educative,handball,feminin,Association Jeunesse Sportive Educative
+handball-m-association-jeunesse-sportive-educative,Association Jeunesse Sportive Educative,handball,masculin,Association Jeunesse Sportive Educative
+handball-m-association-montabo-athletic-club,Association Montabo Athletic Club,handball,masculin,Association Montabo Athletic Club
+handball-f-association-remire-hand-ball-king,Association Remire Hand Ball King,handball,feminin,Association Remire Hand Ball King
+handball-m-association-remire-hand-ball-king,Association Remire Hand Ball King,handball,masculin,Association Remire Hand Ball King
+handball-f-femina-handball-club,Femina Handball Club,handball,feminin,Femina Handball Club
+handball-f-union-sportive-de-matoury,Union Sportive de Matoury,handball,feminin,Union Sportive de Matoury
+handball-m-union-sportive-de-matoury,Union Sportive de Matoury,handball,masculin,Union Sportive de Matoury
+basketball-m-asam,Asam,basketball,masculin,Asam
+basketball-m-asc-le-cygne,ASC le Cygne,basketball,masculin,ASC le Cygne
+basketball-f-asc-matoury-88,ASC Matoury 88,basketball,feminin,ASC Matoury
+basketball-m-asc-matoury-88,ASC Matoury 88,basketball,masculin,ASC Matoury
+basketball-m-asc-rou-kou,ASC Rou..kou,basketball,masculin,ASC Rou..kou
+basketball-f-asc-tours,ASC Tours,basketball,feminin,ASC Tours
+basketball-m-asc-tours,ASC Tours,basketball,masculin,ASC Tours
+basketball-m-cos-maroni-basket-ball,Cos Maroni Basket Ball,basketball,masculin,Cos Maroni Basket Ball
+basketball-m-union-sportive-amerique-du-sud,Union Sportive Amerique du Sud,basketball,masculin,Union Sportive Amerique du Sud
+futsal-m-as-mortin-2,AS Mortin 2,futsal,masculin,AS Mortin
+futsal-m-asc-arc-en-ciel,ASC Arc-en-Ciel Guyanais,futsal,masculin,ASC Arc-en-Ciel Guyanais
+futsal-m-asc-koute-mo,ASC Koute Mo,futsal,masculin,ASC Koute Mo
+futsal-m-asc-phoenix,ASC Phoenix,futsal,masculin,ASC Phoenix
+futsal-f-ascjq,ASCJQ,futsal,feminin,ASCJQ
+futsal-m-ascjq,ASCJQ,futsal,masculin,ASCJQ
+futsal-f-fc-soula-2,FC Soula 2,futsal,feminin,FC Soula
+futsal-m-fc-soula,FC Soula,futsal,masculin,FC Soula
+futsal-f-fenix-fc,Fenix FC,futsal,feminin,Fenix FC
+football-m-fenix-fc,Fenix FC,football,masculin,Fenix FC
+futsal-m-legacy-sc,Legacy SC,futsal,masculin,Legacy SC
+futsal-f-loya-fc-2,Loya FC 2,futsal,feminin,Loya FC
+futsal-m-loya-fc,Loya FC,futsal,masculin,Loya FC
+football-m-loya-fc,Loya FC,football,masculin,Loya FC
+futsal-m-zenith,Zénith Piratsky,futsal,masculin,Zénith Piratsky
+football-m-aom,AOM,football,masculin,AOM
+football-f-ascfk,ASCFK,football,feminin,ASCFK
+football-m-ascs-maripasoula,ASCS Maripasoula,football,masculin,ASCS Maripasoula
+football-m-association-alawone,Association Alawone,football,masculin,Association Alawone
+football-m-celtic-sa,Celtic SA,football,masculin,Celtic SA
+football-m-rc-maroni,RC Maroni,football,masculin,RC Maroni
+football-m-us-st-elie,US St-Elie,football,masculin,US St-Elie
