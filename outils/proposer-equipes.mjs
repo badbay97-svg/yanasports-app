@@ -75,24 +75,32 @@ const csv = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.re
 const ligneCSV = cols => cols.map(csv).join(',');
 
 // Propositions pour toutes les équipes créées automatiquement (absentes de l'onglet Equipes)
-export function proposer(M) {
+export function proposer(M, clubs = null) {
   const equipes = [], alias = [];
   const auto = [...M.equipes.values()].filter(e => e.automatique)
     .sort((a, b) => a.sportId.localeCompare(b.sportId) || (a.categorie || '').localeCompare(b.categorie || '') || a.nom.localeCompare(b.nom, 'fr'));
   for (const e of auto) {
-    const table = e.sportId === 'futsal' && e.categorie !== 'feminin' ? TABLE_FUTSAL_R1[e.nom] : null;
+    const table = e.sportId === 'futsal' ? TABLE_FUTSAL_R1[e.nom] : null;
     const nom = table ? table[0] : proposerNom(e.nom);
     const court = table && table[1] ? table[1] : '';
-    equipes.push({ id_equipe: e.id, nom_officiel: nom, nom_court: court, sport: e.sportId, categorie: e.categorie || 'masculin', ville: '', logo_url: '' });
+    equipes.push({ id_equipe: e.id, nom_officiel: nom, nom_court: court, sport: e.sportId, categorie: e.categorie || 'masculin', ville: '', logo_url: '', club: e.club ? e.club.id : '' });
     // Alias seulement si le nom écrit dans Matchs ne se retrouve pas tout seul (majuscules, points et accents ne comptent pas)
     if (![nom, court].some(n => n && normaliser(n) === normaliser(e.nom))) {
       alias.push({ alias: e.nom, id_equipe: e.id, source: 'Nom écrit dans Matchs' });
     }
   }
+  // Écritures des fédérations traduites par config/clubs.json (« BR KOUROU 3 » → l'équipe « BR KOUROU » du futsal féminin)
+  const parNom = new Map(auto.map(e => [`${e.sportId}|${e.categorie || 'masculin'}|${normaliser(e.nom)}`, e]));
+  for (const [sport, genres] of Object.entries((clubs && clubs.noms) || {})) for (const [genre, noms] of Object.entries(genres)) {
+    for (const [ecriture, cible] of Object.entries(noms)) {
+      const e = parNom.get(`${sport}|${genre}|${normaliser(cible)}`);
+      if (e && normaliser(ecriture) !== normaliser(cible)) alias.push({ alias: ecriture, id_equipe: e.id, source: 'Écriture de la fédération' });
+    }
+  }
   return { equipes, alias };
 }
 
-export const COLONNES_EQUIPES = ['id_equipe', 'nom_officiel', 'nom_court', 'sport', 'categorie', 'ville', 'logo_url'];
+export const COLONNES_EQUIPES = ['id_equipe', 'nom_officiel', 'nom_court', 'sport', 'categorie', 'ville', 'logo_url', 'club'];
 export const COLONNES_ALIAS = ['alias', 'id_equipe', 'source'];
 
 // ── Lancement en ligne de commande ──
@@ -100,6 +108,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(proces
   const lireJSON = f => JSON.parse(fs.readFileSync(new URL(f, racine), 'utf8'));
   const sources = lireJSON('config/sources.json');
   const regles = lireJSON('config/regles-classement.json');
+  const clubs = lireJSON('config/clubs.json');
   const textes = {};
   for (const onglet of ['Matchs', 'Equipes', 'Alias']) {
     if (onglet === 'Matchs' && process.argv[2]) { textes.Matchs = fs.readFileSync(process.argv[2], 'utf8'); continue; }
@@ -107,8 +116,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(proces
     catch (e) { if (onglet === 'Matchs') { console.error(`Impossible de lire Matchs : ${e.message}`); process.exit(1); } }
   }
   // Compétitions masquées comprises : si l'une est réaffichée plus tard, ses équipes seront déjà connues.
-  const M = construireModele(textes, { regles, sources: { ...sources, competitions_masquees: [] } });
-  const { equipes, alias } = proposer(M);
+  const M = construireModele(textes, { regles, clubs, sources: { ...sources, competitions_masquees: [] } });
+  const { equipes, alias } = proposer(M, clubs);
   const dossier = new URL('donnees-a-coller/', racine);
   fs.mkdirSync(dossier, { recursive: true });
   fs.writeFileSync(new URL('Equipes.csv', dossier), [ligneCSV(COLONNES_EQUIPES), ...equipes.map(e => ligneCSV(COLONNES_EQUIPES.map(c => e[c])))].join('\n') + '\n');

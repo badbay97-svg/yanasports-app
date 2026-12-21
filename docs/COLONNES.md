@@ -9,7 +9,7 @@ L'application lit directement la feuille de l'association (réglage `feuille.id`
 | Onglet | Vos colonnes | Remarques |
 |---|---|---|
 | `Matchs` | `competition`, `date`, `heure_guyane`, `domicile`, `exterieur`, `score_dom`, `score_ext`, `statut`, `tour_journee`, `sport` | La compétition est reconnue par son **nom** et son **sport**. Pas besoin de colonne `id`. |
-| `Equipes` | `id_equipe`, `nom_officiel`, `nom_court`, `sport`, `categorie`, `ville`, `logo_url` | `categorie` : `masculin` ou `féminin` (voir plus bas). `logo_url` (ou `logo`) : nom du fichier du logo, rempli par `outils/preparer-logos.mjs` (voir [logos/LISEZMOI.md](../logos/LISEZMOI.md)). |
+| `Equipes` | `id_equipe`, `nom_officiel`, `nom_court`, `sport`, `categorie`, `ville`, `logo_url`, `club` | `categorie` : `masculin` ou `féminin` (voir plus bas). `club` (facultatif) : identifiant commun aux équipes d'un club, ex. `br-kourou` ; vide, le club est reconnu par son nom et par `config/clubs.json`. `logo_url` (ou `logo`) : nom du fichier du logo, rempli par `outils/preparer-logos.mjs` (voir [logos/LISEZMOI.md](../logos/LISEZMOI.md)). |
 | `Alias` | `alias`, `id_equipe`, `source` | |
 | `Lieux` | `id_lieu`, `nom`, `ville`, `adresse`, `latitude`, `longitude` | |
 | `Sportifs_exterieur` | `id_sportif`, `nom`, `prenom`, `sport`, `club_actuel`, `pays`, `ville`, `competition`, `declaration_ecrite_recue`, `date_declaration`, `photo_autorisee`, `statut`, `derniere_maj` | **Chaque ligne devient une fiche** : c'est l'association qui choisit qui elle fiche. Pour cacher une fiche sans l'effacer, écrivez `masqué` (ou `brouillon`) dans `statut`. `declaration_ecrite_recue`, `date_declaration` et `photo_autorisee` restent pour votre suivi : l'application ne les lit pas. Aucune photo n'est affichée. |
@@ -26,7 +26,7 @@ L'application lit directement la feuille de l'association (réglage `feuille.id`
 
 **Catégorie masculin / féminin** : un même club peut avoir une équipe masculine et une équipe féminine. Ce sont deux lignes dans `Equipes`, avec deux `id_equipe` différents et la bonne `categorie`. Dans une compétition féminine, l'application cherche l'équipe féminine. Ailleurs, elle cherche l'équipe masculine (ou une équipe sans catégorie).
 
-**Écritures des noms** : majuscules, accents, points et espaces ne comptent pas. `A.S.L SPORT`, `ASL Sport` et `A. S. L. SPORT` désignent la même équipe. En revanche, `CLUB 2` (équipe réserve) reste une équipe différente de `CLUB`.
+**Écritures des noms** : majuscules, accents, points et espaces ne comptent pas. `A.S.L SPORT`, `ASL Sport` et `A. S. L. SPORT` désignent la même équipe. En revanche, `CLUB 2` (équipe réserve) reste une équipe différente de `CLUB`, sauf si `config/clubs.json` dit que le numéro est à retirer (voir [GUIDE-FEUILLE.md](GUIDE-FEUILLE.md), partie 1 bis).
 
 ---
 

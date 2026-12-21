@@ -4,8 +4,8 @@ Ces fichiers sont des **propositions** fabriquées par `outils/proposer-equipes.
 
 | Fichier | Onglet de la feuille | Contenu |
 |---|---|---|
-| `Equipes.csv` | `Equipes` | Une ligne par équipe (sport et catégorie compris). |
-| `Alias.csv` | `Alias` | Les noms écrits dans `Matchs` qui ne ressemblent pas assez au nom proposé (ex. `RUBAN NOIR` → Le Ruban Noir). |
+| `Equipes.csv` | `Equipes` | Une ligne par équipe (sport et catégorie compris). Colonne `club` : identifiant commun aux équipes d'un même club. |
+| `Alias.csv` | `Alias` | Les noms écrits dans `Matchs` qui ne ressemblent pas assez au nom proposé (ex. `RUBAN NOIR` → Le Ruban Noir), et les écritures numérotées des fédérations (`BR KOUROU 3` → BR Kourou, futsal féminin). |
 
 ## Ce qu'il faut vérifier avant d'importer
 

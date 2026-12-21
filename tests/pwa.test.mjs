@@ -8,8 +8,8 @@ const lire = chemin => fs.readFileSync(new URL(chemin, racine), 'utf8');
 const sw = lire('sw.js');
 const coquille = [...sw.match(/const COQUILLE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
 
-test('Version du cache : yanasports-v13', () => {
-  assert.match(sw, /const CACHE = 'yanasports-v13'/);
+test('Version du cache : yanasports-v14', () => {
+  assert.match(sw, /const CACHE = 'yanasports-v14'/);
 });
 
 test('Page de test des photos (exemples/) : jamais mise en cache, jamais indexée, jamais liée depuis l’application', () => {
@@ -71,7 +71,8 @@ import zlib from 'node:zlib';
 // voile local propre à chaque photo, cadrage sur le point d'intérêt — environ 4 Ko compressés de plus).
 // Puis à 66 Ko (logos des clubs : image, repli sur les initiales, mini-logos des classements — environ 1,5 Ko).
 // Puis à 72 Ko (cadrage réglable et ses 31 réglages, bandes de sport, affiches de la semaine, vignettes des clubs — environ 6 Ko).
-test('Accueil léger : 72 Ko compressés au plus (hors photos et police)', () => {
+// Puis à 76 Ko (noms des équipes, clubs et favoris par club : config/clubs.json et js/clubs.js — environ 4 Ko).
+test('Accueil léger : 76 Ko compressés au plus (hors photos et police)', () => {
   // Modules chargés au démarrage : app.js et ses imports statiques (les autres pages se chargent à l'ouverture)
   const vus = new Set();
   const suivre = f => {
@@ -83,7 +84,7 @@ test('Accueil léger : 72 Ko compressés au plus (hors photos et police)', () =>
   const fichiers = ['index.html', 'css/app.css', 'manifest.webmanifest', ...vus,
     ...fs.readdirSync(new URL('config/', racine)).filter(f => f.endsWith('.json')).map(f => `config/${f}`)];
   const total = fichiers.reduce((s, f) => s + zlib.gzipSync(fs.readFileSync(new URL(f, racine)), { level: 9 }).length, 0);
-  assert.ok(total <= 72 * 1024, `${(total / 1024).toFixed(1)} Ko compressés`);
+  assert.ok(total <= 76 * 1024, `${(total / 1024).toFixed(1)} Ko compressés`);
 });
 
 test('Logo officiel : source intacte, versions légères, icônes et en-tête', async () => {

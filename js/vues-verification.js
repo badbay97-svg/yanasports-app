@@ -26,7 +26,7 @@ function pageVerification(M, etat) {
   const controles = controlerMatchs(M.matchs);
   // Le même modèle sans masquer de compétition, pour compter à part leurs matchs en retard
   const modeleComplet = etat.paquet && (M.competitionsMasquees || []).length
-    ? construireModele(etat.paquet.textes, { regles: config.regles, sources: { ...config.sources, competitions_masquees: [] } }) : null;
+    ? construireModele(etat.paquet.textes, { regles: config.regles, clubs: config.clubs, sources: { ...config.sources, competitions_masquees: [] } }) : null;
   const a = auditer(M, { sources: config.sources || {}, attendus: config.attendus || {}, maintenant: T.maintenant(), modeleComplet });
   const compte = [
     ['Matchs', M.matchs.length], ['Équipes', M.equipes.size], ['Compétitions', M.competitions.length],

@@ -53,8 +53,9 @@ if (options.equipes) { textes.Equipes = fs.readFileSync(options.equipes, 'utf8')
 if (options.alias) { textes.Alias = fs.readFileSync(options.alias, 'utf8'); lus.push(`Alias : fichier ${options.alias}`); }
 if (options.officiel) { textes.Classements = fs.readFileSync(options.officiel, 'utf8'); lus.push(`Classement officiel : fichier ${options.officiel}`); }
 
-const M = construireModele(textes, { regles, sources });
-const modeleComplet = construireModele(textes, { regles, sources: { ...sources, competitions_masquees: [] } });
+const clubs = lireJSON('config/clubs.json');
+const M = construireModele(textes, { regles, sources, clubs });
+const modeleComplet = construireModele(textes, { regles, clubs, sources: { ...sources, competitions_masquees: [] } });
 const a = auditer(M, { sources, attendus, maintenant, modeleComplet });
 const dateTexte = `${dateLongue(maintenant)} à ${heure(maintenant)} (heure de Guyane)`;
 const md = rapportMarkdown(a, { lecture: `Onglets lus : ${lus.sort().join(' · ')}.`, dateTexte });

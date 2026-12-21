@@ -18,8 +18,6 @@ volleyball-f-csvbm-elite,CSVBM Elite,volleyball,feminin,CSVBM
 volleyball-m-csvbm-1,CSVBM 1,volleyball,masculin,CSVBM
 volleyball-m-csvbm-2,CSVBM 2,volleyball,masculin,CSVBM
 volleyball-f-elite,Elite,volleyball,feminin,Elite
-volleyball-f-ste-rose-phoenix,Ste Rose Phoenix,volleyball,feminin,Sainte-Rose (Team Ste Rose)
-volleyball-f-ste-rose-united,Ste Rose United,volleyball,feminin,Sainte-Rose (Team Ste Rose)
 volleyball-f-team-ste-rose-phoenix,Team Ste Rose Phoenix,volleyball,feminin,Sainte-Rose (Team Ste Rose)
 volleyball-f-team-ste-rose-united,Team Ste Rose United,volleyball,feminin,Sainte-Rose (Team Ste Rose)
 volleyball-m-team-ste-rose,Team Ste Rose,volleyball,masculin,Sainte-Rose (Team Ste Rose)
@@ -36,7 +34,6 @@ basketball-f-usl-montjoly,USL Montjoly,basketball,feminin,USL Montjoly
 basketball-m-usl-montjoly,USL Montjoly,basketball,masculin,USL Montjoly
 volleyball-f-vbc-kourou,VBC Kourou,volleyball,feminin,VBC Kourou
 volleyball-m-vbc-kourou,VBC Kourou,volleyball,masculin,VBC Kourou
-volleyball-m-volley-ball-club-de-kourou,Volley-Ball Club de Kourou,volleyball,masculin,VBC Kourou
 handball-f-asc-ara-de-macouria,ASC Ara de Macouria,handball,feminin,ASC Ara de Macouria
 handball-m-asc-ara-de-macouria,ASC Ara de Macouria,handball,masculin,ASC Ara de Macouria
 handball-f-association-jeunesse-sportive-educative,Association Jeunesse Sportive Educative,handball,feminin,Association Jeunesse Sportive Educative
@@ -56,18 +53,18 @@ basketball-f-asc-tours,ASC Tours,basketball,feminin,ASC Tours
 basketball-m-asc-tours,ASC Tours,basketball,masculin,ASC Tours
 basketball-m-cos-maroni-basket-ball,Cos Maroni Basket Ball,basketball,masculin,Cos Maroni Basket Ball
 basketball-m-union-sportive-amerique-du-sud,Union Sportive Amerique du Sud,basketball,masculin,Union Sportive Amerique du Sud
-futsal-m-as-mortin-2,AS Mortin 2,futsal,masculin,AS Mortin
+futsal-m-as-mortin,AS Mortin,futsal,masculin,AS Mortin
 futsal-m-asc-arc-en-ciel,ASC Arc-en-Ciel Guyanais,futsal,masculin,ASC Arc-en-Ciel Guyanais
 futsal-m-asc-koute-mo,ASC Koute Mo,futsal,masculin,ASC Koute Mo
 futsal-m-asc-phoenix,ASC Phoenix,futsal,masculin,ASC Phoenix
 futsal-f-ascjq,ASCJQ,futsal,feminin,ASCJQ
 futsal-m-ascjq,ASCJQ,futsal,masculin,ASCJQ
-futsal-f-fc-soula-2,FC Soula 2,futsal,feminin,FC Soula
+futsal-f-fc-soula,FC Soula,futsal,feminin,FC Soula
 futsal-m-fc-soula,FC Soula,futsal,masculin,FC Soula
 futsal-f-fenix-fc,Fenix FC,futsal,feminin,Fenix FC
 football-m-fenix-fc,Fenix FC,football,masculin,Fenix FC
 futsal-m-legacy-sc,Legacy SC,futsal,masculin,Legacy SC
-futsal-f-loya-fc-2,Loya FC 2,futsal,feminin,Loya FC
+futsal-f-loya-fc,Loya FC,futsal,feminin,Loya FC
 futsal-m-loya-fc,Loya FC,futsal,masculin,Loya FC
 football-m-loya-fc,Loya FC,football,masculin,Loya FC
 futsal-m-zenith,Zénith Piratsky,futsal,masculin,Zénith Piratsky
