@@ -50,3 +50,9 @@ voile du haut à 0, zone de texte ≤ 45 %, repli sans flou, boutons de 44 px au
 Chaque photo a un « point d’intérêt » (les visages) dans le catalogue. Au chargement et à chaque changement de taille d’écran,
 `js/cadrage.js` décale l’image pour que ce point tombe au tiers haut du cadre, donc au-dessus du texte.
 Le test `tests/photos-choix.test.mjs` le vérifie pour chaque photo choisie, à 360, 390, 430 (téléphones), 768 (tablette) et 1 280 px (ordinateur).
+
+## Mise à jour du 21 décembre 2026
+
+La bande d’une page de sport n’a plus de voile en bas : la photo est à droite, fondue dans la carte, et le titre à gauche sur le fond de la carte.
+Voile sous le titre : valeur du catalogue, 70 % au moins. La mesure de luminosité suit maintenant le cadrage de chaque photo (`debutZoneTexte`).
+Si un réglage change sans nouvelle mesure, le voile passe à 70 % au moins.

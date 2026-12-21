@@ -1,8 +1,9 @@
 // Fonctions de l'outil preparer-photos.mjs qui n'ont pas besoin de sharp (testées par tests/photos.test.mjs).
 
-import { FORMATS, idPhoto, SPORTS_PHOTO, cadre } from '../js/photos.js';
+import { FORMATS, PLEIN, LARGEURS_PLEIN, idPhoto, SPORTS_PHOTO, cadre, pointDansFormat } from '../js/photos.js';
+import { positionZoom } from '../js/cadrage.js';
 
-export { FORMATS, idPhoto, cadre };
+export { FORMATS, PLEIN, idPhoto, cadre };
 export const EXTENSIONS = /\.(jpe?g|png|webp|tiff?|avif|heic|heif)$/i;
 
 // Le logo de l'association n'est pas une photo : jamais dans le catalogue ni dans photos/web/.
@@ -10,7 +11,7 @@ export const EXTENSIONS = /\.(jpe?g|png|webp|tiff?|avif|heic|heif)$/i;
 export const estLogo = chemin => /^yanasports-logo\b/i.test(String(chemin || '').split('/').pop());
 
 // Poids maximum des fichiers produits (Ko) : bandeau 16:9 en 1200 px et vignettes carrées
-export const POIDS_MAX_KO = { '16x9-1200': 120, '4x5-1080': 160, '1x1-480': 40, '1x1-160': 40 };
+export const POIDS_MAX_KO = { '16x9-1200': 120, '4x5-1080': 160, '1x1-480': 40, '1x1-160': 40, 'plein-1200': 130, 'plein-480': 40 };
 // Une photo de moins de 1200 px de large est « petite » : jamais utilisée en grand format (16:9)
 export const LARGEUR_MIN_GRAND = 1200;
 
@@ -56,6 +57,12 @@ export function planDecoupes(id, largeur, hauteur, { qualite = 'ok', banniere = 
     }
   }
   return plan;
+}
+
+// Photo entière, sans recadrage (réglage du cadrage à la main) : 1200 et 480 px de large, jamais agrandie
+export function planPleins(id, largeur, hauteur) {
+  return [...new Set(LARGEURS_PLEIN.map(l => Math.min(l, largeur)))]
+    .map(l => ({ format: PLEIN, largeur: l, hauteur: Math.round(l * hauteur / largeur), nom: `${id}-${PLEIN}-${l}.webp`, poidsMax: POIDS_MAX_KO[`${PLEIN}-${l}`] || 130 }));
 }
 
 // cadre() : voir js/photos.js (même calcul dans l'outil et dans l'application)
@@ -132,6 +139,8 @@ export function fusionnerCatalogue(ancien, entrees) {
       original: e.original, largeur: e.largeur, hauteur: e.hauteur, orientation: orientationDe(e.largeur, e.hauteur),
       sport: avant.sport && avant.sport !== 'inconnu' ? avant.sport : defaut.sport,
       plan: garde('plan'), point_interet: garde('point_interet'), qualite,
+      // Réglage utilisé pour ce recadrage (config/photos-cadrage.json), s'il y en a un
+      ...(e.recadrage ? { recadrage: e.recadrage } : {}),
       usages: Array.isArray(avant.usages) ? avant.usages : defaut.usages,
       rattachement: avant.rattachement !== undefined ? avant.rattachement : defaut.rattachement,
       alt: avant.alt || '',
@@ -141,8 +150,8 @@ export function fusionnerCatalogue(ancien, entrees) {
       // Catégorie (masculin, feminin) si elle ne se déduit pas de l'équipe suggérée ; écrite à la main
       ...(avant.categorie ? { categorie: avant.categorie } : {}),
       // Voile local derrière le texte, mesuré sur les images produites (voir voileNecessaire)
-      ...(e.voile !== undefined ? { voile: e.voile, luminance_texte: e.luminance_texte }
-        : avant.voile !== undefined ? { voile: avant.voile, luminance_texte: avant.luminance_texte } : {}),
+      ...(e.voile !== undefined ? { voile: e.voile, luminance_texte: e.luminance_texte, ...(e.voile_mesure ? { voile_mesure: e.voile_mesure } : {}) }
+        : avant.voile !== undefined ? { voile: avant.voile, luminance_texte: avant.luminance_texte, ...(avant.voile_mesure ? { voile_mesure: avant.voile_mesure } : {}) } : {}),
       // Découpe (fond retiré) faite par outils/detourer-photos.mjs, gardée telle quelle
       ...(avant.decoupe ? { decoupe: avant.decoupe, decoupe_depuis: avant.decoupe_depuis } : {}),
       poids_ko: e.poids_ko ?? null,
@@ -233,9 +242,25 @@ export function percentile(valeurs, p) {
   const t = Float64Array.from(valeurs).sort();
   return t[Math.min(t.length - 1, Math.max(0, Math.ceil((p / 100) * t.length) - 1))];
 }
+// Où commence le texte dans l'image recadrée (0 à 1), selon le cadrage : bandeaux de 188 et 300 px, tuiles de 130 px,
+// affiches de 236 px, à toutes les largeurs. Le voile plein couvre les 42 % du bas (55 % au plus dans un bandeau).
+const CADRES_TEXTE = {
+  '16x9': [[360, 188], [704, 188], [360, 300], [704, 300]], '4x5': [[360, 188], [704, 188], [360, 300], [704, 300], [192, 236]],
+  '1x1': [[163, 130], [220, 130]],
+};
+export function debutZoneTexte(p, format) {
+  const v = (p.formats[format] || [])[0];
+  if (!v) return ZONE_TEXTE_HAUT;
+  const pi = pointDansFormat(p, format);
+  return Math.min(ZONE_TEXTE_HAUT, ...CADRES_TEXTE[format].map(([lc, hc]) => {
+    const echelle = Math.max(lc / v.largeur, hc / v.hauteur), reste = v.hauteur * echelle - hc;
+    const pos = positionZoom(v.largeur, v.hauteur, lc, hc, pi, { x: 50, y: 30 });
+    return Math.max(0, (Math.max(0, reste) * pos.y / 100 + 0.5 * hc) / (v.hauteur * echelle));
+  }));
+}
 // Pixels RGB(A) bruts → luminance au percentile 95 de la zone de texte
-export function luminanceZoneTexte(data, largeur, hauteur, canaux) {
-  const debut = Math.floor(hauteur * ZONE_TEXTE_HAUT);
+export function luminanceZoneTexte(data, largeur, hauteur, canaux, haut = ZONE_TEXTE_HAUT) {
+  const debut = Math.floor(hauteur * haut);
   const vals = [];
   for (let y = debut; y < hauteur; y++) {
     for (let x = 0; x < largeur; x++) {

@@ -16,6 +16,14 @@ Un emplacement absent du fichier = choix automatique (même sport, même équipe
    `gemima-joseph-3` (catégorie « autre ») : seulement sur la fiche de Gemima Joseph.
 7. Les photos de la page Ailleurs (Gemima Joseph) ne sont pas découpées pour servir ailleurs.
 
+## Ajouts du 21 décembre 2026
+
+- **Cadrage** : `config/photos-cadrage.json`, voir [CADRAGE-PHOTOS.md](CADRAGE-PHOTOS.md).
+- **Bandes des pages de sport** : photo en demi arrière-plan, à droite. Handball masculin : joueurs découpés (`decoupes`), handball seulement.
+- **Affiches de la semaine** (accueil) : photo d’une des deux équipes, sinon liste `bandes` du sport ; jamais la photo de la sélection pour un match de club.
+  Pour choisir les matchs : `affiches_semaine`, identifiants copiés à la fin de l’adresse d’une fiche de match.
+- **Nos clubs en photos** (accueil) : liste `vignettes_clubs`, avec les photos de la liste `equipes`.
+
 ## Tableau
 
 | Emplacement | Photo | Pourquoi |

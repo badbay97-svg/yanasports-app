@@ -189,13 +189,14 @@ export async function chargerReglages() {
   const facultatif = f => lire(f).catch(() => ({}));
   // Photos : catalogue écrit par outils/preparer-photos.mjs (en démonstration : photos fictives de donnees/)
   // Choix des photos par emplacement : config/photos-choix.json (voir docs/PHOTOS-PLACEMENTS.md)
+  // Cadrage réglé à la main : config/photos-cadrage.json (voir docs/CADRAGE-PHOTOS.md)
   // Contact (config/contact.json) : adresse de la phrase sur les logos (page Plus), cachée tant qu'elle est vide
   // Logos des clubs : logos/logos.json (identifiant de l'équipe → fichier), écrit par outils/preparer-logos.mjs
-  const [sources, regles, attendus, evenements, zones, photos, photosChoix, contact, logos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
+  const [sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, logos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
     facultatif('config/calendriers-attendus.json'), facultatif('config/evenements.json'), facultatif('config/zones-classement.json'),
-    facultatif(modeDemo() ? 'photos/demo/catalogue.json' : 'photos/catalogue.json'), facultatif('config/photos-choix.json'), facultatif('config/contact.json'),
+    facultatif(modeDemo() ? 'photos/demo/catalogue.json' : 'photos/catalogue.json'), facultatif('config/photos-choix.json'), facultatif('config/photos-cadrage.json'), facultatif('config/contact.json'),
     modeDemo() ? {} : facultatif('logos/logos.json')]);
-  return { sources, regles, attendus, evenements, zones, photos, photosChoix, contact, logos };
+  return { sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, logos };
 }
 
 // Lit un onglet.

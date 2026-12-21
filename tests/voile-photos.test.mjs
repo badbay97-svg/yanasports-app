@@ -7,12 +7,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { luminance, luminanceVoilee, contrasteSur, voileNecessaire, luminanceZoneTexte, TEXTES_SUR_PHOTO,
+import { luminance, luminanceVoilee, contrasteSur, voileNecessaire, luminanceZoneTexte, debutZoneTexte, TEXTES_SUR_PHOTO,
   VOILE_MIN, VOILE_MAX_HABITUEL, grisDeLuminance } from '../outils/photos-commun.mjs';
-import { voileDe, VOILE_DEFAUT } from '../js/photos.js';
+import { voileDe, VOILE_DEFAUT, fusionnerCadrage, choisirPhoto } from '../js/photos.js';
 
 const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CATALOGUE = JSON.parse(fs.readFileSync(path.join(racine, 'photos/catalogue.json'), 'utf8'));
+const CADRAGE = JSON.parse(fs.readFileSync(path.join(racine, 'config/photos-cadrage.json'), 'utf8'));
 const css = fs.readFileSync(path.join(racine, 'css/app.css'), 'utf8');
 const PHOTOS = Object.entries(CATALOGUE.photos);
 const BLANC = TEXTES_SUR_PHOTO.blanc, JAUNE = TEXTES_SUR_PHOTO.jaune;
@@ -92,7 +93,7 @@ test('Feuille de style : voile local seulement, haut de la photo à nu, ombre de
 
 test('Le voile de l’application est celui du catalogue (variable --voile posée sur le bloc)', async () => {
   const { definirCatalogue, nouvelEcran, photoDe, styleVoile } = await import('../js/photos.js');
-  definirCatalogue(CATALOGUE);
+  definirCatalogue(CATALOGUE, CADRAGE);
   try {
     nouvelEcran('2026-12-16');
     const p = photoDe({ photo: 'etoile-matoury-foot' }, '16x9', '', { texteDessus: true });
@@ -101,16 +102,24 @@ test('Le voile de l’application est celui du catalogue (variable --voile posé
   } finally { definirCatalogue(null); nouvelEcran(null); }
 });
 
+test('Réglage changé à la main sans nouvelle mesure : voile suffisant même pour une photo toute blanche', () => {
+  const regle = fusionnerCadrage(CATALOGUE, { 'geldar-handball-9': { x: 10, y: 90 } });
+  const p = choisirPhoto('geldar-handball-9', '16x9', regle);
+  assert.ok(p.voile >= voileNecessaire(1), `voile ${p.voile}`);
+});
+
 // Si l'outil d'images est installé (npm install), la mesure du catalogue est vérifiée sur les vraies images
 let sharp = null;
 try { sharp = (await import('sharp')).default; } catch { /* outil absent : test passé */ }
 test('Mesure du catalogue identique à une nouvelle mesure des images publiées', { skip: !sharp && 'sharp non installé' }, async () => {
   for (const id of ['selection-guyane-football', 'geldar-handball-11', 'la-tours-feminines-1']) {
-    const p = CATALOGUE.photos[id];
+    const p = fusionnerCadrage(CATALOGUE, CADRAGE).photos[id];
     let y = 0;
-    for (const v of Object.values(p.formats).map(l => l.slice().sort((a, b) => b.largeur - a.largeur)[0])) {
+    for (const [format, l] of Object.entries(p.formats)) {
+      if (format === 'plein') continue;
+      const v = l.slice().sort((a, b) => b.largeur - a.largeur)[0];
       const { data, info } = await sharp(path.join(racine, v.fichier)).resize({ width: 320, withoutEnlargement: true }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-      y = Math.max(y, luminanceZoneTexte(data, info.width, info.height, info.channels));
+      y = Math.max(y, luminanceZoneTexte(data, info.width, info.height, info.channels, debutZoneTexte(p, format)));
     }
     assert.ok(Math.abs(y - p.luminance_texte) < 0.01, `${id} : ${y.toFixed(3)} mesuré, ${p.luminance_texte} au catalogue`);
     assert.equal(voileNecessaire(y), p.voile, id);

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Yanasports · régler le cadrage des photos</title>
+<!-- Page de réglage, à part de l'application : aucun lien depuis l'application, aucun cookie, rien d'enregistré.
+     Elle utilise les mêmes calculs que l'application (js/photos.js, js/cadrage.js). Mode d'emploi : docs/CADRAGE-PHOTOS.md. -->
+<style>
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-700-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { --vert-nuit: #0b2e17; --vert: #1d741b; --citron: #c9e265; --fond: #f4f7ec; --surface: #fff; --texte: #0b2e17; --texte-2: #4a5a48; --bord: #7d8a79; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+header { background: var(--vert-nuit); color: #fff; padding: 16px; }
+header > div, main { max-width: 1100px; margin: 0 auto; }
+h1, h2 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; line-height: 1.1; margin: 0; }
+h1 { font-size: 1.7rem; text-transform: uppercase; }
+header p { margin: 8px 0 0; max-width: 70ch; }
+header a { color: var(--citron); }
+main { padding: 12px; }
+.recherche { display: block; margin: 4px 0 14px; font-weight: 700; }
+input { font: inherit; min-height: 44px; border: 1px solid var(--bord); border-radius: 8px; padding: 4px 10px; background: #fff; color: var(--texte); }
+.recherche input { display: block; width: min(100%, 420px); margin-top: 4px; }
+.photo-reglage { background: var(--surface); border-radius: 14px; padding: 14px; margin: 0 0 14px; }
+.photo-reglage[hidden] { display: none; }
+.photo-reglage h2 { font-size: 1.25rem; overflow-wrap: anywhere; }
+.cadres { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; }
+figure { margin: 0; }
+figcaption { font-size: .8rem; color: var(--texte-2); }
+.cadre { position: relative; overflow: hidden; background: var(--vert-nuit); }
+.cadre img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.c-bande { width: 330px; height: 159px; } .c-16x9 { width: 284px; height: 160px; } .c-4x5 { width: 128px; height: 160px; } .c-1x1 { width: 160px; height: 160px; }
+.commandes { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.fleches { display: grid; grid-template: repeat(2, 48px) / repeat(3, 48px); gap: 4px; }
+button { font: inherit; font-weight: 700; min-height: 44px; border-radius: 10px; border: 1px solid var(--vert-nuit); background: #fff; color: var(--texte); padding: 0 14px; cursor: pointer; }
+.fleches button { padding: 0; font-size: 1.2rem; }
+.haut { grid-area: 1 / 2; } .gauche { grid-area: 2 / 1; } .bas { grid-area: 2 / 2; } .droite { grid-area: 2 / 3; }
+.zoom input { width: 90px; margin-left: 6px; }
+.copier { background: var(--vert-nuit); color: #fff; }
+:focus-visible { outline: 3px solid #0b5fa5; outline-offset: 2px; }
+code { display: block; margin: 10px 0 0; padding: 8px 10px; background: #e9eedf; border-radius: 8px; overflow-wrap: anywhere; user-select: all; }
+.note { margin: 6px 0 0; font-size: .85rem; color: var(--texte-2); }
+.note.alerte { color: #8a3800; }
+</style>
+</head>
+<body>
+<header><div>
+  <h1>Régler le cadrage des photos</h1>
+  <p>Les flèches déplacent le point à garder : ▲ montre plus le haut de la photo, ▼ plus le bas. Un appui = 1 % ; avec la touche Maj = 5 %. Zoom : 1 = photo normale, 1.3 = agrandie de 30 %.</p>
+  <p>Quand c’est bon : « Copier la ligne », puis collez-la à la place de la ligne de cette photo dans
+    <a href="https://github.com/badbay97-svg/yanasports-app/edit/main/config/photos-cadrage.json" target="_blank" rel="noopener noreferrer">config/photos-cadrage.json</a>. Cette page n’enregistre rien.</p>
+</div></header>
+<main>
+  <label class="recherche">Chercher une photo <input type="search" id="recherche" placeholder="geldar, ara, matoury…" autocomplete="off"></label>
+  <p id="etat" role="status">Chargement des photos…</p>
+  <div id="liste"></div>
+</main>
+<script type="module">
+import { h } from './js/html.js';
+import { choisirPhoto, fusionnerCadrage, imgPhoto, PLEIN, ZOOM_MAX } from './js/photos.js';
+import { cadrer } from './js/cadrage.js';
+
+const $ = id => document.getElementById(id);
+// Mêmes places que dans l'application : [classe, légende, formats, où tombe le point dans le cadre]
+const CADRES = [
+  ['c-16x9', '16x9 · grand cadre', ['16x9', '4x5'], null], ['c-4x5', '4x5 · fiche, affiche', ['4x5'], null], ['c-1x1', '1x1 · tuile, vignette', ['1x1'], null],
+  ['c-bande', 'Bande en haut d’une page d’équipe', ['16x9', '4x5'], { x: 50, y: 30 }],
+];
+const lire = async f => { const r = await fetch(f, { cache: 'no-store' }); if (!r.ok) throw new Error(`${f} : erreur ${r.status}`); return r.json(); };
+const borne = (v, min, max) => Math.min(max, Math.max(min, v));
+
+function fiche(id, catalogue, enregistre, derniere) {
+  const p = catalogue.photos[id];
+  const depart = { x: p.point_interet?.x ?? 50, y: p.point_interet?.y ?? 50, zoom: 1, ...enregistre };
+  const r = { ...depart };
+  const el = document.createElement('section');
+  el.className = 'photo-reglage'; el.dataset.id = id;
+  el.setAttribute('aria-label', id);
+  const entiere = (p.formats[PLEIN] || []).length > 0;
+  el.innerHTML = String(h`<h2>${id}</h2>
+    <div class="cadres">${CADRES.map(([c, legende]) => h`<figure><div class="cadre ${c}"></div><figcaption>${legende}</figcaption></figure>`)}</div>
+    <div class="commandes">
+      <div class="fleches" role="group" aria-label="Déplacer">
+        <button type="button" class="haut" data-dy="-1" aria-label="Vers le haut">▲</button><button type="button" class="gauche" data-dx="-1" aria-label="Vers la gauche">◀</button>
+        <button type="button" class="bas" data-dy="1" aria-label="Vers le bas">▼</button><button type="button" class="droite" data-dx="1" aria-label="Vers la droite">▶</button>
+      </div>
+      <label class="zoom">Zoom <input type="number" min="1" max="${ZOOM_MAX}" step="0.05" inputmode="decimal"></label>
+      <button type="button" class="annuler">Revenir au réglage en ligne</button>
+      <button type="button" class="copier">Copier la ligne</button>
+    </div>
+    <code></code>
+    ${entiere ? '' : h`<p class="note alerte">Photo entière pas encore en ligne : ici, le cadre bouge peu ou pas du tout sans zoom. Lancez une fois « node outils/preparer-photos.mjs » sur l’ordinateur qui a les originaux.</p>`}`);
+  const zoom = el.querySelector('.zoom input'), code = el.querySelector('code'), copier = el.querySelector('.copier');
+  const dessiner = () => {
+    const cat = fusionnerCadrage({ photos: { [id]: p } }, { [id]: r });
+    CADRES.forEach(([c, , formats, cible]) => {
+      const photo = formats.map(f => choisirPhoto(id, f, cat)).find(Boolean);
+      el.querySelector(`.${c}`).innerHTML = photo ? String(imgPhoto(photo, { sizes: '330px', cible, decorative: true })) : '';
+    });
+    cadrer(el);
+    zoom.value = r.zoom;
+    code.textContent = `"${id}": { "x": ${r.x}, "y": ${r.y}, "zoom": ${r.zoom} }${derniere ? '' : ','}`;
+    copier.textContent = 'Copier la ligne';
+  };
+  el.querySelector('.fleches').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    const pas = ev.shiftKey ? 5 : 1;
+    r.x = borne(r.x + pas * (Number(b.dataset.dx) || 0), 0, 100);
+    r.y = borne(r.y + pas * (Number(b.dataset.dy) || 0), 0, 100);
+    dessiner();
+  });
+  zoom.addEventListener('change', () => { r.zoom = Math.round(borne(Number(String(zoom.value).replace(',', '.')) || 1, 1, ZOOM_MAX) * 100) / 100; dessiner(); });
+  el.querySelector('.annuler').addEventListener('click', () => { Object.assign(r, depart); dessiner(); });
+  copier.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(code.textContent); copier.textContent = 'Ligne copiée ✓'; }
+    catch { getSelection().selectAllChildren(code); copier.textContent = 'Ligne sélectionnée : copiez-la'; }
+  });
+  return { el, dessiner };
+}
+
+try {
+  const [catalogue, cadrage] = await Promise.all([lire('photos/catalogue.json'), lire('config/photos-cadrage.json').catch(() => ({}))]);
+  const ids = Object.keys(catalogue.photos), lignes = Object.keys(cadrage).filter(k => !k.startsWith('_'));
+  for (const id of ids) {
+    const f = fiche(id, catalogue, cadrage[id] || {}, id === lignes[lignes.length - 1]);
+    $('liste').append(f.el);
+    f.dessiner();
+  }
+  const filtrer = () => {
+    const q = $('recherche').value.trim().toLowerCase();
+    let n = 0;
+    for (const s of $('liste').children) { s.hidden = !s.dataset.id.includes(q); if (!s.hidden) n++; }
+    cadrer($('liste'));
+    $('etat').textContent = `${n} photo${n > 1 ? 's' : ''}`;
+  };
+  $('recherche').addEventListener('input', filtrer);
+  filtrer();
+} catch (err) { $('etat').textContent = `Les photos n’ont pas pu être chargées (${err.message}). Rechargez la page.`; }
+</script>
+</body>
+</html>

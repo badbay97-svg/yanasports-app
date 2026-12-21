@@ -208,7 +208,7 @@ function utiliser(paquet) {
   const config = paquet.config || {};
   etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources, evenements: config.evenements, photos: config.photos, logos: config.logos });
   etat.contact = config.contact || {};
-  definirCatalogue(etat.modele.photos);
+  definirCatalogue(etat.modele.photos, modeDemo() ? null : config.photosCadrage); // réglages à la main : config/photos-cadrage.json
   definirChoix(modeDemo() ? null : config.photosChoix); // config/photos-choix.json (pas en démonstration)
   if (etat.modele.alertes.length) console.warn('Alertes sur les données :', etat.modele.alertes);
 }

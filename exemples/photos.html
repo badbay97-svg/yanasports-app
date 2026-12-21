@@ -45,6 +45,8 @@ h1, h2, h3, .titre { font-family: var(--titre); font-weight: 700; text-transform
 .essai[hidden] { display: none; }
 .essai > h2 { margin: 0 0 2px; font-size: 1.35rem; line-height: 1.1; }
 .essai > h2 span { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; margin-right: 6px; border-radius: 50%; background: var(--citron); color: var(--vert-nuit); font-size: .85em; }
+.statut { display: block; width: fit-content; margin: 6px 0 4px; padding: 3px 10px; border-radius: 999px; background: var(--vert-nuit); color: #fff; font: 700 .78rem/1.4 system-ui, sans-serif; text-transform: none; letter-spacing: 0; }
+.statut.idee { background: var(--surface-2); color: var(--texte); }
 .note { margin: 2px 0 12px; font-size: .82rem; color: var(--texte-2); }
 .note b { color: var(--texte); }
 .ecran { position: relative; margin: 0 -12px; }
@@ -92,10 +94,6 @@ img { display: block; }
 .c-carte .texte { position: absolute; z-index: 2; left: 16px; bottom: 16px; width: 40%; }
 .c-carte .club { margin: 0; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--citron); }
 .c-carte h3 { margin: 2px 0 10px; font-size: 1.65rem; line-height: 1; color: #fff; }
-.c-carte.sticker .decoupe { right: 16px; width: auto; height: calc(100% + 56px);
-  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
-.c-carte.sticker { margin-top: 76px; height: 170px; }
-.c-carte.sticker .texte { width: 52%; }
 
 /* ── D · Bichromie vert nuit + citron, couleur au toucher ── */
 .d { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 12px; }
@@ -123,8 +121,8 @@ img { display: block; }
 .f .moitie { position: absolute; inset: 0; }
 .f .gauche { clip-path: polygon(0 0, 62% 0, 38% 100%, 0 100%); }
 .f .droite { clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%); }
-.f .gauche img { object-position: 25% 30%; width: 62%; }
-.f .droite img { object-position: 60% 30%; left: auto; right: 0; width: 62%; }
+.f .gauche img { object-position: 40% 0; width: 62%; }
+.f .droite img { object-position: 100% 35%; left: auto; right: 0; width: 62%; }
 .f .trait { position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(112deg, transparent calc(50% - 3px), var(--citron) calc(50% - 3px), var(--citron) calc(50% + 3px), transparent calc(50% + 3px)); }
 .f .voile-bas { height: 40%; }
@@ -132,7 +130,7 @@ img { display: block; }
 .f .equipe small { display: block; font: 600 .74rem/1.25 system-ui, sans-serif; text-transform: none; margin-top: 3px; }
 .f .dom { left: 14px; }
 .f .ext { right: 14px; text-align: right; }
-.f .centre { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -62%); display: grid; justify-items: center; gap: 6px; }
+.f .centre { position: absolute; z-index: 3; left: 50%; top: 60%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 6px; }
 .f .score { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 14px; background: var(--vert-nuit); border: 2px solid var(--citron);
   color: #fff; font: 700 2.1rem/1 var(--titre); font-variant-numeric: tabular-nums; }
 .f .score i { font-style: normal; color: var(--citron); }
@@ -186,7 +184,7 @@ img { display: block; }
 <div class="page">
   <header class="barre">
     <h1>Essais photos · A à H</h1>
-    <p>Page d’essai, hors application. Classements et scores : données d’exemple.</p>
+    <p>Page d’essai, hors application. Choix de Miky du 21 décembre 2026 : B, C (handball), F et H utilisés ; A, D, E et G en boîte à idées. Classements et scores : données d’exemple.</p>
     <nav class="choix" aria-label="Choisir un essai">
       <button type="button" data-voir="tout" aria-pressed="true">Tout</button>
       <button type="button" data-voir="A" aria-pressed="false">A</button>
@@ -204,7 +202,7 @@ img { display: block; }
   <main>
   <!-- A -->
   <section class="essai" id="A" aria-labelledby="titre-A">
-    <h2 id="titre-A"><span>A</span>Plein cadre allégé</h2>
+    <h2 id="titre-A"><span>A</span>Plein cadre allégé <em class="statut idee">Boîte à idées, non utilisé</em></h2>
     <p class="note">Photo entière, voile seulement sous le texte, dosé pour cette photo. <b>Sans découpe.</b></p>
     <div class="ecran">
       <article class="a" style="--voile:.45">
@@ -221,7 +219,7 @@ img { display: block; }
 
   <!-- B -->
   <section class="essai" id="B" aria-labelledby="titre-B">
-    <h2 id="titre-B"><span>B</span>Demi-arrière-plan</h2>
+    <h2 id="titre-B"><span>B</span>Demi-arrière-plan <em class="statut">Utilisé : page d’une compétition</em></h2>
     <p class="note">La photo occupe la moitié droite et se fond dans la carte (masque en dégradé) : le texte reste sur un fond uni. <b>Sans découpe.</b></p>
     <div class="ecran">
       <article class="b">
@@ -240,8 +238,8 @@ img { display: block; }
 
   <!-- C -->
   <section class="essai" id="C" aria-labelledby="titre-C">
-    <h2 id="titre-C"><span>C</span>Découpe qui déborde</h2>
-    <p class="note">Les joueurs sortent du haut de la carte, sur le motif de la charte. En haut sans contour, en bas avec un liseré blanc façon autocollant. <b>Dépend des découpes.</b></p>
+    <h2 id="titre-C"><span>C</span>Découpe qui déborde <em class="statut">Utilisé : handball seulement</em></h2>
+    <p class="note">Les joueurs sortent du haut de la carte, sur le motif de la charte. Seulement pour le handball, quand la photo montre plusieurs joueurs. <b>Dépend des découpes.</b></p>
     <div class="ecran">
       <article class="c-carte">
         <img class="decoupe" src="../photos/web/decoupes/geldar-handball-11.webp" alt="Trois joueurs de handball du Geldar, bras croisés" loading="lazy" decoding="async">
@@ -251,20 +249,12 @@ img { display: block; }
           <a class="verre" href="#C">L’équipe</a>
         </div>
       </article>
-      <article class="c-carte sticker">
-        <img class="decoupe" src="../photos/web/decoupes/athletisme-2.webp" alt="Athlète enveloppée du drapeau de la Guyane, regardant ses médailles" loading="lazy" decoding="async">
-        <div class="texte">
-          <p class="club">Athlétisme</p>
-          <h3>Résultats du week-end</h3>
-          <a class="verre" href="#C">Voir</a>
-        </div>
-      </article>
     </div>
   </section>
 
   <!-- D -->
   <section class="essai" id="D" aria-labelledby="titre-D">
-    <h2 id="titre-D"><span>D</span>Bichromie</h2>
+    <h2 id="titre-D"><span>D</span>Bichromie <em class="statut idee">Boîte à idées, non utilisé</em></h2>
     <p class="note">Photos en deux tons de la charte (vert nuit et citron) ; la couleur revient au toucher. <b>Sans découpe.</b></p>
     <div class="ecran d">
       <button type="button" aria-pressed="false" style="--voile:.6"><img class="couvre" src="../photos/web/etoile-matoury-foot-1x1-480.webp" alt="" loading="lazy" decoding="async" style="object-position:45% 40%"><span class="voile-bas"></span><span class="nom sur-photo">Football<small>21 matchs ce mois-ci</small></span></button>
@@ -276,7 +266,7 @@ img { display: block; }
 
   <!-- E -->
   <section class="essai" id="E" aria-labelledby="titre-E">
-    <h2 id="titre-E"><span>E</span>Filigrane derrière le classement</h2>
+    <h2 id="titre-E"><span>E</span>Filigrane derrière le classement <em class="statut idee">Boîte à idées, non utilisé</em></h2>
     <p class="note">Grande découpe très transparente, calée à droite et coupée par le bord ; le tableau reste lisible. <b>Dépend des découpes.</b></p>
     <div class="ecran">
       <article class="e">
@@ -299,7 +289,7 @@ img { display: block; }
 
   <!-- F -->
   <section class="essai" id="F" aria-labelledby="titre-F">
-    <h2 id="titre-F"><span>F</span>Affiche de match</h2>
+    <h2 id="titre-F"><span>F</span>Affiche de match <em class="statut">Utilisé : affiches de la semaine (accueil)</em></h2>
     <p class="note">Une moitié par équipe, coupées en diagonale ; le score (ou l’heure) au croisement. Score d’exemple. <b>Sans découpe.</b></p>
     <div class="ecran">
       <article class="f" style="--voile:.65">
@@ -316,7 +306,7 @@ img { display: block; }
 
   <!-- G -->
   <section class="essai" id="G" aria-labelledby="titre-G">
-    <h2 id="titre-G"><span>G</span>Bandeau d’événement vivant</h2>
+    <h2 id="titre-G"><span>G</span>Bandeau d’événement vivant <em class="statut idee">Boîte à idées, non utilisé</em></h2>
     <p class="note">Photo de la sélection en fond (floutée, teintée), la même découpée devant, compte à rebours sur le côté. Pas de date inventée : la feuille dit « Mars 2027 ». <b>Dépend des découpes.</b></p>
     <div class="ecran">
       <article class="g">
@@ -335,7 +325,7 @@ img { display: block; }
 
   <!-- H -->
   <section class="essai" id="H" aria-labelledby="titre-H">
-    <h2 id="titre-H"><span>H</span>Bande de vignettes</h2>
+    <h2 id="titre-H"><span>H</span>Bande de vignettes <em class="statut">Utilisé : « Nos clubs en photos » (accueil)</em></h2>
     <p class="note">Six vignettes carrées qu’on fait défiler du doigt. <b>Sans découpe.</b></p>
     <div class="h-titre"><h3>Nos clubs en photos</h3><a href="#H">Tout voir ›</a></div>
     <div class="h" tabindex="0" role="region" aria-label="Vignettes des clubs, défilement horizontal">

@@ -117,6 +117,26 @@ for (const [nom, t, f] of FIXES) {
   });
 }
 
+// Bandes de sport, photo en demi arrière-plan : titre lisible au pire cas (photo toute noire ou toute blanche),
+// avec le voile le plus faible, au bord droit du titre (60 % de la largeur, marge comprise)
+for (const [nomTheme, theme] of Object.entries(THEMES)) {
+  test(`Titre sur la photo en demi arrière-plan ≥ 4,5 au pire cas (${nomTheme})`, () => {
+    const largeurPhoto = Number(css.match(/\.demi-photo \{[^}]*width: (\d+)%/)[1]) / 100;
+    const [, a1, x1, x2] = css.match(/--fondu-photo: linear-gradient\(90deg, transparent 0, rgba\(0, 0, 0, (\.\d+)\) (\d+)%, #000 (\d+)%\)/).map(Number);
+    const voile = Number(css.match(/--demi-voile-min: (\.\d+)/)[1]);
+    const [, plein, fin] = css.match(/var\(--surface\) (\d+)%, transparent (\d+)%\)/).map(Number);
+    assert.ok(Number(css.match(/\.bande-demi \.bande-titre \{ width: (\d+)%/)[1]) <= 56);
+    const x = 60, dansPhoto = (x / 100 - (1 - largeurPhoto)) / largeurPhoto * 100;
+    const photo = a1 + (1 - a1) * (dansPhoto - x1) / (x2 - x1);
+    const reste = photo * (1 - voile * Math.min(1, (fin - x) / (fin - plein)));
+    const fond = theme.surface.replace('#', '').match(/../g).map(v => parseInt(v, 16));
+    for (const pire of [0, 255]) {
+      const c = contraste(theme.texte, `#${fond.map(v => Math.round(reste * pire + (1 - reste) * v).toString(16).padStart(2, '0')).join('')}`);
+      assert.ok(c >= 4.5, `photo ${pire ? 'blanche' : 'noire'} : ${c.toFixed(2)}:1`);
+    }
+  });
+}
+
 // ---------- 3. Éléments graphiques : 3:1 au moins ----------
 const SPORTS = ['football', 'futsal', 'handball', 'basketball', 'volleyball', 'athletisme'];
 for (const [nomTheme, theme] of Object.entries(THEMES)) {

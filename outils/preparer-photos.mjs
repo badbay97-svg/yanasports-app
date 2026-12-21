@@ -20,12 +20,17 @@
 // est mesurée sur les images produites, et le voile vert nuit nécessaire est écrit dans le catalogue
 // (« voile » : 0,15 pour une photo sombre, jusqu'à 0,7 pour une photo très claire).
 //   node outils/preparer-photos.mjs --voiles     → mesure seulement, à partir de photos/web/ (sans les originaux)
-// Options (pour les essais) : --originaux DOSSIER --sortie DOSSIER --catalogue FICHIER --csv FICHIER --prefixe photos/web
+// Cadrage réglé à la main : config/photos-cadrage.json (x, y, zoom par photo ; page exemples/cadrage.html) passe avant
+// le point d'intérêt du catalogue. Le réglage utilisé est noté dans le catalogue (« recadrage »).
+// Photo entière en 1200 et 480 px (« plein ») : sert à la page de réglage, et à l'application tant qu'un nouveau
+// réglage n'a pas été repris ici.
+// Options (pour les essais) : --originaux DOSSIER --sortie DOSSIER --catalogue FICHIER --csv FICHIER --cadrage FICHIER --prefixe photos/web
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EXTENSIONS, estLogo, idPhoto, planDecoupes, cadre, lireExif, fusionnerCatalogue, csvPhotos, creditSuggere,
+import { fusionnerCadrage } from '../js/photos.js';
+import { EXTENSIONS, estLogo, idPhoto, planDecoupes, planPleins, debutZoneTexte, PLEIN, cadre, lireExif, fusionnerCatalogue, csvPhotos, creditSuggere,
   LARGEUR_MIN_GRAND, FORMATS, texteUsage, conversionHeic, valeursParDefaut, luminanceZoneTexte, voileNecessaire } from './photos-commun.mjs';
 
 const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,6 +40,8 @@ const dossierOriginaux = path.resolve(option('originaux', path.join(racine, 'pho
 const dossierWeb = path.resolve(option('sortie', path.join(racine, 'photos/web')));
 const fichierCatalogue = path.resolve(option('catalogue', path.join(racine, 'photos/catalogue.json')));
 const fichierCsv = path.resolve(option('csv', path.join(racine, 'donnees-a-coller/photos.csv')));
+const fichierCadrage = path.resolve(option('cadrage', path.join(racine, 'config/photos-cadrage.json')));
+const cadrage = fs.existsSync(fichierCadrage) ? JSON.parse(fs.readFileSync(fichierCadrage, 'utf8')) : {};
 const prefixe = option('prefixe', 'photos/web').replace(/\/+$/, '');
 
 let sharp;
@@ -46,24 +53,26 @@ catch {
 }
 
 // Luminosité de la zone de texte (percentile 95) sur chaque format produit : la plus forte compte
-async function mesurerVoile(fichiers) {
+// (p : fiche de la photo, avec son réglage à la main ; adresse : fichier d'une variante)
+async function mesurerVoile(p, adresse) {
   let y = 0;
-  for (const f of fichiers) {
+  for (const [format, liste] of Object.entries(p.formats || {})) {
+    if (format === PLEIN || !liste.length) continue;
+    const f = adresse(liste.slice().sort((a, b) => b.largeur - a.largeur)[0]);
     if (!fs.existsSync(f)) continue;
     const { data, info } = await sharp(f).resize({ width: 320, withoutEnlargement: true }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-    y = Math.max(y, luminanceZoneTexte(data, info.width, info.height, info.channels));
+    y = Math.max(y, luminanceZoneTexte(data, info.width, info.height, info.channels, debutZoneTexte(p, format)));
   }
-  return { luminance_texte: Math.round(y * 1000) / 1000, voile: voileNecessaire(y) };
+  return { luminance_texte: Math.round(y * 1000) / 1000, voile: voileNecessaire(y), voile_mesure: { ...p.point_interet, zoom: p.zoom || 1 } };
 }
-const plusGrandes = formats => Object.values(formats || {}).map(v => v.slice().sort((a, b) => b.largeur - a.largeur)[0]).filter(Boolean)
-  .map(v => path.join(racine, v.fichier));
 
 // Mode --voiles : mesure à partir des images déjà publiées (photos/web/), sans les originaux
 if (args.includes('--voiles')) {
   const cat = JSON.parse(fs.readFileSync(fichierCatalogue, 'utf8'));
+  const regle = fusionnerCadrage(cat, cadrage);
   for (const [id, p] of Object.entries(cat.photos)) {
-    const m = await mesurerVoile(plusGrandes(p.formats));
-    p.voile = m.voile; p.luminance_texte = m.luminance_texte;
+    const m = await mesurerVoile(regle.photos[id], v => path.join(racine, v.fichier));
+    p.voile = m.voile; p.luminance_texte = m.luminance_texte; p.voile_mesure = m.voile_mesure;
     console.log(`  ${id.padEnd(40)} luminosité du bas ${m.luminance_texte.toFixed(3)} → voile ${m.voile.toFixed(2)}${m.voile > 0.7 ? '  (au-dessus de 0,7 : photo très claire)' : ''}`);
   }
   // L'ordre des clés reste celui du catalogue ; voile et luminance_texte avant poids_ko et formats
@@ -134,7 +143,11 @@ for (const chemin of originaux) {
   const tourne = (meta.orientation || 1) >= 5; // photo prise en portrait : largeur et hauteur échangées
   const largeur = tourne ? meta.height : meta.width, hauteur = tourne ? meta.width : meta.height;
   const avant = (ancien.photos && ancien.photos[id]) || {};
-  const point = avant.point_interet || valeursParDefaut(chemin).point_interet;
+  // Réglage à la main (config/photos-cadrage.json), sinon point d'intérêt du catalogue, sinon centre
+  const depart = { photos: { [id]: { point_interet: avant.point_interet || valeursParDefaut(chemin).point_interet } } };
+  const regle = fusionnerCadrage(depart, cadrage).photos[id];
+  const point = regle.point_interet, zoom = regle.zoom || 1;
+  const recadrage = regle.recadrage ? { x: point.x, y: point.y, zoom } : null;
 
   // Qualité : « petite » se mesure ; « sombre » est proposée si la photo est très foncée ; « floue » s'écrit à la main
   let qualiteMesuree = largeur < LARGEUR_MIN_GRAND ? 'petite' : 'ok';
@@ -151,21 +164,28 @@ for (const chemin of originaux) {
   const { data: pixels, info } = await sharp(source).rotate().raw().toBuffer({ resolveWithObject: true });
   const brute = { raw: { width: info.width, height: info.height, channels: info.channels } };
   for (const d of plan) {
-    const zone = cadre(info.width, info.height, FORMATS[d.format].ratio, point);
+    const zone = cadre(info.width, info.height, FORMATS[d.format].ratio, point, zoom);
     const pipeline = sharp(pixels, brute).extract(zone).resize(d.largeur, d.hauteur, { fit: 'fill' });
     const res = await ecrireWebp(pipeline, path.join(dossierWeb, d.nom), d.poidsMax);
     octets += res.octets;
     if (res.depasse) problemes.push(`${d.nom} : ${Math.round(res.octets / 1024)} Ko, au-dessus de ${d.poidsMax} Ko.`);
     (formats[d.format] ||= []).push({ fichier: `${prefixe}/${d.nom}`, largeur: d.largeur, hauteur: d.hauteur });
   }
+  // Photo entière, réduite
+  const pleins = planPleins(id, info.width, info.height);
+  for (const d of pleins) {
+    const res = await ecrireWebp(sharp(pixels, brute).resize(d.largeur, d.hauteur, { fit: 'fill' }), path.join(dossierWeb, d.nom), d.poidsMax);
+    (formats[PLEIN] ||= []).push({ fichier: `${prefixe}/${d.nom}`, largeur: d.largeur, hauteur: d.hauteur });
+    if (res.depasse) problemes.push(`${d.nom} : ${Math.round(res.octets / 1024)} Ko, au-dessus de ${d.poidsMax} Ko.`);
+  }
   // Anciennes découpes de cette photo qui ne servent plus
-  const gardes = new Set(plan.map(d => d.nom));
+  const gardes = new Set([...plan, ...pleins].map(d => d.nom));
   for (const f of fs.readdirSync(dossierWeb)) {
-    if (f.startsWith(`${id}-`) && !gardes.has(f) && /-(16x9|4x5|1x1)-\d+\.webp$/.test(f)) fs.unlinkSync(path.join(dossierWeb, f));
+    if (f.startsWith(`${id}-`) && !gardes.has(f) && /-(16x9|4x5|1x1|plein)-\d+\.webp$/.test(f)) fs.unlinkSync(path.join(dossierWeb, f));
   }
   const poids_ko = Math.round(octets / 1024);
-  const mesure = await mesurerVoile(Object.values(formats).map(v => v[0]).filter(Boolean).map(v => path.join(dossierWeb, path.basename(v.fichier))));
-  entrees.push({ id, original: chemin, largeur, hauteur, qualiteMesuree: qualite, formats, poids_ko, ...mesure });
+  const mesure = await mesurerVoile({ largeur, hauteur, point_interet: point, zoom, ...(recadrage ? { recadrage } : {}), formats }, v => path.join(dossierWeb, path.basename(v.fichier)));
+  entrees.push({ id, original: chemin, largeur, hauteur, qualiteMesuree: qualite, formats, poids_ko, recadrage, ...mesure });
 
   const remarques = [];
   if (qualite === 'petite') remarques.push(`photo petite (moins de ${LARGEUR_MIN_GRAND} px de large) : pas de grand format`);

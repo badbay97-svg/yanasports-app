@@ -11,14 +11,40 @@ export const FORMATS = {
   '4x5': { ratio: 4 / 5, largeurs: [640], usage: 'fiche d’un sportif' },
   '1x1': { ratio: 1, largeurs: [480, 160], usage: 'tuiles des sports, « À la une », vignettes' },
 };
+// Photo entière, réduite : sert au réglage du cadrage (page de réglage) et aux photos réglées à la main
+export const PLEIN = 'plein';
+export const LARGEURS_PLEIN = [1200, 480];
 // Valeurs possibles de « sport » dans photos/catalogue.json
 export const SPORTS_PHOTO = ['football', 'futsal', 'basketball', 'handball', 'volleyball', 'aikido', 'athletisme', 'autre', 'inconnu'];
 const NOMS_SPORT = { football: 'football', futsal: 'futsal', basketball: 'basket', handball: 'handball', volleyball: 'volley', aikido: 'aïkido', athletisme: 'athlétisme' };
 const NOMS_PLAN = { action: 'Action de jeu', groupe: 'Photo de groupe', public: 'Public', lieu: 'Salle ou terrain', portrait: 'Portrait' };
 
+// ── Réglages à la main : config/photos-cadrage.json { "nom-de-la-photo": { "x": 50, "y": 20, "zoom": 1.2 } } ──
+// x, y : point d'intérêt en % de la photo entière (remplace celui du catalogue) ; zoom : 1 = plein cadre, 3 au plus.
+export const ZOOM_MAX = 3;
+const nombreEntre = (v, min, max) => (v !== null && v !== '' && Number.isFinite(+v) ? Math.min(max, Math.max(min, +v)) : null);
+const reglageDe = p => ({ x: nombreEntre(p?.point_interet?.x, 0, 100) ?? 50, y: nombreEntre(p?.point_interet?.y, 0, 100) ?? 50, zoom: nombreEntre(p?.zoom, 1, ZOOM_MAX) ?? 1 });
+// Réglage avec lequel les images de photos/web/ ont été recadrées (écrit par l'outil ; sinon le point du catalogue)
+const reglageCoupe = p => (p && p.recadrage ? reglageDe({ point_interet: p.recadrage, zoom: p.recadrage.zoom }) : reglageDe({ point_interet: p?.point_interet }));
+const memeReglage = (a, b) => a.x === b.x && a.y === b.y && a.zoom === b.zoom;
+// Catalogue + réglages à la main, avant tout calcul de cadrage. Un identifiant absent garde la valeur du catalogue.
+export function fusionnerCadrage(catalogue, cadrage) {
+  if (!catalogue || !catalogue.photos || !cadrage || typeof cadrage !== 'object') return catalogue;
+  const photos = { ...catalogue.photos };
+  for (const [id, c] of Object.entries(cadrage)) {
+    const p = Object.hasOwn(photos, id) ? photos[id] : null;
+    if (!p || !c || typeof c !== 'object') continue;
+    const pi = p.point_interet || {};
+    photos[id] = { ...p, recadrage: reglageCoupe(p),
+      point_interet: { x: nombreEntre(c.x, 0, 100) ?? pi.x ?? 50, y: nombreEntre(c.y, 0, 100) ?? pi.y ?? 50 },
+      zoom: nombreEntre(c.zoom, 1, ZOOM_MAX) ?? 1 };
+  }
+  return { ...catalogue, photos };
+}
+
 // Cadre au rapport voulu, centré sur le point d'intérêt (x, y en %), sans sortir de la photo (outil et application)
-export function cadre(largeur, hauteur, ratio, point = { x: 50, y: 50 }) {
-  const cl = Math.min(largeur, Math.floor(hauteur * ratio));
+export function cadre(largeur, hauteur, ratio, point = { x: 50, y: 50 }, zoom = 1) {
+  const cl = Math.floor(Math.min(largeur, Math.floor(hauteur * ratio)) / (zoom >= 1 ? zoom : 1));
   const ch = Math.min(hauteur, Math.round(cl / ratio));
   const cx = (Number.isFinite(+point.x) ? +point.x : 50) / 100 * largeur;
   const cy = (Number.isFinite(+point.y) ? +point.y : 50) / 100 * hauteur;
@@ -28,14 +54,15 @@ export function cadre(largeur, hauteur, ratio, point = { x: 50, y: 50 }) {
 }
 // Position du point d'intérêt (en %) dans l'image recadrée d'un format (16x9, 4x5, 1x1)
 export function pointDansFormat(p, format) {
-  const pi = (p && p.point_interet) || { x: 50, y: 50 };
-  if (!p || !(p.largeur > 0) || !(p.hauteur > 0) || !FORMATS[format]) return { x: +pi.x || 50, y: +pi.y || 50 };
-  const c = cadre(p.largeur, p.hauteur, FORMATS[format].ratio, pi);
+  const pi = reglageDe(p), coupe = reglageCoupe(p);
+  if (!p || !(p.largeur > 0) || !(p.hauteur > 0) || !FORMATS[format]) return { x: pi.x, y: pi.y };
+  const c = cadre(p.largeur, p.hauteur, FORMATS[format].ratio, coupe, coupe.zoom);
   const borne = v => Math.round(Math.min(100, Math.max(0, v)) * 10) / 10;
   return { x: borne(((+pi.x / 100) * p.largeur - c.left) / c.width * 100), y: borne(((+pi.y / 100) * p.hauteur - c.top) / c.height * 100) };
 }
 // Voile local (catalogue, mesuré) ; sans mesure : pire cas (photo toute blanche)
 export const VOILE_DEFAUT = 0.76;
+const VOILE_SUR = 0.7;
 export const voileDe = p => (p && Number.isFinite(+p.voile) && +p.voile > 0 ? Math.round(+p.voile * 100) / 100 : VOILE_DEFAUT);
 
 // « Gold Cup 2025.JPG » → « gold-cup-2025 » (le nom à écrire dans la colonne photo de la feuille)
@@ -73,7 +100,12 @@ function preparer(id, p, format, { credit = '', contexte = '', texteDessus = fal
   if (!p || !p.formats) return null;
   if (format === '16x9' && ['petite', 'floue'].includes(p.qualite)) return null;
   if (texteDessus && p.qualite === 'sombre') return null; // texte illisible sur une photo sombre
-  const variantes = (p.formats[format] || [])
+  if (!(p.formats[format] || []).length) return null;
+  // Réglage changé depuis le dernier passage de l'outil : la photo entière (« plein ») sert, cadrée à l'affichage.
+  // Sans photo entière : l'image déjà recadrée est déplacée dans la limite de ce qu'elle contient.
+  const reglage = reglageDe(p), coupe = reglageCoupe(p);
+  const entiere = !memeReglage(reglage, coupe) && (p.formats[PLEIN] || []).length > 0;
+  const variantes = p.formats[entiere ? PLEIN : format]
     .filter(x => x && /^photos\/[\w./-]+\.webp$/.test(x.fichier || '') && !x.fichier.includes('..') && x.largeur > 0 && x.hauteur > 0)
     .sort((a, b) => a.largeur - b.largeur);
   if (!variantes.length) return null;
@@ -82,7 +114,10 @@ function preparer(id, p, format, { credit = '', contexte = '', texteDessus = fal
     id, format, src: grande.fichier, largeur: grande.largeur, hauteur: grande.hauteur,
     srcset: variantes.map(x => `${x.fichier} ${x.largeur}w`).join(', '),
     alt: texteAlternatif(p, contexte), credit: String(credit || '').trim(), sport: p.sport || 'inconnu',
-    voile: voileDe(p), pi: pointDansFormat(p, format),
+    // Voile mesuré pour un autre cadrage : force suffisante pour une photo toute blanche
+    voile: memeReglage(reglage, p.voile_mesure ? reglageDe({ point_interet: p.voile_mesure, zoom: p.voile_mesure.zoom }) : coupe) ? voileDe(p) : Math.max(voileDe(p), VOILE_SUR),
+    pi: entiere ? { x: reglage.x, y: reglage.y } : pointDansFormat(p, format),
+    zoom: Math.max(1, Math.round((entiere ? reglage.zoom : reglage.zoom / coupe.zoom) * 100) / 100),
   };
 }
 // Premier format disponible dans l'ordre demandé (« 16x9 », ou [« 16x9 », « 4x5 »] pour un bandeau)
@@ -97,7 +132,7 @@ export function imgPhoto(p, { classe = '', sizes = '100vw', prioritaire = false,
   if (!p) return '';
   const pi = p.pi || { x: 50, y: 50 };
   const c = cible || { x: 50, y: 50 };
-  return h`<img class="photo${classe ? ` ${classe}` : ''}" src="${p.src}" srcset="${p.srcset}" sizes="${sizes}" width="${p.largeur}" height="${p.hauteur}" alt="${decorative ? '' : p.alt}" decoding="async" ${prioritaire ? h`fetchpriority="high"` : h`loading="lazy"`} style="object-position:${pi.x}% ${pi.y}%" data-pi="${pi.x},${pi.y}" data-cible="${c.x},${c.y}">`;
+  return h`<img class="photo${classe ? ` ${classe}` : ''}" src="${p.src}" srcset="${p.srcset}" sizes="${sizes}" width="${p.largeur}" height="${p.hauteur}" alt="${decorative ? '' : p.alt}" decoding="async" ${prioritaire ? h`fetchpriority="high"` : h`loading="lazy"`} style="object-position:${pi.x}% ${pi.y}%" data-pi="${pi.x},${pi.y}" data-cible="${c.x},${c.y}"${p.zoom > 1 ? brut(` data-zoom="${p.zoom}"`) : ''}>`;
 }
 // Style du bloc qui porte la photo : force du voile local (variable CSS --voile)
 export const styleVoile = p => (p ? brut(` style="--voile:${p.voile}"`) : '');
@@ -108,7 +143,7 @@ export const creditPhoto = (p, classe = 'credit-photo') => (p && p.credit ? h`<s
 // ── Écran en cours : catalogue, jour, photos déjà montrées ──
 let catalogueCourant = null;
 let ecran = { jour: null, utilisees: new Set() };
-export function definirCatalogue(c) { catalogueCourant = c && c.photos ? c : null; }
+export function definirCatalogue(c, cadrage = null) { catalogueCourant = c && c.photos ? fusionnerCadrage(c, cadrage) : null; }
 // À appeler avant de dessiner chaque écran (app.js) : remet à zéro les photos déjà montrées
 export function nouvelEcran(jourCle) { ecran = { jour: jourCle || null, utilisees: new Set() }; }
 const marquer = p => { if (p) ecran.utilisees.add(p.id); return p; };
@@ -155,7 +190,7 @@ export function photoAdmise(p, lieu = {}) {
   if (!p) return false;
   // Un sport par photo ; jamais « autre » ou « inconnu » en décor de sport ; catégorie respectée
   if (lieu.sport && p.sport !== lieu.sport) return false;
-  if (['tuile', 'bande', 'vide', 'evenement', 'match'].includes(lieu.type) && ['autre', 'inconnu'].includes(p.sport)) return false;
+  if (['tuile', 'bande', 'vide', 'evenement', 'match', 'affiche'].includes(lieu.type) && ['autre', 'inconnu'].includes(p.sport)) return false;
   if (lieu.categorie && categorieDe(p) && categorieDe(p) !== lieu.categorie) return false;
   // Équipe : ses photos seulement. Fiche : la personne seulement. Ailleurs : ni nominative, ni réservée aux fiches
   if (lieu.type === 'equipe') return equipeDe(p) === lieu.equipe;
@@ -196,6 +231,20 @@ export function photoEmplacement(type, cles, formats, lieu, { contexte = '', tex
     && preparerParmi('', p, formats, { texteDessus })).map(([id]) => id).sort();
   const depart = ids.length ? ((numeroJour(ecran.jour) ?? 0) + empreinte(emplacement || type)) % ids.length : 0;
   return premiereAdmise([...ids.slice(depart), ...ids.slice(0, depart)], formats, l, { contexte, texteDessus });
+}
+
+// Découpe de joueurs qui déborde de la bande de titre : handball seulement, photos de plusieurs joueurs seulement
+// (décision de Miky, 21 décembre 2026). Liste : config/photos-choix.json « decoupes ».
+export const SPORT_DECOUPE = 'handball';
+export function photoDecoupe(sportId, categorie = '') {
+  if (sportId !== SPORT_DECOUPE || !catalogueCourant) return null;
+  for (const id of listeChoix('decoupes', sportId) || []) {
+    const p = catalogueCourant.photos[id];
+    if (!p || p.plan !== 'groupe' || !/^photos\/web\/decoupes\/[\w-]+\.webp$/.test(p.decoupe || '')) continue;
+    if (ecran.utilisees.has(id) || !photoAdmise(p, { type: 'bande', sport: sportId, categorie })) continue;
+    return marquer({ id, src: p.decoupe, alt: texteAlternatif(p) });
+  }
+  return null;
 }
 
 // Événement ou match de la sélection de Guyane

@@ -5,7 +5,8 @@ import { calculerClassement, comparerAvecOfficiel, matchCompte, pointsDuMatch } 
 import { h, brut, carteMatch, carteRencontre, carteActu, carteSportif, libelleJournee, piedSource, libelleSources, majLaPlusRecente, grouper, etoile, estFavori, resultatEnAttente, lienSur, fichierLogo, miniLogo } from './composants.js';
 import { picto, etatVide } from './pictos.js';
 import { choisirEvenement, banniereEvenement } from './evenement.js';
-import { photoDe, photoEmplacement, imgPhoto, creditPhoto, styleVoile } from './photos.js';
+import { blocAffiches, blocVignettes } from './affiches.js';
+import { photoDe, photoEmplacement, photoDecoupe, imgPhoto, creditPhoto, styleVoile } from './photos.js';
 
 const parDate = (a, b) => (a.date?.getTime() ?? Infinity) - (b.date?.getTime() ?? Infinity);
 const liste = (elements, rendu, siVide, dessin = 'calendrier') => elements.length
@@ -28,8 +29,8 @@ export function sportifsDuWeekEnd(M) {
 }
 
 // ══ ACCUEIL ══════════════════════════════════════════════════
-// Ordre : événement à venir, À la une, Aujourd'hui, Mes équipes, Résultats d'hier, Demain,
-// les sports, Ailleurs ce week-end. Une partie vide n'est pas affichée (sauf « Aujourd'hui »).
+// Ordre : événement à venir, À la une, Aujourd'hui, Les affiches de la semaine, Mes équipes, Résultats d'hier, Demain,
+// les sports, Nos clubs en photos, Ailleurs ce week-end. Une partie vide n'est pas affichée (sauf « Aujourd'hui »).
 export function vueAccueil(M, etat) {
   const maintenant = T.maintenant();
   const aujourdhui = T.cleJour(maintenant);
@@ -70,6 +71,8 @@ export function vueAccueil(M, etat) {
           ? h`${listeLimitee(matchsJour, m => carteMatch(m, { avecDate: false }))}${rencontresDuJour.length ? h`<div class="liste">${rencontresDuJour.map(carteRencontre)}</div>` : ''}`
           : etatVide(matchsSuite.length ? 'Pas de match aujourd’hui. Les prochains sont juste en dessous.' : 'Pas de match aujourd’hui.', { photo: false }))}
 
+      ${blocAffiches(M)}
+
       ${favoris.size ? section('t-mes', 'Mes équipes', liste(mesMatchs, m => carteMatch(m), 'Pas de match récent ou à venir pour vos équipes.')) : ''}
 
       ${matchsHier.length ? section('t-hier', 'Résultats d’hier', listeLimitee(matchsHier, m => carteMatch(m, { avecDate: false }))) : ''}
@@ -79,6 +82,8 @@ export function vueAccueil(M, etat) {
       ${section('t-sports', 'Les sports', h`<div class="grille-sports" data-groupe-photos>
         ${sportsTries(M).filter(s => sportDisponible(M, s)).map(s => tuileSport(M, s))}
       </div>`)}
+
+      ${blocVignettes(M)}
 
       ${ailleurs.length ? section('t-ailleurs', 'Ailleurs ce week-end', liste(ailleurs, carteSportif, ''), h`<a href="#/ailleurs">Tous</a>`) : ''}
 
@@ -153,12 +158,15 @@ export function vueSport(M, etat, route) {
     <nav class="puces" aria-label="Choix de la compétition">
       ${comps.map(c => h`<a class="puce" href="${adresse(c)}" ${c === comp ? h`aria-current="page"` : ''}>${c.nomCourt}</a>`)}
     </nav>` : '';
-  // Photo de la compétition (feuille), sinon config/photos-choix.json (« bandes ») : même sport, même catégorie
-  const photoComp = photoDe(comp, ['16x9', '4x5'], comp.nom, { texteDessus: true })
-    || photoEmplacement('bandes', [comp.id, sport.id], ['16x9', '4x5'], { sport: sport.id, categorie: comp.categorie || '' },
-      { contexte: comp.nom, texteDessus: true, emplacement: 'bande' });
-  const entete = h`<div class="bande-sport${photoComp ? ' avec-photo' : ''}" data-sport="${sport.id}"${styleVoile(photoComp)}>
-      ${photoComp ? imgPhoto(photoComp, { classe: 'bande-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true, cible: { x: 50, y: 32 } }) : ''}
+  // Bande de titre. Handball : joueurs découpés qui débordent en haut (« decoupes »). Sinon la photo de la compétition
+  // (feuille, ou config/photos-choix.json « bandes ») en demi arrière-plan : à droite, fondue dans la carte.
+  const decoupe = comp.photo ? null : photoDecoupe(sport.id, comp.categorie || '');
+  const photoComp = decoupe ? null : photoDe(comp, ['4x5', '16x9'], comp.nom)
+    || photoEmplacement('bandes', [comp.id, sport.id], ['4x5', '16x9'], { sport: sport.id, categorie: comp.categorie || '' },
+      { contexte: comp.nom, emplacement: 'bande' });
+  const entete = h`<div class="bande-sport${decoupe ? ' bande-decoupe' : photoComp ? ' bande-demi' : ''}" data-sport="${sport.id}"${styleVoile(photoComp)}>
+      ${decoupe ? h`<img class="decoupe" src="${decoupe.src}" alt="${decoupe.alt}" decoding="async" fetchpriority="high">` : ''}
+      ${photoComp ? imgPhoto(photoComp, { classe: 'demi-photo', sizes: '(min-width: 720px) 460px, 64vw', prioritaire: true, cible: { x: 62, y: 40 } }) : ''}
       <span class="bande-picto">${picto(sport.id, 32)}</span>
       <h2 class="bande-titre">${comp.nom}${comp.saison ? h` <span class="bande-saison">saison ${comp.saison}</span>` : ''}</h2>
       ${creditPhoto(photoComp)}
