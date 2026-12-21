@@ -109,7 +109,7 @@ async function webp(buf, taille) {
   const [sansPerte, q90] = [await base.clone().webp({ lossless: true, effort: 6 }).toBuffer(), await base.clone().webp({ quality: 90, alphaQuality: 100, effort: 6 }).toBuffer()];
   let dernier = sansPerte.length <= q90.length ? sansPerte : q90;
   if (dernier.length <= POIDS_MAX) return { donnees: dernier, ok: true };
-  for (const q of [80, 70, 60, 50, 40, 30]) {
+  for (const q of [80, 70, 60, 50, 40, 30, 24]) {
     dernier = await base.clone().webp({ quality: q, alphaQuality: 90, effort: 6 }).toBuffer();
     if (dernier.length <= POIDS_MAX) return { donnees: dernier, ok: true };
   }
