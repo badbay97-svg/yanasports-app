@@ -368,7 +368,8 @@ test('Outil preparer-photos.mjs sur les photos factices : WebP sans métadonnée
       .jpeg().toFile(path.join(originaux, 'factice-futsal-point.jpg'));
     const catalogue = path.join(dossier, 'catalogue.json');
     const lancer = () => execFileSync(process.execPath, [path.join(racine, 'outils/preparer-photos.mjs'),
-      '--originaux', originaux, '--sortie', path.join(dossier, 'web'), '--catalogue', catalogue, '--csv', path.join(dossier, 'photos.csv')],
+      '--originaux', originaux, '--sortie', path.join(dossier, 'web'), '--catalogue', catalogue, '--csv', path.join(dossier, 'photos.csv'),
+      '--cadrage', path.join(dossier, 'cadrage.json')],
       { encoding: 'utf8' });
     try {
       const sortie = lancer();
@@ -380,8 +381,9 @@ test('Outil preparer-photos.mjs sur les photos factices : WebP sans métadonnée
         assert.equal(m.format, 'webp', f);
         assert.equal(m.exif, undefined, `${f} : métadonnées EXIF restantes`);
         assert.equal(m.xmp, undefined, `${f} : métadonnées XMP restantes`);
-        const [, format, l] = f.match(/-(16x9|4x5|1x1)-(\d+)\.webp$/);
+        const [, format, l] = f.match(/-(16x9|4x5|1x1|plein)-(\d+)\.webp$/);
         assert.equal(m.width, Number(l), f);
+        if (format === 'plein') { if (/plein-1200/.test(f)) assert.ok(fs.statSync(path.join(dossier, 'web', f)).size <= 130 * 1024, f); continue; }
         const ratio = { '16x9': 16 / 9, '4x5': 4 / 5, '1x1': 1 }[format];
         assert.ok(Math.abs(m.width / m.height - ratio) < 0.01, `${f} : ${m.width} × ${m.height}`);
         const ko = fs.statSync(path.join(dossier, 'web', f)).size / 1024;
@@ -420,6 +422,19 @@ test('Outil preparer-photos.mjs sur les photos factices : WebP sans métadonnée
       const cadreCarre = cadre(1600, 900, 1, { x: 80, y: 30 });
       const cx = Math.round((1280 - cadreCarre.left) / cadreCarre.width * 480), cy = Math.round((270 - cadreCarre.top) / cadreCarre.height * 480);
       assert.ok(pixel(cx, cy) > 230, `carré blanc perdu au recadrage (${pixel(cx, cy)})`);
+
+      // Réglage à la main : il passe avant le catalogue, zoom compris, et il est noté dans « recadrage »
+      fs.writeFileSync(path.join(dossier, 'cadrage.json'), JSON.stringify({ 'factice-futsal-point': { x: 80, y: 30, zoom: 2 } }));
+      cat.photos['factice-futsal-point'].point_interet = { x: 20, y: 80 };
+      fs.writeFileSync(catalogue, JSON.stringify(cat));
+      lancer();
+      cat = JSON.parse(fs.readFileSync(catalogue, 'utf8'));
+      const point = cat.photos['factice-futsal-point'];
+      assert.deepEqual(point.recadrage, { x: 80, y: 30, zoom: 2 });
+      assert.deepEqual(point.point_interet, { x: 20, y: 80 }, 'le point du catalogue reste écrit');
+      const z = await sharp(path.join(dossier, 'web', 'factice-futsal-point-1x1-480.webp')).raw().toBuffer({ resolveWithObject: true });
+      const blancs = d => { let n = 0; for (let i = 0; i < d.data.length; i += d.info.channels) if (d.data[i] > 200) n++; return n / (d.info.width * d.info.height); };
+      assert.ok(Math.abs(blancs(z) / blancs(carre) - 4) < 0.3, 'zoom 2 : carré quatre fois plus étendu');
     } finally { fs.rmSync(dossier, { recursive: true, force: true }); }
   });
 

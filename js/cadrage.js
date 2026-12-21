@@ -18,6 +18,21 @@ export function positionObjet(li, hi, lc, hc, pi, cible = { x: 50, y: 50 }) {
   return { x: axe(li, lc, pi.x, cible.x), y: axe(hi, hc, pi.y, cible.y) };
 }
 
+// Avec un zoom (config/photos-cadrage.json) : quelle partie de l'image montrer. Renvoie la position CSS, et pour
+// zoom > 1 la fenêtre visible (x, y, largeur, hauteur en px du cadre) à agrandir jusqu'à remplir le cadre.
+export function positionZoom(li, hi, lc, hc, pi, cible = { x: 50, y: 50 }, zoom = 1) {
+  if (!(zoom > 1) || !(li > 0 && hi > 0 && lc > 0 && hc > 0)) return { ...positionObjet(li, hi, lc, hc, pi, cible), fenetre: null };
+  const echelle = Math.max(lc / li, hc / hi);
+  const axe = (taille, cadre, p, c) => {
+    const total = taille * echelle, vue = cadre / zoom;
+    const debut = Math.min(total - vue, Math.max(0, (p / 100) * total - (c / 100) * vue));
+    const reste = Math.max(0, total - cadre), decale = Math.min(debut, reste);
+    return { pos: reste < 0.5 ? 50 : Math.round((decale / reste) * 1000) / 10, debut: debut - decale, vue };
+  };
+  const x = axe(li, lc, pi.x, cible.x), y = axe(hi, hc, pi.y, cible.y);
+  return { x: x.pos, y: y.pos, fenetre: { x: x.debut, y: y.debut, l: x.vue, h: y.vue } };
+}
+
 // Où tombe le point d'intérêt dans le cadre (en %), pour une position donnée (sert aux tests)
 export function pointDansCadre(li, hi, lc, hc, pi, pos) {
   const echelle = Math.max(lc / li, hc / hi);
@@ -38,8 +53,18 @@ export function cadrer(racine) {
     const li = Number(img.getAttribute('width')), hi = Number(img.getAttribute('height'));
     const lc = img.clientWidth, hc = img.clientHeight;
     if (!pi || !lc || !hc) continue;
-    const p = positionObjet(li, hi, lc, hc, pi, cible);
+    const zoom = Number(img.dataset.zoom) || 1;
+    const p = positionZoom(li, hi, lc, hc, pi, cible, zoom);
     img.style.objectPosition = `${p.x}% ${p.y}%`;
+    // Zoom : la fenêtre visible est agrandie ; clip-path coupe ce qui dépasse, coins arrondis compris
+    if (p.fenetre) {
+      const f = p.fenetre, px = v => `${Math.round(v * 100) / 100}px`;
+      img.style.clipPath = 'none';
+      const rayon = parseFloat(getComputedStyle(img).borderTopLeftRadius) || 0;
+      img.style.transformOrigin = '0 0';
+      img.style.transform = `scale(${zoom}) translate(${px(-f.x)}, ${px(-f.y)})`;
+      img.style.clipPath = `inset(${px(f.y)} ${px(lc - f.x - f.l)} ${px(hc - f.y - f.h)} ${px(f.x)} round ${px(rayon / zoom)})`;
+    } else if (img.style.transform) { img.style.transform = ''; img.style.clipPath = ''; }
   }
 }
 

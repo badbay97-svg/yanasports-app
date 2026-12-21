@@ -8,21 +8,24 @@ import fs from 'node:fs';
 import { construireModele } from '../js/donnees.js';
 import { forcerMaintenant, lireDateGuyane } from '../js/temps.js';
 import { definirCatalogue, definirChoix, nouvelEcran, photoAdmise, photoEmplacement, photoEvenement, estSelectionGuyane,
-  equipeDe, categorieDe, estNominative, pointDansFormat } from '../js/photos.js';
-import { positionObjet, pointDansCadre } from '../js/cadrage.js';
+  equipeDe, categorieDe, estNominative, pointDansFormat, fusionnerCadrage, choisirPhoto, photoDecoupe } from '../js/photos.js';
+import { positionObjet, positionZoom, pointDansCadre } from '../js/cadrage.js';
+import { affichesDeLaSemaine, niveauCompetition, blocAffiches } from '../js/affiches.js';
 import { vueAccueil, vueSport, tuileSport } from '../js/vues.js';
 import { banniereEvenement } from '../js/evenement.js';
 import { carteMatch } from '../js/composants.js';
 
 const lire = f => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const CAT = JSON.parse(lire('photos/catalogue.json'));
+const CADRAGE = JSON.parse(lire('config/photos-cadrage.json'));
+const REGLE = fusionnerCadrage(CAT, CADRAGE); // catalogue + réglages à la main, comme dans l'application
 const CHOIX = JSON.parse(lire('config/photos-choix.json'));
 const regles = JSON.parse(lire('config/regles-classement.json'));
 const sources = JSON.parse(lire('config/sources.json'));
 const evenements = JSON.parse(lire('config/evenements.json'));
 const SPORTS = ['football', 'futsal', 'handball', 'basketball', 'volleyball', 'athletisme'];
 globalThis.location ??= new URL('https://exemple.test/yanasports-app/index.html');
-const avec = f => { definirCatalogue(CAT); definirChoix(CHOIX); nouvelEcran('2026-12-16'); try { return f(); } finally { definirCatalogue(null); definirChoix(null); nouvelEcran(null); } };
+const avec = f => { definirCatalogue(CAT, CADRAGE); definirChoix(CHOIX); nouvelEcran('2026-12-16'); try { return f(); } finally { definirCatalogue(null); definirChoix(null); nouvelEcran(null); } };
 const idsImages = html => [...String(html).matchAll(/<img class="photo[^"]*" src="photos\/web\/([\w-]+?)-(?:16x9|4x5|1x1)-\d+\.webp"/g)].map(m => m[1]);
 const listes = type => Object.entries(CHOIX[type] || {});
 
@@ -187,7 +190,7 @@ const EMPLACEMENTS = [
   // [nom, liste de photos, formats, hauteur du cadre, largeur du cadre, cible, haut de la zone de texte (en %)]
   ['bandeau d’accueil', [CHOIX.selection_guyane.photo], ['16x9', '4x5'], 300, largeurBloc, { x: 50, y: 30 }, 58],
   ...SPORTS.flatMap(s => [
-    [`bande ${s}`, CHOIX.bandes[s] || [], ['16x9', '4x5'], 188, largeurBloc, { x: 50, y: 32 }, 58],
+    [`bande ${s}`, CHOIX.bandes[s] || [], ['4x5', '16x9'], 188, l => largeurBloc(l) * 0.64, { x: 62, y: 40 }, 80],
     [`tuile ${s}`, CHOIX.tuiles[s] || [], ['1x1'], 130, largeurTuile, { x: 50, y: 34 }, 58],
   ]),
   ...Object.entries(CHOIX.equipes).map(([eq, l]) => [`équipe ${eq}`, l, ['16x9', '4x5'], 188, largeurBloc, { x: 50, y: 30 }, 58]),
@@ -196,7 +199,7 @@ test('Visages jamais sous le texte : point d’intérêt visible et au-dessus de
   const problemes = [];
   for (const [nom, ids, formats, hc, lcDe, cible, zone] of EMPLACEMENTS) {
     for (const id of ids) {
-      const p = CAT.photos[id];
+      const p = REGLE.photos[id];
       const format = formats.find(f => p.formats[f] && !(f === '16x9' && ['petite', 'floue'].includes(p.qualite)));
       if (!format) continue;
       const v = p.formats[format][0];
@@ -210,4 +213,98 @@ test('Visages jamais sous le texte : point d’intérêt visible et au-dessus de
     }
   }
   assert.deepEqual(problemes, []);
+});
+
+// ── Réglages à la main (config/photos-cadrage.json) ──
+test('photos-cadrage.json : identifiants du catalogue, x et y de 0 à 100, zoom de 1 à 3', () => {
+  for (const [id, c] of Object.entries(CADRAGE)) {
+    if (id.startsWith('_')) continue;
+    assert.ok(CAT.photos[id], `${id} : inconnue de photos/catalogue.json`);
+    for (const k of ['x', 'y']) assert.ok(c[k] >= 0 && c[k] <= 100, `${id} : ${k}`);
+    assert.ok(c.zoom === undefined || (c.zoom >= 1 && c.zoom <= 3), `${id} : zoom`);
+  }
+});
+const FAUSSE = (formats = {}) => ({ photos: { a: { sport: 'football', largeur: 1000, hauteur: 1000, point_interet: { x: 50, y: 50 }, qualite: 'ok', voile: 0.3,
+  formats: { '1x1': [{ fichier: 'photos/web/a-1x1-480.webp', largeur: 480, hauteur: 480 }], '16x9': [{ fichier: 'photos/web/a-16x9-640.webp', largeur: 640, hauteur: 360 }], ...formats } } } });
+const PLEIN = { plein: [{ fichier: 'photos/web/a-plein-1200.webp', largeur: 1000, hauteur: 1000 }] };
+test('Fusion : le réglage remplace le point d’intérêt ; photo absente ou valeur illisible : valeur du catalogue', () => {
+  const cat = FAUSSE();
+  assert.equal(fusionnerCadrage(cat, null), cat);
+  assert.deepEqual(fusionnerCadrage(cat, { b: { x: 1, y: 1 } }).photos.a, cat.photos.a);
+  const r = fusionnerCadrage(cat, { _aide: 'texte', a: { x: 20, y: 'haut', zoom: 9 } }).photos.a;
+  assert.deepEqual(r.point_interet, { x: 20, y: 50 });
+  assert.equal(r.zoom, 3, 'zoom borné');
+  assert.deepEqual(cat.photos.a.point_interet, { x: 50, y: 50 }, 'le catalogue lu n’est pas modifié');
+});
+test('Réglage pas encore repris par l’outil : photo entière cadrée à l’affichage ; repris : image recadrée', () => {
+  const reglage = { a: { x: 50, y: 20, zoom: 1.5 } };
+  const p = choisirPhoto('a', '16x9', fusionnerCadrage(FAUSSE(PLEIN), reglage));
+  assert.match(p.src, /a-plein-1200/); assert.deepEqual([p.pi, p.zoom], [{ x: 50, y: 20 }, 1.5]);
+  const repris = FAUSSE(PLEIN); repris.photos.a.recadrage = { x: 50, y: 20, zoom: 1.5 };
+  const q = choisirPhoto('a', '16x9', fusionnerCadrage(repris, reglage));
+  assert.match(q.src, /a-16x9-640/); assert.equal(q.zoom, 1);
+  // Sans photo entière : l'image recadrée, avec le point d'intérêt replacé dans ce recadrage (haut de la photo : 21,9 %)
+  const s = choisirPhoto('a', '16x9', fusionnerCadrage(FAUSSE(), { a: { x: 50, y: 30 } }));
+  assert.match(s.src, /a-16x9-640/);
+  assert.ok(Math.abs(s.pi.y - (300 - 219) / 562 * 100) < 0.3, `point à ${s.pi.y} %`);
+});
+test('Zoom : la fenêtre visible reste dans le cadre et contient le point d’intérêt', () => {
+  assert.equal(positionZoom(1000, 1000, 300, 200, { x: 50, y: 50 }, undefined, 1).fenetre, null);
+  for (const x of [0, 30, 100]) for (const y of [0, 55, 100]) for (const zoom of [1.1, 2, 3]) {
+    const { y: pos, fenetre: f } = positionZoom(1000, 1000, 300, 200, { x, y }, { x: 50, y: 30 }, zoom);
+    assert.ok(f.x >= -1e-6 && f.y >= -1e-6 && f.x + f.l <= 300 + 1e-6 && f.y + f.h <= 200 + 1e-6, `${x},${y},${zoom}`);
+    const px = x * 3, py = y * 3 - pos / 100 * 100; // image de 300 × 300 dans un cadre de 300 × 200
+    assert.ok(px >= f.x - 0.2 && px <= f.x + f.l + 0.2 && py >= f.y - 0.2 && py <= f.y + f.h + 0.2, `point visible ${x},${y},${zoom}`);
+  }
+});
+
+// ── Présentations retenues le 21 décembre 2026 : B (bandes de sport), C (handball seulement), F (affiches) ──
+const pageSport = (sport, nom) => {
+  const M = construireModele({ Matchs: `competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n${nom},05/09/2026,19:00,A,B,1,0,terminé,J1,${sport}\n` }, { regles, sources, photos: CAT });
+  return avec(() => String(vueSport(M, { favoris: new Set(), paquet: null }, { parties: ['sport', sport], params: new URLSearchParams() }).contenu));
+};
+test('Découpe qui déborde : handball masculin (plusieurs joueurs) ; aucun autre sport, même si le fichier de choix le demande', () => {
+  assert.match(pageSport('handball', 'Prénationale masculine'), /bande-decoupe[\s\S]*photos\/web\/decoupes\/geldar-handball-11\.webp/);
+  assert.match(pageSport('handball', 'Prénationale féminine'), /bande-demi/, 'pas de découpe de groupe féminine : demi arrière-plan');
+  for (const [s, n] of [['football', 'Régional 1'], ['basketball', 'Pré-Nationale féminine'], ['athletisme', 'Meeting']]) assert.doesNotMatch(pageSport(s, n), /bande-decoupe/, s);
+  assert.deepEqual(Object.keys(CHOIX.decoupes), ['handball']);
+  definirCatalogue(CAT, CADRAGE); nouvelEcran('2026-12-16');
+  try {
+    definirChoix({ ...CHOIX, decoupes: { athletisme: ['athletisme-2'], football: ['selection-guyane-football'], handball: ['geldar-handball-10'] } });
+    for (const s of ['athletisme', 'football', 'handball']) assert.equal(photoDecoupe(s, 'masculin'), null, `${s} (un seul sportif, ou autre sport)`);
+  } finally { definirCatalogue(null); definirChoix(null); nouvelEcran(null); }
+});
+const MATCHS = `competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport
+Régional 2,2027-01-08,18:00,A,B,,,à venir,,football
+Pré-Nationale masculine,2027-01-08,19:00,C,D,,,à venir,,basket
+Prénationale masculine,2027-01-10,10:00,ASC LE GELDAR DE KOUROU,F,,,à venir,,handball
+Coupe de Guyane,2027-01-09,15:45,G,H,,,à venir,,football
+Régional 1,2027-01-09,18:00,I,J,,,à venir,,football
+Régional 1,2027-01-09,15:45,K,L,,,reporté,,football
+Régional 1,2027-01-11,15:45,M,N,,,à venir,,football
+Régional 1,2027-01-02,15:45,O,P,1,0,terminé,,football
+`;
+const noms = ms => ms.map(m => m.domicile.texte);
+test('Affiches de la semaine : vendredi à dimanche, par niveau puis par heure, 3 au plus ; bloc masqué sans match', () => {
+  const M = construireModele({ Matchs: MATCHS }, { regles, sources, photos: CAT });
+  const le = t => lireDateGuyane(t);
+  assert.deepEqual(noms(affichesDeLaSemaine(M, [], le('2027-01-06T10:00'))), ['I', 'G', 'ASC LE GELDAR DE KOUROU']);
+  assert.deepEqual(noms(affichesDeLaSemaine(M, [], le('2027-01-10T23:30'))), ['I', 'G', 'ASC LE GELDAR DE KOUROU'], 'dimanche soir en Guyane : même semaine');
+  assert.deepEqual(noms(affichesDeLaSemaine(M, [], le('2027-01-02T10:00'))), ['O'], 'moins de 3 matchs : ceux qui existent');
+  assert.deepEqual(affichesDeLaSemaine(M, [], le('2027-02-01T10:00')), []);
+  assert.deepEqual(['Régional 1', 'Coupe de Guyane', 'Prénationale féminine', 'Pré-Nationale masculine', 'Régional 2', 'Futsal Régional 1', 'Féminin Régional 1', 'Volley senior'].map(niveauCompetition), [0, 1, 2, 3, 4, 4, 4, 4]);
+  // Choix forcé : dans l'ordre du fichier ; identifiant inconnu ou match d'une semaine passée : ignorés
+  const id = n => M.matchs.find(m => m.domicile.texte === n).id;
+  assert.deepEqual(noms(affichesDeLaSemaine(M, [id('A'), 'inconnu', id('O'), id('C')], le('2027-01-08T10:00'))), ['A', 'C']);
+  assert.equal(affichesDeLaSemaine(M, [id('O')], le('2027-01-08T10:00')).length, 3, 'rien d’utilisable : choix automatique');
+  forcerMaintenant(le('2027-01-08T10:00'));
+  avec(() => {
+    const html = String(blocAffiches(M)), ids = idsImages(html);
+    assert.equal((html.match(/class="affiche[ "]/g) || []).length, 3);
+    assert.equal(new Set(ids).size, ids.length, 'pas deux fois la même photo');
+    assert.ok(ids.includes('etoile-matoury-foot') && !ids.includes('selection-guyane-football'), ids.join());
+    for (const i of ids) assert.ok(!estNominative(CAT.photos[i]), i);
+  });
+  forcerMaintenant(le('2027-02-01T10:00'));
+  avec(() => assert.equal(String(blocAffiches(M)), ''));
 });

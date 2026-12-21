@@ -11,6 +11,17 @@
 
   "evenements": {},
 
+  "_aide_affiches": "Affiches de la semaine (accueil). Liste vide : choix automatique (vendredi à dimanche). Pour forcer : 1 à 3 identifiants de match, copiés à la fin de l’adresse de la fiche du match, après #/match/.",
+  "affiches_semaine": [],
+
+  "_aide_decoupes": "Joueurs découpés qui débordent de la bande de titre : handball seulement, photo de plusieurs joueurs.",
+  "decoupes": {
+    "handball": ["geldar-handball-11"]
+  },
+
+  "_aide_vignettes": "Nos clubs en photos (accueil) : une vignette par équipe, dans cet ordre, avec ses photos de la liste « equipes ».",
+  "vignettes_clubs": ["handball-m-asc-le-geldar-de-kourou", "handball-f-asc-ara-de-macouria", "basketball-f-asc-tours", "basketball-f-us-sinnamary", "football-m-as-et-matoury", "football-m-le-geldar-de-kourou", "handball-f-asc-le-geldar-de-kourou"],
+
   "tuiles": {
     "football": ["etoile-matoury-foot", "selection-guyane-football"],
     "handball": ["geldar-handball-11", "ara-handball-4", "geldar-handball-2", "ara-handball-3"],

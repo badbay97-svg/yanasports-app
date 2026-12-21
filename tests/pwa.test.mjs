@@ -8,15 +8,15 @@ const lire = chemin => fs.readFileSync(new URL(chemin, racine), 'utf8');
 const sw = lire('sw.js');
 const coquille = [...sw.match(/const COQUILLE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
 
-test('Version du cache : yanasports-v12', () => {
-  assert.match(sw, /const CACHE = 'yanasports-v12'/);
+test('Version du cache : yanasports-v13', () => {
+  assert.match(sw, /const CACHE = 'yanasports-v13'/);
 });
 
 test('Page de test des photos (exemples/) : jamais mise en cache, jamais indexée, jamais liée depuis l’application', () => {
   assert.match(sw, /\/exemples\//, 'sw.js doit laisser passer exemples/ sans le garder');
   assert.ok(!coquille.some(f => f.startsWith('exemples/')));
-  const page = lire('exemples/photos.html');
-  assert.match(page, /<meta name="robots" content="noindex/);
+  for (const f of ['photos.html', 'cadrage.html']) assert.match(lire(`exemples/${f}`), /<meta name="robots" content="noindex/, f);
+  assert.doesNotMatch(lire('exemples/cadrage.html'), /document\.cookie|localStorage|sessionStorage/, 'page de réglage : ni cookie ni mémoire');
   for (const f of ['index.html', ...fs.readdirSync(new URL('js/', racine)).map(f => `js/${f}`)]) assert.doesNotMatch(lire(f), /exemples\//, f);
 });
 
@@ -70,7 +70,8 @@ import zlib from 'node:zlib';
 // Limite relevée de 60 à 64 Ko en décembre 2026 (photos plus visibles : choix des photos par emplacement,
 // voile local propre à chaque photo, cadrage sur le point d'intérêt — environ 4 Ko compressés de plus).
 // Puis à 66 Ko (logos des clubs : image, repli sur les initiales, mini-logos des classements — environ 1,5 Ko).
-test('Accueil léger : 66 Ko compressés au plus (hors photos et police)', () => {
+// Puis à 72 Ko (cadrage réglable et ses 31 réglages, bandes de sport, affiches de la semaine, vignettes des clubs — environ 6 Ko).
+test('Accueil léger : 72 Ko compressés au plus (hors photos et police)', () => {
   // Modules chargés au démarrage : app.js et ses imports statiques (les autres pages se chargent à l'ouverture)
   const vus = new Set();
   const suivre = f => {
@@ -82,7 +83,7 @@ test('Accueil léger : 66 Ko compressés au plus (hors photos et police)', () =>
   const fichiers = ['index.html', 'css/app.css', 'manifest.webmanifest', ...vus,
     ...fs.readdirSync(new URL('config/', racine)).filter(f => f.endsWith('.json')).map(f => `config/${f}`)];
   const total = fichiers.reduce((s, f) => s + zlib.gzipSync(fs.readFileSync(new URL(f, racine)), { level: 9 }).length, 0);
-  assert.ok(total <= 66 * 1024, `${(total / 1024).toFixed(1)} Ko compressés`);
+  assert.ok(total <= 72 * 1024, `${(total / 1024).toFixed(1)} Ko compressés`);
 });
 
 test('Logo officiel : source intacte, versions légères, icônes et en-tête', async () => {

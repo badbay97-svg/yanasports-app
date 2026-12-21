@@ -603,16 +603,14 @@ ul.alertes li.alerte { font-weight: 600; }
 
 /* ── Photos (dossier photos/, préparées par outils/preparer-photos.mjs) ──
    Toujours sous un voile vert nuit quand du texte est posé dessus (contraste testé). */
-.bande-sport.avec-photo, .fe-entete.avec-photo { position: relative; overflow: hidden; min-height: 188px; align-items: flex-end; } /* +25 % */
+.fe-entete.avec-photo { position: relative; overflow: hidden; min-height: 188px; align-items: flex-end; } /* +25 % */
 .bande-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
 /* Voile local : seulement derrière le titre, en bas ; le haut de la photo reste à nu */
-.bande-sport.avec-photo::after, .fe-entete.avec-photo::after { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--degrade-voile); }
-.bande-sport.avec-photo > :not(.bande-photo), .fe-entete.avec-photo > :not(.bande-photo) { position: relative; z-index: 1; }
-.bande-sport.avec-photo > .credit-photo, .fe-entete.avec-photo > .credit-photo { position: absolute; z-index: 1; }
+.fe-entete.avec-photo::after { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--degrade-voile); }
+.fe-entete.avec-photo > :not(.bande-photo) { position: relative; z-index: 1; }
+.fe-entete.avec-photo > .credit-photo { position: absolute; z-index: 1; }
 /* Crédit : en bas à droite, sur le voile (jamais sur le haut de la photo, où sont les visages) */
 .credit-photo { right: 8px; bottom: 4px; font-size: .7rem; line-height: 1.2; color: #ffffff; }
-/* Pictogramme du sport sur photo : sur un rond vert nuit, lisible même sur une photo claire */
-.bande-sport.avec-photo .bande-picto { background: var(--verre-repli); border: 1px solid var(--verre-bord); }
 
 /* Titres posés sur une photo : ombre discrète en plus du voile */
 .avec-photo :is(.banniere-titre, .banniere-quand, .compte, .bande-titre, .fe-nom, .fe-detail, .tuile-nom, .tuile-detail, .credit, .credit-photo) { text-shadow: var(--ombre-texte); }
@@ -630,6 +628,50 @@ ul.alertes li.alerte { font-weight: 600; }
   .bouton-verre, .banniere.avec-photo .pilule-evenement { background: var(--verre-repli); }
 }
 
+/* Bande de titre d'une compétition, photo en demi arrière-plan : à droite, fondue dans la carte (masque), le texte à
+   gauche sur le fond de la carte. Voile local sous le texte : couleur de la carte, force mesurée de la photo (--voile),
+   jamais moins que --demi-voile-min. Contraste vérifié au pire cas : tests/contrastes.test.mjs. */
+.bande-sport.bande-demi { --demi-voile-min: .7; position: relative; overflow: hidden; min-height: 188px; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 10px; background: var(--surface); }
+.demi-photo { position: absolute; top: 0; right: 0; width: 64%; height: 100%; object-fit: cover; --fondu-photo: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 55%); -webkit-mask-image: var(--fondu-photo); mask-image: var(--fondu-photo); }
+.bande-demi::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--surface) 58%, transparent 78%); opacity: max(var(--voile, .7), var(--demi-voile-min)); }
+.bande-demi > :not(.demi-photo) { position: relative; z-index: 2; }
+.bande-demi .bande-picto { background: var(--vert-nuit); }
+.bande-demi .bande-titre { width: 56%; color: var(--texte); overflow-wrap: break-word; }
+.bande-demi .bande-saison { color: var(--texte); }
+.bande-demi > .credit-photo { position: absolute; z-index: 2; padding: 2px 6px; border-radius: 6px; background: var(--verre-repli); }
+
+/* Handball : joueurs découpés qui débordent du haut de la bande, sur le motif de la charte */
+.bande-sport.bande-decoupe { position: relative; margin-top: 48px; min-height: 168px; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 10px;
+  background: var(--vert-nuit) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 196' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M-20 60C80 20 190 10 420 -20' stroke='%23c9e265' stroke-opacity='.25' stroke-width='34'/%3E%3Cpath d='M100 230C190 150 290 110 420 92' stroke='%231d741b' stroke-opacity='.7' stroke-width='58'/%3E%3Cpath d='M240 22C290 40 340 40 410 30' stroke='%23fffc2b' stroke-opacity='.4' stroke-width='12'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100%; }
+.bande-decoupe .decoupe { position: absolute; right: 0; bottom: 0; width: 62%; height: calc(100% + 40px); object-fit: contain; object-position: 100% 100%; }
+.bande-decoupe > :not(.decoupe) { position: relative; z-index: 1; }
+.bande-decoupe .bande-titre { width: 42%; text-shadow: var(--ombre-texte); overflow-wrap: break-word; }
+.bande-decoupe .bande-picto { background: var(--verre-repli); }
+
+/* Accueil : affiches de la semaine. Diagonale : photo à gauche, vert nuit à droite, heure ou score au croisement */
+.affiches, .vignettes-clubs { display: flex; gap: 10px; overflow-x: auto; margin: 0 -12px; padding: 0 12px 8px; scroll-snap-type: x mandatory; scroll-padding: 12px; }
+.affiche { position: relative; flex: 0 0 84%; max-width: 340px; height: 236px; overflow: hidden; border-radius: var(--rayon); scroll-snap-align: start; background: var(--vert-nuit); color: #ffffff; text-decoration: none; }
+.affiches[data-nombre="1"] .affiche { flex-basis: 100%; max-width: none; }
+.affiche-photo { position: absolute; inset: 0; clip-path: polygon(0 0, 64% 0, 40% 100%, 0 100%); background: var(--vert); color: var(--citron); }
+.affiche-photo img { position: absolute; left: 0; top: 0; width: 64%; height: 100%; object-fit: cover; }
+.affiche-photo .picto { position: absolute; left: 24%; top: 34%; transform: translate(-50%, -50%); }
+.affiche-trait { position: absolute; inset: 0; clip-path: polygon(63% 0, 65% 0, 41% 100%, 39% 100%); background: var(--citron); }
+.affiche::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(0deg, rgba(11, 46, 23, var(--voile, .7)) 0 84%, rgba(11, 46, 23, 0)); }
+.affiche-comp { position: absolute; z-index: 1; top: 12px; right: 10px; width: 34%; text-align: right; font-size: .78rem; line-height: 1.25; }
+.affiche-comp b { display: block; font-family: var(--police-titre); font-size: 1.1rem; line-height: 1.05; text-transform: uppercase; color: var(--citron); overflow-wrap: break-word; }
+.affiche-centre { position: absolute; z-index: 2; left: 53%; top: 43%; transform: translate(-50%, -50%); padding: 4px 12px; border-radius: 12px; background: var(--vert-nuit); border: 2px solid var(--citron); font: 700 1.7rem/1.1 var(--police-titre); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.affiche-equipes { position: absolute; z-index: 1; inset: auto 12px 12px; display: flex; justify-content: space-between; gap: 12px; }
+.affiche-equipe { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 6px; font: 700 1.05rem/1.05 var(--police-titre); text-transform: uppercase; text-shadow: var(--ombre-texte); }
+.affiche-equipe > :last-child { min-height: 2.1em; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.affiche-equipe.ext { align-items: flex-end; text-align: right; }
+.affiche-equipe .pastille { text-shadow: none; }
+
+/* Accueil : bande de vignettes carrées des clubs, à faire défiler */
+.vignette-club { flex: 0 0 116px; scroll-snap-align: start; color: var(--texte); text-decoration: none; font-size: .78rem; line-height: 1.2; }
+.vignette-club img { display: block; width: 116px; height: 116px; margin-bottom: 5px; border-radius: 12px; object-fit: cover; }
+.vignette-club b { display: block; font-size: .82rem; }
+@media (min-width: 700px) { .affiche { flex: 1 1 0; } .affiche-comp b { font-size: .95rem; } .affiche-comp { font-size: .72rem; } }
+
 /* Carte d'un match de la sélection de Guyane : sa photo en haut, sans texte dessus */
 .carte-match.avec-affiche { padding-top: 0; }
 .cm-affiche { display: block; margin: 0 -12px 8px -16px; height: 132px; overflow: hidden; background: var(--vert-nuit); }
@@ -641,7 +683,8 @@ ul.alertes li.alerte { font-weight: 600; }
 .vignette { flex: none; width: 72px; height: 72px; border-radius: var(--rayon-petit); overflow: hidden; background: var(--surface-2); }
 .vignette img, .une-visuel img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fs-portrait { margin: 0; background: var(--vert-nuit); text-align: center; }
-.fs-portrait img { display: block; width: min(100%, 360px); height: auto; margin: 0 auto; }
+.fs-portrait { overflow: hidden; }
+.fs-portrait img { display: block; width: min(100%, 360px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin: 0 auto; }
 .fs-portrait .credit-photo { display: block; padding: 4px 12px 0; text-align: right; }
 /* Couleur d'attente pendant le chargement, coins arrondis de la charte */
 img.photo { background-color: var(--surface-2); }
