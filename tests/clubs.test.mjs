@@ -87,6 +87,26 @@ test('Club : une entrée, plusieurs équipes triées par sport puis genre ; colo
   assert.deepEqual([...N.clubs.keys()], ['mon-club', 'club-c']);
   assert.equal(N.equipes.get('b').logo, 'a.webp'); assert.ok(!N.equipes.get('c').logo);
 });
+test('Réponses du 22 décembre : COSMA partout, réserves d’AS Mortin et Dialyz Team, ELITE, Geldar au volley', () => {
+  const N = construireModele({ Matchs: `${TETE}Régional 1,2026-12-02,20:00,C.O.S.M.A. FOOT,LE GELDAR DE KOUROU,2,0,terminé,J1,football
+Prénationale masculine,2026-12-02,20:00,COSMA HAND,ASC LE GELDAR DE KOUROU,2,0,terminé,J1,handball
+Prénationale féminine,2026-12-02,20:00,COSMA HAND,ASC LE GELDAR DE KOUROU,2,0,terminé,J1,handball
+Pré-Nationale masculine,2026-12-02,20:00,COS MARONI BASKET BALL,ASC TOURS,2,0,terminé,J1,basket
+Volley senior masculin poule A,2026-12-02,20:00,COSMA,BLUE ONE,3,0,terminé,J1,volley
+Volley senior féminin poule A,2026-12-02,20:00,CSVBM ELITE,BLUE BIRDS,3,0,terminé,J1,volley
+Volley coupe de la Ligue féminine,2026-12-02,20:00,ELITE,COSMA,3,0,terminé,1/4,volley
+Futsal Régional 2,2026-12-02,20:00,A.S MORTIN 2,DIALYZ TEAM 2,2,0,terminé,J1,futsal
+` }, { regles, sources: {}, clubs, logos });
+  const cosma = N.clubs.get('cosma').equipes;
+  assert.equal(cosma.length, 6); assert.ok(cosma.every(e => e.nom === 'COSMA' && e.logo));
+  assert.ok(new Set(cosma.map(e => e.logo)).size > 1, 'chaque section garde son logo');
+  assert.equal(N.clubs.get('le-geldar-de-kourou').equipes.length, 5);
+  assert.ok(N.equipes.has('volleyball-f-csvbm-elite') && !N.equipes.has('volleyball-f-elite'));
+  for (const [id, club] of [['futsal-m-as-mortin-2', 'A.S MORTIN'], ['futsal-m-dialyz-team-2', 'DIALYZ TEAM']]) {
+    assert.match(N.equipes.get(id).nom, / 2$/); assert.equal(N.equipes.get(id).club.nom, club); assert.ok(N.equipes.get(id).logo);
+  }
+  assert.ok(!N.alertes.some(a => /numéroté/.test(a.message)));
+});
 test('Page d’un club : un bloc par équipe et par compétition, même sans match à venir', () => maintenant(() => {
   const html = vue(vueClub, 'br-kourou');
   assert.equal((html.match(/class="club-section"/g) || []).length, 3);

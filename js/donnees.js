@@ -191,15 +191,17 @@ export async function chargerReglages() {
   // Photos : catalogue écrit par outils/preparer-photos.mjs (en démonstration : photos fictives de donnees/)
   // Choix des photos par emplacement : config/photos-choix.json (voir docs/PHOTOS-PLACEMENTS.md)
   // Cadrage réglé à la main : config/photos-cadrage.json (voir docs/CADRAGE-PHOTOS.md)
+  // Actus publiées sans la feuille : config/actus.json (pas en démonstration)
   // Noms des équipes et clubs : config/clubs.json (pas en démonstration ; voir docs/GUIDE-FEUILLE.md)
   // Contact (config/contact.json) : adresse de la phrase sur les logos (page Plus), cachée tant qu'elle est vide
   // Logos des clubs : logos/logos.json (identifiant de l'équipe → fichier), écrit par outils/preparer-logos.mjs
-  const [sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, logos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
+  const [sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, actus, logos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
     facultatif('config/calendriers-attendus.json'), facultatif('config/evenements.json'), facultatif('config/zones-classement.json'),
     facultatif(modeDemo() ? 'photos/demo/catalogue.json' : 'photos/catalogue.json'), facultatif('config/photos-choix.json'), facultatif('config/photos-cadrage.json'), facultatif('config/contact.json'),
     modeDemo() ? null : facultatif('config/clubs.json'),
+    modeDemo() ? {} : facultatif('config/actus.json'),
     modeDemo() ? {} : facultatif('logos/logos.json')]);
-  return { sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, logos };
+  return { sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, actus, logos };
 }
 
 // Lit un onglet.
@@ -272,11 +274,14 @@ export function ecrireMemoire(paquet) {
 // À partir des textes CSV, construit des objets reliés entre eux
 // et la liste des alertes (équipe inconnue, date illisible, etc.).
 // options = { regles: contenu de config/regles-classement.json, sources: contenu de config/sources.json,
-//   clubs: contenu de config/clubs.json (noms affichés et clubs) }
+//   clubs: contenu de config/clubs.json (noms affichés et clubs), actus: contenu de config/actus.json }
 export function construireModele(textes, options = {}) {
   const t = {};
+  const actusFichier = (options.actus && options.actus.actus) || [];
   for (const o of ONGLETS) {
     t[o] = csvEnObjets(textes[o] || '');
+    // Actus du fichier : ajoutées à celles de la feuille, sauf si le même lien y est déjà
+    if (o === 'Actus') t[o].push(...actusFichier.filter(a => !t[o].some(b => b.url === a.url)).map(a => ({ ...a })));
     const autres = AUTRES_NOMS[o] || {};
     for (const ligne of t[o]) for (const [ancien, nouveau] of Object.entries(autres)) {
       if (ancien in ligne && !(nouveau in ligne)) ligne[nouveau] = ligne[ancien];
@@ -543,7 +548,8 @@ export function construireModele(textes, options = {}) {
       return false;
     })
     .map(a => ({
-      id: a.id, date: lireDateSouple(a.date_utc), titre: a.titre, media: a.media, url: a.url,
+      // Jour seul (« 2026-12-19 », « 19/12/2026 ») : jour de Guyane, pas la veille au soir
+      id: a.id, date: lireDateEtHeureGuyane(a.date_utc).date || lireDateSouple(a.date_utc), titre: a.titre, media: a.media, url: a.url,
       sport: sportOuTexte(a.sport_id), aLaUne: oui(a.a_la_une),
       photo: lirePhoto(a, 'Actus', a.titre), creditPhoto: (a.credit_photo || '').trim(),
     })).sort((a, b) => (b.date?.getTime() || 0) - (a.date?.getTime() || 0));

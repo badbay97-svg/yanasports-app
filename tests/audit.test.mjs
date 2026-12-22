@@ -92,14 +92,14 @@ test('Noms : Equipes vide → équipes créées ; Equipes rempli → noms absent
 
 test('Comparaison avec un classement officiel (option --officiel), équipe par équipe', () => {
   const officiel = 'competition,sport,rang,equipe,points,joues,gagnes,nuls,perdus,diff\n' +
-    'Régional 1,football,1,CLUB A,4,1,1,0,0,+1\n' +
-    'Régional 1,football,2,CLUB B,3,1,0,0,1,-1\n';
+    'Régional 1,football,1,CLUB A,3,1,1,0,0,+1\n' +
+    'Régional 1,football,3,CLUB B,1,1,0,0,1,-1\n';
   const M3 = construireModele({ Matchs: MATCHS, Classements: officiel }, { regles, sources });
   const c = auditer(M3, { sources, maintenant }).officiels[0];
   const a1 = c.lignes.find(l => l.texte === 'CLUB A');
   assert.deepEqual(a1.ecarts, []);
   const b1 = c.lignes.find(l => l.texte === 'CLUB B');
-  assert.deepEqual(b1.ecarts, ['points 3 officiel / 1 calculé']);
+  assert.deepEqual(b1.ecarts, ['points 1 officiel / 0 calculé']);
   assert.ok(c.lignes.some(l => l.texte === 'CLUB C' && /absente du classement officiel/.test(l.phrase)));
   assert.equal(c.matchsNonComptes, 1); // le forfait sans côté
 });

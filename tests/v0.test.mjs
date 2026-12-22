@@ -35,11 +35,14 @@ test('Fichiers de réglages : JSON valide, adresse publiée pour Matchs', () => 
   for (const s of ['basketball', 'volleyball']) assert.equal(regles.sports[s].forfait_compte, true, s);
 });
 
-test('Barème 4-2-1 lu dans config/regles-classement.json', () => {
+test('Régional 1 de football : barème 3-1-0 (22/12/2026) ; les autres compétitions restent en 4-2-1', () => {
   const comp = M.competitions.find(c => c.nom === 'Régional 1');
-  assert.equal(comp.regle.victoire, 4);
-  assert.equal(comp.regle.nul, 2);
-  assert.equal(comp.regle.defaite, 1);
+  assert.deepEqual([comp.regle.victoire, comp.regle.nul, comp.regle.defaite], [3, 1, 0]);
+  const autres = ['Régional 2', 'Régional 3', 'Féminin Régional 1', 'Futsal Régional 1', 'Futsal féminin Régional 1', 'Prénationale masculine'];
+  const N = construireModele({ Matchs: `competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n${autres.map(c =>
+    `${c},2026-12-02,20:00,CLUB A,CLUB B,2,0,terminé,J1,${/^Futsal/.test(c) ? 'futsal' : /^Pr/.test(c) ? 'handball' : 'football'}`).join('\n')}\n` }, { regles, sources: {} });
+  assert.equal(N.competitions.length, autres.length);
+  for (const c of N.competitions) assert.deepEqual([c.regle.victoire, c.regle.nul, c.regle.defaite], [4, 2, 1], c.nom);
   assert.equal(comp.regle.forfaitCompte, true);
   assert.equal(comp.regle.forfait, 0);
   assert.ok(!comp.regle.aConfirmer.includes('forfait'));
@@ -64,12 +67,12 @@ test('Forfait = défaite à 0 point (décision du 15/12/2026)', () => {
   const cl = calculerClassement(M.matchs.filter(m => m.competition === comp), comp.regle, { avant: new Date('2026-12-31') });
   const b = cl.find(l => l.equipe.nom === 'CLUB B');
   assert.equal(b.joues, 2, 'le forfait est compté');
-  assert.equal(b.points, 1 + 4); // défaite (1) + victoire sur forfait (4)
+  assert.equal(b.points, 0 + 3); // défaite (0) + victoire sur forfait (3)
   const c = cl.find(l => l.equipe.nom === 'CLUB C');
   assert.equal(c.joues, 2);
-  assert.equal(c.points, 2 + 0); // nul (2) + forfait (0)
+  assert.equal(c.points, 1 + 0); // nul (1) + forfait (0)
   const a = cl.find(l => l.equipe.nom === 'CLUB A');
-  assert.equal(a.points, 4);
+  assert.equal(a.points, 3);
 });
 
 test('Forfait sans équipe précisée : non compté et signalé', () => {

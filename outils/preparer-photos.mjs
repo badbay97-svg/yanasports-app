@@ -63,7 +63,8 @@ async function mesurerVoile(p, adresse) {
     const { data, info } = await sharp(f).resize({ width: 320, withoutEnlargement: true }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     y = Math.max(y, luminanceZoneTexte(data, info.width, info.height, info.channels, debutZoneTexte(p, format)));
   }
-  return { luminance_texte: Math.round(y * 1000) / 1000, voile: voileNecessaire(y), voile_mesure: { ...p.point_interet, zoom: p.zoom || 1 } };
+  const luminance_texte = Math.round(y * 1000) / 1000; // le voile suit la valeur écrite, pas la valeur avant arrondi
+  return { luminance_texte, voile: voileNecessaire(luminance_texte), voile_mesure: { ...p.point_interet, zoom: p.zoom || 1 } };
 }
 
 // Mode --voiles : mesure à partir des images déjà publiées (photos/web/), sans les originaux

@@ -166,7 +166,7 @@ test('Un changement de photo se fait dans le fichier de choix, sans toucher au c
   const M = construireModele({ Matchs: '' }, { regles, sources, photos: CAT });
   const s = { id: 'handball', nom: 'Handball' };
   avec(() => assert.deepEqual(idsImages(tuileSport(M, s)), [CHOIX.tuiles.handball[0]]));
-  definirCatalogue(CAT); definirChoix({ ...CHOIX, tuiles: { ...CHOIX.tuiles, handball: ['ara-handball-3'] } }); nouvelEcran('2026-12-16');
+  definirCatalogue(CAT, CADRAGE); definirChoix({ ...CHOIX, tuiles: { ...CHOIX.tuiles, handball: ['ara-handball-3'] } }); nouvelEcran('2026-12-16');
   try { assert.deepEqual(idsImages(tuileSport(M, s)), ['ara-handball-3']); }
   finally { definirCatalogue(null); definirChoix(null); nouvelEcran(null); }
 });

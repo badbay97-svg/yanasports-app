@@ -92,7 +92,7 @@ export function vueAccueil(M, etat) {
   };
 }
 
-// Carte « À la une » : petite image à gauche (photo, sinon pictogramme du sport), titre à droite (2 lignes)
+// Carte « À la une » : petite image à gauche (photo, sinon pictogramme du sport), titre à droite (3 lignes au plus)
 export function carteUne(a, photo = photoDe(a, '1x1') || (a.sport ? photoEmplacement('vignettes', [a.sport.id], '1x1', { sport: a.sport.id }, { emplacement: 'une' }) : null)) {
   return h`<a class="carte-une" href="${lienSur(a.url) || '#/actus'}" target="_blank" rel="noopener noreferrer"${a.sport ? brut(` data-sport="${a.sport.id}"`) : ''}>
     <span class="vignette-bloc"><span class="une-visuel">${photo ? imgPhoto(photo, { sizes: '88px' }) : picto(a.sport ? a.sport.id : 'journal', 32)}</span>${creditPhoto(photo, 'credit-vignette')}</span>
