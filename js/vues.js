@@ -235,7 +235,7 @@ const piedScores = ms => ({ libelle: libelleSources('Scores', ms), maj: majLaPlu
 // Résultats : du plus récent au plus ancien, y compris les scores pas encore saisis
 function vueResultats(matchs) {
   const joues = matchs.filter(m => resultatEnAttente(m)
-    || ['termine', 'annule', 'interrompu'].includes(m.statut)
+    || ['termine', 'annule', 'non_joue', 'interrompu'].includes(m.statut)
     || (m.statut === 'forfait' && (!m.date || m.date.getTime() <= maintenantMs()))).reverse();
   return joues.length ? { html: parJournee(joues, { avecCompetition: false }), pied: piedScores(joues) }
     : { html: etatVide('Aucun résultat pour le moment.', { dessin: 'classement' }), pied: null };

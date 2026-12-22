@@ -61,6 +61,7 @@ export const STATUTS = {
   termine:    { texte: 'Terminé',    style: 'fini' },
   reporte:    { texte: 'Reporté',    style: 'alerte' },
   annule:     { texte: 'Annulé',     style: 'alerte' },
+  non_joue:   { texte: 'Non joué',   style: 'alerte' },
   forfait:    { texte: 'Forfait',    style: 'info' },
   remis:      { texte: 'Remis',      style: 'alerte' },
   a_rejouer:  { texte: 'À rejouer',  style: 'alerte' },

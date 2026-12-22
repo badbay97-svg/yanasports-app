@@ -144,7 +144,7 @@ export function carteMatch(m, { avecCompetition = true, avecDate = true } = {}) 
   const haut = avecCompetition
     ? h`${picto(sportId, 16)}<span>${m.competition.libelle}${m.journee ? ` · ${libelleJournee(m.journee)}` : ''}</span>`
     : avecDate ? h`<span>${m.date ? T.dateCourte(m.date) : 'Date à préciser'}</span>` : '';
-  const decale = ['reporte', 'annule', 'remis', 'a_rejouer'].includes(m.statut);
+  const decale = ['reporte', 'annule', 'non_joue', 'remis', 'a_rejouer'].includes(m.statut);
   const attente = resultatEnAttente(m);
   let centre;
   if (montrer) {
