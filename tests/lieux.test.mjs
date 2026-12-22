@@ -36,3 +36,9 @@ test('Identifiant lieu_id (onglet Lieux) : il passe avant la colonne lieu', () =
   }, { regles, sources, lieux });
   assert.equal(M.matchs[0].lieu.nom, 'Salle test');
 });
+
+test('Ancien nom d’un lieu dans la feuille : le nouveau nom est affiché, avec l’adresse', () => {
+  const M = construireModele({ Matchs: `${entete}\nVolley senior féminin poule A,2027-01-16,15:00,USLM 3,ASLSG 2,,,à venir,J4,volley,Gymnase du complexe omnisports\n` }, { regles, sources, lieux });
+  const l = M.matchs[0].lieu;
+  assert.equal([l.nom, l.adresse, l.commune].join(', '), 'Complexe omnisports de Kourou, Rue Justin Catayée, Kourou');
+});
