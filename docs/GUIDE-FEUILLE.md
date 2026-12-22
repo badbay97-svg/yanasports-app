@@ -21,6 +21,12 @@ L'application ne contient **aucun résultat**. À chaque ouverture, elle **lit v
 - `logo` : `oui` si un logo autorisé est déposé dans le dossier `logos/` (voir `logos/LISEZMOI.md`) ;
 - `couleur` : couleur de la pastille, ex. `#0b5137` (facultatif).
 
+## 1 ter. Lieu des matchs
+
+Colonne `lieu` de l'onglet `Matchs` : le nom du stade ou de la salle. Les noms connus, avec leur adresse, sont dans `config/lieux.json`. **À chaque relevé** : ajoutez le lieu des nouveaux matchs, et corrigez ou videz celui d'un match reporté ou déplacé.
+
+Où le lire : fiche du match sur le site de la FFF et de la FFHandball ; calendrier de la FFBB ; export du calendrier de la FFvolley (il donne aussi la salle des matchs joués). Même lieu, plusieurs écritures : « Vieux Chemin », « Hall de Montjoly » et « Hardjopawiro » = Hall Freddie et Yvane Hardjopawiro ; « CSD » = Centre sportif départemental Georges Donzenac ; « PEB » = Gymnase Paul-Émile Bienvenu ; « Complexe Kourou » = Gymnase du complexe omnisports.
+
 ## 1 bis. Noms des équipes : pas de numéro
 
 **Règle (décision de l'association, 21 décembre 2026).** On raisonne par club, sport et genre (féminin si le nom de la compétition contient « féminin », sinon masculin).
