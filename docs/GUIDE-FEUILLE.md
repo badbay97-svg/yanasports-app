@@ -44,7 +44,7 @@ Si un nom affiché change, ajoutez aussi l'ancien et le nouvel identifiant dans 
 
 ## 2. Les forfaits : défaite à 0 point
 
-**Règle (décision de l'association, 15 décembre 2026) :** un forfait compte comme une **défaite à 0 point** pour l'équipe qui a déclaré forfait. L'autre équipe gagne le match (4 points en football, futsal et handball).
+**Règle (décision de l'association, 15 décembre 2026) :** un forfait compte comme une **défaite à 0 point** pour l'équipe qui a déclaré forfait. L'autre équipe gagne le match (4 points en football, futsal et handball ; 3 points en football Régional 1 masculin).
 
 **Pour que le match compte, la feuille doit dire quelle équipe a déclaré forfait.** Sinon le match n'est **pas compté**, et un encadré sous le classement le liste : « Classement calculé sans N matchs (forfait sans équipe précisée) ». La liste complète est dans **Plus › Vérifier la feuille** et dans le rapport de `outils/audit.mjs`.
 
@@ -82,6 +82,8 @@ Une compétition peut suivre une autre règle (match « à rejouer », non compt
 - `url` doit commencer par `https://`. C'est le lien vers l'article sur le site du média.
 - `resume` n'est pas affiché : l'application ne montre que le titre, puis renvoie vers le média.
 - N'ajoutez que des articles de médias qui sont d'accord.
+- **Sans la feuille :** `config/actus.json` contient les mêmes colonnes. Ses articles s'ajoutent à ceux de l'onglet ; si le même lien est dans les deux, la feuille passe avant. Copiez un bloc `{ … }`, changez les valeurs et gardez une virgule entre deux blocs.
+- L'article le plus récent apparaît aussi sur l'accueil, dans « À la une ».
 
 ## Ce qu'il ne faut pas changer
 
@@ -94,5 +96,5 @@ Une compétition peut suivre une autre règle (match « à rejouer », non compt
 
 ## Pas nécessaire pour l'instant
 
-- **Onglet `Competitions`** : inutile. L'application crée les compétitions à partir des noms de `Matchs`, avec le bon barème : 4-2-1 pour le football, le futsal et le handball.
+- **Onglet `Competitions`** : inutile. L'application crée les compétitions à partir des noms de `Matchs`, avec le bon barème : 4-2-1 pour le football, le futsal et le handball ; 3-1-0 pour le Régional 1 masculin de football.
 - **Source et date de mise à jour** : réglées par sport dans `config/sources.json` (ex. « Site des épreuves de la FFF », relevé le 8 décembre). Une colonne `maj_utc` dans `Matchs` permettra plus tard une date par match.

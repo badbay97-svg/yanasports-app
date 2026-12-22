@@ -6,6 +6,7 @@
     "football": {
       "masculin": {
         "A.S.C. REMIRE 2": "A.S.C. REMIRE 2",
+        "C.O.S.M.A. FOOT": "COSMA",
         "ASL SPORT GUYANAIS 2": "ASL SPORT GUYANAIS 2"
       }
     },
@@ -21,15 +22,29 @@
         "YANA SPORT ELITE 2": "YANA SPORT ELITE"
       },
       "masculin": {
-        "A.S MORTIN 2": "A.S MORTIN",
+        "A.S MORTIN 2": "A.S MORTIN 2",
         "A.S. ET. MATOURY 2": "A.S. ET. MATOURY",
         "BR KOUROU 4": "BR KOUROU 2",
-        "DIALYZ TEAM 2": "DIALYZ TEAM",
+        "DIALYZ TEAM 2": "DIALYZ TEAM 2",
         "MONTJOLY F.C. 2": "MONTJOLY F.C. 2"
+      }
+    },
+    "handball": {
+      "feminin": {
+        "COSMA HAND": "COSMA"
+      },
+      "masculin": {
+        "COSMA HAND": "COSMA"
+      }
+    },
+    "basketball": {
+      "masculin": {
+        "COS MARONI BASKET BALL": "COSMA"
       }
     },
     "volleyball": {
       "feminin": {
+        "ELITE": "CSVBM ELITE",
         "Ste Rose Phoenix": "TEAM STE Rose Phoenix",
         "Ste Rose UNITED": "TEAM STE Rose UNITED"
       },
@@ -47,7 +62,7 @@
     { "id": "asl-sport-guyanais", "nom": "ASL SPORT GUYANAIS", "ecritures": ["ASL SPORT GUYANAIS", "ASLSG"] },
     { "id": "cosma", "nom": "COSMA", "ecritures": ["COSMA", "COSMA FOOT", "COSMA HAND", "COS MARONI BASKET BALL"] },
     { "id": "csvbm", "nom": "CSVBM", "ecritures": ["CSVBM", "CSVBM ELITE", "CSVBM CHALLENGER"] },
-    { "id": "le-geldar-de-kourou", "nom": "LE GELDAR DE KOUROU", "ecritures": ["LE GELDAR DE KOUROU", "ASC LE GELDAR DE KOUROU"] },
+    { "id": "le-geldar-de-kourou", "nom": "LE GELDAR DE KOUROU", "ecritures": ["LE GELDAR DE KOUROU", "ASC LE GELDAR DE KOUROU", "BLUE ONE", "BLUE BIRDS"] },
     { "id": "team-ste-rose", "nom": "TEAM STE ROSE", "ecritures": ["TEAM STE ROSE", "TEAM STE ROSE PHOENIX", "TEAM STE ROSE UNITED"] },
     { "id": "us-matoury", "nom": "U.S. MATOURY", "ecritures": ["U.S. MATOURY", "UNION SPORTIVE DE MATOURY"] },
     { "id": "usl-montjoly", "nom": "USL MONTJOLY", "ecritures": ["USL MONTJOLY", "USLM", "UNION SPORTIVE ET LITTERAIRE DE MONTJOLY HANDBALL"] }
@@ -55,6 +70,8 @@
 
   "_aide_anciens": "Anciens identifiants d'équipes → nouveaux : les équipes suivies et les liens déjà partagés continuent de marcher. Ne retirez pas de ligne.",
   "anciens_identifiants": {
+    "basketball-m-cos-maroni-basket-ball": "basketball-m-cosma",
+    "football-m-cosma-foot": "football-m-cosma",
     "futsal-f-br-kourou-3": "futsal-f-br-kourou",
     "futsal-f-fc-family-2": "futsal-f-fc-family",
     "futsal-f-fc-soula-2": "futsal-f-fc-soula",
@@ -63,10 +80,11 @@
     "futsal-f-nst51-futsal-3": "futsal-f-nst51-futsal",
     "futsal-f-regina-ac-2": "futsal-f-regina-ac",
     "futsal-f-yana-sport-elite-2": "futsal-f-yana-sport-elite",
-    "futsal-m-as-mortin-2": "futsal-m-as-mortin",
     "futsal-m-as-et-matoury-2": "futsal-m-as-et-matoury",
     "futsal-m-br-kourou-4": "futsal-m-br-kourou-2",
-    "futsal-m-dialyz-team-2": "futsal-m-dialyz-team",
+    "handball-f-cosma-hand": "handball-f-cosma",
+    "handball-m-cosma-hand": "handball-m-cosma",
+    "volleyball-f-elite": "volleyball-f-csvbm-elite",
     "volleyball-f-ste-rose-phoenix": "volleyball-f-team-ste-rose-phoenix",
     "volleyball-f-ste-rose-united": "volleyball-f-team-ste-rose-united",
     "volleyball-m-volley-ball-club-de-kourou": "volleyball-m-vbc-kourou"

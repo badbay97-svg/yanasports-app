@@ -1,6 +1,7 @@
 alias,id_equipe,source
 A.S.C. ARC EN CIEL,futsal-m-asc-arc-en-ciel,Nom écrit dans Matchs
 RUBAN NOIR,futsal-m-ruban-noir,Nom écrit dans Matchs
+C.O.S.M.A. FOOT,football-m-cosma,Écriture de la fédération
 BR KOUROU 3,futsal-f-br-kourou,Écriture de la fédération
 F.C. FAMILY 2,futsal-f-fc-family,Écriture de la fédération
 FC SOULA 2,futsal-f-fc-soula,Écriture de la fédération
@@ -9,10 +10,12 @@ MONTJOLY F.C. 3,futsal-f-montjoly-fc,Écriture de la fédération
 NST51 FUTSAL 3,futsal-f-nst51-futsal,Écriture de la fédération
 REGINA A. C. 2,futsal-f-regina-ac,Écriture de la fédération
 YANA SPORT ELITE 2,futsal-f-yana-sport-elite,Écriture de la fédération
-A.S MORTIN 2,futsal-m-as-mortin,Écriture de la fédération
 A.S. ET. MATOURY 2,futsal-m-as-et-matoury,Écriture de la fédération
 BR KOUROU 4,futsal-m-br-kourou-2,Écriture de la fédération
-DIALYZ TEAM 2,futsal-m-dialyz-team,Écriture de la fédération
+COSMA HAND,handball-f-cosma,Écriture de la fédération
+COSMA HAND,handball-m-cosma,Écriture de la fédération
+COS MARONI BASKET BALL,basketball-m-cosma,Écriture de la fédération
+ELITE,volleyball-f-csvbm-elite,Écriture de la fédération
 Ste Rose Phoenix,volleyball-f-team-ste-rose-phoenix,Écriture de la fédération
 Ste Rose UNITED,volleyball-f-team-ste-rose-united,Écriture de la fédération
 VOLLEY-BALL CLUB DE KOUROU,volleyball-m-vbc-kourou,Écriture de la fédération

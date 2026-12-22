@@ -53,6 +53,8 @@ La fiche d’un match n’affiche aucune photo. La fiche de Gemima Joseph n’es
 
 ### Pas fait : les recadrages depuis les originaux
 
+**Fait le 22 décembre 2026, cache v15 : voir [RAPPORT-22-DECEMBRE.md](RAPPORT-22-DECEMBRE.md).** Texte d'origine :
+
 Le PC de Miky s’est déconnecté pendant la copie des originaux ; Miky a demandé de publier sans eux. Conséquences :
 
 - les images de `photos/web/` sont celles du 16 décembre ; l’application y replace les visages, dans la limite de ce que chaque image contient ;

@@ -10,7 +10,7 @@ basketball-m-asc-matoury-88,ASC Matoury 88,,basketball,masculin,,,asc-matoury-88
 basketball-m-asc-rou-kou,ASC Rou..kou,,basketball,masculin,,,asc-rou-kou
 basketball-m-asc-tours,ASC Tours,,basketball,masculin,,,asc-tours
 basketball-m-asl-sport-guyanais,ASL Sport Guyanais,,basketball,masculin,,,asl-sport-guyanais
-basketball-m-cos-maroni-basket-ball,Cos Maroni Basket Ball,,basketball,masculin,,,cosma
+basketball-m-cosma,COSMA,,basketball,masculin,,,cosma
 basketball-m-union-sportive-amerique-du-sud,Union Sportive Amerique du Sud,,basketball,masculin,,,union-sportive-amerique-du-sud
 basketball-m-usl-montjoly,USL Montjoly,,basketball,masculin,,,usl-montjoly
 football-f-as-et-matoury,AS Et. Matoury,,football,feminin,,,as-et-matoury
@@ -40,9 +40,9 @@ football-m-ascs-maripasoula,ASCS Maripasoula,,football,masculin,,,ascs-maripasou
 football-m-asl-sport-guyanais,ASL Sport Guyanais,,football,masculin,,,asl-sport-guyanais
 football-m-asl-sport-guyanais-2,ASL Sport Guyanais 2,,football,masculin,,,asl-sport-guyanais
 football-m-association-alawone,Association Alawone,,football,masculin,,,association-alawone
-football-m-cosma-foot,COSMA Foot,,football,masculin,,,cosma
 football-m-csc-de-cayenne,CSC de Cayenne,,football,masculin,,,csc-de-cayenne
 football-m-celtic-sa,Celtic SA,,football,masculin,,,celtic-sa
+football-m-cosma,COSMA,,football,masculin,,,cosma
 football-m-dynamo-de-soula,Dynamo de Soula,,football,masculin,,,dynamo-de-soula
 football-m-e-filante-iracoubo,E. Filante Iracoubo,,football,masculin,,,e-filante-iracoubo
 football-m-ej-balate,EJ Balate,,football,masculin,,,ej-balate
@@ -74,7 +74,7 @@ futsal-f-nst51-futsal,NST51 Futsal,,futsal,feminin,,,nst51-futsal
 futsal-f-regina-ac,Regina AC,,futsal,feminin,,,regina-ac
 futsal-f-yana-sport-elite,Yana Sport Elite,,futsal,feminin,,,yana-sport-elite
 futsal-m-afc-cayenne,AFC Cayenne,,futsal,masculin,,,afc-cayenne
-futsal-m-as-mortin,AS Mortin,,futsal,masculin,,,as-mortin
+futsal-m-as-mortin-2,AS Mortin 2,,futsal,masculin,,,as-mortin
 futsal-m-as-et-matoury,AS Et. Matoury,,futsal,masculin,,,as-et-matoury
 futsal-m-as-golden-stars,AS Golden Stars,,futsal,masculin,,,as-golden-stars
 futsal-m-asc-agouado,ASC Agouado,,futsal,masculin,,,asc-agouado
@@ -86,7 +86,7 @@ futsal-m-aask,AASK,,futsal,masculin,,,aask
 futsal-m-asc-lcm,ASC LCM,,futsal,masculin,,,asc-lcm
 futsal-m-br-kourou,BR Kourou,,futsal,masculin,,,br-kourou
 futsal-m-br-kourou-2,BR Kourou 2,,futsal,masculin,,,br-kourou
-futsal-m-dialyz-team,Dialyz Team,,futsal,masculin,,,dialyz-team
+futsal-m-dialyz-team-2,Dialyz Team 2,,futsal,masculin,,,dialyz-team
 futsal-m-fc-family,FC Family,,futsal,masculin,,,fc-family
 futsal-m-fc-oyapock,FC Oyapock,,futsal,masculin,,,fc-oyapock
 futsal-m-fc-soula,FC Soula,,futsal,masculin,,,fc-soula
@@ -103,7 +103,7 @@ handball-f-asc-ara-de-macouria,ASC Ara de Macouria,,handball,feminin,,,asc-ara-d
 handball-f-asc-le-geldar-de-kourou,ASC le Geldar de Kourou,,handball,feminin,,,le-geldar-de-kourou
 handball-f-association-jeunesse-sportive-educative,Association Jeunesse Sportive Educative,,handball,feminin,,,association-jeunesse-sportive-educative
 handball-f-association-remire-hand-ball-king,Association Remire Hand Ball King,,handball,feminin,,,association-remire-hand-ball-king
-handball-f-cosma-hand,Cosma Hand,,handball,feminin,,,cosma
+handball-f-cosma,COSMA,,handball,feminin,,,cosma
 handball-f-femina-handball-club,Femina Handball Club,,handball,feminin,,,femina-handball-club
 handball-f-union-sportive-de-matoury,Union Sportive de Matoury,,handball,feminin,,,us-matoury
 handball-f-union-sportive-et-litteraire-de-montjoly-handball,Union Sportive et Litteraire de Montjoly Handball,,handball,feminin,,,usl-montjoly
@@ -112,18 +112,17 @@ handball-m-asc-le-geldar-de-kourou,ASC le Geldar de Kourou,,handball,masculin,,,
 handball-m-association-jeunesse-sportive-educative,Association Jeunesse Sportive Educative,,handball,masculin,,,association-jeunesse-sportive-educative
 handball-m-association-montabo-athletic-club,Association Montabo Athletic Club,,handball,masculin,,,association-montabo-athletic-club
 handball-m-association-remire-hand-ball-king,Association Remire Hand Ball King,,handball,masculin,,,association-remire-hand-ball-king
-handball-m-cosma-hand,Cosma Hand,,handball,masculin,,,cosma
+handball-m-cosma,COSMA,,handball,masculin,,,cosma
 handball-m-union-sportive-de-matoury,Union Sportive de Matoury,,handball,masculin,,,us-matoury
 handball-m-union-sportive-et-litteraire-de-montjoly-handball,Union Sportive et Litteraire de Montjoly Handball,,handball,masculin,,,usl-montjoly
 volleyball-f-aecg,Aecg,,volleyball,feminin,,,aecg
 volleyball-f-aslsg-1,Aslsg 1,,volleyball,feminin,,,asl-sport-guyanais
 volleyball-f-aslsg-2,Aslsg 2,,volleyball,feminin,,,asl-sport-guyanais
-volleyball-f-blue-birds,Blue Birds,,volleyball,feminin,,,blue-birds
-volleyball-f-cosma,Cosma,,volleyball,feminin,,,cosma
+volleyball-f-blue-birds,Blue Birds,,volleyball,feminin,,,le-geldar-de-kourou
+volleyball-f-cosma,COSMA,,volleyball,feminin,,,cosma
 volleyball-f-cscc,CSCC,,volleyball,feminin,,,cscc
 volleyball-f-csvbm-challenger,CSVBM Challenger,,volleyball,feminin,,,csvbm
 volleyball-f-csvbm-elite,CSVBM Elite,,volleyball,feminin,,,csvbm
-volleyball-f-elite,Elite,,volleyball,feminin,,,elite
 volleyball-f-staf-club,STAF Club,,volleyball,feminin,,,staf-club
 volleyball-f-team-ste-rose-phoenix,Team Ste Rose Phoenix,,volleyball,feminin,,,team-ste-rose
 volleyball-f-team-ste-rose-united,Team Ste Rose United,,volleyball,feminin,,,team-ste-rose
@@ -136,8 +135,8 @@ volleyball-m-aecg-2,Aecg 2,,volleyball,masculin,,,aecg
 volleyball-m-asjm,Asjm,,volleyball,masculin,,,asjm
 volleyball-m-aslsg-1,Aslsg 1,,volleyball,masculin,,,asl-sport-guyanais
 volleyball-m-aslsg-2,Aslsg 2,,volleyball,masculin,,,asl-sport-guyanais
-volleyball-m-blue-one,Blue One,,volleyball,masculin,,,blue-one
-volleyball-m-cosma,Cosma,,volleyball,masculin,,,cosma
+volleyball-m-blue-one,Blue One,,volleyball,masculin,,,le-geldar-de-kourou
+volleyball-m-cosma,COSMA,,volleyball,masculin,,,cosma
 volleyball-m-csd-iracoubo,CSD Iracoubo,,volleyball,masculin,,,csd-iracoubo
 volleyball-m-csvbm-1,CSVBM 1,,volleyball,masculin,,,csvbm
 volleyball-m-csvbm-2,CSVBM 2,,volleyball,masculin,,,csvbm

@@ -2,9 +2,10 @@
 // Lancer : node --test tests/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { construireModele, analyserStatut, normaliser, ongletReconnu, lireOnglet } from '../js/donnees.js';
 import { calculerClassement } from '../js/classement.js';
-import { heure, cleJour } from '../js/temps.js';
+import { heure, cleJour, dateCourte } from '../js/temps.js';
 
 test('Sigles : A.S.L, ASL et A. S. L. désignent la même chose', () => {
   assert.equal(normaliser('A.S.L SPORT'), 'asl sport');
@@ -108,6 +109,17 @@ test('Pénalité, forfait général et tirs au but', () => {
 test('Équipe inconnue et forfait sans précision : signalés', () => {
   assert.ok(M.alertes.some(a => a.message.includes('« CLUB X »')));
   assert.ok(M.alertes.some(a => a.message.includes('Forfait sans précision')));
+});
+
+test('Actus : config/actus.json s’ajoute à la feuille, sans doublon ; un jour seul reste ce jour-là en Guyane', () => {
+  const actus = JSON.parse(fs.readFileSync(new URL('../config/actus.json', import.meta.url), 'utf8'));
+  const [une] = actus.actus;
+  for (const a of actus.actus) { assert.match(a.url, /^https:\/\//); assert.match(a.date_publication, /^\d{4}-\d{2}-\d{2}$/); assert.ok(a.titre && a.source); }
+  const lire = Actus => construireModele({ Matchs: ENTETE_MATCHS, Actus }, { regles: {}, sources: {}, actus }).actus;
+  assert.deepEqual(lire('').map(a => [a.titre, a.media, a.sport.nom, dateCourte(a.date)]), [[une.titre, 'France-Guyane', 'Escrime', 'sam. 19 déc.']]);
+  const tete = 'date_publication,titre,source,url,sport,resume,statut_moderation\n';
+  assert.deepEqual(lire(`${tete}20/12/2026,Autre,Média,https://exemple.org/a,judo,,validé\n`).map(a => dateCourte(a.date)), ['dim. 20 déc.', 'sam. 19 déc.']);
+  assert.deepEqual(lire(`${tete}2026-12-19,Titre corrigé,Média,${une.url},escrime,,validé\n`).map(a => a.titre), ['Titre corrigé']);
 });
 
 test('Sportifs : tous sauf « brouillon » / « masqué » ; Actus : seulement validées', () => {

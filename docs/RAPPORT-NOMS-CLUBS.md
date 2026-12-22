@@ -54,7 +54,7 @@ Fichiers renommés pour les 12 équipes de futsal ; 3 doublons de volley retiré
 Les logos déjà distincts par sport sont gardés (USL Montjoly, COSMA, US Matoury, ASL Sport Guyanais). Les cinq équipes à ne pas rajouter n'ont toujours pas de logo ; celles qui ont des matchs dans la feuille restent affichées avec leurs initiales.
 Les originaux du PC gardent leur ancien nom : `logos/correspondances.csv` fait le lien.
 
-## À confirmer par Miky
+## Points posés à Miky (réponses du 22 décembre : [RAPPORT-22-DECEMBRE.md](RAPPORT-22-DECEMBRE.md))
 
 1. **ELITE** (volley féminin, coupe) : est-ce CSVBM ELITE ? Les deux n'apparaissent jamais dans la même compétition. Laissées séparées.
 2. **BLUE ONE et BLUE BIRDS** (volley) : leur logo porte « Geldar de Kourou ». Les rattacher au club Le Geldar de Kourou ? Laissées à part.

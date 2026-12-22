@@ -38,7 +38,7 @@ export const TABLE_FUTSAL_R1 = {
 
 // Sigles de clubs laissés en majuscules (en plus des mots sans voyelle et des mots avec chiffres)
 const SIGLES = new Set(['AS', 'ASC', 'AC', 'US', 'FC', 'SC', 'CS', 'CSC', 'JS', 'ES', 'EJ', 'OC', 'RC', 'AJ', 'AF', 'AFC',
-  'AOM', 'AASK', 'ASL', 'ASCJQ', 'ASCO', 'ASCFK', 'USL', 'UJ', 'HBC', 'BC', 'VB', 'VBC', 'HB', 'CA', 'SA', 'SCK', 'LCM', 'BR']);
+  'AOM', 'AASK', 'ASL', 'ASCJQ', 'ASCO', 'ASCFK', 'USL', 'UJ', 'HBC', 'BC', 'VB', 'VBC', 'HB', 'CA', 'SA', 'SCK', 'LCM', 'BR', 'COSMA']);
 const PETITS_MOTS = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'en', 'sur', 'a']);
 
 // « A.S.C. ARMIRE » → « ASC Armire » ; « LOYOLA O.C » → « Loyola OC » ; « E. FILANTE » → « E. Filante »
