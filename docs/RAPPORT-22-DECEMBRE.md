@@ -1,6 +1,6 @@
 # Photos recadrées, logos reçus, noms, Régional 1 et première actu (22 décembre 2026)
 
-Cache : `yanasports-v15`. La feuille Google n'a pas été modifiée. Le PC a seulement été lu.
+Cache : `yanasports-v15`, puis `yanasports-v16` (encart sur les points retiré du Régional 1). La feuille Google n'a pas été modifiée. Le PC a seulement été lu.
 
 ## Photos
 
