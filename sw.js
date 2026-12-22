@@ -14,8 +14,9 @@
 // v16 : Régional 1, encart sur les points retiré (le barème est écrit sous le tableau).
 // v17 : équipes en forfait général retirées (config/sources.json, equipes_retirees).
 // v18 : lieux des matchs (config/lieux.json).
+// v19 : lieu de chaque match lu dans la feuille (colonne lieu) ; config/lieux.json garde les adresses.
 
-const CACHE = 'yanasports-v18';
+const CACHE = 'yanasports-v19';
 // Logos des clubs (logos/) : même règle, réseau d'abord ; chaque logo affiché une fois reste
 // disponible hors connexion. Un logo jamais vu ni joignable : l'image échoue et les initiales s'affichent.
 const COQUILLE = [

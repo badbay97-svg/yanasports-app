@@ -192,7 +192,7 @@ export async function chargerReglages() {
   // Choix des photos par emplacement : config/photos-choix.json (voir docs/PHOTOS-PLACEMENTS.md)
   // Cadrage réglé à la main : config/photos-cadrage.json (voir docs/CADRAGE-PHOTOS.md)
   // Actus publiées sans la feuille : config/actus.json (pas en démonstration)
-  // Lieux des matchs relevés sur les sites des fédérations : config/lieux.json (pas en démonstration)
+  // Stades et salles (adresse, position) : config/lieux.json ; le lieu de chaque match est dans la feuille (pas en démonstration)
   // Noms des équipes et clubs : config/clubs.json (pas en démonstration ; voir docs/GUIDE-FEUILLE.md)
   // Contact (config/contact.json) : adresse de la phrase sur les logos (page Plus), cachée tant qu'elle est vide
   // Logos des clubs : logos/logos.json (identifiant de l'équipe → fichier), écrit par outils/preparer-logos.mjs
@@ -277,7 +277,7 @@ export function ecrireMemoire(paquet) {
 // et la liste des alertes (équipe inconnue, date illisible, etc.).
 // options = { regles: contenu de config/regles-classement.json, sources: contenu de config/sources.json,
 //   clubs: contenu de config/clubs.json (noms affichés et clubs), actus: contenu de config/actus.json,
-//   lieux: contenu de config/lieux.json (lieux, et lieu de chaque match) }
+//   lieux: contenu de config/lieux.json (adresse et position des stades et salles) }
 export function construireModele(textes, options = {}) {
   const t = {};
   const actusFichier = (options.actus && options.actus.actus) || [];
@@ -345,10 +345,13 @@ export function construireModele(textes, options = {}) {
   })));
   // Lieux de config/lieux.json : ils complètent l'onglet Lieux, sans jamais le remplacer
   const lieuxFichier = (options.lieux && options.lieux.lieux) || {};
-  const lieuDuMatch = (options.lieux && options.lieux.matchs) || {};
   for (const [id, l] of Object.entries(lieuxFichier)) {
     if (!lieux.has(id)) lieux.set(id, { id, nom: l.nom, commune: l.commune, adresse: l.adresse, lat: nombre(l.latitude), lon: nombre(l.longitude) });
   }
+  // Colonne « lieu » de Matchs : le nom du lieu, en toutes lettres. S'il est connu, la fiche ajoute adresse et carte ;
+  // sinon le nom est affiché tel quel.
+  const lieuxParNom = new Map([...lieux.values()].map(l => [normaliser(l.nom), l]));
+  const lieuEcrit = texte => { const v = (texte || '').trim(); return v ? (lieux.get(v) || lieuxParNom.get(normaliser(v)) || { id: '', nom: v, lat: null, lon: null }) : null; };
 
   // Sports (liste par défaut si l'onglet est vide)
   const lignesSports = t.Sports.filter(s => s.id).length ? t.Sports : SPORTS_PAR_DEFAUT;
@@ -527,7 +530,7 @@ export function construireModele(textes, options = {}) {
       id, competition: comp, sport: sports.get(comp.sportId) || null,
       journee: m.journee, date, heureInconnue,
       domicile: cote(m.domicile), exterieur: cote(m.exterieur),
-      lieu: lieux.get(m.lieu_id) || lieux.get(lieuDuMatch[id]) || null,
+      lieu: lieux.get(m.lieu_id) || lieuEcrit(m.lieu),
       scoreDom, scoreExt,
       tabDom: nombre(m.tab_dom) ?? (tab ? tab[0] : null), tabExt: nombre(m.tab_ext) ?? (tab ? tab[1] : null),
       detail: m.detail, statut, forfait, penalite, forfaitSignale,

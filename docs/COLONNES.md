@@ -161,7 +161,7 @@ Autres noms de colonnes acceptés : `equipe_id`, `commentaire`.
 
 ## 5. `Lieux`
 
-**Sans cet onglet**, l'application lit `config/lieux.json` : les lieux relevés sur les sites des fédérations et, pour chaque match, le lieu correspondant (identifiant du match, à la fin de son adresse). Si la feuille donne un `lieu_id`, c'est la feuille qui compte. Si la date d'un match change, son lieu disparaît : il faut le relever de nouveau.
+**Sans cet onglet**, l'application lit `config/lieux.json` : nom, adresse et position des stades et salles. Le lieu de chaque match s'écrit dans `Matchs`, colonne `lieu`.
 
 Stades, gymnases, salles.
 
@@ -187,7 +187,8 @@ Un match par ligne. C'est l'onglet le plus utilisé.
 | `date_utc` | ou | Date et heure **UTC** du coup d'envoi (à la place des deux colonnes précédentes). | `2026-12-08T22:00:00Z` |
 | `domicile` | oui | Équipe qui reçoit (nom, nom court, id ou alias). | `Équipe A` |
 | `exterieur` | oui | Équipe qui se déplace. | `AS Équipe B` |
-| `lieu_id` | non | Lieu du match (onglet Lieux). | `stade-exemple` |
+| `lieu` | non | Nom du stade ou de la salle, écrit comme dans `config/lieux.json` : la fiche ajoute l'adresse et la carte. Un nom inconnu est affiché tel quel. | `Hall Kévin Séraphin` |
+| `lieu_id` | non | Lieu du match (identifiant de l'onglet Lieux) ; passe avant `lieu`. | `stade-exemple` |
 | `score_dom`, `score_ext` | si joué | Score (au volley : nombre de sets). Pour un match **en cours**, le score du moment. | `2` / `1` |
 | `tab_dom`, `tab_ext` | non | Tirs au but (coupes). | `4` / `3` |
 | `detail` | non | Détail libre, par exemple les sets au volley. | `25-20 23-25 25-18 25-22` |
