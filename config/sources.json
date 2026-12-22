@@ -22,6 +22,12 @@
   "_aide_masquees": "Compétitions présentes dans la feuille mais NON affichées dans l'application (nom exact de la colonne competition). La feuille n'est pas modifiée : pour réafficher une compétition, retirez son nom de la liste.",
   "competitions_masquees": ["Excellence masculine", "Excellence féminine"],
   "_aide_sources_par_sport": "Usage interne (audit) : site où les scores de chaque sport sont relevés. Depuis décembre 2026, l'application affiche toujours « Yanasports » comme source, sans lien vers ces sites. maj = date du dernier relevé (AAAA-MM-JJ), affichée en bas des pages (« mis à jour le … ») : à changer à chaque relevé.",
+  "_aide_retirees": "Équipes en forfait général : matchs ignorés dans la compétition citée (docs/GUIDE-FEUILLE.md, partie 2).",
+  "equipes_retirees": [
+    { "competition": "Futsal Régional 2", "equipe": "REGINA A. C." },
+    { "competition": "Coupe de Guyane futsal", "equipe": "REGINA A. C." },
+    { "competition": "Régional 3", "equipe": "LOYA F.C." }
+  ],
   "sources_par_sport": {
     "football": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-21" },
     "futsal": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-21" },

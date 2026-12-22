@@ -45,7 +45,7 @@ L'onglet `Equipes` est vide : l'application crée les équipes à partir des nom
 ## Points à décider
 
 1. **Forfait au futsal.** Inscrits cette fois : Regina A.C. – Legacy SC (forfait domicile, 6 décembre), F.C. Oyapock – Regina A.C. (forfait extérieur, 13 décembre), Regina A.C. en forfait général (matchs des 20 décembre, 10 et 17 janvier). Page : https://epreuves.fff.fr/competition/engagement/449781-regional-2-futsal/phase/1/1/resultats-et-calendrier
-2. **Forfait général.** La FFF retire tous les matchs de l'équipe du classement (Loya F.C. en Régional 3, Regina A.C. en Futsal Régional 2). L'application les compte. À trancher.
+2. **Forfait général.** La FFF retire tous les matchs de l'équipe du classement (Loya F.C. en Régional 3, Regina A.C. en Futsal Régional 2). **Tranché le 22 décembre 2026 : l'application les retire aussi** (`equipes_retirees` dans `config/sources.json`).
 3. **Barème du volley féminin.** Constaté sur les classements de la ligue : 3 points pour toute victoire, 1 point pour toute défaite. Pages : https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026%2F2027&codent=LIGY&poule=CFA&calend=COMPLET et la même adresse avec `poule=CFB`.
 4. **Pénalité au basket.** La FFBB affiche 0-0 pour ASC Le Cygne – ASL Sport Guyanais (24 novembre). Son classement compte ce match à ASL Sport Guyanais et une pénalité au Cygne : je l'ai inscrit ainsi (ligne 948). À confirmer avec la ligue. Page : https://competitions.ffbb.com/ligues/guy/competitions/pnm/classement
 5. **4 forfaits sans équipe précisée**, non comptés. La FFF n'indique pas non plus le côté : lignes 260 (U.S. St-Elie – Yana Sport Elite), 415 (Montjoly F.C. – A.S.C. Agouado), 519 (Montjoly F.C. 2 – BR Kourou 4), 552 (Yana Sport Elite – F.C. Oyapock).

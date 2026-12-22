@@ -12,8 +12,9 @@
 // v14 : noms des équipes sans numéro (config/clubs.json), page d'un club.
 // v15 : photos recadrées depuis les originaux, logos reçus le 20 décembre, première actu (config/actus.json).
 // v16 : Régional 1, encart sur les points retiré (le barème est écrit sous le tableau).
+// v17 : équipes en forfait général retirées (config/sources.json, equipes_retirees).
 
-const CACHE = 'yanasports-v16';
+const CACHE = 'yanasports-v17';
 // Logos des clubs (logos/) : même règle, réseau d'abord ; chaque logo affiché une fois reste
 // disponible hors connexion. Un logo jamais vu ni joignable : l'image échoue et les initiales s'affichent.
 const COQUILLE = [

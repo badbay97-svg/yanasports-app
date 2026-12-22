@@ -1,5 +1,5 @@
 {
-  "_aide": "Actus publiées sans passer par la feuille. Mêmes colonnes que l'onglet Actus, qui s'y ajoute (même adresse : la feuille passe avant). Affichée si statut_moderation = validé. Le titre renvoie vers le média ; l'article n'est pas recopié. Mode d'emploi : docs/GUIDE-FEUILLE.md, partie 3.",
+  "_aide": "Actus ajoutées à celles de la feuille, mêmes colonnes. Mode d'emploi : docs/GUIDE-FEUILLE.md, partie 3.",
   "actus": [
     {
       "date_publication": "2026-12-19",

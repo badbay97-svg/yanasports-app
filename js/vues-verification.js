@@ -96,6 +96,9 @@ function pageVerification(M, etat) {
     ${(M.competitionsMasquees || []).length ? h`<h2>Compétitions masquées</h2>
       <p>Présentes dans la feuille, mais pas affichées (réglage dans config/sources.json) :</p>
       <ul>${M.competitionsMasquees.map(c => h`<li>${c.nom} <span class="note">(${pluriel(c.lignes, 'ligne ignorée', 'lignes ignorées')})</span></li>`)}</ul>` : ''}
+    ${(M.equipesRetirees || []).length ? h`<h2>Équipes retirées</h2>
+      <p>Forfait général : leurs matchs restent dans la feuille, mais ne sont ni affichés ni comptés (réglage dans config/sources.json) :</p>
+      <ul>${M.equipesRetirees.map(r => h`<li>${r.equipe}, ${r.competition} <span class="note">(${pluriel(r.lignes, 'ligne ignorée', 'lignes ignorées')})</span></li>`)}</ul>` : ''}
     ${methodes.length ? h`<h2>Comment la feuille a été lue</h2>
       <ul>${methodes.map(([o, m]) => h`<li>${nomOnglet(o)} : ${NOMS_METHODES[m] || m}</li>`)}</ul>` : ''}
     ${manquants.length ? h`<h2>Onglets pas encore branchés</h2>

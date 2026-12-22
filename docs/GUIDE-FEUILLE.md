@@ -61,6 +61,14 @@ Une compétition peut suivre une autre règle (match « à rejouer », non compt
 
 **Astuce pour trouver une ligne :** la colonne `statut` est la colonne **H**. En haut à gauche de la feuille, à gauche de « fx », cliquez dans la petite case. Tapez par exemple `H260`, puis appuyez sur Entrée : vous êtes sur la bonne case.
 
+### Une équipe en forfait général : la retirer
+
+Quand la ligue déclare une équipe en forfait général, ajoutez une ligne dans `config/sources.json`, partie `equipes_retirees` : le nom exact de la compétition et le nom de l'équipe écrit dans la feuille. Tous ses matchs dans cette compétition disparaissent de l'application, joués compris, et ne comptent plus au classement, comme à la FFF. Rien n'est à effacer dans `Matchs`, et ses prochains forfaits ne sont plus à saisir.
+
+Une équipe engagée aussi en coupe a une ligne par compétition. Pour remettre une équipe, retirez ses lignes.
+
+Retirées au 22 décembre 2026 : Regina A.C. (futsal masculin : Futsal Régional 2 et Coupe de Guyane futsal) et Loya F.C. (football, Régional 3). Leurs autres équipes restent.
+
 ## 3. Avant de remplir `Actus` ou `Sportifs_exterieur`
 
 **Pourquoi ?** Dans ces onglets, tous les titres de colonnes sont collés dans la seule case A1. L'application arrive à les lire, mais vous ne voyez pas les colonnes où taper.

@@ -301,6 +301,19 @@ export function construireModele(textes, options = {}) {
     t.Competitions = t.Competitions.filter(c => !masquees.has(normaliser(c.nom || '')) && !masquees.has(normaliser(c.id || '')));
   }
 
+  // Équipes retirées (forfait général) : matchs ignorés dans la compétition citée.
+  const retirees = ((options.sources && options.sources.equipes_retirees) || []).map(r => ({ ...r, lignes: 0 }));
+  if (retirees.length) {
+    const estRetiree = (ligne, noms) => {
+      const comp = normaliser(ligne.competition_nom || ligne.competition_id || '');
+      const r = retirees.find(x => normaliser(x.competition) === comp && noms.some(n => normaliser(n) === normaliser(x.equipe)));
+      if (r && noms.length === 2) r.lignes++;
+      return !!r;
+    };
+    t.Matchs = t.Matchs.filter(l => !estRetiree(l, [l.domicile, l.exterieur]));
+    t.Classements = t.Classements.filter(l => !estRetiree(l, [l.equipe]));
+  }
+
   const alertes = [];
   const alerter = (onglet, ligne, message, equipeInconnue = null) => alertes.push({ onglet, ligne, message, equipeInconnue });
   const parId = (liste) => new Map(liste.filter(x => x.id).map(x => [x.id, x]));
@@ -636,5 +649,5 @@ export function construireModele(textes, options = {}) {
   }
 
   return { sports: sportsListe, sportsParId: sports, competitions: competitionsListe, competitionsParId: competitions,
-    competitionsMasquees: [...masquees.values()], equipes, equipesListees, lieux, sources, sourcesSport, clubs, anciensIds: (configClubs && configClubs.anciens_identifiants) || {}, matchs, matchsParId, officiels, actus, sportifs, rencontres, evenements, photos: catalogue, alertes, derniereMaj, trouverEquipe };
+    competitionsMasquees: [...masquees.values()], equipesRetirees: retirees, equipes, equipesListees, lieux, sources, sourcesSport, clubs, anciensIds: (configClubs && configClubs.anciens_identifiants) || {}, matchs, matchsParId, officiels, actus, sportifs, rencontres, evenements, photos: catalogue, alertes, derniereMaj, trouverEquipe };
 }
