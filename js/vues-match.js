@@ -83,6 +83,7 @@ function phraseResultat(m) {
   }
   if (m.statut === 'reporte') return m.motif?.type === 'arrete' ? 'Match arrêté : la suite n’est pas encore connue.'
     : 'Match reporté à une date ultérieure. La nouvelle date n’est pas encore connue.';
+  if (m.statut === 'non_joue') return 'Match non joué. La décision de la ligue (nouvelle date ou forfait) n’est pas encore connue.';
   if (m.penalite) return `Match perdu par pénalité par ${nomDe(m.penalite === 'dom' ? m.domicile : m.exterieur)} : victoire ${de(vainqueur)}.`;
   if (m.motif?.type === 'a_verifier' && m.statut === 'a_venir') return 'Score en cours de vérification par l’association.';
   if (resultatEnAttente(m)) return 'Résultat en attente : le score n’a pas encore été saisi.';
@@ -105,7 +106,7 @@ export function vueMatch(M, etat, route) {
   const lienComp = `#/sport/${enc(comp.sportId)}?c=${enc(comp.id)}`;
   const montrer = scoreVisible(m);
   const g = gagnant(m);
-  const decale = ['reporte', 'annule', 'remis', 'a_rejouer'].includes(m.statut);
+  const decale = ['reporte', 'annule', 'non_joue', 'remis', 'a_rejouer'].includes(m.statut);
   const couleurs = couleursDuMatch(m);
   const cote = (c, cle, role) => h`<div class="fm-cote">
       ${c.equipe
@@ -187,7 +188,7 @@ function trierMatchs(sesMatchs) {
   return {
     aVenir: ms.filter(m => m.statut === 'en_cours' || (m.statut === 'a_venir' && !resultatEnAttente(m)) || (m.statut === 'forfait' && !passe(m))),
     reportes: ms.filter(m => ['reporte', 'remis', 'a_rejouer'].includes(m.statut)),
-    joues: ms.filter(m => resultatEnAttente(m) || ['termine', 'annule', 'interrompu'].includes(m.statut) || (m.statut === 'forfait' && passe(m))).reverse(),
+    joues: ms.filter(m => resultatEnAttente(m) || ['termine', 'annule', 'non_joue', 'interrompu'].includes(m.statut) || (m.statut === 'forfait' && passe(m))).reverse(),
   };
 }
 const joue = (m, eq) => m.domicile.equipe === eq || m.exterieur.equipe === eq;
