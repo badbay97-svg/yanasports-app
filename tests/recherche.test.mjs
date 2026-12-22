@@ -6,7 +6,7 @@ import { construireModele } from '../js/donnees.js';
 import { forcerMaintenant, lireDateGuyane } from '../js/temps.js';
 import { chercher, lireJour, motsDuNom, vueRecherche } from '../js/recherche.js';
 import { vueSport } from '../js/vues.js';
-import { vueMatch } from '../js/vues-match.js';
+import { vueClub, vueMatch } from '../js/vues-match.js';
 
 const lire = f => JSON.parse(fs.readFileSync(new URL(`../config/${f}.json`, import.meta.url), 'utf8'));
 const [regles, sources, clubs, corrections] = ['regles-classement', 'sources', 'clubs', 'corrections'].map(lire);
@@ -96,4 +96,20 @@ test('Score fourni par l’association : affiché en attendant la feuille, qui l
   const lu = m => [m.statut, m.scoreDom, m.scoreExt];
   assert.deepEqual(lu(modele(ligne('', '', 'à venir')).matchs[0]), ['termine', 20, 32]);
   assert.deepEqual(lu(modele(ligne(21, 32, 'terminé')).matchs[0]), ['termine', 21, 32]);
+});
+
+test('Page d’un club : un match de coupe proche passe devant les matchs de championnat plus lointains', () => {
+  const N = modele(LIGNES + 'Coupe de Guyane,2027-01-09,15:45,A.S. DES VAMPIRES,C.S.C. DE CAYENNE,,,à venir,2ème tour,football,\n');
+  const t = String(vueClub(N, etat, route('club/csc-de-cayenne')).contenu);
+  assert.match(t, /Compétitions : Régional 2 masculine · Coupe de Guyane/);
+  assert.ok(t.indexOf('A.S. DES VAMPIRES') > 0 && t.indexOf('A.S. DES VAMPIRES') < t.indexOf('E.J. BALATE'));
+  assert.equal((t.match(/2027-01-09-as-des-vampires/g) || []).length, 1, 'pas affiché deux fois');
+});
+
+test('Forfait sans équipe précisée, en fait reporté : corrigé ; un forfait précisé dans la feuille l’emporte', () => {
+  const ligne = s => `Futsal Régional 1,2026-11-15,15:00,MONTJOLY F.C.,A.S.C. AGOUADO,,,${s},,futsal,\n`;
+  const N = modele(ligne('forfait'));
+  assert.equal(N.matchs[0].statut, 'reporte');
+  assert.ok(!N.alertes.some(a => /Forfait sans précision/.test(a.message)));
+  assert.equal(modele(ligne('forfait domicile')).matchs[0].statut, 'forfait');
 });

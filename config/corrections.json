@@ -1,7 +1,5 @@
 {
-  "_aide": "Statuts et scores fournis par l'association pour des matchs que la feuille laisse « à venir » (noms et date écrits comme dans la feuille ; score_dom et score_ext facultatifs). La feuille garde la main : dès qu'un score, un statut ou une nouvelle date y est saisi, la ligne d'ici n'a plus d'effet. Liste visible dans Plus › Vérifier la feuille.",
-  "_decision": "Miky, 22 décembre 2026 : les matchs de septembre à novembre passés sans résultat, ni autre mention, sont affichés « Reporté ».",
-  "_scores": "22 décembre 2026 : journée 7 de Prénationale, visuels de la Ligue de handball de Guyane envoyés par Miky ; classements recalculés identiques à ceux de la ligue.",
+  "_aide": "Statuts et scores fournis par l'association, affichés tant que la feuille ne les a pas. Mode d'emploi : docs/GUIDE-FEUILLE.md, partie 1 quinquies.",
   "matchs": [
     {"competition": "Prénationale masculine", "date": "2026-11-07", "domicile": "COSMA HAND", "exterieur": "ASC LE GELDAR DE KOUROU", "statut": "reporté"},
     {"competition": "Prénationale masculine", "date": "2026-11-13", "domicile": "UNION SPORTIVE DE MATOURY", "exterieur": "UNION SPORTIVE ET LITTERAIRE DE MONTJOLY HANDBALL", "statut": "reporté"},
@@ -16,6 +14,8 @@
     {"competition": "Prénationale masculine", "date": "2026-12-19", "domicile": "COSMA HAND", "exterieur": "UNION SPORTIVE ET LITTERAIRE DE MONTJOLY HANDBALL", "statut": "terminé", "score_dom": 25, "score_ext": 25},
     {"competition": "Prénationale féminine", "date": "2026-12-17", "domicile": "ASSOCIATION REMIRE HAND BALL KING", "exterieur": "ASC LE GELDAR DE KOUROU", "statut": "terminé", "score_dom": 20, "score_ext": 32},
     {"competition": "Prénationale féminine", "date": "2026-12-19", "domicile": "UNION SPORTIVE DE MATOURY", "exterieur": "ASSOCIATION JEUNESSE SPORTIVE EDUCATIVE", "statut": "terminé", "score_dom": 33, "score_ext": 29},
-    {"competition": "Prénationale féminine", "date": "2026-12-19", "domicile": "COSMA HAND", "exterieur": "UNION SPORTIVE ET LITTERAIRE DE MONTJOLY HANDBALL", "statut": "terminé", "score_dom": 26, "score_ext": 26}
+    {"competition": "Prénationale féminine", "date": "2026-12-19", "domicile": "COSMA HAND", "exterieur": "UNION SPORTIVE ET LITTERAIRE DE MONTJOLY HANDBALL", "statut": "terminé", "score_dom": 26, "score_ext": 26},
+    {"competition": "Futsal Régional 2", "date": "2026-10-23", "domicile": "MONTJOLY F.C. 2", "exterieur": "BR KOUROU 4", "statut": "reporté"},
+    {"competition": "Futsal Régional 1", "date": "2026-11-15", "domicile": "MONTJOLY F.C.", "exterieur": "A.S.C. AGOUADO", "statut": "reporté"}
   ]
 }

@@ -319,7 +319,8 @@ export function construireModele(textes, options = {}) {
     t.Classements = t.Classements.filter(l => !estRetiree(l, [l.equipe]));
   }
 
-  // Statuts et scores fournis par l'association (config/corrections.json) : seulement pour un match encore « à venir » et sans score.
+  // Statuts et scores fournis par l'association (config/corrections.json) : seulement pour un match sans score, encore « à venir »
+  // ou « forfait » sans équipe précisée.
   // Un score, un statut ou une nouvelle date saisis dans la feuille l'emportent toujours.
   const corrections = ((options.corrections && options.corrections.matchs) || []).map(c => ({ ...c, ligne: null }));
   if (corrections.length) {
@@ -327,7 +328,7 @@ export function construireModele(textes, options = {}) {
     const parCle = new Map(corrections.map(c => [cle(c.competition, c.date, c.domicile, c.exterieur), c]));
     for (const l of t.Matchs) {
       const c = parCle.get(cle(l.competition_nom || l.competition_id, l.date, l.domicile, l.exterieur));
-      if (!c || cleSimple(l.statut || '') !== 'a_venir' || l.score_dom || l.score_ext) continue;
+      if (!c || !['a_venir', 'forfait'].includes(cleSimple(l.statut || '')) || l.score_dom || l.score_ext) continue;
       l.statut = c.statut; c.ligne = l._ligne;
       if (Number.isInteger(c.score_dom) && Number.isInteger(c.score_ext)) { l.score_dom = String(c.score_dom); l.score_ext = String(c.score_ext); }
     }
