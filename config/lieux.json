@@ -1,0 +1,316 @@
+{
+ "_aide": "Lieux des matchs, relevés sur les sites des fédérations. « lieux » : un lieu par identifiant (nom, adresse, commune, latitude, longitude ; sans coordonnées, la carte cherche par le nom). « matchs » : identifiant du match (la fin de son adresse, après #/match/) → identifiant du lieu. Si la feuille donne un lieu (colonne lieu_id de Matchs, onglet Lieux), c'est la feuille qui compte. Un match dont la date change perd son lieu : à relever de nouveau.",
+ "releve_du": "2026-12-10",
+ "releve_au": "2026-12-22",
+ "lieux": {
+  "lafontaine-1": {
+   "nom": "Complexe Jean-Claude Lafontaine, hall 1",
+   "adresse": "Avenue de l’Amiral Jean d’Estrées",
+   "commune": "Cayenne",
+   "latitude": 4.939896,
+   "longitude": -52.32367
+  },
+  "lafontaine-2": {
+   "nom": "Complexe Jean-Claude Lafontaine, hall 2",
+   "adresse": "Avenue de l’Amiral Jean d’Estrées",
+   "commune": "Cayenne",
+   "latitude": 4.939587,
+   "longitude": -52.32366
+  },
+  "lafontaine": {
+   "nom": "Complexe Jean-Claude Lafontaine",
+   "adresse": "Avenue de l’Amiral Jean d’Estrées",
+   "commune": "Cayenne",
+   "latitude": 4.939896,
+   "longitude": -52.32367
+  },
+  "hall-kevin-seraphin": {
+   "nom": "Hall Kévin Séraphin",
+   "commune": "Cayenne"
+  },
+  "csd-cayenne": {
+   "nom": "Centre sportif départemental Georges Donzenac",
+   "commune": "Cayenne",
+   "latitude": 4.94173,
+   "longitude": -52.32089
+  },
+  "stade-bois-chaudat": {
+   "nom": "Stade Bois Chaudat 1",
+   "adresse": "Rue Justin Catayée",
+   "commune": "Kourou",
+   "latitude": 5.161962,
+   "longitude": -52.645628
+  },
+  "gymnase-kourou": {
+   "nom": "Gymnase du complexe omnisports",
+   "adresse": "Rue Justin Catayée",
+   "commune": "Kourou",
+   "latitude": 5.162965,
+   "longitude": -52.646281
+  },
+  "stade-emmanuel-courat": {
+   "nom": "Stade Emmanuel Courat",
+   "adresse": "Bourg de Tonate",
+   "commune": "Macouria",
+   "latitude": 5.012999,
+   "longitude": -52.476375
+  },
+  "hall-francois-bartel": {
+   "nom": "Hall omnisports François Bartel",
+   "adresse": "Rue de la Lagune",
+   "commune": "Macouria",
+   "latitude": 5.012967,
+   "longitude": -52.477252
+  },
+  "stade-guy-mariette": {
+   "nom": "Stade Guy Mariette",
+   "adresse": "Avenue Myrella Jean-Elie",
+   "commune": "Mana",
+   "latitude": 5.670141,
+   "longitude": -53.783508
+  },
+  "stade-daniel-sinai": {
+   "nom": "Stade Daniel Sinaï",
+   "adresse": "Chemin Morthium",
+   "commune": "Matoury",
+   "latitude": 4.847255,
+   "longitude": -52.329784
+  },
+  "stade-sainte-rose-de-lima": {
+   "nom": "Stade Sainte-Rose de Lima",
+   "adresse": "RN2, PK 7, route de Stoupan",
+   "commune": "Matoury",
+   "latitude": 4.83212,
+   "longitude": -52.33902
+  },
+  "gymnase-paul-emile-bienvenu": {
+   "nom": "Gymnase Paul-Émile Bienvenu",
+   "adresse": "Chemin Morthium",
+   "commune": "Matoury",
+   "latitude": 4.847405,
+   "longitude": -52.327335
+  },
+  "stade-gregoire-ho-a-chuck": {
+   "nom": "Stade Grégoire Ho-A-Chuck",
+   "adresse": "Le Bourg",
+   "commune": "Saint-Georges",
+   "latitude": 3.891762,
+   "longitude": -51.804721
+  },
+  "stade-edmard-lama": {
+   "nom": "Stade Docteur Edmard Lama",
+   "adresse": "Vidal Mondélice, chemin Vidal",
+   "commune": "Rémire-Montjoly",
+   "latitude": 4.883093,
+   "longitude": -52.285952
+  },
+  "stade-edmard-lama-2": {
+   "nom": "Stade Edmard Lama 2",
+   "adresse": "Vidal Mondélice, chemin Vidal",
+   "commune": "Rémire-Montjoly",
+   "latitude": 4.881369,
+   "longitude": -52.286119
+  },
+  "stade-edmard-lama-3": {
+   "nom": "Stade Edmard Lama 3",
+   "adresse": "Vidal Mondélice, chemin Vidal",
+   "commune": "Rémire-Montjoly",
+   "latitude": 4.880225,
+   "longitude": -52.28608
+  },
+  "stade-hardjopawiro": {
+   "nom": "Stade Freddie et Yvane Hardjopawiro",
+   "adresse": "Rue du Vieux Chemin",
+   "commune": "Rémire-Montjoly",
+   "latitude": 4.912504,
+   "longitude": -52.277546
+  },
+  "hall-hardjopawiro": {
+   "nom": "Hall Freddie et Yvane Hardjopawiro",
+   "adresse": "Rue du Vieux Chemin",
+   "commune": "Rémire-Montjoly",
+   "latitude": 4.911915,
+   "longitude": -52.27715
+  },
+  "hall-vieux-chemin": {
+   "nom": "Hall omnisports du Vieux Chemin",
+   "adresse": "Avenue Saint-Ange Métho",
+   "commune": "Rémire-Montjoly",
+   "latitude": 4.91395,
+   "longitude": -52.2738
+  },
+  "stade-klebert-cimonard": {
+   "nom": "Stade Klébert Cimonard",
+   "adresse": "Rue de Montravel",
+   "commune": "Roura",
+   "latitude": 4.727257,
+   "longitude": -52.324516
+  },
+  "stade-rene-long": {
+   "nom": "Stade René Long",
+   "adresse": "Rue Georges Guéril",
+   "commune": "Saint-Laurent-du-Maroni",
+   "latitude": 5.50076,
+   "longitude": -54.0271
+  },
+  "complexe-oriane-jean-francois": {
+   "nom": "Complexe sportif Oriane Jean-François",
+   "adresse": "17 rue du Lieutenant-Colonel Tourtet",
+   "commune": "Saint-Laurent-du-Maroni",
+   "latitude": 5.499636,
+   "longitude": -54.029186
+  },
+  "hall-municipal-saint-laurent": {
+   "nom": "Hall municipal de Saint-Laurent",
+   "commune": "Saint-Laurent-du-Maroni",
+   "latitude": 5.46648,
+   "longitude": -54.01874
+  },
+  "gymnase-maximin-noel": {
+   "nom": "Gymnase Maximin Noël",
+   "commune": "Saint-Laurent-du-Maroni"
+  },
+  "stade-darcheville": {
+   "nom": "Stade Jean-Claude Darcheville",
+   "adresse": "PK 14, RN2001",
+   "commune": "Sinnamary",
+   "latitude": 5.37417,
+   "longitude": -52.94898
+  },
+  "hall-patrice-clet": {
+   "nom": "Hall Patrice Clet",
+   "adresse": "Rue Jean Victorine",
+   "commune": "Sinnamary",
+   "latitude": 5.383122,
+   "longitude": -52.954683
+  },
+  "hall-departemental-sinnamary": {
+   "nom": "Hall départemental de Sinnamary",
+   "commune": "Sinnamary",
+   "latitude": 5.37691,
+   "longitude": -52.95329
+  },
+  "stade-moutende": {
+   "nom": "Stade de Moutendé",
+   "adresse": "6 rue Albert Saint-Eloi, Moutendé",
+   "commune": "Apatou",
+   "latitude": 5.151339,
+   "longitude": -54.34026
+  },
+  "complexe-ma-aiye": {
+   "nom": "Complexe sportif du collège Ma Aiye",
+   "adresse": "Rue Marie-Thérèse Pimpin",
+   "commune": "Apatou",
+   "latitude": 5.159382,
+   "longitude": -54.338013
+  },
+  "stade-aselekusi": {
+   "nom": "Stade Aselekusi",
+   "adresse": "Le Bourg",
+   "commune": "Awala-Yalimapo",
+   "latitude": 5.737984,
+   "longitude": -53.91557
+  }
+ },
+ "matchs": {
+  "football-regional-1-2026-12-12-le-geldar-de-kourou-as-grand-santi": "stade-bois-chaudat",
+  "football-regional-1-2026-12-12-loyola-ocfc-charvein": "stade-edmard-lama-2",
+  "football-regional-1-2026-12-12-cosma-foot-asc-armire": "stade-rene-long",
+  "football-regional-1-2026-12-12-asc-agouado-sc-kourou": "stade-moutende",
+  "football-regional-1-2026-12-12-us-sinnamary-rc-maroni": "stade-darcheville",
+  "football-regional-1-2026-12-12-us-matoury-as-et-matoury": "stade-daniel-sinai",
+  "football-regional-1-2026-12-16-asc-armire-loyola-oc": "stade-edmard-lama",
+  "football-regional-1-2026-12-19-as-et-matoury-cosma-foot": "stade-daniel-sinai",
+  "football-regional-2-2026-12-12-asl-sport-guyanais-dynamo-de-soula": "stade-klebert-cimonard",
+  "football-regional-2-2026-12-12-ej-balate-fc-oyapock": "complexe-oriane-jean-francois",
+  "football-regional-2-2026-12-13-csc-de-cayenne-asc-remire": "stade-klebert-cimonard",
+  "football-regional-2-2026-12-13-ascoasc-karib": "complexe-oriane-jean-francois",
+  "football-coupe-de-guyane-2026-12-19-asc-karib-asco": "stade-sainte-rose-de-lima",
+  "football-coupe-de-guyane-2026-12-19-le-geldar-de-kourou-sc-kourou": "stade-bois-chaudat",
+  "football-coupe-de-guyane-2026-12-19-asc-agouado-as-grand-santi": "stade-moutende",
+  "football-coupe-de-guyane-2026-12-19-association-alawone-dynamo-de-soula": "complexe-oriane-jean-francois",
+  "football-coupe-de-guyane-2026-12-19-aomus-sinnamary": "stade-guy-mariette",
+  "football-coupe-de-guyane-2026-12-19-asl-sport-guyanais-us-matoury": "stade-klebert-cimonard",
+  "football-coupe-de-guyane-2026-12-19-fc-oyapock-fc-charvein": "stade-gregoire-ho-a-chuck",
+  "football-coupe-de-guyane-2026-12-19-celtic-sa-asc-karib": "stade-aselekusi",
+  "football-regional-3-2026-12-12-us-macouria-ascs-cogneau": "stade-emmanuel-courat",
+  "football-regional-3-2026-12-12-as-joyeuse-montjoly-us-st-elie": "stade-edmard-lama-3",
+  "football-regional-3-2026-12-19-as-joyeuse-montjoly-aj-de-balata": "stade-edmard-lama-2",
+  "football-regional-3-2026-12-19-fenix-fce-filante-iracoubo": "stade-edmard-lama-3",
+  "futsal-futsal-regional-1-2026-12-20-as-golden-stars-montjoly-fc": "hall-kevin-seraphin",
+  "futsal-futsal-regional-1-2026-12-13-as-golden-stars-asc-arc-en-ciel": "hall-kevin-seraphin",
+  "futsal-futsal-regional-1-2026-12-13-asc-agouado-br-kourou": "complexe-ma-aiye",
+  "futsal-futsal-regional-1-2026-12-13-nst51-futsal-ascjq": "gymnase-paul-emile-bienvenu",
+  "futsal-futsal-regional-1-2026-12-13-zenith-aask": "stade-hardjopawiro",
+  "futsal-futsal-regional-1-2026-12-13-ruban-noir-fc-soula": "hall-kevin-seraphin",
+  "futsal-futsal-regional-1-2026-12-16-ruban-noir-afc-cayenne": "hall-kevin-seraphin",
+  "futsal-futsal-regional-1-2026-12-16-br-kourou-zenith": "gymnase-kourou",
+  "futsal-futsal-regional-1-2026-12-17-aask-nst51-futsal": "gymnase-kourou",
+  "futsal-futsal-regional-1-2026-12-17-fc-soula-as-golden-stars": "hall-francois-bartel",
+  "futsal-futsal-regional-1-2026-12-16-ascjq-montjoly-fc": "hall-kevin-seraphin",
+  "futsal-futsal-regional-1-2026-12-20-asc-arc-en-ciel-asc-agouado": "stade-hardjopawiro",
+  "futsal-futsal-regional-2-2026-12-13-legacy-sc-loya-fc": "gymnase-kourou",
+  "futsal-futsal-regional-2-2026-12-13-br-kourou-4-as-et-matoury-2": "gymnase-kourou",
+  "futsal-futsal-regional-2-2026-12-13-montjoly-fc-2-dialyz-team-2": "hall-hardjopawiro",
+  "futsal-futsal-regional-2-2026-12-13-asc-phoenix-asc-koute-mo": "lafontaine-2",
+  "futsal-futsal-regional-2-2026-12-13-asc-lcm-yana-sport-elite": "lafontaine-2",
+  "futsal-futsal-regional-2-2026-12-13-as-mortin-2-fc-family": "lafontaine-1",
+  "futsal-futsal-regional-2-2026-12-18-fc-family-br-kourou-4": "lafontaine-1",
+  "futsal-futsal-regional-2-2026-12-20-as-et-matoury-2-montjoly-fc-2": "gymnase-paul-emile-bienvenu",
+  "futsal-futsal-regional-2-2026-12-20-dialyz-team-2-asc-phoenix": "hall-patrice-clet",
+  "futsal-futsal-regional-2-2026-12-20-yana-sport-elite-as-mortin-2": "lafontaine-1",
+  "futsal-futsal-regional-2-2026-12-20-asc-koute-mo-loya-fc": "lafontaine-2",
+  "futsal-futsal-feminin-regional-1-2026-12-11-fc-family-2-br-kourou-3": "lafontaine-1",
+  "futsal-futsal-feminin-regional-1-2026-12-13-as-golden-stars-yana-sport-elite-2": "hall-kevin-seraphin",
+  "futsal-futsal-feminin-regional-1-2026-12-13-nst51-futsal-3-ascjq": "gymnase-paul-emile-bienvenu",
+  "futsal-futsal-feminin-regional-1-2026-12-13-fc-soula-2-loya-fc-2": "hall-francois-bartel",
+  "futsal-futsal-feminin-regional-1-2026-12-13-fenix-fc-regina-ac-2": "lafontaine-1",
+  "futsal-futsal-feminin-regional-1-2026-12-13-montjoly-fc-3-aask": "stade-hardjopawiro",
+  "futsal-futsal-feminin-regional-1-2026-12-16-br-kourou-3-montjoly-fc-3": "gymnase-kourou",
+  "futsal-futsal-feminin-regional-1-2026-12-17-aask-nst51-futsal-3": "gymnase-kourou",
+  "futsal-futsal-feminin-regional-1-2026-12-20-ascjq-loya-fc-2": "lafontaine-2",
+  "futsal-futsal-feminin-regional-1-2026-12-20-fenix-fc-fc-soula-2": "hall-hardjopawiro",
+  "futsal-futsal-feminin-regional-1-2026-12-20-yana-sport-elite-2-fc-family-2": "lafontaine-2",
+  "handball-prenationale-masculine-2026-12-11-union-sportive-et-litteraire-de-montjoly-handball-association-remire-hand-ball-king": "hall-kevin-seraphin",
+  "handball-prenationale-masculine-2026-12-12-asc-le-geldar-de-kourou-association-montabo-athletic-club": "gymnase-kourou",
+  "handball-prenationale-masculine-2026-12-12-asc-ara-de-macouria-union-sportive-de-matoury": "hall-francois-bartel",
+  "handball-prenationale-masculine-2026-12-12-association-jeunesse-sportive-educative-cosma-hand": "lafontaine",
+  "handball-prenationale-masculine-2026-12-17-association-remire-hand-ball-king-asc-le-geldar-de-kourou": "hall-kevin-seraphin",
+  "handball-prenationale-masculine-2026-12-18-association-montabo-athletic-club-asc-ara-de-macouria": "hall-kevin-seraphin",
+  "handball-prenationale-masculine-2026-12-19-union-sportive-de-matoury-association-jeunesse-sportive-educative": "gymnase-paul-emile-bienvenu",
+  "handball-prenationale-masculine-2026-12-19-cosma-hand-union-sportive-et-litteraire-de-montjoly-handball": "hall-municipal-saint-laurent",
+  "handball-prenationale-feminine-2026-12-11-union-sportive-et-litteraire-de-montjoly-handball-association-remire-hand-ball-king": "hall-kevin-seraphin",
+  "handball-prenationale-feminine-2026-12-12-asc-ara-de-macouria-union-sportive-de-matoury": "hall-francois-bartel",
+  "handball-prenationale-feminine-2026-12-12-association-jeunesse-sportive-educative-cosma-hand": "csd-cayenne",
+  "handball-prenationale-feminine-2026-12-17-association-remire-hand-ball-king-asc-le-geldar-de-kourou": "hall-kevin-seraphin",
+  "handball-prenationale-feminine-2026-12-19-union-sportive-de-matoury-association-jeunesse-sportive-educative": "gymnase-paul-emile-bienvenu",
+  "handball-prenationale-feminine-2026-12-19-cosma-hand-union-sportive-et-litteraire-de-montjoly-handball": "hall-municipal-saint-laurent",
+  "handball-excellence-masculine-2026-12-10-union-sportive-et-litteraire-de-montjoly-handball-association-jeunesse-sportive-educative": "hall-kevin-seraphin",
+  "handball-excellence-masculine-2026-12-10-union-sportive-de-matoury-association-remire-hand-ball-king": "hall-kevin-seraphin",
+  "handball-excellence-masculine-2026-12-15-asc-le-geldar-de-kourou-union-sportive-de-matoury": "gymnase-kourou",
+  "handball-excellence-masculine-2026-12-16-association-remire-hand-ball-king-union-sportive-et-litteraire-de-montjoly-handball": "hall-vieux-chemin",
+  "handball-excellence-masculine-2026-12-18-association-jeunesse-sportive-educative-asc-ara-de-macouria": "hall-kevin-seraphin",
+  "handball-excellence-feminine-2026-12-10-union-sportive-de-matoury-asc-le-geldar-de-kourou": "gymnase-paul-emile-bienvenu",
+  "handball-excellence-feminine-2026-12-15-asc-le-geldar-de-kourou-asc-ara-de-macouria": "gymnase-kourou",
+  "handball-excellence-feminine-2026-12-21-union-sportive-de-matoury-femina-handball-club": "gymnase-paul-emile-bienvenu",
+  "basketball-pre-nationale-masculine-2026-12-22-asl-sport-guyanais-usl-montjoly": "csd-cayenne",
+  "basketball-pre-nationale-masculine-2026-12-11-usl-montjoly-asc-le-cygne": "hall-vieux-chemin",
+  "basketball-pre-nationale-masculine-2026-12-12-cos-maroni-basket-ball-union-sportive-amerique-du-sud": "gymnase-maximin-noel",
+  "basketball-pre-nationale-masculine-2026-12-12-asl-sport-guyanais-asc-matoury-88": "csd-cayenne",
+  "basketball-pre-nationale-masculine-2026-12-14-asam-asc-rou-kou": "hall-francois-bartel",
+  "basketball-pre-nationale-feminine-2026-12-12-us-sinnamary-usl-montjoly": "hall-departemental-sinnamary",
+  "basketball-pre-nationale-feminine-2026-12-12-asl-sport-guyanais-asc-tours": "csd-cayenne",
+  "volleyball-volley-senior-feminin-poule-a-2026-12-12-staf-club-uslm-3": "hall-hardjopawiro",
+  "volleyball-volley-senior-feminin-poule-a-2026-12-21-team-ste-rose-phoenix-uslm-3": "hall-kevin-seraphin",
+  "volleyball-volley-senior-feminin-poule-b-2026-12-12-csvbm-challenger-team-ste-rose-united": "lafontaine",
+  "volleyball-volley-senior-masculin-poule-a-2026-12-12-aecg-2-csvbm-1": "hall-hardjopawiro",
+  "volleyball-volley-senior-masculin-poule-a-2026-12-12-uslm-1-blue-one": "hall-hardjopawiro",
+  "volleyball-volley-senior-masculin-poule-a-2026-12-12-vbc-kourou-cosma": "gymnase-maximin-noel",
+  "volleyball-volley-senior-masculin-poule-a-2026-12-14-team-ste-rose-uslm-1": "hall-kevin-seraphin",
+  "volleyball-volley-senior-masculin-poule-b-2026-12-12-asjm-aecg-1": "hall-hardjopawiro",
+  "basketball-coupe-de-la-ctg-masculine-2026-12-15-asc-le-cygne-asl-sport-guyanais": "csd-cayenne",
+  "basketball-coupe-de-la-ctg-masculine-2026-12-19-usl-montjoly-asc-matoury-88": "hall-vieux-chemin",
+  "basketball-coupe-de-la-ctg-masculine-2026-12-19-cos-maroni-basket-ball-asc-rou-kou": "gymnase-maximin-noel",
+  "basketball-coupe-de-la-ctg-masculine-2026-12-19-asc-tours-asam": "csd-cayenne"
+ }
+}
