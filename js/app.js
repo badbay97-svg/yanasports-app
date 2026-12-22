@@ -216,7 +216,7 @@ function majBandeau() {
 function utiliser(paquet) {
   etat.paquet = paquet;
   const config = paquet.config || {};
-  etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources, evenements: config.evenements, photos: config.photos, logos: config.logos, clubs: config.clubs, actus: config.actus });
+  etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources, evenements: config.evenements, photos: config.photos, logos: config.logos, clubs: config.clubs, actus: config.actus, lieux: config.lieux });
   etat.favoris = mettreAJourFavoris(etat.modele.anciensIds); // équipes renommées : toujours suivies
   definirFavoris(etat.favoris);
   etat.contact = config.contact || {};

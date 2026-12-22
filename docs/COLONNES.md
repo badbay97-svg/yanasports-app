@@ -161,6 +161,8 @@ Autres noms de colonnes acceptés : `equipe_id`, `commentaire`.
 
 ## 5. `Lieux`
 
+**Sans cet onglet**, l'application lit `config/lieux.json` : les lieux relevés sur les sites des fédérations et, pour chaque match, le lieu correspondant (identifiant du match, à la fin de son adresse). Si la feuille donne un `lieu_id`, c'est la feuille qui compte. Si la date d'un match change, son lieu disparaît : il faut le relever de nouveau.
+
 Stades, gymnases, salles.
 
 | Colonne | Obligatoire | Description | Exemple |

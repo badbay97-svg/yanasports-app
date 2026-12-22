@@ -8,8 +8,8 @@ const lire = chemin => fs.readFileSync(new URL(chemin, racine), 'utf8');
 const sw = lire('sw.js');
 const coquille = [...sw.match(/const COQUILLE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
 
-test('Version du cache : yanasports-v17', () => {
-  assert.match(sw, /const CACHE = 'yanasports-v17'/);
+test('Version du cache : yanasports-v18', () => {
+  assert.match(sw, /const CACHE = 'yanasports-v18'/);
 });
 
 test('Page de test des photos (exemples/) : jamais mise en cache, jamais indexée, jamais liée depuis l’application', () => {
@@ -72,7 +72,8 @@ import zlib from 'node:zlib';
 // Puis à 66 Ko (logos des clubs : image, repli sur les initiales, mini-logos des classements — environ 1,5 Ko).
 // Puis à 72 Ko (cadrage réglable et ses 31 réglages, bandes de sport, affiches de la semaine, vignettes des clubs — environ 6 Ko).
 // Puis à 76 Ko (noms des équipes, clubs et favoris par club : config/clubs.json et js/clubs.js — environ 4 Ko).
-test('Accueil léger : 76 Ko compressés au plus (hors photos et police)', () => {
+// 22 décembre 2026 : plafond passé de 76 à 80 Ko pour config/lieux.json (3 Ko pour 99 matchs). Pour toute la saison, mettre les lieux dans la feuille.
+test('Accueil léger : 80 Ko compressés au plus (hors photos et police)', () => {
   // Modules chargés au démarrage : app.js et ses imports statiques (les autres pages se chargent à l'ouverture)
   const vus = new Set();
   const suivre = f => {
@@ -84,7 +85,7 @@ test('Accueil léger : 76 Ko compressés au plus (hors photos et police)', () =>
   const fichiers = ['index.html', 'css/app.css', 'manifest.webmanifest', ...vus,
     ...fs.readdirSync(new URL('config/', racine)).filter(f => f.endsWith('.json')).map(f => `config/${f}`)];
   const total = fichiers.reduce((s, f) => s + zlib.gzipSync(fs.readFileSync(new URL(f, racine)), { level: 9 }).length, 0);
-  assert.ok(total <= 76 * 1024, `${(total / 1024).toFixed(1)} Ko compressés`);
+  assert.ok(total <= 80 * 1024, `${(total / 1024).toFixed(1)} Ko compressés`);
 });
 
 test('Logo officiel : source intacte, versions légères, icônes et en-tête', async () => {

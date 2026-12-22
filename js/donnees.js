@@ -192,16 +192,18 @@ export async function chargerReglages() {
   // Choix des photos par emplacement : config/photos-choix.json (voir docs/PHOTOS-PLACEMENTS.md)
   // Cadrage réglé à la main : config/photos-cadrage.json (voir docs/CADRAGE-PHOTOS.md)
   // Actus publiées sans la feuille : config/actus.json (pas en démonstration)
+  // Lieux des matchs relevés sur les sites des fédérations : config/lieux.json (pas en démonstration)
   // Noms des équipes et clubs : config/clubs.json (pas en démonstration ; voir docs/GUIDE-FEUILLE.md)
   // Contact (config/contact.json) : adresse de la phrase sur les logos (page Plus), cachée tant qu'elle est vide
   // Logos des clubs : logos/logos.json (identifiant de l'équipe → fichier), écrit par outils/preparer-logos.mjs
-  const [sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, actus, logos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
+  const [sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, actus, lieux, logos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
     facultatif('config/calendriers-attendus.json'), facultatif('config/evenements.json'), facultatif('config/zones-classement.json'),
     facultatif(modeDemo() ? 'photos/demo/catalogue.json' : 'photos/catalogue.json'), facultatif('config/photos-choix.json'), facultatif('config/photos-cadrage.json'), facultatif('config/contact.json'),
     modeDemo() ? null : facultatif('config/clubs.json'),
     modeDemo() ? {} : facultatif('config/actus.json'),
+    modeDemo() ? {} : facultatif('config/lieux.json'),
     modeDemo() ? {} : facultatif('logos/logos.json')]);
-  return { sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, actus, logos };
+  return { sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, actus, lieux, logos };
 }
 
 // Lit un onglet.
@@ -274,7 +276,8 @@ export function ecrireMemoire(paquet) {
 // À partir des textes CSV, construit des objets reliés entre eux
 // et la liste des alertes (équipe inconnue, date illisible, etc.).
 // options = { regles: contenu de config/regles-classement.json, sources: contenu de config/sources.json,
-//   clubs: contenu de config/clubs.json (noms affichés et clubs), actus: contenu de config/actus.json }
+//   clubs: contenu de config/clubs.json (noms affichés et clubs), actus: contenu de config/actus.json,
+//   lieux: contenu de config/lieux.json (lieux, et lieu de chaque match) }
 export function construireModele(textes, options = {}) {
   const t = {};
   const actusFichier = (options.actus && options.actus.actus) || [];
@@ -340,6 +343,12 @@ export function construireModele(textes, options = {}) {
     id: l.id, nom: l.nom, commune: l.commune, adresse: l.adresse,
     lat: nombre(l.latitude), lon: nombre(l.longitude),
   })));
+  // Lieux de config/lieux.json : ils complètent l'onglet Lieux, sans jamais le remplacer
+  const lieuxFichier = (options.lieux && options.lieux.lieux) || {};
+  const lieuDuMatch = (options.lieux && options.lieux.matchs) || {};
+  for (const [id, l] of Object.entries(lieuxFichier)) {
+    if (!lieux.has(id)) lieux.set(id, { id, nom: l.nom, commune: l.commune, adresse: l.adresse, lat: nombre(l.latitude), lon: nombre(l.longitude) });
+  }
 
   // Sports (liste par défaut si l'onglet est vide)
   const lignesSports = t.Sports.filter(s => s.id).length ? t.Sports : SPORTS_PAR_DEFAUT;
@@ -518,7 +527,7 @@ export function construireModele(textes, options = {}) {
       id, competition: comp, sport: sports.get(comp.sportId) || null,
       journee: m.journee, date, heureInconnue,
       domicile: cote(m.domicile), exterieur: cote(m.exterieur),
-      lieu: lieux.get(m.lieu_id) || null,
+      lieu: lieux.get(m.lieu_id) || lieux.get(lieuDuMatch[id]) || null,
       scoreDom, scoreExt,
       tabDom: nombre(m.tab_dom) ?? (tab ? tab[0] : null), tabExt: nombre(m.tab_ext) ?? (tab ? tab[1] : null),
       detail: m.detail, statut, forfait, penalite, forfaitSignale,
