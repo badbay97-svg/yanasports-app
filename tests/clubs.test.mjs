@@ -110,7 +110,7 @@ Futsal Régional 2,2026-12-02,20:00,A.S MORTIN 2,DIALYZ TEAM 2,2,0,terminé,J1,f
 test('Page d’un club : un bloc par équipe et par compétition, même sans match à venir', () => maintenant(() => {
   const html = vue(vueClub, 'br-kourou');
   assert.equal((html.match(/class="club-section"/g) || []).length, 3);
-  assert.equal((html.match(/class="club-competition"/g) || []).length, 4);
+  assert.equal((html.match(/<section class="club-competition"/g) || []).length, 4);
   for (const t of ['Futsal Régional 1', 'Futsal Régional 2', 'Coupe de Guyane futsal', 'Futsal féminin Régional 1', 'Derniers résultats', '1er sur']) assert.ok(html.includes(t), t);
   assert.ok(html.includes('Pas de match à venir.'));
   assert.doesNotMatch(html, /KOUROU [34]\b/);
