@@ -36,6 +36,7 @@ Décision du 22 décembre 2026. À chaque relevé, comparez points, buts et ordr
 - **Règle de l'association (22 décembre 2026) :** un match de septembre à novembre passé, sans score ni autre mention, est affiché « Reporté ». Sa fiche dit « Match reporté à une date ultérieure. La nouvelle date n'est pas encore connue. » Décembre n'est pas concerné. Un match qui porte déjà une mention (« score à vérifier », forfait…) n'est pas touché.
 - **Le mieux :** écrire `reporté` dans la colonne `statut` de la feuille. Quand la nouvelle date est connue, changer la date et remettre `à venir`.
 - **Sans toucher la feuille :** une ligne dans `config/corrections.json` (compétition, date et équipes écrites comme dans la feuille). Elle ne sert que si la feuille dit encore « à venir » : un score, un statut ou une nouvelle date dans la feuille l'emporte toujours. Un nouveau relevé qui réécrit « à venir » ne la défait pas.
+- Le même fichier accepte un score reçu avant la mise à jour de la feuille : `"statut": "terminé", "score_dom": 20, "score_ext": 32`. À recopier ensuite dans la feuille.
 - La liste est visible dans **Plus › Vérifier la feuille**.
 
 ## 1 sexies. Noms affichés des compétitions
