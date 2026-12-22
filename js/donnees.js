@@ -366,6 +366,9 @@ export function construireModele(textes, options = {}) {
   // Colonne « lieu » de Matchs : le nom du lieu, en toutes lettres. S'il est connu, la fiche ajoute adresse et carte ;
   // sinon le nom est affiché tel quel.
   const lieuxParNom = new Map([...lieux.values()].map(l => [normaliser(l.nom), l]));
+  for (const [id, l] of Object.entries(lieuxFichier)) for (const n of l.autres_noms || []) {
+    if (!lieuxParNom.has(normaliser(n))) lieuxParNom.set(normaliser(n), lieux.get(id));
+  }
   const lieuEcrit = texte => { const v = (texte || '').trim(); return v ? (lieux.get(v) || lieuxParNom.get(normaliser(v)) || { id: '', nom: v, lat: null, lon: null }) : null; };
 
   // Sports (liste par défaut si l'onglet est vide)

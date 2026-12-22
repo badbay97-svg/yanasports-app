@@ -1,5 +1,5 @@
 {
- "_aide": "Stades et salles : nom, adresse, commune, latitude, longitude (sans coordonnées, la carte cherche par le nom). Le lieu de chaque match est écrit dans la feuille, onglet Matchs, colonne « lieu », avec le même nom qu'ici ; un nom absent d'ici est affiché tel quel, sans adresse. Relevé sur les sites des fédérations le 22 décembre 2026.",
+ "_aide": "Stades et salles : nom, adresse, commune, latitude, longitude (sans coordonnées, la carte cherche par le nom). Le lieu de chaque match est écrit dans la feuille, onglet Matchs, colonne « lieu », avec le même nom qu'ici ; un nom absent d'ici est affiché tel quel, sans adresse. autres_noms : anciennes écritures encore présentes dans la feuille, remplacées à l'affichage par « nom ». Relevé sur les sites des fédérations le 22 décembre 2026.",
  "lieux": {
   "annexe-daniel-sinai": {
    "nom": "Annexe du stade Daniel Sinaï",
@@ -41,7 +41,8 @@
    "longitude": -52.32089
   },
   "gymnase-kourou": {
-   "nom": "Gymnase du complexe omnisports",
+   "nom": "Complexe omnisports de Kourou",
+   "autres_noms": ["Gymnase du complexe omnisports"],
    "adresse": "Rue Justin Catayée",
    "commune": "Kourou",
    "latitude": 5.162965,
