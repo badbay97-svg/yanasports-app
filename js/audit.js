@@ -188,6 +188,7 @@ export function auditer(M, { sources = {}, attendus = {}, maintenant = new Date(
     date: maintenant,
     total: M.matchs.length,
     masquees: (M.competitionsMasquees || []).reduce((n, c) => n + c.lignes, 0),
+    retirees: M.equipesRetirees || [],
     calendriers, incomplets: calendriers.filter(c => !c.ignoree && !c.complet),
     enRetard, nEnRetard: enRetard.reduce((n, g) => n + g.matchs.length, 0),
     enRetardMasquees, nEnRetardMasquees: enRetardMasquees.reduce((n, g) => n + g.matchs.length, 0),
@@ -229,6 +230,7 @@ export function rapportMarkdown(a, { lecture = '', dateTexte = '' } = {}) {
   L.push(`# Audit de la feuille Yanasports — ${dateTexte}`, '');
   L.push(`Lecture seule : la feuille n’a pas été modifiée. ${lecture}`, '');
   L.push(`**${a.total} lignes de matchs** lues${a.masquees ? ` (+ ${a.masquees} lignes de compétitions masquées, non contrôlées)` : ''}.`, '');
+  if (a.retirees.length) L.push(`Équipes retirées (forfait général), matchs ignorés : ${a.retirees.map(r => `${r.equipe}, ${r.competition} (${r.lignes})`).join(' ; ')}.`, '');
   L.push('## En bref', '');
   for (const x of enBref(a)) L.push(`- ${x}`);
   L.push('');

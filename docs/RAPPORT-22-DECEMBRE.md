@@ -41,3 +41,16 @@ Les originaux du mail ne sont pas dans `logos/originaux/` sur le PC. Avant d'y r
 - L'article est dans `config/actus.json`, qui s'ajoute à l'onglet `Actus`. Mode d'emploi : [GUIDE-FEUILLE.md](GUIDE-FEUILLE.md), partie 3.
 - Il apparaît aussi sur l'accueil, « À la une ». Le titre peut prendre 3 lignes au lieu de 2.
 - Corrigé : une actu datée d'un jour sans heure s'affichait à la veille.
+
+## Équipes en forfait général retirées (cache v17)
+
+| Équipe | Compétitions | Lignes ignorées |
+|---|---|---|
+| Regina A.C., futsal masculin | Futsal Régional 2 et Coupe de Guyane futsal | 25 |
+| Loya F.C., football | Régional 3 | 22 |
+
+- Leurs matchs joués ne comptent plus non plus : 7 pour Regina A.C. au total, dont la coupe perdue 2-20 contre Zénith. Ce résultat n'est donc plus affiché pour Zénith. Pour le remettre : retirer la ligne « Coupe de Guyane futsal » de `equipes_retirees` dans `config/sources.json`.
+- Les lignes restent dans la feuille. Les forfaits affichés passent de 37 à 9.
+- Les classements du Régional 3 et du Futsal Régional 2 changent, dans le même sens que la FFF, qui retire aussi ces matchs.
+- Restent dans l'application : Regina A.C. au futsal féminin (8 matchs joués) et Loya F.C. au futsal masculin et féminin.
+- Quatre forfaits n'indiquent toujours pas l'équipe fautive : US St-Elie – Yana Sport Elite (Régional 3, 3 octobre), Montjoly F.C. – ASC Agouado (Futsal Régional 1, 15 novembre), Montjoly F.C. 2 – BR Kourou 2 (Futsal Régional 2, 23 octobre), Yana Sport Elite – F.C. Oyapock (Futsal Régional 2, 6 décembre).

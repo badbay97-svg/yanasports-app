@@ -155,6 +155,21 @@ test('Colonne sport : « basket » et « volley » reconnus, avec leur barème (
   assert.equal(B.alertes.length, 0);
 });
 
+test('Équipes retirées (forfait général) : matchs ignorés, joués compris, dans la seule compétition citée', () => {
+  const X = construireModele({ Matchs: 'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n' +
+    'Futsal Régional 2,05/11/2026,20:00,REGINA A. C.,ZENITH,1,6,terminé,,futsal\n' +
+    'Futsal Régional 2,12/11/2026,20:00,AASK,REGINA A. C.,,,forfait [ext:FORFAIT GÉNÉRAL],,futsal\n' +
+    'Futsal Régional 2,19/11/2026,20:00,AASK,ZENITH,2,1,terminé,,futsal\n' +
+    'Futsal féminin Régional 1,19/11/2026,20:00,REGINA A. C. 2,AASK,2,1,terminé,,futsal\n' +
+    'Régional 3,19/11/2026,20:00,LOYA F.C.,CLUB A,,,forfait [dom:FORFAIT GÉNÉRAL],,football\n' +
+    'Futsal Régional 2,26/11/2026,20:00,LOYA F.C.,AASK,2,2,terminé,,futsal\n' }, { regles, sources, clubs: JSON.parse(fs.readFileSync(new URL('../config/clubs.json', import.meta.url), 'utf8')) });
+  assert.equal(X.matchs.length, 3);
+  for (const id of ['futsal-m-regina-ac', 'football-m-loya-fc']) assert.ok(!X.equipes.has(id), id);
+  for (const id of ['futsal-f-regina-ac', 'futsal-m-loya-fc']) assert.ok(X.equipes.has(id), id);
+  assert.deepEqual(X.equipesRetirees.map(r => r.lignes), [2, 0, 1]);
+  assert.equal(X.alertes.length, 0);
+});
+
 test('Compétitions masquées (config/sources.json) : ignorées, sans alerte', () => {
   const X = construireModele({ Matchs: 'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n' +
     'Prénationale masculine,05/11/2026,20:00,HAND A,HAND B,30,25,terminé,J1,handball\n' +

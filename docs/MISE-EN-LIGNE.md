@@ -105,6 +105,6 @@ indique comment chaque onglet a été lu.
 
 | Fichier | Ce qu'on y règle |
 |---|---|
-| `config/sources.json` | Adresses des onglets ; source officielle affichée pour chaque sport, avec sa date de relevé ; `competitions_masquees` : compétitions de la feuille à ne pas afficher (aujourd'hui : Excellence masculine et féminine en handball) |
+| `config/sources.json` | Adresses des onglets ; source officielle affichée pour chaque sport, avec sa date de relevé ; `competitions_masquees` : compétitions de la feuille à ne pas afficher (aujourd'hui : Excellence masculine et féminine en handball) ; `equipes_retirees` : équipes en forfait général |
 | `config/regles-classement.json` | Points (victoire, nul, défaite), forfaits, ordre de départage, par sport ou par compétition |
 | `js/config.js` | E-mail de signalement, mentions légales, mesure d'audience (désactivée) |

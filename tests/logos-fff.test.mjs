@@ -21,9 +21,9 @@ test('noms : minuscules, sans accents, sans ponctuation, sans AS/ASC/US/FC', () 
   assert.ok(!memeNom('ASC Agouado', 'ASC AGOUADO 2000'));
 });
 
-test('clubs : 86 équipes de football et de futsal, regroupées par club (les « 2 », « 3 » avec leur club)', () => {
+test('clubs : 84 équipes de football et de futsal, regroupées par club (les « 2 », « 3 » avec leur club)', () => {
   const clubs = construireClubs(ATTENDUS);
-  assert.equal(clubs.reduce((t, c) => t + c.equipes.length, 0), 86);
+  assert.equal(clubs.reduce((t, c) => t + c.equipes.length, 0), 84);
   assert.equal(clubs.length, 59);
   assert.equal(cleClub('futsal-m-montjoly-fc-2'), 'montjoly-fc');
   const yana = clubs.find(c => c.cle === 'yana-sport-elite');
