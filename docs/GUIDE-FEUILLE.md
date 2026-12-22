@@ -27,6 +27,10 @@ Colonne `lieu` de l'onglet `Matchs` : le nom du stade ou de la salle. Les noms c
 
 Où le lire : fiche du match sur le site de la FFF et de la FFHandball ; calendrier de la FFBB ; export du calendrier de la FFvolley (il donne aussi la salle des matchs joués). Même lieu, plusieurs écritures : « Vieux Chemin », « Hall de Montjoly » et « Hardjopawiro » = Hall Freddie et Yvane Hardjopawiro ; « CSD » = Centre sportif départemental Georges Donzenac ; « PEB » = Gymnase Paul-Émile Bienvenu ; « Complexe Kourou » = Gymnase du complexe omnisports.
 
+## 1 quater. Classements : coller aux classements officiels
+
+Décision du 22 décembre 2026. À chaque relevé, comparez points, buts et ordre avec le classement officiel. S'il reste un écart, il se règle dans `config/regles-classement.json`, partie `competitions` : `points_retires` (points enlevés à une équipe, chiffre du site officiel) et `resultats_retenus` (match compté autrement que son score). L'application le dit sous le tableau, sans motif. Notez chaque supposition dans la page Notion « Infos à préciser auprès des ligues ».
+
 ## 1 bis. Noms des équipes : pas de numéro
 
 **Règle (décision de l'association, 21 décembre 2026).** On raisonne par club, sport et genre (féminin si le nom de la compétition contient « féminin », sinon masculin).
@@ -50,7 +54,7 @@ Si un nom affiché change, ajoutez aussi l'ancien et le nouvel identifiant dans 
 
 ## 2. Les forfaits : défaite à 0 point
 
-**Règle (décision de l'association, 15 décembre 2026) :** un forfait compte comme une **défaite à 0 point** pour l'équipe qui a déclaré forfait. L'autre équipe gagne le match (4 points en football, futsal et handball ; 3 points en football Régional 1 masculin).
+**Règle (décision de l'association, 15 décembre 2026) :** un forfait compte comme une **défaite à 0 point** pour l'équipe qui a déclaré forfait. L'autre équipe gagne le match (3 points en football ; 4 points en futsal et handball).
 
 **Pour que le match compte, la feuille doit dire quelle équipe a déclaré forfait.** Sinon le match n'est **pas compté**, et un encadré sous le classement le liste : « Classement calculé sans N matchs (forfait sans équipe précisée) ». La liste complète est dans **Plus › Vérifier la feuille** et dans le rapport de `outils/audit.mjs`.
 
@@ -110,5 +114,5 @@ Retirées au 22 décembre 2026 : Regina A.C. (futsal masculin : Futsal Régional
 
 ## Pas nécessaire pour l'instant
 
-- **Onglet `Competitions`** : inutile. L'application crée les compétitions à partir des noms de `Matchs`, avec le bon barème : 4-2-1 pour le football, le futsal et le handball ; 3-1-0 pour le Régional 1 masculin de football.
+- **Onglet `Competitions`** : inutile. L'application crée les compétitions à partir des noms de `Matchs`, avec le bon barème : 3-1-0 pour le football ; 4-2-1 pour le futsal et le handball.
 - **Source et date de mise à jour** : réglées par sport dans `config/sources.json` (ex. « Site des épreuves de la FFF », relevé le 8 décembre). Une colonne `maj_utc` dans `Matchs` permettra plus tard une date par match.

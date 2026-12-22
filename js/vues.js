@@ -327,6 +327,14 @@ function vueClassement(M, comp, matchs, configZones = {}) {
   const legendeAbbr = h`<p class="legende">Pts : points · J : joués · G : gagnés${sansNuls ? '' : ' · N : nuls'} · P : perdus · Diff : différence ${unite}. Barème : ${baremeTexte(comp.regle, sansNuls)}.
     ${aConfirmer.length ? h`<br><strong>À confirmer avec la ligue :</strong> ${aConfirmer.join(', ')}.` : ''}</p>`;
   const encartBareme = comp.regle.note ? h`<div class="encart encart-info" role="note"><p><strong>À savoir sur les points.</strong> ${comp.regle.note}</p></div>` : '';
+  // Points retirés et résultats comptés autrement que le score affiché : dits sous le tableau, sans motif
+  const retires = calcule.filter(l => l.retires);
+  const corriges = comptes.filter(m => m.retenu);
+  const LETTRES = { V: 'victoire', N: 'nul', D: 'défaite', P: 'défaite', F: 'défaite' };
+  const notesPoints = (retires.length || corriges.length) ? h`<div class="encart encart-info" role="note">
+    ${retires.length ? h`<p><strong>Points retirés :</strong> ${retires.map(l => `${l.equipe.nomCourt || l.equipe.nom} −${l.retires}`).join(' · ')}.</p>` : ''}
+    ${corriges.map(m => h`<p><strong>Compté autrement que le score :</strong> <a href="#/match/${encodeURIComponent(m.id)}">${m.domicile.texte} – ${m.exterieur.texte}</a> (${LETTRES[m.retenu.dom]} pour ${m.domicile.texte}, ${LETTRES[m.retenu.ext]} pour ${m.exterieur.texte}).</p>`)}
+  </div>` : '';
   // Matchs laissés hors du calcul : forfait sans équipe précisée, ou forfait « à rejouer »
   // (compétition réglée avec forfait_compte = false). On affiche l'écart au lieu de deviner.
   const sansCote = matchs.filter(m => m.statut === 'forfait' && !m.forfait);
@@ -348,7 +356,8 @@ function vueClassement(M, comp, matchs, configZones = {}) {
   const blocCalcule = (legende) => h`
     ${encartBareme}
     ${avertissement}
-    ${tableau(calcule, { legende, sansNuls, unite, forme, zones })}`;
+    ${tableau(calcule, { legende, sansNuls, unite, forme, zones })}
+    ${notesPoints}`;
   const piedCalcul = { libelle: 'Classement calculé d’après les scores', maj: majCalcul };
 
   if (!calcule.length && !officiel) return { html: etatVide('Pas encore de classement : aucun match dans le calendrier.', { dessin: 'classement' }), pied: null };

@@ -26,7 +26,8 @@ const M = construireModele({ Matchs: MATCHS }, { regles, sources });
 
 test('Fichiers de réglages : JSON valide, adresse publiée pour Matchs', () => {
   assert.match(sources.onglets.Matchs, /^https:\/\/docs\.google\.com\/spreadsheets\/d\/e\/.+output=csv/);
-  for (const s of ['football', 'futsal', 'handball']) {
+  assert.deepEqual([regles.sports.football.victoire, regles.sports.football.nul, regles.sports.football.defaite], [3, 1, 0]);
+  for (const s of ['futsal', 'handball']) {
     const r = regles.sports[s];
     assert.deepEqual([r.victoire, r.nul, r.defaite], [4, 2, 1], s);
     assert.equal(r.forfait_compte, true, s);
@@ -35,7 +36,7 @@ test('Fichiers de réglages : JSON valide, adresse publiée pour Matchs', () => 
   for (const s of ['basketball', 'volleyball']) assert.equal(regles.sports[s].forfait_compte, true, s);
 });
 
-test('Régional 1 de football : barème 3-1-0 (22/12/2026) ; les autres compétitions restent en 4-2-1', () => {
+test('Football : barème 3-1-0 dans toutes les compétitions (22/12/2026) ; futsal et handball en 4-2-1', () => {
   const comp = M.competitions.find(c => c.nom === 'Régional 1');
   assert.deepEqual([comp.regle.victoire, comp.regle.nul, comp.regle.defaite], [3, 1, 0]);
   assert.ok(!comp.regle.note, 'pas d’encart au-dessus du classement');
@@ -43,7 +44,7 @@ test('Régional 1 de football : barème 3-1-0 (22/12/2026) ; les autres compéti
   const N = construireModele({ Matchs: `competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n${autres.map(c =>
     `${c},2026-12-02,20:00,CLUB A,CLUB B,2,0,terminé,J1,${/^Futsal/.test(c) ? 'futsal' : /^Pr/.test(c) ? 'handball' : 'football'}`).join('\n')}\n` }, { regles, sources: {} });
   assert.equal(N.competitions.length, autres.length);
-  for (const c of N.competitions) assert.deepEqual([c.regle.victoire, c.regle.nul, c.regle.defaite], [4, 2, 1], c.nom);
+  for (const c of N.competitions) assert.deepEqual([c.regle.victoire, c.regle.nul, c.regle.defaite], c.sportId === 'football' ? [3, 1, 0] : [4, 2, 1], c.nom);
   assert.equal(comp.regle.forfaitCompte, true);
   assert.equal(comp.regle.forfait, 0);
   assert.ok(!comp.regle.aConfirmer.includes('forfait'));

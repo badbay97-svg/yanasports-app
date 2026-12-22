@@ -40,8 +40,8 @@ const E = { A: eq('A'), B: eq('B'), C: eq('C'), D: eq('D') };
 const match = (d, e, sd, se, statut = 'termine', forfait = null) =>
   ({ domicile: { equipe: E[d] }, exterieur: { equipe: E[e] }, scoreDom: sd, scoreExt: se, statut, forfait });
 
-test('Football 4-2-1-0 : victoire 4, nul 2, défaite 1, forfait 0', () => {
-  const regle = { ...POINTS_PAR_DEFAUT.football, departage: [] };
+test('Futsal 4-2-1-0 : victoire 4, nul 2, défaite 1, forfait 0', () => {
+  const regle = { ...POINTS_PAR_DEFAUT.futsal, departage: [] };
   const c = calculerClassement([
     match('A', 'B', 2, 0), match('C', 'D', 1, 1), match('A', 'C', 0, 3),
     match('B', 'D', 3, 0, 'forfait', 'ext'),
@@ -85,7 +85,7 @@ test('Volley-ball : 3-0/3-1 → 3-0 ; 3-2 → 2-1', () => {
 test('Comparaison avec le classement officiel', () => {
   const regle = { ...POINTS_PAR_DEFAUT.football, departage: [] };
   const calc = calculerClassement([match('A', 'B', 1, 0)], regle);
-  assert.deepEqual(comparerAvecOfficiel([{ equipe: E.A, rang: 1, points: 4, joues: 1 }, { equipe: E.B, rang: 2, points: 1, joues: 1 }], calc), []);
+  assert.deepEqual(comparerAvecOfficiel([{ equipe: E.A, rang: 1, points: 3, joues: 1 }, { equipe: E.B, rang: 2, points: 0, joues: 1 }], calc), []);
   const ecarts = comparerAvecOfficiel([{ equipe: E.A, rang: 1, points: 5, joues: 1 }], calc);
   assert.equal(ecarts.length, 2); // écart de points pour A, B absente
 });

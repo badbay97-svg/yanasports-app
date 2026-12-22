@@ -15,8 +15,9 @@
 // v17 : équipes en forfait général retirées (config/sources.json, equipes_retirees).
 // v18 : lieux des matchs (config/lieux.json).
 // v19 : lieu de chaque match lu dans la feuille (colonne lieu) ; config/lieux.json garde les adresses.
+// v20 : classements alignés sur les classements officiels (football en 3-1-0, points retirés).
 
-const CACHE = 'yanasports-v19';
+const CACHE = 'yanasports-v20';
 // Logos des clubs (logos/) : même règle, réseau d'abord ; chaque logo affiché une fois reste
 // disponible hors connexion. Un logo jamais vu ni joignable : l'image échoue et les initiales s'affichent.
 const COQUILLE = [

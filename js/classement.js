@@ -3,7 +3,7 @@
 
 // Points par défaut si les colonnes de l'onglet Competitions sont vides.
 export const POINTS_PAR_DEFAUT = {
-  football:   { bareme: 'standard', victoire: 4, nul: 2, defaite: 1, forfait: 0 },
+  football:   { bareme: 'standard', victoire: 3, nul: 1, defaite: 0, forfait: 0 },
   futsal:     { bareme: 'standard', victoire: 4, nul: 2, defaite: 1, forfait: 0 },
   handball:   { bareme: 'standard', victoire: 4, nul: 2, defaite: 1, forfait: 0 },
   basketball: { bareme: 'standard', victoire: 2, nul: 1, defaite: 1, forfait: 0 },
@@ -41,6 +41,11 @@ export function matchCompte(m, avant = null) {
 // Points gagnés par chaque équipe dans un match. Renvoie [ptsDom, ptsExt, resultatDom, resultatExt]
 // où resultat vaut 'V' (victoire), 'N' (nul), 'D' (défaite) ou 'F' (forfait).
 export function pointsDuMatch(m, regle) {
+  // Résultat retenu au classement officiel, différent du score affiché (config/regles-classement.json, resultats_retenus)
+  if (m.retenu) {
+    const pts = r => ({ V: regle.victoire, N: regle.nul, D: regle.defaite, F: regle.forfait, P: regle.penalite ?? regle.forfait })[r];
+    return [pts(m.retenu.dom), pts(m.retenu.ext), m.retenu.dom, m.retenu.ext];
+  }
   if (m.forfait) {
     if (m.forfait === 'les_deux') return [regle.forfait, regle.forfait, 'F', 'F'];
     if (m.forfait === 'dom') return [regle.forfait, regle.victoire, 'F', 'V'];
@@ -60,6 +65,12 @@ export function pointsDuMatch(m, regle) {
                     : [regle.defaiteCourte, regle.victoireCourte, 'D', 'V'];
   }
   return domGagne ? [regle.victoire, regle.defaite, 'V', 'D'] : [regle.defaite, regle.victoire, 'D', 'V'];
+}
+
+// Buts comptés pour chaque équipe : [pour, contre] à domicile, puis à l'extérieur.
+function butsDuMatch(m) {
+  const r = m.retenu || {};
+  return [r.butsDom || [m.scoreDom, m.scoreExt], r.butsExt || [m.scoreExt, m.scoreDom]];
 }
 
 function ligneVide(equipe) {
@@ -85,8 +96,9 @@ function miniTable(ids, matchs, regle) {
     const [pd, pe] = pointsDuMatch(m, regle);
     t[d].points += pd; t[e].points += pe;
     if (Number.isFinite(m.scoreDom) && Number.isFinite(m.scoreExt)) {
-      t[d].pour += m.scoreDom; t[d].contre += m.scoreExt;
-      t[e].pour += m.scoreExt; t[e].contre += m.scoreDom;
+      const [bd, be] = butsDuMatch(m);
+      t[d].pour += bd[0]; t[d].contre += bd[1];
+      t[e].pour += be[0]; t[e].contre += be[1];
     }
   }
   return t;
@@ -144,9 +156,12 @@ export function calculerClassement(matchs, regle, { avant = null } = {}) {
   const comptes = matchs.filter(m => matchCompte(m, avant));
   for (const m of comptes) {
     const [pd, pe, rd, re] = pointsDuMatch(m, regle);
-    ajouter(ligneDe(m.domicile.equipe), pd, rd, m.scoreDom, m.scoreExt);
-    ajouter(ligneDe(m.exterieur.equipe), pe, re, m.scoreExt, m.scoreDom);
+    const [bd, be] = butsDuMatch(m);
+    ajouter(ligneDe(m.domicile.equipe), pd, rd, ...bd);
+    ajouter(ligneDe(m.exterieur.equipe), pe, re, ...be);
   }
+  // Points retirés (décisions de la ligue) : config/regles-classement.json, points_retires
+  for (const [id, n] of regle.pointsRetires || []) if (lignes.has(id)) { lignes.get(id).points -= n; lignes.get(id).retires = n; }
   const departage = (regle.departage && regle.departage.length) ? regle.departage : DEPARTAGE_PAR_DEFAUT;
   const criteres = departage[0] === 'points' ? departage : ['points', ...departage];
   const tries = trier([...lignes.values()], criteres, comptes, regle);
