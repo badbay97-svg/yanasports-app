@@ -389,6 +389,8 @@ export function construireModele(textes, options = {}) {
       forfaitCompte: (c.forfait_compte ?? '') !== '' ? oui(c.forfait_compte) : (cfg.forfait_compte !== undefined ? !!cfg.forfait_compte : true),
       aConfirmer: Array.isArray(cfg.a_confirmer) ? cfg.a_confirmer : [],
       note: typeof cfg.note === 'string' ? cfg.note : '',
+      // Points retirés et résultats repris du classement officiel (noms écrits comme dans la feuille)
+      pointsRetires: new Map(), retires: cfg.points_retires || {}, retenus: Array.isArray(cfg.resultats_retenus) ? cfg.resultats_retenus : [],
     };
   };
   const competitionsListe = t.Competitions.filter(c => c.id || c.nom).map(c => {
@@ -525,6 +527,8 @@ export function construireModele(textes, options = {}) {
 
     // Sans colonne id, on fabrique un identifiant stable : compétition + date + équipes (écriture de la feuille :
     // les liens de matchs déjà partagés ne changent pas quand un nom affiché change)
+    const memeNom = (a, b) => normaliser(a) === normaliser(b);
+    const retenu = comp.regle.retenus.find(r => r.date === m.date && memeNom(r.domicile, m.domicile) && memeNom(r.exterieur, m.exterieur));
     const id = m.id || cleSimple(`${comp.id} ${m.date_utc || m.date} ${m.domicile} ${m.exterieur}`).replace(/_/g, '-');
     matchs.push({
       id, competition: comp, sport: sports.get(comp.sportId) || null,
@@ -534,12 +538,24 @@ export function construireModele(textes, options = {}) {
       scoreDom, scoreExt,
       tabDom: nombre(m.tab_dom) ?? (tab ? tab[0] : null), tabExt: nombre(m.tab_ext) ?? (tab ? tab[1] : null),
       detail: m.detail, statut, forfait, penalite, forfaitSignale,
+      retenu: retenu && statut === 'termine' ? { dom: retenu.dom, ext: retenu.ext, butsDom: retenu.buts_dom, butsExt: retenu.buts_ext } : null,
       motif: motif && ['forfait_general', 'penalite', 'arrete', 'a_verifier'].includes(motif.type) ? motif : null,
       source: sources.get(m.source_id) || comp.source || sourcesSport.get(comp.sportId) || null,
       maj: lireDateSouple(m.maj_utc || m.maj)
         || (!m.source_id && !comp.source && sourcesSport.has(comp.sportId) ? sourcesSport.get(comp.sportId).maj : null),
       commentaire: m.commentaire, _ligne: m._ligne, _scores: [m.score_dom, m.score_ext],
     });
+  }
+
+  // Points retirés : du nom écrit dans la feuille à l'équipe
+  for (const m of t.Matchs) {
+    const comp = trouverCompetition(m, 'Matchs');
+    if (!comp) continue;
+    for (const nom of [m.domicile, m.exterieur]) for (const [n, pts] of Object.entries(comp.regle.retires)) {
+      if (normaliser(n) !== normaliser(nom)) continue;
+      const eq = equipeOuNouvelle(nom, comp, 'Matchs', m._ligne);
+      if (eq) comp.regle.pointsRetires.set(eq.id, pts);
+    }
   }
 
   // Classements officiels (s'il y en a)

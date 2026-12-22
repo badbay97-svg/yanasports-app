@@ -83,7 +83,7 @@ test('Compétitions créées à partir de leur nom, avec le barème du sport', (
   assert.deepEqual(noms, ['Régional 1', 'Coupe de Guyane', 'Féminin Régional 1', 'Futsal Régional 1']);
   assert.equal(M.competitions[1].type, 'coupe');
   assert.equal(M.competitions[2].categorie, 'feminin');
-  assert.equal(M.competitions[0].regle.victoire, 4);
+  assert.equal(M.competitions[0].regle.victoire, 3);
 });
 
 test('Même nom en masculin et en féminin : deux équipes différentes', () => {
@@ -101,9 +101,9 @@ test('Pénalité, forfait général et tirs au but', () => {
   const r1 = M.matchs.filter(m => m.competition.nom === 'Régional 1');
   const c = calculerClassement(r1, r1[0].competition.regle, { avant: new Date('2026-12-08T12:00:00Z') });
   const pts = Object.fromEntries(c.map(l => [l.equipe.id, l.points]));
-  // A : victoire 4 + victoire par pénalité 4 ; B : défaite 1 + victoire par forfait 4 ; C : pénalité 0 + forfait 0
+  // A : victoire 3 + victoire par pénalité 3 ; B : défaite 0 + victoire par forfait 3 ; C : pénalité 0 + forfait 0
   // Le forfait général de mars 2027 n'est pas encore compté.
-  assert.deepEqual(pts, { 'fb-a': 8, 'fb-b': 5, 'fb-c': 0 });
+  assert.deepEqual(pts, { 'fb-a': 6, 'fb-b': 3, 'fb-c': 0 });
 });
 
 test('Équipe inconnue et forfait sans précision : signalés', () => {

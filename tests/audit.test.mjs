@@ -93,7 +93,7 @@ test('Noms : Equipes vide → équipes créées ; Equipes rempli → noms absent
 test('Comparaison avec un classement officiel (option --officiel), équipe par équipe', () => {
   const officiel = 'competition,sport,rang,equipe,points,joues,gagnes,nuls,perdus,diff\n' +
     'Régional 1,football,1,CLUB A,3,1,1,0,0,+1\n' +
-    'Régional 1,football,3,CLUB B,1,1,0,0,1,-1\n';
+    'Régional 1,football,2,CLUB B,1,1,0,0,1,-1\n';
   const M3 = construireModele({ Matchs: MATCHS, Classements: officiel }, { regles, sources });
   const c = auditer(M3, { sources, maintenant }).officiels[0];
   const a1 = c.lignes.find(l => l.texte === 'CLUB A');

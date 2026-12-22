@@ -2,15 +2,29 @@
   "_aide": "Règles de calcul des classements. Un jeu par sport, et si besoin un jeu par compétition (nom exact de la compétition) qui remplace celui du sport. a_confirmer = règle à vérifier dans le règlement officiel.",
   "_aide_forfait": "Décision du 15 décembre 2026 : un forfait compte comme une défaite à 0 point (forfait_compte = true, forfait_points = 0). L'équipe forfait doit être précisée dans la colonne statut (« forfait domicile », « forfait extérieur ») ou déduite du score ; sinon le match n'est pas compté et il est listé sous le classement. Pour une compétition où un forfait ne doit pas compter : \"competitions\": { \"Nom exact\": { \"forfait_compte\": false } } (le match s'affiche alors « à rejouer »).",
   "_aide_departage": "Ordre de départage : points, particulier (points en confrontations directes), difference_particuliere, difference, marques, encaisses, victoires, quotient, nom.",
+  "_aide_officiel": "Pour coller au classement officiel (relevé du 22 décembre 2026) : points_retires = points enlevés à une équipe (chiffre du site officiel) ; resultats_retenus = match compté autrement que le score affiché, dom et ext valant V, N, D, F ou P (pénalité), buts_dom et buts_ext = [pour, contre]. Noms écrits comme dans la feuille. À revoir à chaque relevé ; suppositions à confirmer : page Notion « Infos à préciser auprès des ligues ».",
   "sports": {
-    "football":   { "victoire": 4, "nul": 2, "defaite": 1, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["departage"] },
+    "football":   { "victoire": 3, "nul": 1, "defaite": 0, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "particulier", "marques", "difference"], "a_confirmer": ["departage"] },
     "futsal":     { "victoire": 4, "nul": 2, "defaite": 1, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["departage"] },
     "handball":   { "victoire": 4, "nul": 2, "defaite": 1, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["departage"] },
     "basketball": { "victoire": 2, "nul": 1, "defaite": 1, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "particulier", "difference", "marques"], "a_confirmer": ["points", "departage"] },
     "volleyball": { "bareme": "volley", "victoire": 3, "victoire_courte": 2, "defaite_courte": 1, "defaite": 0, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "quotient", "particulier"], "a_confirmer": ["departage"], "note": "Barème de la FFvolley : 3-0 ou 3-1, 3 points au vainqueur et 0 au perdant ; 3-2, 2 points au vainqueur et 1 au perdant ; forfait, 0 point. Vérifié sur les classements masculins de la ligue (relevé du 21 décembre 2026)." }
   },
   "competitions": {
-    "Régional 1": { "victoire": 3, "nul": 1, "defaite": 0, "forfait_points": 0 },
+    "Régional 2": { "points_retires": { "E.J. BALATE": 2, "F.C. OYAPOCK": 1, "A.O.M": 1 } },
+    "Régional 3": {
+      "points_retires": { "E. FILANTE IRACOUBO": 2, "A.S. TOTO-NOTO": 1, "U.S. ST-ELIE": 1, "YANA SPORT ELITE": 1 },
+      "resultats_retenus": [ { "date": "2026-11-08", "domicile": "A.S. TOTO-NOTO", "exterieur": "E. FILANTE IRACOUBO", "dom": "D", "ext": "D", "buts_dom": [0, 3], "buts_ext": [0, 3] } ]
+    },
+    "Féminin Régional 1": {
+      "points_retires": { "YANA SPORT ELITE": 2 },
+      "resultats_retenus": [ { "date": "2026-09-12", "domicile": "YANA SPORT ELITE", "exterieur": "LOYOLA O.C", "dom": "D", "ext": "D", "buts_dom": [0, 3], "buts_ext": [0, 1] } ]
+    },
+    "Futsal Régional 1": {
+      "resultats_retenus": [ { "date": "2026-09-13", "domicile": "RUBAN NOIR", "exterieur": "A.S.C. AGOUADO", "dom": "N", "ext": "P" } ]
+    },
+    "Futsal féminin Régional 1": { "departage": ["points", "particulier", "marques", "difference"] },
+    "Pré-Nationale féminine": { "points_retires": { "US SINNAMARY": 5 } },
     "Volley senior féminin poule A": { "bareme": "standard", "victoire": 3, "nul": 0, "defaite": 1, "forfait_points": 0, "departage": ["points", "quotient", "particulier"], "a_confirmer": ["departage"], "note": "Barème de la ligue de volley de Guyane pour les féminines : toute victoire rapporte 3 points, même sur le score de 3-2, et toute défaite 1 point ; forfait, 0 point. Constaté sur les classements de la ligue (relevé du 21 décembre 2026)." },
     "Volley senior féminin poule B": { "bareme": "standard", "victoire": 3, "nul": 0, "defaite": 1, "forfait_points": 0, "departage": ["points", "quotient", "particulier"], "a_confirmer": ["departage"], "note": "Barème de la ligue de volley de Guyane pour les féminines : toute victoire rapporte 3 points, même sur le score de 3-2, et toute défaite 1 point ; forfait, 0 point. Constaté sur les classements de la ligue (relevé du 21 décembre 2026)." }
   }
