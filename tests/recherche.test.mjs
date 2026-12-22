@@ -84,7 +84,16 @@ test('Reporté sur décision de l’association : affiché, expliqué, et la feu
   const joue = modele(LIGNES.replace('COSMA HAND,ASC LE GELDAR DE KOUROU,,,à venir', 'COSMA HAND,ASC LE GELDAR DE KOUROU,20,25,terminé'));
   assert.equal(joue.matchs.find(x => x.id === m.id).statut, 'termine');
   assert.equal(joue.corrections.filter(c => c.ligne).length, 0);
-  // Réglage bien écrit : sept matchs de septembre à novembre, jamais décembre
-  assert.equal(corrections.matchs.length, 7);
-  for (const c of corrections.matchs) { assert.match(c.date, /^2026-(09|10|11)-\d{2}$/); assert.equal(c.statut, 'reporté'); }
+  // Réglage bien écrit : un report de septembre à novembre (jamais décembre), ou un match terminé avec ses deux scores
+  for (const c of corrections.matchs) {
+    if (c.statut === 'reporté') assert.match(c.date, /^2026-(09|10|11)-\d{2}$/);
+    else { assert.equal(c.statut, 'terminé'); assert.ok(Number.isInteger(c.score_dom) && Number.isInteger(c.score_ext)); }
+  }
+});
+
+test('Score fourni par l’association : affiché en attendant la feuille, qui l’emporte', () => {
+  const ligne = (d, e, s) => `Prénationale féminine,2026-12-17,19:30,ASSOCIATION REMIRE HAND BALL KING,ASC LE GELDAR DE KOUROU,${d},${e},${s},J7,handball,\n`;
+  const lu = m => [m.statut, m.scoreDom, m.scoreExt];
+  assert.deepEqual(lu(modele(ligne('', '', 'à venir')).matchs[0]), ['termine', 20, 32]);
+  assert.deepEqual(lu(modele(ligne(21, 32, 'terminé')).matchs[0]), ['termine', 21, 32]);
 });

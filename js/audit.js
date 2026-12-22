@@ -208,15 +208,15 @@ export function auditer(M, { sources = {}, attendus = {}, maintenant = new Date(
   };
 }
 
-export const phraseCorrection = c => `${c.competition} · ${jourTexte(c.date)} · ${c.domicile} – ${c.exterieur}`
-  + (c.ligne ? ` (ligne ${c.ligne})` : ' : sans effet, la feuille a été mise à jour ✓');
+export const phraseCorrection = c => `${c.competition} · ${jourTexte(c.date)} · ${c.domicile} – ${c.exterieur} : ${Number.isInteger(c.score_dom) ? `${c.score_dom} – ${c.score_ext}` : c.statut}`
+  + (c.ligne ? ` (ligne ${c.ligne})` : ' — sans effet, la feuille a été mise à jour ✓');
 
 // Titres des parties : les mêmes dans le rapport et sur la page.
 export const TITRES = {
   calendriers: 'Calendriers : matchs pas encore dans la feuille',
   enTrop: 'Matchs en trop',
   memeTerrain: 'Aller et retour chez la même équipe',
-  corrections: 'Reports décidés par l’association',
+  corrections: 'Corrections à recopier dans la feuille',
   enRetard: 'Matchs passés sans résultat',
   sansJournee: 'Lignes sans journée',
   noms: 'Noms d’équipes',
@@ -245,7 +245,7 @@ export function enBref(a) {
     normal: [
       (retours || jamais) && `${pl(retours + jamais, 'match', 'matchs')} du calendrier pas encore dans la feuille${jamais ? '' : ' : tous des matchs retour, à compléter aux prochains relevés'}.`,
       memeTerrain && `${pl(memeTerrain, 'affiche prévue', 'affiches prévues')} deux fois chez la même équipe : ce sont deux matchs différents, pas des doublons.`,
-      appliquees && `${pl(appliquees, 'match affiché « Reporté »', 'matchs affichés « Reporté »')} sur décision de l’association.`,
+      appliquees && `${pl(appliquees, 'match corrigé', 'matchs corrigés')} dans l’application avant la feuille (score ou report) : à recopier dans la feuille.`,
       sans && `${pl(sans, 'match', 'matchs')} sans numéro de journée : l’application les classe par date.`,
       !a.noms.listees && 'Onglet Equipes vide : les équipes sont créées à partir des noms écrits dans Matchs.',
       a.nEnRetardMasquees && `${pl(a.nEnRetardMasquees, 'match passé sans résultat', 'matchs passés sans résultat')} dans les compétitions masquées.`,

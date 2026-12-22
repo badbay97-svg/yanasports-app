@@ -86,7 +86,7 @@ function pageVerification(M, etat) {
       <ul class="alertes">${memeTerrain.map(x => h`<li>${x}</li>`)}</ul>` : ''}
 
     ${a.corrections.length ? h`${titreAudit('corrections')}
-      <p class="note">La feuille dit encore « à venir », l’application affiche « Reporté ». Dès qu’un score, un statut ou une nouvelle date est saisi dans la feuille, c’est la feuille qui compte.</p>
+      <p class="note">La feuille dit encore « à venir », l’application affiche déjà le score ou le report ci-dessous. Dès qu’un score, un statut ou une nouvelle date est saisi dans la feuille, c’est la feuille qui compte.</p>
       <ul class="alertes">${a.corrections.map(c => h`<li>${phraseCorrection(c)}</li>`)}</ul>` : ''}
 
     ${titreAudit('sansJournee', a.sansJournee.reduce((n, x) => n + x.sans, 0))}

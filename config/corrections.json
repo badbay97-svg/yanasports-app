@@ -1,6 +1,7 @@
 {
-  "_aide": "Statuts décidés par l'association pour des matchs que la feuille laisse « à venir » (noms et date écrits comme dans la feuille). La feuille garde la main : dès qu'un score, un statut ou une nouvelle date y est saisi, la ligne d'ici n'a plus d'effet. Liste visible dans Plus › Vérifier la feuille.",
+  "_aide": "Statuts et scores fournis par l'association pour des matchs que la feuille laisse « à venir » (noms et date écrits comme dans la feuille ; score_dom et score_ext facultatifs). La feuille garde la main : dès qu'un score, un statut ou une nouvelle date y est saisi, la ligne d'ici n'a plus d'effet. Liste visible dans Plus › Vérifier la feuille.",
   "_decision": "Miky, 22 décembre 2026 : les matchs de septembre à novembre passés sans résultat, ni autre mention, sont affichés « Reporté ».",
+  "_scores": "22 décembre 2026 : journée 7 de Prénationale, visuels de la Ligue de handball de Guyane envoyés par Miky ; classements recalculés identiques à ceux de la ligue.",
   "matchs": [
     {"competition": "Prénationale masculine", "date": "2026-11-07", "domicile": "COSMA HAND", "exterieur": "ASC LE GELDAR DE KOUROU", "statut": "reporté"},
     {"competition": "Prénationale masculine", "date": "2026-11-13", "domicile": "UNION SPORTIVE DE MATOURY", "exterieur": "UNION SPORTIVE ET LITTERAIRE DE MONTJOLY HANDBALL", "statut": "reporté"},
@@ -8,6 +9,13 @@
     {"competition": "Prénationale masculine", "date": "2026-11-14", "domicile": "ASC ARA DE MACOURIA", "exterieur": "ASC LE GELDAR DE KOUROU", "statut": "reporté"},
     {"competition": "Prénationale féminine", "date": "2026-11-07", "domicile": "COSMA HAND", "exterieur": "ASC LE GELDAR DE KOUROU", "statut": "reporté"},
     {"competition": "Prénationale féminine", "date": "2026-11-14", "domicile": "ASSOCIATION REMIRE HAND BALL KING", "exterieur": "COSMA HAND", "statut": "reporté"},
-    {"competition": "Prénationale féminine", "date": "2026-11-14", "domicile": "ASC ARA DE MACOURIA", "exterieur": "ASC LE GELDAR DE KOUROU", "statut": "reporté"}
+    {"competition": "Prénationale féminine", "date": "2026-11-14", "domicile": "ASC ARA DE MACOURIA", "exterieur": "ASC LE GELDAR DE KOUROU", "statut": "reporté"},
+    {"competition": "Prénationale masculine", "date": "2026-12-17", "domicile": "ASSOCIATION REMIRE HAND BALL KING", "exterieur": "ASC LE GELDAR DE KOUROU", "statut": "terminé", "score_dom": 36, "score_ext": 36},
+    {"competition": "Prénationale masculine", "date": "2026-12-18", "domicile": "ASSOCIATION MONTABO ATHLETIC CLUB", "exterieur": "ASC ARA DE MACOURIA", "statut": "terminé", "score_dom": 27, "score_ext": 31},
+    {"competition": "Prénationale masculine", "date": "2026-12-19", "domicile": "UNION SPORTIVE DE MATOURY", "exterieur": "ASSOCIATION JEUNESSE SPORTIVE EDUCATIVE", "statut": "terminé", "score_dom": 32, "score_ext": 27},
+    {"competition": "Prénationale masculine", "date": "2026-12-19", "domicile": "COSMA HAND", "exterieur": "UNION SPORTIVE ET LITTERAIRE DE MONTJOLY HANDBALL", "statut": "terminé", "score_dom": 25, "score_ext": 25},
+    {"competition": "Prénationale féminine", "date": "2026-12-17", "domicile": "ASSOCIATION REMIRE HAND BALL KING", "exterieur": "ASC LE GELDAR DE KOUROU", "statut": "terminé", "score_dom": 20, "score_ext": 32},
+    {"competition": "Prénationale féminine", "date": "2026-12-19", "domicile": "UNION SPORTIVE DE MATOURY", "exterieur": "ASSOCIATION JEUNESSE SPORTIVE EDUCATIVE", "statut": "terminé", "score_dom": 33, "score_ext": 29},
+    {"competition": "Prénationale féminine", "date": "2026-12-19", "domicile": "COSMA HAND", "exterieur": "UNION SPORTIVE ET LITTERAIRE DE MONTJOLY HANDBALL", "statut": "terminé", "score_dom": 26, "score_ext": 26}
   ]
 }
