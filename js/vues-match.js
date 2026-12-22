@@ -32,7 +32,7 @@ export function lienItineraire(lieu) {
 
 // Phrase qui résume un match (partage, signalement)
 export function texteMatch(m) {
-  const comp = `${m.competition.nomCourt}${m.journee ? ` (${libelleJournee(m.journee)})` : ''}`;
+  const comp = `${m.competition.libelle}${m.journee ? ` (${libelleJournee(m.journee)})` : ''}`;
   const quand = m.date ? `${T.dateEtHeure(m.date)}, heure de Guyane` : 'date à préciser';
   if (scoreVisible(m)) {
     const tab = Number.isFinite(m.tabDom) && Number.isFinite(m.tabExt) ? ` (tab ${m.tabDom}-${m.tabExt})` : '';
@@ -81,6 +81,8 @@ function phraseResultat(m) {
       : m.forfaitSignale === 'les_deux' ? ' des deux équipes' : '';
     return `Forfait${qui} signalé par la source. En attendant vérification, ce match est classé « à rejouer » et n’est pas compté au classement.`;
   }
+  if (m.statut === 'reporte') return m.motif?.type === 'arrete' ? 'Match arrêté : la suite n’est pas encore connue.'
+    : 'Match reporté à une date ultérieure. La nouvelle date n’est pas encore connue.';
   if (m.penalite) return `Match perdu par pénalité par ${nomDe(m.penalite === 'dom' ? m.domicile : m.exterieur)} : victoire ${de(vainqueur)}.`;
   if (m.motif?.type === 'a_verifier' && m.statut === 'a_venir') return 'Score en cours de vérification par l’association.';
   if (resultatEnAttente(m)) return 'Résultat en attente : le score n’a pas encore été saisi.';
@@ -123,7 +125,7 @@ export function vueMatch(M, etat, route) {
   const lieu = m.lieu;
   const details = [
     `Match : ${nomDe(m.domicile)} – ${nomDe(m.exterieur)}`,
-    `Compétition : ${comp.nom}${m.journee ? `, ${libelleJournee(m.journee)}` : ''}`,
+    `Compétition : ${comp.titre}${m.journee ? `, ${libelleJournee(m.journee)}` : ''}`,
     `Date affichée : ${m.date ? T.dateEtHeure(m.date) + ' (heure de Guyane)' : 'à préciser'}`,
     `Score affiché : ${montrer ? `${m.scoreDom} – ${m.scoreExt}` : 'aucun'} (${STATUTS[m.statut].texte})`,
     `Lieu affiché : ${lieu ? lieu.nom : 'non précisé'}`,
@@ -136,7 +138,7 @@ export function vueMatch(M, etat, route) {
     titre: 'Fiche du match', onglet: 'sports', retour: lienComp,
     contenu: h`<article class="fiche">
       <div class="fm-bande" data-sport="${comp.sportId}">
-        <p class="fm-comp"><a href="${lienComp}">${picto(comp.sportId, 16)}<span>${comp.nom}</span></a>${m.journee ? h` <span class="fm-journee">· ${libelleJournee(m.journee)}</span>` : ''}</p>
+        <p class="fm-comp"><a href="${lienComp}">${picto(comp.sportId, 16)}<span>${comp.titre}</span></a>${m.journee ? h` <span class="fm-journee">· ${libelleJournee(m.journee)}</span>` : ''}</p>
         <div class="fm-tableau">
           ${cote(m.domicile, 'dom', 'Domicile')}
           <div class="fm-centre">${centre}${badgeMatch(m)}</div>
@@ -156,7 +158,6 @@ export function vueMatch(M, etat, route) {
           : 'Non précisé'}</dd></div>
         <div><dt>Statut</dt><dd>${badgeMatch(m)}</dd></div>
         ${m.detail ? h`<div><dt>Détail</dt><dd>${m.detail}</dd></div>` : ''}
-        ${ligneSourceFiche(m.maj)}
       </dl>
 
       <div class="fm-actions">
@@ -173,7 +174,8 @@ export function vueMatch(M, etat, route) {
         <p class="note">Les équipes suivies apparaissent sur l’accueil. Ce choix reste sur votre téléphone.</p>
         <div class="fm-actions">${equipesConnues.map(e => boutonSuivre(e, M))}</div>` : ''}
       </div>
-    </article>`,
+    </article>
+    ${ligneSourceFiche(m.maj)}`,
   };
 }
 
@@ -221,7 +223,7 @@ export function vueClub(M, etat, route) {
     const { aVenir, reportes, joues } = trierMatchs(M.matchs.filter(m => m.competition === comp && joue(m, eq)));
     const p = position(M, comp, eq);
     const liste = ms => h`<div class="liste">${ms.map(m => carteMatch(m, { avecCompetition: false }))}</div>`;
-    return h`<section class="club-competition"><h3><a href="#/sport/${enc(comp.sportId)}?c=${enc(comp.id)}">${comp.nom}</a></h3>
+    return h`<section class="club-competition"><h3><a href="#/sport/${enc(comp.sportId)}?c=${enc(comp.id)}">${comp.titre}</a></h3>
       ${p ? cartePosition(p, 'Classement') : ''}
       <h4>À venir</h4>${aVenir.length ? liste(aVenir.slice(0, 3)) : h`<p class="note">Pas de match à venir.</p>`}
       ${reportes.length ? h`<h4>Reportés, remis ou à rejouer</h4>${liste(reportes)}` : ''}
@@ -277,7 +279,7 @@ export function vueEquipe(M, etat, route) {
         <div class="carte-titre">${eq.club.nom} : les ${autres + 1} équipes</div>
         <div class="carte-meta">${[...new Set(eq.club.equipes.map(e => libelleSection(M, e)))].join(' · ')}</div>
       </a>` : ''}
-      ${positions.map(p => cartePosition(p, p.comp.nom))}
+      ${positions.map(p => cartePosition(p, p.comp.titre))}
       <h2 class="sous-titre">À venir</h2>
       ${aVenir.length ? h`<div class="liste">${aVenir.slice(0, 5).map(m => carteMatch(m))}</div>` : etatVide('Aucun match à venir.')}
       ${reportes.length ? h`<h2 class="sous-titre">Reportés, remis ou à rejouer</h2><div class="liste">${reportes.map(m => carteMatch(m))}</div>` : ''}

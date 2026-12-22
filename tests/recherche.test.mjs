@@ -1,0 +1,90 @@
+// Recherche, noms affichés des compétitions, matchs reportés sur décision de l'association.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { construireModele } from '../js/donnees.js';
+import { forcerMaintenant, lireDateGuyane } from '../js/temps.js';
+import { chercher, lireJour, motsDuNom, vueRecherche } from '../js/recherche.js';
+import { vueSport } from '../js/vues.js';
+import { vueMatch } from '../js/vues-match.js';
+
+const lire = f => JSON.parse(fs.readFileSync(new URL(`../config/${f}.json`, import.meta.url), 'utf8'));
+const [regles, sources, clubs, corrections] = ['regles-classement', 'sources', 'clubs', 'corrections'].map(lire);
+globalThis.location ??= new URL('https://exemple.test/yanasports-app/index.html');
+forcerMaintenant(lireDateGuyane('2026-12-22T12:00'));
+const TETE = 'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport,lieu\n';
+const LIGNES = `Régional 1,2027-01-09,15:45,U.S. MATOURY,LOYOLA O.C,,,à venir,,football,Stade Edmard Lama
+Régional 2,2026-11-14,15:45,C.S.C. DE CAYENNE,E.J. BALATE,3,0,terminé,,football,
+Régional 2,2027-03-13,15:45,C.S.C. DE CAYENNE,E.J. BALATE,,,à venir,,football,
+Régional 1,2026-12-05,15:45,A.S. ET. MATOURY,LOYOLA O.C,1,1,terminé,,football,
+Féminin Régional 1,2026-12-05,15:45,LOYOLA O.C,A.S. ET. MATOURY,,,reporté [dom:REPORTÉ],,football,
+Prénationale féminine,2026-11-07,19:30,COSMA HAND,ASC LE GELDAR DE KOUROU,,,à venir,J1,handball,
+Prénationale féminine,2027-01-16,19:30,ASC LE GELDAR DE KOUROU,COSMA HAND,,,à venir,J8,handball,
+`;
+const modele = (lignes = LIGNES) => construireModele({ Matchs: TETE + lignes }, { regles, sources, clubs, corrections });
+const M = modele();
+const etat = { favoris: new Set(), paquet: null };
+const route = (chemin, qs = '') => ({ parties: chemin.split('/').filter(Boolean), params: new URLSearchParams(qs) });
+const noms = r => r.clubs.map(c => c.nom);
+
+test('Un club : accents, points, sigle et nom d’usage', () => {
+  assert.deepEqual(noms(chercher(M, 'Balaté')), ['E.J. BALATE']);
+  assert.deepEqual(noms(chercher(M, 'cscc')), ['C.S.C. DE CAYENNE']);
+  assert.deepEqual(noms(chercher(M, 'étoile matoury')), ['A.S. ET. MATOURY']);
+  assert.ok(motsDuNom('UNION SPORTIVE DE MATOURY').includes('usm'));
+  const r = chercher(M, 'balate');
+  assert.equal(r.aVenir.length, 1); assert.equal(r.joues.length, 1);
+});
+
+test('Deux équipes : seulement leurs matchs', () => {
+  const r = chercher(M, 'Geldar contre COSMA');
+  assert.deepEqual([r.clubs.length, r.aVenir.length, r.reportes.length, r.joues.length], [0, 1, 1, 0]);
+});
+
+test('Une date, écrite en lettres ou en chiffres', () => {
+  assert.equal(lireJour('14 novembre').jour, '11-14');
+  assert.equal(lireJour('1er janvier').jour, '01-01');
+  assert.equal(lireJour('14/11').jour, '11-14');
+  assert.equal(lireJour('demain', lireDateGuyane('2026-12-31T20:00')).jour, '01-01');
+  assert.equal(lireJour('régional 1 matoury').jour, null);
+  for (const q of ['14 novembre', '14/11/2026', 'balate 14 nov']) assert.equal(chercher(M, q).joues.length, 1, q);
+});
+
+test('Une compétition, un stade, un statut', () => {
+  assert.deepEqual(chercher(M, 'Régional 1 F').competitions.map(c => c.titre), ['Régional 1 féminine']);
+  assert.deepEqual(chercher(M, 'régional 1 masculine').competitions.map(c => c.titre), ['Régional 1 masculine']);
+  assert.equal(chercher(M, 'edmard lama').aVenir.length, 1);
+  assert.equal(chercher(M, 'loyola reporté').reportes.length, 1);
+});
+
+test('Faute de frappe : corrigée et annoncée ; rien trouvé : dit clairement', () => {
+  const r = chercher(M, 'loyolla');
+  assert.equal(r.corrige, 'loyola'); assert.equal(noms(r)[0], 'LOYOLA O.C');
+  const vue = q => String(vueRecherche(M, etat, route('recherche', `q=${encodeURIComponent(q)}`)).contenu);
+  assert.match(vue('loyolla'), /Voici les résultats pour « loyola »/);
+  assert.match(vue('zzzzzz'), /Rien trouvé pour « zzzzzz »/);
+  assert.match(vue(''), /Par exemple/);
+  assert.doesNotMatch(vue('<b>x</b>'), /<b>x/);
+});
+
+test('Noms affichés : « masculine » et « féminine » partout, M et F dans la liste à défiler ; la feuille ne change pas', () => {
+  const c = M.competitions.find(x => x.nom === 'Régional 1');
+  assert.equal(c.id, 'football_regional_1');
+  const t = String(vueSport(M, etat, route('sport/football', `c=${c.id}`)).contenu);
+  assert.match(t, /bande-titre">Régional 1 masculine/);
+  assert.match(t, /class="puce"[^>]*>Régional 1 F</);
+  assert.match(t, />Régional 1 M</);
+  assert.equal(M.matchs[0].competition.regle.victoire, 3);
+});
+
+test('Reporté sur décision de l’association : affiché, expliqué, et la feuille l’emporte', () => {
+  const m = M.matchs.find(x => x.competition.nom === 'Prénationale féminine' && x.id.includes('2026-11-07'));
+  assert.equal(m.statut, 'reporte');
+  assert.match(String(vueMatch(M, etat, route(`match/${m.id}`)).contenu), /Match reporté à une date ultérieure\. La nouvelle date n’est pas encore connue\./);
+  const joue = modele(LIGNES.replace('COSMA HAND,ASC LE GELDAR DE KOUROU,,,à venir', 'COSMA HAND,ASC LE GELDAR DE KOUROU,20,25,terminé'));
+  assert.equal(joue.matchs.find(x => x.id === m.id).statut, 'termine');
+  assert.equal(joue.corrections.filter(c => c.ligne).length, 0);
+  // Réglage bien écrit : sept matchs de septembre à novembre, jamais décembre
+  assert.equal(corrections.matchs.length, 7);
+  for (const c of corrections.matchs) { assert.match(c.date, /^2026-(09|10|11)-\d{2}$/); assert.equal(c.statut, 'reporté'); }
+});

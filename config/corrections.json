@@ -1,0 +1,13 @@
+{
+  "_aide": "Statuts décidés par l'association pour des matchs que la feuille laisse « à venir » (noms et date écrits comme dans la feuille). La feuille garde la main : dès qu'un score, un statut ou une nouvelle date y est saisi, la ligne d'ici n'a plus d'effet. Liste visible dans Plus › Vérifier la feuille.",
+  "_decision": "Miky, 22 décembre 2026 : les matchs de septembre à novembre passés sans résultat, ni autre mention, sont affichés « Reporté ».",
+  "matchs": [
+    {"competition": "Prénationale masculine", "date": "2026-11-07", "domicile": "COSMA HAND", "exterieur": "ASC LE GELDAR DE KOUROU", "statut": "reporté"},
+    {"competition": "Prénationale masculine", "date": "2026-11-13", "domicile": "UNION SPORTIVE DE MATOURY", "exterieur": "UNION SPORTIVE ET LITTERAIRE DE MONTJOLY HANDBALL", "statut": "reporté"},
+    {"competition": "Prénationale masculine", "date": "2026-11-14", "domicile": "ASSOCIATION REMIRE HAND BALL KING", "exterieur": "COSMA HAND", "statut": "reporté"},
+    {"competition": "Prénationale masculine", "date": "2026-11-14", "domicile": "ASC ARA DE MACOURIA", "exterieur": "ASC LE GELDAR DE KOUROU", "statut": "reporté"},
+    {"competition": "Prénationale féminine", "date": "2026-11-07", "domicile": "COSMA HAND", "exterieur": "ASC LE GELDAR DE KOUROU", "statut": "reporté"},
+    {"competition": "Prénationale féminine", "date": "2026-11-14", "domicile": "ASSOCIATION REMIRE HAND BALL KING", "exterieur": "COSMA HAND", "statut": "reporté"},
+    {"competition": "Prénationale féminine", "date": "2026-11-14", "domicile": "ASC ARA DE MACOURIA", "exterieur": "ASC LE GELDAR DE KOUROU", "statut": "reporté"}
+  ]
+}

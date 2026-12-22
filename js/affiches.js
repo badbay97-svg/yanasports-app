@@ -47,7 +47,7 @@ function affiche(m) {
   return h`<a class="affiche${p ? ' avec-photo' : ''}" data-sport="${m.competition.sportId}" href="#/match/${encodeURIComponent(m.id)}"${styleVoile(p)}>
     <span class="affiche-photo">${p ? imgPhoto(p, { sizes: '(min-width: 720px) 160px, 210px', cible: { x: 46, y: 34 }, decorative: true }) : picto(m.competition.sportId, 72)}</span>
     <span class="affiche-trait" aria-hidden="true"></span>
-    <span class="affiche-comp"><b>${m.competition.nomCourt}</b><span>${T.dateCourte(m.date)}</span></span>
+    <span class="affiche-comp"><b>${m.competition.court}</b><span>${T.dateCourte(m.date)}</span></span>
     <span class="affiche-centre">${centre}</span>
     <span class="affiche-equipes">${equipe(m.domicile, 'dom')}${equipe(m.exterieur, 'ext')}</span>
   </a>`;

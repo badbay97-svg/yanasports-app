@@ -62,6 +62,7 @@ js/photos.js          choix de la bonne taille de photo, balise <img>, crédit
 js/favoris.js         équipes suivies (enregistrées sur le téléphone)
 js/composants.js      cartes de match, d'article, de sportif
 js/donnees.js         lecture des onglets, alias, alertes
+js/recherche.js       recherche de clubs, matchs, dates, compétitions (chargée à l'ouverture de la loupe)
 js/controle.js        contrôles : doublons, noms proches, scores, dates hors saison
 js/audit.js           audit : calendriers incomplets, matchs en retard, journées, noms, fraîcheur
 js/classement.js      calcul du classement (points, départage)

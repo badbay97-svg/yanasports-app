@@ -135,7 +135,7 @@ export function vueSports(M) {
         const comps = M.competitions.filter(c => c.sportId === s.id);
         return h`<a class="ligne-sport" data-sport="${s.id}" href="#/sport/${encodeURIComponent(s.id)}">
           <span class="ligne-picto">${picto(s.id, 28)}</span>
-          <span><strong>${s.nom}</strong><span class="detail">${comps.map(c => c.nomCourt).join(' · ')}</span></span>
+          <span><strong>${s.nom}</strong><span class="detail">${comps.map(c => c.court).join(' · ')}</span></span>
           <span class="fleche" aria-hidden="true">›</span>
         </a>`;
       })}
@@ -157,7 +157,7 @@ export function vueSport(M, etat, route) {
   const adresse = (c, v) => `#/sport/${encodeURIComponent(sport.id)}?c=${encodeURIComponent(c.id)}${v ? `&v=${v}` : ''}`;
   const choixCompetition = comps.length > 1 ? h`
     <nav class="puces" aria-label="Choix de la compétition">
-      ${comps.map(c => h`<a class="puce" href="${adresse(c)}" ${c === comp ? h`aria-current="page"` : ''}>${c.nomCourt}</a>`)}
+      ${comps.map(c => h`<a class="puce" href="${adresse(c)}" ${c === comp ? h`aria-current="page"` : ''}>${c.court}</a>`)}
     </nav>` : '';
   // Bande de titre. Handball : joueurs découpés qui débordent en haut (« decoupes »). Sinon la photo de la compétition
   // (feuille, ou config/photos-choix.json « bandes ») en demi arrière-plan : à droite, fondue dans la carte.
@@ -169,7 +169,7 @@ export function vueSport(M, etat, route) {
       ${decoupe ? h`<img class="decoupe" src="${decoupe.src}" alt="${decoupe.alt}" decoding="async" fetchpriority="high">` : ''}
       ${photoComp ? imgPhoto(photoComp, { classe: 'demi-photo', sizes: '(min-width: 720px) 460px, 64vw', prioritaire: true, cible: { x: 62, y: 40 } }) : ''}
       <span class="bande-picto">${picto(sport.id, 32)}</span>
-      <h2 class="bande-titre">${comp.nom}${comp.saison ? h` <span class="bande-saison">saison ${comp.saison}</span>` : ''}</h2>
+      <h2 class="bande-titre">${comp.titre}${comp.saison ? h` <span class="bande-saison">saison ${comp.saison}</span>` : ''}</h2>
       ${creditPhoto(photoComp)}
     </div>${choixCompetition}`;
 

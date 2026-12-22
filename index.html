@@ -30,10 +30,19 @@
       <span class="logo-tuile"><img class="logo-image" src="charte/logo-80.webp" srcset="charte/logo-80.webp 1x, charte/logo-160.webp 2x" width="42" height="40" alt="Yanasports"></span><span class="visuellement-cache">, accueil</span>
     </a>
     <h1 class="entete-titre" id="titre" tabindex="-1">Yanasports</h1>
+    <a class="entete-recherche" id="loupe" href="#/recherche">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span class="visuellement-cache">Rechercher</span>
+    </a>
   </header>
   <div class="sentinelle" id="sentinelle" aria-hidden="true"></div>
 
   <div id="bandeau" class="bandeau" role="status" aria-live="polite" hidden></div>
+
+  <form id="barre-recherche" class="barre-recherche" role="search" hidden>
+    <label class="visuellement-cache" for="champ-recherche">Rechercher un club, un match, une date ou une compétition</label>
+    <input id="champ-recherche" type="search" placeholder="Club, match, date…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  </form>
 
   <main id="contenu" class="contenu" tabindex="-1">
     <p class="vide">Chargement des données…</p>

@@ -41,35 +41,40 @@ export function auditerCalendriers(M, attendus = {}) {
     const formule = ex.formule || parDefaut;
     const simple = formule === 'aller_simple';
     const attendu = Number.isFinite(ex.matchs) ? ex.matchs : simple ? n * (n - 1) / 2 : n * (n - 1);
-    const parRencontre = new Map();
+    // Une affiche = deux équipes, quel que soit le terrain. Attendu : deux matchs par affiche (un seul en aller simple).
+    const parAffiche = new Map();
     for (const m of ms) {
-      const k = `${cleEquipe(m.domicile)}|${cleEquipe(m.exterieur)}`;
-      if (!parRencontre.has(k)) parRencontre.set(k, []);
-      parRencontre.get(k).push(m);
+      const k = [cleEquipe(m.domicile), cleEquipe(m.exterieur)].sort().join('|');
+      if (!parAffiche.has(k)) parAffiche.set(k, []);
+      parAffiche.get(k).push(m);
     }
-    const presentes = new Set(parRencontre.keys());
-    const manquants = [];
+    const parAfficheAttendu = simple ? 1 : 2;
+    const manquants = [], jamais = [];
     if (!Number.isFinite(ex.matchs)) {
       const liste = [...equipes.values()].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
-      for (const a of liste) for (const b of liste) {
-        if (a === b) continue;
-        if (simple && (a.nom.localeCompare(b.nom, 'fr') > 0 || presentes.has(`${b.id}|${a.id}`))) continue;
-        if (!presentes.has(`${a.id}|${b.id}`)) manquants.push(`${a.nom} – ${b.nom}`);
+      for (const [i, a] of liste.entries()) for (const b of liste.slice(i + 1)) {
+        const l = parAffiche.get([a.id, b.id].sort().join('|')) || [];
+        if (!l.length) { jamais.push(`${a.nom} – ${b.nom}`); if (!simple) jamais.push(`${b.nom} – ${a.nom}`); }
+        else if (l.length < parAfficheAttendu) manquants.push(`${l[0].exterieur.texte} – ${l[0].domicile.texte}`); // match retour
       }
     }
-    // Même équipe à domicile contre le même adversaire, deux fois (le match retour n'a-t-il pas été inversé ?)
-    const doublonsListe = [...parRencontre.values()].filter(l => l.length > 1)
-      .map(l => `${quoi(l[0])} : lignes ${l.map(m => m._ligne).join(' et ')}`);
-    const doublons = ms.length - presentes.size;
-    const regleTexte = Number.isFinite(ex.matchs) ? 'nombre fixé dans config/calendriers-attendus.json'
-      : simple ? `${n} équipes, aller simple : n × (n − 1) / 2` : `${n} équipes, aller-retour : n × (n − 1)`;
-    const manque = Number.isFinite(ex.matchs) ? Math.max(attendu - presentes.size, 0) : manquants.length;
-    const complet = !manque && !doublons;
-    const phrase = `${base.nom} : ${ms.length}/${attendu} matchs (${regleTexte})`
-      + (manque ? ` — il manque ${pl(manque, 'rencontre', 'rencontres')}` : '')
-      + (doublons > 0 ? `${manque ? ' ;' : ' —'} ${pl(doublons, 'rencontre en double', 'rencontres en double')} (même équipe à domicile)` : '')
-      + (complet ? ' ✓' : '') + '.';
-    res.push({ ...base, formule, attendu, manquants, doublons, doublonsListe, complet, phrase });
+    const lignesDe = l => l.sort((a, b) => a.date - b.date).map(m => `${m.date ? jourTexte(cleJour(m.date)) : 'date inconnue'} (ligne ${m._ligne})`).join(' et ');
+    // Aller et retour chez la même équipe : deux matchs différents, mais le terrain n'est pas inversé
+    const memeTerrain = simple ? [] : [...parAffiche.values()]
+      .filter(l => l.length === 2 && cleEquipe(l[0].domicile) === cleEquipe(l[1].domicile)).map(l => `${quoi(l[0])} : ${lignesDe(l)}`);
+    // Vrai surplus : une affiche présente plus de fois que prévu
+    const surplus = [...parAffiche.values()].filter(l => l.length > parAfficheAttendu);
+    const enTrop = surplus.reduce((n, l) => n + l.length - parAfficheAttendu, 0);
+    const enTropListe = surplus.map(l => `${quoi(l[0])} : ${lignesDe(l)}`);
+    const manque = Number.isFinite(ex.matchs) ? Math.max(attendu - ms.length, 0) : manquants.length + jamais.length;
+    const complet = !manque && !enTrop;
+    const phrase = `${base.nom} : ${pl(ms.length, 'match', 'matchs')} sur ${attendu}.`
+      + (Number.isFinite(ex.matchs) && manque ? ` Il en manque ${manque}.` : '')
+      + (manquants.length ? ` ${pl(manquants.length, 'match retour n’est pas encore dans la feuille', 'matchs retour ne sont pas encore dans la feuille')}.` : '')
+      + (jamais.length ? ` ${pl(jamais.length, 'match entre équipes qui ne se rencontrent jamais dans la feuille', 'matchs entre équipes qui ne se rencontrent jamais dans la feuille')}.` : '')
+      + (enTrop ? ` ${pl(enTrop, 'match en trop', 'matchs en trop')}.` : '')
+      + (complet ? ' ✓' : '');
+    res.push({ ...base, formule, attendu, manquants, jamais, memeTerrain, enTrop, enTropListe, complet, phrase });
   }
   return res;
 }
@@ -104,7 +109,7 @@ export function lignesSansJournee(M) {
 }
 
 // 4. Noms d'équipes : absents de Equipes / Alias, et noms très proches.
-export function auditerNoms(M) {
+export function auditerNoms(M, nomsDistincts = []) {
   const groupes = new Map();
   for (const a of M.alertes.filter(x => x.equipeInconnue)) {
     const e = a.equipeInconnue;
@@ -116,7 +121,9 @@ export function auditerNoms(M) {
     phrase: `« ${e.nom} » (${nomSport(M, e.sportId)}${e.categorie === 'feminin' ? ' féminin' : ''} · ${[...e.competitions].join(', ')}) : absent de Equipes et de Alias.` }))
     .sort((a, b) => a.phrase.localeCompare(b.phrase, 'fr'));
   const automatiques = [...M.equipes.values()].filter(e => e.automatique);
-  const proches = variantesProches([...M.equipes.values()]).map(p => ({ ...p,
+  const distincts = new Set(nomsDistincts.map(p => p.map(normaliser).sort().join('|')));
+  const proches = variantesProches([...M.equipes.values()])
+    .filter(p => !distincts.has([p.a.nom, p.b.nom].map(normaliser).sort().join('|'))).map(p => ({ ...p,
     phrase: `« ${p.a.nom} » et « ${p.b.nom} » (${nomSport(M, p.a.sportId)}${p.a.categorie === 'feminin' ? ' féminin' : ''}) : même équipe écrite de deux façons ?` }));
   const phrase = M.equipesListees
     ? (inconnues.length ? `${pl(inconnues.length, 'nom d’équipe absent', 'noms d’équipes absents')} de Equipes et de Alias.` : 'Tous les noms d’équipes sont dans Equipes ou Alias ✓')
@@ -193,34 +200,57 @@ export function auditer(M, { sources = {}, attendus = {}, maintenant = new Date(
     enRetard, nEnRetard: enRetard.reduce((n, g) => n + g.matchs.length, 0),
     enRetardMasquees, nEnRetardMasquees: enRetardMasquees.reduce((n, g) => n + g.matchs.length, 0),
     sansJournee: lignesSansJournee(M),
-    noms: auditerNoms(M),
+    noms: auditerNoms(M, attendus.noms_distincts || []),
+    corrections: M.corrections || [],
     fraicheur: auditerFraicheur(M, sources, maintenant),
     forfaits: forfaitsSansCote(M),
     officiels: comparerClassements(M, maintenant),
   };
 }
 
+export const phraseCorrection = c => `${c.competition} · ${jourTexte(c.date)} · ${c.domicile} – ${c.exterieur}`
+  + (c.ligne ? ` (ligne ${c.ligne})` : ' : sans effet, la feuille a été mise à jour ✓');
+
 // Titres des parties : les mêmes dans le rapport et sur la page.
 export const TITRES = {
-  calendriers: 'Calendriers incomplets',
-  enRetard: 'Matchs passés encore « à venir »',
+  calendriers: 'Calendriers : matchs pas encore dans la feuille',
+  enTrop: 'Matchs en trop',
+  memeTerrain: 'Aller et retour chez la même équipe',
+  corrections: 'Reports décidés par l’association',
+  enRetard: 'Matchs passés sans résultat',
   sansJournee: 'Lignes sans journée',
   noms: 'Noms d’équipes',
   fraicheur: 'Fraîcheur des relevés',
-  forfaits: 'Forfaits sans équipe précisée (non comptés)',
+  forfaits: 'Forfaits : quelle équipe ?',
   officiels: 'Classements officiels comparés au calcul',
 };
 
-// Résumé en quelques lignes (rapport et page).
+// Résumé (rapport et page) : ce qui demande une action, et ce qui est normal pour l'instant.
 export function enBref(a) {
-  return [
-    `${pl(a.incomplets.length, 'calendrier incomplet', 'calendriers incomplets')}.`,
-    `${pl(a.nEnRetard, 'match passé encore « à venir »', 'matchs passés encore « à venir »')} (commencés depuis plus de ${RETARD_HEURES} h)${a.nEnRetardMasquees ? `, + ${a.nEnRetardMasquees} dans les compétitions masquées` : ''}.`,
-    `${pl(a.sansJournee.reduce((n, x) => n + x.sans, 0), 'ligne sans journée', 'lignes sans journée')}.`,
-    a.noms.phrase,
-    `${pl(a.fraicheur.filter(f => f.alerte).length, 'sport relevé', 'sports relevés')} il y a plus de ${FRAICHEUR_JOURS} jours.`,
-    `${pl(a.forfaits.length, 'forfait sans équipe précisée', 'forfaits sans équipe précisée')}.`,
-  ];
+  const total = (liste, f) => liste.reduce((n, x) => n + f(x), 0);
+  const champs = a.calendriers.filter(c => !c.ignoree);
+  const enTrop = total(champs, c => c.enTrop), retours = total(champs, c => c.manquants.length), jamais = total(champs, c => c.jamais.length);
+  const memeTerrain = total(champs, c => c.memeTerrain.length), sans = total(a.sansJournee, x => x.sans);
+  const vieux = a.fraicheur.filter(f => f.alerte).length;
+  const appliquees = a.corrections.filter(c => c.ligne).length;
+  return {
+    aFaire: [
+      a.nEnRetard && `${pl(a.nEnRetard, 'match passé sans résultat', 'matchs passés sans résultat')} : saisir le score, ou écrire « reporté ».`,
+      a.forfaits.length && `${pl(a.forfaits.length, 'forfait', 'forfaits')} sans le nom de l’équipe forfait : non compté${a.forfaits.length > 1 ? 's' : ''} au classement.`,
+      enTrop && `${pl(enTrop, 'match en trop', 'matchs en trop')} : une ligne à supprimer pour chacun.`,
+      a.noms.inconnues.length && a.noms.phrase,
+      a.noms.proches.length && `${pl(a.noms.proches.length, 'paire de noms d’équipes très proches', 'paires de noms d’équipes très proches')} : même équipe ou non ?`,
+      vieux && `${pl(vieux, 'sport relevé', 'sports relevés')} il y a plus de ${FRAICHEUR_JOURS} jours.`,
+    ].filter(Boolean),
+    normal: [
+      (retours || jamais) && `${pl(retours + jamais, 'match', 'matchs')} du calendrier pas encore dans la feuille${jamais ? '' : ' : tous des matchs retour, à compléter aux prochains relevés'}.`,
+      memeTerrain && `${pl(memeTerrain, 'affiche prévue', 'affiches prévues')} deux fois chez la même équipe : ce sont deux matchs différents, pas des doublons.`,
+      appliquees && `${pl(appliquees, 'match affiché « Reporté »', 'matchs affichés « Reporté »')} sur décision de l’association.`,
+      sans && `${pl(sans, 'match', 'matchs')} sans numéro de journée : l’application les classe par date.`,
+      !a.noms.listees && 'Onglet Equipes vide : les équipes sont créées à partir des noms écrits dans Matchs.',
+      a.nEnRetardMasquees && `${pl(a.nEnRetardMasquees, 'match passé sans résultat', 'matchs passés sans résultat')} dans les compétitions masquées.`,
+    ].filter(Boolean),
+  };
 }
 
 // Rapport en Markdown (outils/audit.mjs).
@@ -232,7 +262,8 @@ export function rapportMarkdown(a, { lecture = '', dateTexte = '' } = {}) {
   L.push(`**${a.total} lignes de matchs** lues${a.masquees ? ` (+ ${a.masquees} lignes de compétitions masquées, non contrôlées)` : ''}.`, '');
   if (a.retirees.length) L.push(`Équipes retirées (forfait général), matchs ignorés : ${a.retirees.map(r => `${r.equipe}, ${r.competition} (${r.lignes})`).join(' ; ')}.`, '');
   L.push('## En bref', '');
-  for (const x of enBref(a)) L.push(`- ${x}`);
+  const bref = enBref(a);
+  L.push('À faire :', '', ...(bref.aFaire.length ? bref.aFaire : ['Rien ✓']).map(x => `- ${x}`), '', 'Normal pour l’instant :', '', ...bref.normal.map(x => `- ${x}`));
   L.push('');
 
   L.push(`## ${TITRES.fraicheur}`, '');
@@ -242,8 +273,10 @@ export function rapportMarkdown(a, { lecture = '', dateTexte = '' } = {}) {
   L.push('Attendus par défaut : chaque équipe reçoit chaque autre équipe une fois (aller-retour). Une autre formule se règle dans `config/calendriers-attendus.json`. Les coupes ne sont pas contrôlées.', '');
   for (const c of a.calendriers.filter(x => !x.ignoree)) {
     L.push(`- ${c.phrase}`);
-    if (c.manquants.length) L.push(`  - Rencontres absentes (domicile – extérieur) : ${c.manquants.join(' · ')}`);
-    if (c.doublonsListe.length) L.push(`  - En double : ${c.doublonsListe.join(' · ')}`);
+    if (c.manquants.length) L.push(`  - Matchs retour absents : ${c.manquants.join(' · ')}`);
+    if (c.jamais.length) L.push(`  - Matchs absents : ${c.jamais.join(' · ')}`);
+    if (c.enTropListe.length) L.push(`  - En trop : ${c.enTropListe.join(' · ')}`);
+    if (c.memeTerrain.length) L.push(`  - Aller et retour chez la même équipe : ${c.memeTerrain.join(' · ')}`);
   }
   const ignorees = a.calendriers.filter(x => x.ignoree);
   if (ignorees.length) { L.push(''); liste(ignorees); }
@@ -257,6 +290,12 @@ export function rapportMarkdown(a, { lecture = '', dateTexte = '' } = {}) {
     for (const g of a.enRetardMasquees) { L.push(`- ${g.phrase}`); for (const m of g.matchs) L.push(`  - ${m.phrase}`); }
   }
   L.push('');
+
+  if (a.corrections.length) {
+    L.push(`## ${TITRES.corrections}`, '', 'Réglage : `config/corrections.json`. Un score, un statut ou une nouvelle date dans la feuille l’emporte.', '');
+    for (const c of a.corrections) L.push(`- ${phraseCorrection(c)}`);
+    L.push('');
+  }
 
   L.push(`## ${TITRES.sansJournee}`, '');
   if (!a.sansJournee.length) L.push('Aucune ✓');

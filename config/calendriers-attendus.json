@@ -2,5 +2,7 @@
   "_aide": "Nombre de matchs attendus par compétition, pour l'audit (outils/audit.mjs et page « Vérifier la feuille »). Par défaut : aller-retour, chaque équipe reçoit chaque autre équipe une fois, soit n × (n − 1) matchs pour n équipes. Les coupes ne sont pas contrôlées.",
   "_aide_exceptions": "Pour une compétition qui ne se joue pas en aller-retour, ajoutez une ligne dans \"competitions\" avec le nom EXACT de la colonne competition. Trois réglages possibles : { \"formule\": \"aller_simple\" } (n × (n − 1) / 2 matchs), { \"matchs\": 56 } (nombre exact, donné par la ligue), { \"ignorer\": true } (pas de contrôle). N'ajoutez une exception que si la ligue l'a confirmée.",
   "formule_par_defaut": "aller_retour",
-  "competitions": {}
+  "competitions": {},
+  "_aide_noms_distincts": "Noms qui se ressemblent mais désignent deux équipes différentes : ils ne sont plus signalés.",
+  "noms_distincts": [["A.S.C. ARMIRE", "A.S.C. REMIRE"], ["A.S.C.F.K", "A.S.C.O"]]
 }

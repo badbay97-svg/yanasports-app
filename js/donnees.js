@@ -196,14 +196,15 @@ export async function chargerReglages() {
   // Noms des équipes et clubs : config/clubs.json (pas en démonstration ; voir docs/GUIDE-FEUILLE.md)
   // Contact (config/contact.json) : adresse de la phrase sur les logos (page Plus), cachée tant qu'elle est vide
   // Logos des clubs : logos/logos.json (identifiant de l'équipe → fichier), écrit par outils/preparer-logos.mjs
-  const [sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, actus, lieux, logos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
+  const [sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, actus, lieux, corrections, logos] = await Promise.all([lire('config/sources.json'), lire('config/regles-classement.json'),
     facultatif('config/calendriers-attendus.json'), facultatif('config/evenements.json'), facultatif('config/zones-classement.json'),
     facultatif(modeDemo() ? 'photos/demo/catalogue.json' : 'photos/catalogue.json'), facultatif('config/photos-choix.json'), facultatif('config/photos-cadrage.json'), facultatif('config/contact.json'),
     modeDemo() ? null : facultatif('config/clubs.json'),
     modeDemo() ? {} : facultatif('config/actus.json'),
     modeDemo() ? {} : facultatif('config/lieux.json'),
+    modeDemo() ? {} : facultatif('config/corrections.json'),
     modeDemo() ? {} : facultatif('logos/logos.json')]);
-  return { sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, actus, lieux, logos };
+  return { sources, regles, attendus, evenements, zones, photos, photosChoix, photosCadrage, contact, clubs, actus, lieux, corrections, logos };
 }
 
 // Lit un onglet.
@@ -277,7 +278,8 @@ export function ecrireMemoire(paquet) {
 // et la liste des alertes (équipe inconnue, date illisible, etc.).
 // options = { regles: contenu de config/regles-classement.json, sources: contenu de config/sources.json,
 //   clubs: contenu de config/clubs.json (noms affichés et clubs), actus: contenu de config/actus.json,
-//   lieux: contenu de config/lieux.json (adresse et position des stades et salles) }
+//   lieux: contenu de config/lieux.json (adresse et position des stades et salles),
+//   corrections: contenu de config/corrections.json (matchs reportés sans date, décidés par l'association) }
 export function construireModele(textes, options = {}) {
   const t = {};
   const actusFichier = (options.actus && options.actus.actus) || [];
@@ -315,6 +317,19 @@ export function construireModele(textes, options = {}) {
     };
     t.Matchs = t.Matchs.filter(l => !estRetiree(l, [l.domicile, l.exterieur]));
     t.Classements = t.Classements.filter(l => !estRetiree(l, [l.equipe]));
+  }
+
+  // Statuts décidés par l'association (config/corrections.json) : seulement pour un match encore « à venir » et sans score.
+  // Un score, un statut ou une nouvelle date saisis dans la feuille l'emportent toujours.
+  const corrections = ((options.corrections && options.corrections.matchs) || []).map(c => ({ ...c, ligne: null }));
+  if (corrections.length) {
+    const cle = (comp, date, dom, ext) => [comp, dom, ext].map(normaliser).concat(String(date || '').trim()).join('|');
+    const parCle = new Map(corrections.map(c => [cle(c.competition, c.date, c.domicile, c.exterieur), c]));
+    for (const l of t.Matchs) {
+      const c = parCle.get(cle(l.competition_nom || l.competition_id, l.date, l.domicile, l.exterieur));
+      if (!c || cleSimple(l.statut || '') !== 'a_venir' || l.score_dom || l.score_ext) continue;
+      l.statut = c.statut; c.ligne = l._ligne;
+    }
   }
 
   const alertes = [];
@@ -405,6 +420,13 @@ export function construireModele(textes, options = {}) {
       regle: regleDe(c, sportId), photo: lirePhoto(c, 'Competitions', c.nom || c.id),
     };
   }).sort((a, b) => a.ordre - b.ordre);
+  // Noms affichés (config/sources.json › noms_competitions) : titre (complet), libelle (cartes), court (listes à défiler).
+  // c.nom reste le nom de la feuille : c'est lui que citent les réglages et l'audit.
+  const nommer = c => {
+    const [titre, court] = ((options.sources && options.sources.noms_competitions) || {})[c.nom] || [];
+    return Object.assign(c, { titre: titre || c.nom, libelle: titre || c.nomCourt, court: court || titre || c.nomCourt });
+  };
+  competitionsListe.forEach(nommer);
   const competitions = parId(competitionsListe);
   const compParNom = new Map();
   for (const c of competitionsListe) for (const n of [c.nom, c.nomCourt]) compParNom.set(`${c.sportId}|${normaliser(n)}`, c);
@@ -418,7 +440,7 @@ export function construireModele(textes, options = {}) {
       type: /coupe/i.test(nom) ? 'coupe' : 'championnat', categorie: lireCategorie(nom),
       debut: null, fin: null, ordre: ordreAuto++, source: null, regle: regleDe({ nom }, sportId), automatique: true,
     };
-    competitionsListe.push(c); competitions.set(c.id, c); compParNom.set(cle, c);
+    nommer(c); competitionsListe.push(c); competitions.set(c.id, c); compParNom.set(cle, c);
     return c;
   };
   const trouverCompetition = (ligne, onglet) => {
@@ -677,5 +699,5 @@ export function construireModele(textes, options = {}) {
   }
 
   return { sports: sportsListe, sportsParId: sports, competitions: competitionsListe, competitionsParId: competitions,
-    competitionsMasquees: [...masquees.values()], equipesRetirees: retirees, equipes, equipesListees, lieux, sources, sourcesSport, clubs, anciensIds: (configClubs && configClubs.anciens_identifiants) || {}, matchs, matchsParId, officiels, actus, sportifs, rencontres, evenements, photos: catalogue, alertes, derniereMaj, trouverEquipe };
+    competitionsMasquees: [...masquees.values()], equipesRetirees: retirees, corrections, equipes, equipesListees, lieux, sources, sourcesSport, clubs, anciensIds: (configClubs && configClubs.anciens_identifiants) || {}, matchs, matchsParId, officiels, actus, sportifs, rencontres, evenements, photos: catalogue, alertes, derniereMaj, trouverEquipe };
 }
