@@ -85,9 +85,9 @@ function pageVerification(M, etat) {
       <p class="note">Ce ne sont pas des doublons : deux matchs à deux dates, mais la même équipe reçoit les deux fois. À confirmer avec la ligue.</p>
       <ul class="alertes">${memeTerrain.map(x => h`<li>${x}</li>`)}</ul>` : ''}
 
-    ${a.corrections.length ? h`${titreAudit('corrections')}
+    ${a.corrections.some(c => c.ligne) ? h`${titreAudit('corrections')}
       <p class="note">La feuille n’est pas encore à jour, l’application affiche déjà le score ou le report ci-dessous. Dès qu’un score, un statut ou une nouvelle date est saisi dans la feuille, c’est la feuille qui compte.</p>
-      <ul class="alertes">${a.corrections.map(c => h`<li>${phraseCorrection(c)}</li>`)}</ul>` : ''}
+      <ul class="alertes">${a.corrections.filter(c => c.ligne).map(c => h`<li>${phraseCorrection(c)}</li>`)}</ul>` : ''}
 
     ${titreAudit('sansJournee', a.sansJournee.reduce((n, x) => n + x.sans, 0))}
     ${a.sansJournee.length ? h`<ul class="alertes">${a.sansJournee.map(x => h`<li>${x.phrase}</li>`)}</ul>` : ''}
