@@ -39,8 +39,8 @@
     { "competition": "Régional 3", "equipe": "LOYA F.C." }
   ],
   "sources_par_sport": {
-    "football": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-21" },
-    "futsal": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-21" },
+    "football": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-22" },
+    "futsal": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-22" },
     "handball": { "nom": "FFHandball", "nom_court": "FFHandball", "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/o-ligue-regionale-de-handball-de-guyane-27/", "maj": "2026-12-22" },
     "basketball": { "nom": "FFBB", "nom_court": "FFBB", "url": "https://competitions.ffbb.com/ligues/guy", "maj": "2026-12-21" },
     "volleyball": { "nom": "FFvolley", "nom_court": "FFvolley", "url": "https://www.ffvb.org/front/120-37-1-Championnats-Regionaux", "maj": "2026-12-21" }
