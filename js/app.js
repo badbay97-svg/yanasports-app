@@ -19,6 +19,7 @@ if (forcer && T.lireDateGuyane(forcer)) T.forcerMaintenant(T.lireDateGuyane(forc
 try { const t = localStorage.getItem('yanasports-taille'); if (t) document.documentElement.dataset.taille = t; } catch { /* rien */ }
 
 const $ = id => document.getElementById(id);
+const champ = $('champ-recherche');
 
 // ── Navigation ─────────────────────────────
 function lireRoute() {
@@ -42,6 +43,7 @@ const A_LA_DEMANDE = {
   ailleurs: ['./vues-plus.js', 'vueAilleurs'],
   sportif: ['./vues-plus.js', 'vueSportif'],
   plus: ['./vues-plus.js', 'vuePlus'],
+  recherche: ['./recherche.js', 'vueRecherche'],
   'plus/verification': ['./vues-verification.js', 'vueVerification'],
 };
 const modules = {};
@@ -83,11 +85,15 @@ async function afficher({ nouvellePage = false, focus = null } = {}) {
   retour.hidden = !vue.retour;
   if (vue.retour) retour.href = vue.retour;
   $('contenu').innerHTML = String(vue.contenu);
+  const recherche = route.parties[0] === 'recherche';
+  $('barre-recherche').hidden = !recherche;
+  $('loupe').hidden = recherche;
+  if (recherche && document.activeElement !== champ) champ.value = route.params.get('q') || '';
   document.querySelectorAll('.onglets a').forEach(a => {
     if (a.dataset.onglet === vue.onglet) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
-  if (nouvellePage) { window.scrollTo(0, 0); $('titre').focus({ preventScroll: true }); }
+  if (nouvellePage) { window.scrollTo(0, 0); if (document.activeElement !== champ) $('titre').focus({ preventScroll: true }); }
   else window.scrollTo(0, defilement);
   // Photos cadrées sur leur point d'intérêt à toutes les largeurs (chargé après l'affichage : l'image a déjà une bonne position)
   import('./cadrage.js').then(m => m.suivreCadrage($('contenu'))).catch(() => {});
@@ -111,6 +117,31 @@ window.addEventListener('hashchange', () => {
 $('retour').addEventListener('click', ev => {
   if (historique.length > 1) { ev.preventDefault(); history.back(); }
 });
+
+// ── Recherche (js/recherche.js) ────────────
+// Le champ est pris tout de suite, pendant l'appui sur la loupe : sinon l'iPhone n'ouvre pas le clavier.
+document.addEventListener('click', ev => {
+  const lien = ev.target.closest('a[href^="#/recherche"]');
+  if (!lien) return;
+  const q = lien.getAttribute('href').split('?q=')[1];
+  if (q) return champ.blur(); // exemple tout prêt : on montre les résultats, sans le clavier
+  champ.value = '';
+  $('barre-recherche').hidden = false;
+  champ.focus({ preventScroll: true });
+});
+let minuterieRecherche;
+champ.addEventListener('input', () => {
+  clearTimeout(minuterieRecherche);
+  minuterieRecherche = setTimeout(() => {
+    if (lireRoute().parties[0] !== 'recherche') return;
+    const q = champ.value.trim();
+    history.replaceState(null, '', q ? `#/recherche?q=${encodeURIComponent(q)}` : '#/recherche');
+    historique[historique.length - 1] = location.hash; // « retour » depuis un match : mêmes résultats
+    window.scrollTo(0, 0);
+    afficher();
+  }, 150);
+});
+$('barre-recherche').addEventListener('submit', ev => { ev.preventDefault(); champ.blur(); });
 
 // ── Message passager ───────────────────────
 let minuterieAnnonce;
@@ -216,7 +247,7 @@ function majBandeau() {
 function utiliser(paquet) {
   etat.paquet = paquet;
   const config = paquet.config || {};
-  etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources, evenements: config.evenements, photos: config.photos, logos: config.logos, clubs: config.clubs, actus: config.actus, lieux: config.lieux });
+  etat.modele = construireModele(paquet.textes, { regles: config.regles, sources: config.sources, evenements: config.evenements, photos: config.photos, logos: config.logos, clubs: config.clubs, actus: config.actus, lieux: config.lieux, corrections: config.corrections });
   etat.favoris = mettreAJourFavoris(etat.modele.anciensIds); // équipes renommées : toujours suivies
   definirFavoris(etat.favoris);
   etat.contact = config.contact || {};

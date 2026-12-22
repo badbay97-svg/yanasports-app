@@ -22,7 +22,8 @@ Aucun site n'a bloqué la lecture (pas de « 403 », pas de « 429 », pas de co
 
 Les écarts ci-dessous restent après la mise à jour. Je n'ai rien forcé.
 
-- **Mise à jour du 22 décembre 2026 : le Régional 1 masculin est passé en 3-1-0, comme la FFF.** Les autres compétitions de football restent en 4-2-1.
+> **Périmé depuis le 22 décembre 2026.** Tout le football est en 3-1-0 (Régional 1, 2 et 3, Féminin Régional 1, Coupe de Guyane) ; le futsal et le handball restent en 4-2-1. Les points retirés et les matchs comptés autrement sont appliqués : les classements correspondent aux classements officiels. Règle en vigueur : `config/regles-classement.json` et [GUIDE-FEUILLE.md](GUIDE-FEUILLE.md), partie 1 quater. Les écarts ci-dessous sont gardés pour mémoire.
+
 - **Football, toutes compétitions.** La FFF compte 3 points la victoire, 1 le nul, 0 la défaite. L'application applique votre barème 4-2-1. Tous les points diffèrent donc ; c'est voulu. Avec le barème de la FFF, nos victoires, nuls et défaites redonnent ses points, sauf pour les équipes ci-dessous.
 - **Régional 2** : F.C. Oyapock (19 chez nous avec le barème FFF, 18 officiel), A.O.M (12 / 11), E.J. Balate (3 / 1). Cause probable : points retirés par la ligue (sanction ou forfait), sans trace dans les matchs.
 - **Régional 3** : la FFF retire du classement tous les matchs de Loya F.C. (forfait général) ; nous les comptons comme victoires de l'adversaire, d'où 1 match et 4 points de plus chez nous pour chaque équipe. Une fois cet effet retiré, restent : A.S. Toto-Noto (18 / 16), E. Filante Iracoubo (10 / 7), U.S. St-Elie (6 / 5), Yana Sport Elite (3 / 2). Cause probable : points retirés par la ligue.

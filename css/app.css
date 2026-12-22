@@ -216,6 +216,18 @@ h1, h2, h3, .titre-condense { font-family: var(--police-titre); font-weight: 700
 .logo-page p { margin: 0; }
 .sentinelle { position: absolute; top: 40px; left: 0; width: 1px; height: 1px; pointer-events: none; }
 
+/* ── Recherche : loupe de l'en-tête, champ sous l'en-tête ── */
+.entete-recherche {
+  order: 2; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; color: var(--entete-texte); border-radius: 50%;
+}
+.barre-recherche { max-width: 680px; margin: 0 auto; padding: 14px 12px 0; }
+.barre-recherche input {
+  width: 100%; min-height: 48px; padding: 0 16px; border-radius: 24px; border: 2px solid var(--vert);
+  background: var(--surface); color: var(--texte); font: inherit; font-size: 1.05rem;
+}
+.barre-recherche input::placeholder { color: var(--texte-2); opacity: 1; }
+
 /* ── Bandeau (hors ligne, erreur) ─────────── */
 .bandeau {
   background: #fff7d6; color: #4d3b00; border-bottom: 1px solid #e6cf6e;
@@ -715,8 +727,3 @@ img.photo-differee { opacity: 0; }
 /* Lien discret : petit texte, mais zone de toucher de 44 px de haut */
 a.lien-discret { color: var(--texte-2); text-decoration: underline; text-underline-offset: 2px; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 a.lien-discret:hover { color: var(--texte); }
-/* Fiche d'un match ou d'un sportif : la source en dernière ligne, en petit */
-.fm-infos > .fiche-source dt, .fm-infos > .fiche-source dd { font-size: .75rem; font-weight: 400; color: var(--texte-2); }
-.fm-infos > .fiche-source { align-items: center; padding: 0; }
-.fm-infos > .fiche-source dd { display: flex; flex-wrap: wrap; align-items: center; column-gap: .9em; }
-.fm-infos > .fiche-source dd > span { padding: 8px 0; }

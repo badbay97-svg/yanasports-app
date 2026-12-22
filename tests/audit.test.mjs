@@ -25,23 +25,33 @@ const M = construireModele({ Matchs: MATCHS }, { regles, sources });
 const a = auditer(M, { sources, attendus: { competitions: { 'Poule unique': { formule: 'aller_simple' } } }, maintenant });
 const cal = nom => a.calendriers.find(c => c.competition.nom === nom);
 
-test('Calendrier : n × (n − 1) matchs attendus, rencontres absentes et doublons', () => {
+test('Calendrier : n × (n − 1) matchs attendus, matchs retour absents, terrain non inversé', () => {
   const r1 = cal('Régional 1');
   assert.equal(r1.equipes, 3);
   assert.equal(r1.attendu, 6);
   assert.equal(r1.lignes, 5);
-  assert.equal(r1.doublons, 1);
-  assert.deepEqual(r1.manquants, ['CLUB B – CLUB C', 'CLUB C – CLUB B']);
+  assert.equal(r1.enTrop, 1); // A – B : trois matchs dans la feuille au lieu de deux
+  assert.match(r1.enTropListe[0], /CLUB A – CLUB B : 5 sept\. 2026 \(ligne 2\) et .*\(ligne 3\) et 13 mars 2027 \(ligne 6\)/);
+  assert.deepEqual(r1.manquants, []);
+  assert.deepEqual(r1.jamais, ['CLUB B – CLUB C', 'CLUB C – CLUB B']);
   assert.equal(r1.complet, false);
-  assert.match(r1.phrase, /^Football · Régional 1 : 5\/6 matchs \(3 équipes, aller-retour : n × \(n − 1\)\) — il manque 2 rencontres ; 1 rencontre en double/);
-  assert.match(r1.doublonsListe[0], /CLUB A – CLUB B : lignes 2 et 6/);
+  assert.match(r1.phrase, /^Football · Régional 1 : 5 matchs sur 6\. 2 matchs entre équipes qui ne se rencontrent jamais dans la feuille\. 1 match en trop\.$/);
+});
+
+test('Aller et retour chez la même équipe : deux matchs différents, pas un doublon', () => {
+  const M4 = construireModele({ Matchs: ENTETE + 'Régional 2,2026-11-14,15:45,CLUB A,CLUB B,3,0,terminé,,football\nRégional 2,2027-03-13,15:45,CLUB A,CLUB B,,,à venir,,football\n' }, { regles, sources });
+  const b = auditer(M4, { sources, maintenant }), r2 = b.calendriers[0];
+  assert.equal(r2.enTrop, 0);
+  assert.equal(r2.complet, true);
+  assert.deepEqual(r2.memeTerrain, ['CLUB A – CLUB B : 14 nov. 2026 (ligne 2) et 13 mars 2027 (ligne 3)']);
+  assert.ok(enBref(b).normal.some(x => /1 affiche prévue deux fois chez la même équipe/.test(x)));
 });
 
 test('Calendrier : coupe ignorée, exception « aller_simple » appliquée', () => {
   assert.equal(cal('Coupe de Guyane').ignoree, true);
   const v = cal('Poule unique');
   assert.equal(v.attendu, 3);
-  assert.deepEqual(v.manquants, ['VOLLEY A – VOLLEY C']);
+  assert.deepEqual(v.jamais, ['VOLLEY A – VOLLEY C']);
 });
 
 test('Matchs passés encore « à venir » : plus de 3 h après le début seulement', () => {
@@ -106,7 +116,7 @@ test('Comparaison avec un classement officiel (option --officiel), équipe par �
 
 test('Rapport Markdown et page : les mêmes phrases', () => {
   const md = rapportMarkdown(a, { dateTexte: 'mardi 15 décembre 2026' });
-  for (const x of [...enBref(a), ...a.calendriers.map(c => c.phrase), ...a.enRetard.map(g => g.phrase),
+  for (const x of [...enBref(a).aFaire, ...enBref(a).normal, ...a.calendriers.map(c => c.phrase), ...a.enRetard.map(g => g.phrase),
     ...a.sansJournee.map(s => s.phrase), ...a.fraicheur.map(f => f.phrase), ...a.forfaits.map(f => f.phrase), a.noms.phrase]) {
     assert.ok(md.includes(x), x);
   }

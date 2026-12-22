@@ -78,18 +78,13 @@ test('Athlétisme : une seule ligne « Résultats : … » en bas, rien sur les 
   assert.match(t, /<p class="pied-source"><span>Résultats : /);
 });
 
-test('Fiche de match : la source reste, en dernière ligne des détails', () => {
-  const m = M.matchs.find(x => x.statut === 'termine');
-  const t = html(vueMatch(M, etat, route(`match/${m.id}`)));
-  const dl = t.slice(t.indexOf('<dl class="fm-infos">'), t.indexOf('</dl>'));
-  assert.match(dl, /<div class="fiche-source"><dt>Source<\/dt><dd><span>Yanasports · [\s\S]*<\/div>\s*$/);
-  assert.doesNotMatch(dl.slice(dl.indexOf("fiche-source")), /FFF|FFBB|href=/);
-});
-
-test('Fiche d’un sportif : source en dernière ligne, en petit', () => {
-  const s = M.sportifs[0];
-  const t = html(vueSportif(M, etat, route(`sportif/${s.id}`)));
-  assert.match(t, /class="fiche-source"/);
+test('Fiche d’un match et d’un sportif : la source tout en bas de la page, en petit, jamais dans les détails', () => {
+  const m = M.matchs.find(x => x.statut === 'termine'), s = M.sportifs[0];
+  for (const t of [html(vueMatch(M, etat, route(`match/${m.id}`))), html(vueSportif(M, etat, route(`sportif/${s.id}`)))]) {
+    const dl = t.slice(t.indexOf('<dl class="fm-infos">'), t.indexOf('</dl>'));
+    assert.doesNotMatch(dl, MOT_SOURCE);
+    assert.match(t.trim(), /<p class="pied-source"><span>Source : Yanasports · [^<]*<\/span><\/p>$/);
+  }
 });
 
 test('Les données ne changent pas : source et date restent dans le modèle', () => {

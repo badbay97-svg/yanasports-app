@@ -138,7 +138,6 @@ export function vueSportif(M, etat, route) {
         ${ligne('Ville et pays', lieu || 'Non précisé')}
         ${ligne('Commune d’origine', s.origine)}
         ${lienSur(s.lien) ? ligne('Fiche officielle', lienExterne(s.lien, 'Voir la fiche officielle', 'lien-tactile')) : ''}
-        ${ligneSourceFiche(s.maj)}
       </dl>
       <div class="fm-actions">
         <button type="button" class="bouton" data-action="partager" data-sportif="${s.id}">
@@ -148,7 +147,8 @@ export function vueSportif(M, etat, route) {
       </div>
       </div>
     </article>
-    ${s.pays ? h`<p><a class="lien-tactile" href="#/ailleurs?pays=${enc(cle(s.pays))}">Voir tous les sportifs — ${s.pays.trim()}</a></p>` : ''}`,
+    ${s.pays ? h`<p><a class="lien-tactile" href="#/ailleurs?pays=${enc(cle(s.pays))}">Voir tous les sportifs — ${s.pays.trim()}</a></p>` : ''}
+    ${ligneSourceFiche(s.maj)}`,
   };
 }
 

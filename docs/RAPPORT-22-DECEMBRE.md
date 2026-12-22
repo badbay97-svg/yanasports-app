@@ -11,6 +11,8 @@ Cache : `yanasports-v15`, puis `yanasports-v16` (encart sur les points retiré d
 
 ## Régional 1 de football : 3-1-0
 
+> **Étendu le même jour à tout le football** (cache v20) : Régional 1, 2 et 3, Féminin Régional 1 et Coupe de Guyane sont en 3-1-0. Seuls le futsal et le handball restent en 4-2-1. Le texte ci-dessous décrit la première étape.
+
 Victoire 3, nul 1, défaite 0, forfait 0. Seul le Régional 1 masculin change. L'ordre des 12 équipes est le même qu'en 4-2-1.
 Régional 2, Régional 3, Coupe de Guyane, Féminin Régional 1, futsal et handball restent en 4-2-1. Pour changer une autre compétition : une ligne dans `config/regles-classement.json`, partie `competitions`.
 

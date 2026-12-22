@@ -36,7 +36,7 @@ export function libelleJournee(j) {
 
 // ── Sources : discrètes ──
 // Les cartes n'affichent plus de source. Une seule ligne, tout en bas de chaque page de compétition
-// (« Scores : Yanasports · mis à jour le 15 déc. »), et une dernière ligne en petit sur la fiche d'un match.
+// (« Scores : Yanasports · mis à jour le 15 déc. »), et une ligne en petit tout en bas de la fiche d'un match.
 // Décembre 2026 : la source affichée est toujours « Yanasports » (l'association rassemble et vérifie les données),
 // sans lien vers un autre site. Les données ne changent pas : m.source (source_id) et m.maj restent dans
 // le modèle et dans l'audit, pour l'usage interne.
@@ -71,10 +71,10 @@ export function libelleSources(prefixe) {
   return `${prefixe} : ${SOURCE_AFFICHEE}`;
 }
 
-// Fiche d'un match ou d'un sportif : source en dernière ligne, en petit (« Yanasports · relevé le 15 déc. »)
+// Fiche d'un match ou d'un sportif : tout en bas de la page, en petit (« Source : Yanasports · relevé le 15 déc. »)
 export function ligneSourceFiche(maj) {
   const quand = !maj ? 'date non précisée' : maj.jourSeul ? `relevé le ${T.jourEtMois(maj)}` : `mis à jour le ${T.jourEtMois(maj)} à ${T.heure(maj)}`;
-  return h`<div class="fiche-source"><dt>Source</dt><dd><span>${SOURCE_AFFICHEE} · ${quand}</span></dd></div>`;
+  return h`<p class="pied-source"><span>Source : ${SOURCE_AFFICHEE} · ${quand}</span></p>`;
 }
 
 // Équipes suivies : une étoile ★ (et un texte pour les lecteurs d'écran) devant leur nom.
@@ -142,7 +142,7 @@ export function carteMatch(m, { avecCompetition = true, avecDate = true } = {}) 
   // En haut : la compétition (accueil) ou la date (page d'une compétition, déjà groupée par journée)
   // (sans compétition ni date : la carte est déjà sous un titre de jour)
   const haut = avecCompetition
-    ? h`${picto(sportId, 16)}<span>${m.competition.nomCourt}${m.journee ? ` · ${libelleJournee(m.journee)}` : ''}</span>`
+    ? h`${picto(sportId, 16)}<span>${m.competition.libelle}${m.journee ? ` · ${libelleJournee(m.journee)}` : ''}</span>`
     : avecDate ? h`<span>${m.date ? T.dateCourte(m.date) : 'Date à préciser'}</span>` : '';
   const decale = ['reporte', 'annule', 'remis', 'a_rejouer'].includes(m.statut);
   const attente = resultatEnAttente(m);
