@@ -105,3 +105,11 @@ test('Page d’un club : un match de coupe proche passe devant les matchs de cha
   assert.ok(t.indexOf('A.S. DES VAMPIRES') > 0 && t.indexOf('A.S. DES VAMPIRES') < t.indexOf('E.J. BALATE'));
   assert.equal((t.match(/2027-01-09-as-des-vampires/g) || []).length, 1, 'pas affiché deux fois');
 });
+
+test('Forfait sans équipe précisée, en fait reporté : corrigé ; un forfait précisé dans la feuille l’emporte', () => {
+  const ligne = s => `Futsal Régional 1,2026-11-15,15:00,MONTJOLY F.C.,A.S.C. AGOUADO,,,${s},,futsal,\n`;
+  const N = modele(ligne('forfait'));
+  assert.equal(N.matchs[0].statut, 'reporte');
+  assert.ok(!N.alertes.some(a => /Forfait sans précision/.test(a.message)));
+  assert.equal(modele(ligne('forfait domicile')).matchs[0].statut, 'forfait');
+});
