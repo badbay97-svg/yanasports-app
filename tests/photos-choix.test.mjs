@@ -137,6 +137,7 @@ test('Accueil : jamais deux fois la même photo ; tuiles voisines différentes ;
     assert.equal(ids[0], 'selection-guyane-football', 'bandeau des barrages');
     // Tuiles : chaque tuile a une photo de son sport (ou le motif)
     for (const [, sport, corps] of html.matchAll(/<a class="tuile-sport[^"]*" data-sport="(\w+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+      if ((CHOIX.tuiles_decoupees || []).includes(sport)) { assert.match(corps, new RegExp(`photos/web/decoupes/${CHOIX.decoupes[sport][0]}\\.webp`)); continue; }
       const [id] = idsImages(corps);
       if (id) assert.equal(CAT.photos[id].sport, sport, `tuile ${sport} : ${id}`);
       else assert.ok(!(CHOIX.tuiles[sport] || []).length || sport === 'football', `tuile ${sport} sans photo`);
@@ -266,11 +267,12 @@ const pageSport = (sport, nom) => {
   const M = construireModele({ Matchs: `competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n${nom},05/09/2026,19:00,A,B,1,0,terminé,J1,${sport}\n` }, { regles, sources, photos: CAT });
   return avec(() => String(vueSport(M, { favoris: new Set(), paquet: null }, { parties: ['sport', sport], params: new URLSearchParams() }).contenu));
 };
-test('Découpe qui déborde : handball masculin (plusieurs joueurs) ; aucun autre sport, même si le fichier de choix le demande', () => {
+test('Découpe qui déborde : handball masculin et futsal (plusieurs joueurs) ; aucun autre sport, même si le fichier de choix le demande', () => {
   assert.match(pageSport('handball', 'Prénationale masculine'), /bande-decoupe[\s\S]*photos\/web\/decoupes\/geldar-handball-11\.webp/);
   assert.match(pageSport('handball', 'Prénationale féminine'), /bande-demi/, 'pas de découpe de groupe féminine : demi arrière-plan');
   for (const [s, n] of [['football', 'Régional 1'], ['basketball', 'Pré-Nationale féminine'], ['athletisme', 'Meeting']]) assert.doesNotMatch(pageSport(s, n), /bande-decoupe/, s);
-  assert.deepEqual(Object.keys(CHOIX.decoupes), ['handball']);
+  for (const n of ['Futsal Régional 1', 'Futsal féminin Régional 1', 'Coupe de France futsal']) assert.match(pageSport('futsal', n), /bande-groupe[\s\S]*photos\/web\/decoupes\/montage-futsal\.webp/, n);
+  assert.deepEqual(Object.keys(CHOIX.decoupes), ['handball', 'futsal']);
   definirCatalogue(CAT, CADRAGE); nouvelEcran('2026-12-16');
   try {
     definirChoix({ ...CHOIX, decoupes: { athletisme: ['athletisme-2'], football: ['selection-guyane-football'], handball: ['geldar-handball-10'] } });

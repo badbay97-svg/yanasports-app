@@ -14,20 +14,22 @@
   "_aide_affiches": "Affiches de la semaine (accueil). Liste vide : choix automatique (vendredi à dimanche). Pour forcer : 1 à 3 identifiants de match, copiés à la fin de l’adresse de la fiche du match, après #/match/.",
   "affiches_semaine": [],
 
-  "_aide_decoupes": "Joueurs découpés qui débordent de la bande de titre : handball seulement, photo de plusieurs joueurs.",
+  "_aide_decoupes": "Joueurs découpés qui débordent de la bande de titre : photo de plusieurs joueurs (handball), montage de plusieurs clubs (futsal). « tuiles_decoupees » : sports dont le carré de l’accueil prend aussi cette découpe.",
   "decoupes": {
-    "handball": ["geldar-handball-11"]
+    "handball": ["geldar-handball-11"],
+    "futsal": ["montage-futsal"]
   },
+  "tuiles_decoupees": ["futsal"],
 
   "_aide_vignettes": "Nos clubs en photos (accueil) : une vignette par club, dans cet ordre. Deux équipes d’un même club : leurs photos alternent chaque jour.",
-  "vignettes_clubs": ["handball-m-asc-le-geldar-de-kourou", "handball-f-asc-le-geldar-de-kourou", "futsal-m-montjoly-fc", "basketball-f-us-sinnamary", "futsal-m-as-golden-stars", "futsal-f-as-golden-stars", "basketball-m-cosma", "handball-f-asc-ara-de-macouria", "football-m-as-et-matoury", "basketball-f-asc-tours", "futsal-m-br-kourou"],
+  "vignettes_clubs": ["handball-m-asc-le-geldar-de-kourou", "handball-f-asc-le-geldar-de-kourou", "futsal-m-montjoly-fc", "futsal-f-montjoly-fc", "basketball-f-us-sinnamary", "futsal-m-as-golden-stars", "futsal-f-as-golden-stars", "basketball-m-cosma", "handball-f-asc-ara-de-macouria", "football-m-as-et-matoury", "basketball-f-asc-tours", "futsal-m-br-kourou"],
 
   "tuiles": {
     "football": ["etoile-matoury-foot", "selection-guyane-football"],
     "handball": ["geldar-handball-11", "ara-handball-4", "geldar-handball-2", "ara-handball-3"],
     "basketball": ["us-sinnamary-basket", "la-tours-feminines-1", "la-tours-feminines-3"],
     "athletisme": ["athletisme-1", "athletisme-2"],
-    "futsal": ["montjoly-fc-match-2", "golden-stars-futsal-f-3", "br-kourou-futsal-m-2"],
+    "futsal": ["montjoly-fc-match-2", "golden-stars-futsal-f-3", "br-kourou-futsal-m-1"],
     "volleyball": []
   },
 
@@ -58,10 +60,11 @@
     "basketball-f-asc-tours": ["la-tours-feminines-1", "la-tours-feminines-3", "la-tours-feminines-2"],
     "basketball-f-us-sinnamary": ["us-sinnamary-basket-f-1", "us-sinnamary-basket-f-3", "us-sinnamary-basket-f-2", "us-sinnamary-basket"],
     "basketball-m-cosma": ["cosma-basket-m-2", "cosma-basket-m-1"],
+    "futsal-f-montjoly-fc": ["montjoly-fc-futsal-f-1"],
     "futsal-m-montjoly-fc": ["montjoly-fc-match-1", "montjoly-fc-match-2", "montjoly-fc-match-3", "montjoly-fc-match-4"],
     "futsal-f-as-golden-stars": ["golden-stars-futsal-f-1", "golden-stars-futsal-f-3"],
-    "futsal-m-as-golden-stars": ["golden-stars-futsal-m-1", "golden-stars-futsal-m-2"],
-    "futsal-m-br-kourou": ["br-kourou-futsal-m-1", "br-kourou-futsal-m-2"]
+    "futsal-m-as-golden-stars": ["golden-stars-futsal-m-1"],
+    "futsal-m-br-kourou": ["br-kourou-futsal-m-1"]
   },
 
   "fiches": {

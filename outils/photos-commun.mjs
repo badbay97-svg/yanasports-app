@@ -153,7 +153,7 @@ export function fusionnerCatalogue(ancien, entrees) {
       ...(e.voile !== undefined ? { voile: e.voile, luminance_texte: e.luminance_texte, ...(e.voile_mesure ? { voile_mesure: e.voile_mesure } : {}) }
         : avant.voile !== undefined ? { voile: avant.voile, luminance_texte: avant.luminance_texte, ...(avant.voile_mesure ? { voile_mesure: avant.voile_mesure } : {}) } : {}),
       // Découpe (fond retiré) faite par outils/detourer-photos.mjs, gardée telle quelle
-      ...(avant.decoupe ? { decoupe: avant.decoupe, decoupe_depuis: avant.decoupe_depuis } : {}),
+      ...(avant.decoupe ? { decoupe: avant.decoupe, decoupe_depuis: avant.decoupe_depuis, ...(avant.decoupe_large ? { decoupe_large: avant.decoupe_large } : {}) } : {}),
       poids_ko: e.poids_ko ?? null,
       formats: e.formats,
     };

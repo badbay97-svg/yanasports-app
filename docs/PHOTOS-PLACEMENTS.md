@@ -72,3 +72,7 @@ Quand deux emplacements du même écran voudraient la même photo, le second pre
 
 Pour en ajouter : déposer la photo dans `photos/originaux/` avec un nom clair (ex. `cosma-futsal-1.jpg`), lancer
 `node outils/preparer-photos.mjs`, puis ajouter son nom dans la bonne liste de `config/photos-choix.json`.
+
+## Montage du futsal (23 décembre 2026)
+
+`photos/web/decoupes/montage-futsal.webp` réunit quatre joueurs détourés, envoyés par Miky : BR Kourou à gauche, Montjoly F.C. (un joueur et une joueuse) au centre, Golden Stars à droite. Il sert de bande de titre à toutes les compétitions de futsal, masculines et féminines (`decoupes.futsal`), et au carré Futsal de l'accueil (`tuiles_decoupees`). Dans le catalogue, `decoupe_large` donne ses dimensions : le montage prend toute la largeur et le titre passe dessous.

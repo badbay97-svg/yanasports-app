@@ -233,16 +233,17 @@ export function photoEmplacement(type, cles, formats, lieu, { contexte = '', tex
   return premiereAdmise([...ids.slice(depart), ...ids.slice(0, depart)], formats, l, { contexte, texteDessus });
 }
 
-// Découpe de joueurs qui déborde de la bande de titre : handball seulement, photos de plusieurs joueurs seulement
-// (décision de Miky, 21 décembre 2026). Liste : config/photos-choix.json « decoupes ».
-export const SPORT_DECOUPE = 'handball';
+// Découpe de joueurs qui déborde de la bande de titre : photos de plusieurs joueurs seulement, handball et futsal
+// (décisions de Miky, 21 et 23 décembre 2026). Liste : config/photos-choix.json « decoupes ».
+// decoupe_large [largeur, hauteur] : montage plus large que haut, montré sur toute la largeur, titre dessous.
+export const SPORTS_DECOUPE = ['handball', 'futsal'];
 export function photoDecoupe(sportId, categorie = '') {
-  if (sportId !== SPORT_DECOUPE || !catalogueCourant) return null;
+  if (!SPORTS_DECOUPE.includes(sportId) || !catalogueCourant) return null;
   for (const id of listeChoix('decoupes', sportId) || []) {
     const p = catalogueCourant.photos[id];
     if (!p || p.plan !== 'groupe' || !/^photos\/web\/decoupes\/[\w-]+\.webp$/.test(p.decoupe || '')) continue;
     if (ecran.utilisees.has(id) || !photoAdmise(p, { type: 'bande', sport: sportId, categorie })) continue;
-    return marquer({ id, src: p.decoupe, alt: texteAlternatif(p) });
+    return marquer({ id, src: p.decoupe, alt: texteAlternatif(p), large: Array.isArray(p.decoupe_large) ? p.decoupe_large : null });
   }
   return null;
 }

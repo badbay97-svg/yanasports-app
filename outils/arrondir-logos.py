@@ -11,7 +11,7 @@ C={'football-m-csc-de-cayenne':{'c':(0,.03,1,.97)},'volleyball-f-cscc':{'c':(0,.
 'handball-f-cosma':{'c':(.11,0,.885,1),'min':.001},'handball-m-association-montabo-athletic-club':{'c':(.06,0,.94,1)},'handball-f-femina-handball-club':{'c':(0,.05,1,.95)},
 'futsal-f-loya-fc':{'cercle':(.5,.5,.475)},'futsal-m-zenith':{'cercle':(.5,.5,.425)},'volleyball-f-staf-club':{'etend':.12},'volleyball-f-blue-birds':{'etend':.06},
 'football-m-fc-charvein':{'webp':1},'football-m-sc-kourou':{'webp':1},'football-m-dynamo-de-soula':{'cercle':(.5,.5,.5)},'futsal-m-ruban-noir':{'blanchir':110,'seuil':90},'football-m-ej-balate':{'blanchir':200},'futsal-f-regina-ac':{'cercle':(.5,.5,.485)},'futsal-f-fc-soula':{'webp':1,'cercle':(.5,.5,.5)},'basketball-m-cosma':{'seuil':70,'min':.002,'bb':.7},'handball-f-association-jeunesse-sportive-educative':{'seuil':60,'min':.001,'bb':.7},
-'futsal-m-as-mortin-2':{'cercle':(.5,.5,.49)}}
+'futsal-m-as-mortin-2':{'cercle':(.5,.5,.49)},'futsal-m-all-stars-de-la-crik':{'cercle':(.4972,.479,.379)},'futsal-f-all-stars-de-la-crik':{'cercle':(.4972,.479,.379)}}
 def rond(im,o):
     a=np.array(im.convert('RGBA')).astype(np.float32);h,w=a.shape[:2]
     if 'c' in o: g,t,d,b=o['c'];a=a[int(t*h):int(b*h),int(g*w):int(d*w)];h,w=a.shape[:2]
