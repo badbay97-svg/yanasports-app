@@ -7,7 +7,7 @@ import { picto, etatVide } from './pictos.js';
 import { choisirEvenement, banniereEvenement } from './evenement.js';
 import { suivie } from './favoris.js';
 import { blocAffiches, blocVignettes } from './affiches.js';
-import { photoDe, photoEmplacement, photoDecoupe, imgPhoto, creditPhoto, styleVoile } from './photos.js';
+import { photoDe, photoEmplacement, photoDecoupe, choixCourant, imgPhoto, creditPhoto, styleVoile } from './photos.js';
 
 const parDate = (a, b) => (a.date?.getTime() ?? Infinity) - (b.date?.getTime() ?? Infinity);
 const liste = (elements, rendu, siVide, dessin = 'calendrier') => elements.length
@@ -105,10 +105,12 @@ export function carteUne(a, photo = photoDe(a, '1x1') || (a.sport ? photoEmplace
 
 // Tuile d'un sport : fond vert nuit, pictogramme, nom ; photo de la première compétition qui en a une,
 // sinon celle de config/photos-choix.json (« tuiles »), sinon motif. Voile local derrière le nom seulement.
-export function tuileSport(M, s, photo = photoDe(M.competitions.find(c => c.sportId === s.id && c.photo), '1x1')
+// ou montage de joueurs découpés (« tuiles_decoupees »)
+export function tuileSport(M, s, decoupe = ((choixCourant() || {}).tuiles_decoupees || []).includes(s.id) ? photoDecoupe(s.id) : null, photo = decoupe ? null : photoDe(M.competitions.find(c => c.sportId === s.id && c.photo), '1x1')
   || photoEmplacement('tuiles', [s.id], '1x1', { sport: s.id }, { emplacement: `tuile-${s.id}` })) {
   const n = M.matchs.filter(m => m.competition.sportId === s.id && m.statut === 'a_venir' && !resultatEnAttente(m)).length;
-  return h`<a class="tuile-sport${photo ? ' avec-photo' : ''}" data-sport="${s.id}" href="#/sport/${encodeURIComponent(s.id)}"${styleVoile(photo)}>
+  return h`<a class="tuile-sport${decoupe ? ' avec-photo tuile-groupe' : photo ? ' avec-photo' : ''}" data-sport="${s.id}" href="#/sport/${encodeURIComponent(s.id)}"${styleVoile(photo)}>
+    ${decoupe ? h`<img class="tuile-decoupe" src="${decoupe.src}" alt="" decoding="async" loading="lazy">` : ''}
     ${photo ? imgPhoto(photo, { classe: 'tuile-photo', sizes: '(min-width: 720px) 340px, 50vw', cible: { x: 50, y: 34 }, decorative: true }) : ''}
     <span class="tuile-picto">${picto(s.id, 28)}</span>
     <span class="tuile-nom">${s.nom}</span>
@@ -165,8 +167,8 @@ export function vueSport(M, etat, route) {
   const photoComp = decoupe ? null : photoDe(comp, ['4x5', '16x9'], comp.nom)
     || photoEmplacement('bandes', [comp.id, sport.id], ['4x5', '16x9'], { sport: sport.id, categorie: comp.categorie || '' },
       { contexte: comp.nom, emplacement: 'bande' });
-  const entete = h`<div class="bande-sport${decoupe ? ' bande-decoupe' : photoComp ? ' bande-demi' : ''}" data-sport="${sport.id}"${styleVoile(photoComp)}>
-      ${decoupe ? h`<img class="decoupe" src="${decoupe.src}" alt="${decoupe.alt}" decoding="async" fetchpriority="high">` : ''}
+  const entete = h`<div class="bande-sport${decoupe ? (decoupe.large ? ' bande-groupe' : ' bande-decoupe') : photoComp ? ' bande-demi' : ''}" data-sport="${sport.id}"${styleVoile(photoComp)}>
+      ${decoupe ? h`<img class="decoupe" src="${decoupe.src}" alt="${decoupe.alt}"${decoupe.large ? brut(` width="${decoupe.large[0]}" height="${decoupe.large[1]}"`) : ''} decoding="async" fetchpriority="high">` : ''}
       ${photoComp ? imgPhoto(photoComp, { classe: 'demi-photo', sizes: '(min-width: 720px) 460px, 64vw', prioritaire: true, cible: { x: 62, y: 40 } }) : ''}
       <span class="bande-picto">${picto(sport.id, 32)}</span>
       <h2 class="bande-titre">${comp.titre}${comp.saison ? h` <span class="bande-saison">saison ${comp.saison}</span>` : ''}</h2>
