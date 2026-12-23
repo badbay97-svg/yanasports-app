@@ -4,7 +4,7 @@ import * as T from './temps.js';
 import { CONFIG } from './config.js';
 import { STATUTS } from './donnees.js';
 import { calculerClassement } from './classement.js';
-import { h, badge, badgeMatch, carteMatch, etoile, estFavori, favorisCourants, libelleSection, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, couleursDuMatch, ligneSourceFiche } from './composants.js';
+import { h, badge, badgeMatch, carteMatch, etoile, estFavori, favorisCourants, libelleSection, genreDe, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, couleursDuMatch, ligneSourceFiche } from './composants.js';
 import { clubSuivi } from './favoris.js';
 import { picto, etatVide } from './pictos.js';
 import { photoDe, photoEmplacement, imgPhoto, creditPhoto, styleVoile } from './photos.js';
@@ -282,7 +282,7 @@ export function vueEquipe(M, etat, route) {
     contenu: h`
       <div class="fe-entete${photoEq ? ' avec-photo' : ''}" data-sport="${eq.sportId}"${styleVoile(photoEq)}>${imgEntete(photoEq)}${pastille(eq, '', 96, null, { prioritaire: true })}
         <div><p class="fe-nom">${eq.nom}</p>
-        <p class="fe-detail">${sport ? h`${picto(sport.id, 16)}${sport.nom}` : ''}${eq.categorie === 'feminin' ? ' féminin' : ''}${eq.commune ? ` · ${eq.commune}` : ''}${eq.lieu ? ` · ${eq.lieu.nom}` : ''}</p></div>${creditPhoto(photoEq)}</div>
+        <p class="fe-detail">${sport ? h`${picto(sport.id, 16)}${sport.nom}` : ''}${genreDe(eq)}${eq.commune ? ` · ${eq.commune}` : ''}${eq.lieu ? ` · ${eq.lieu.nom}` : ''}</p></div>${creditPhoto(photoEq)}</div>
       <div class="fm-actions">${boutonSuivre(eq, M)}</div>
       ${autres ? h`<a class="carte" href="#/club/${enc(eq.club.id)}">
         <div class="carte-meta">Club</div>

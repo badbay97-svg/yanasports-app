@@ -6,6 +6,7 @@ import { construireModele } from '../js/donnees.js';
 import { forcerMaintenant, lireDateGuyane } from '../js/temps.js';
 import { chercher, lireJour, motsDuNom, vueRecherche } from '../js/recherche.js';
 import { vueSport } from '../js/vues.js';
+import { libelleSection } from '../js/composants.js';
 import { vueClub, vueMatch } from '../js/vues-match.js';
 
 const lire = f => JSON.parse(fs.readFileSync(new URL(`../config/${f}.json`, import.meta.url), 'utf8'));
@@ -112,4 +113,17 @@ test('Forfait sans équipe précisée, en fait reporté : corrigé ; un forfait 
   assert.equal(N.matchs[0].statut, 'reporte');
   assert.ok(!N.alertes.some(a => /Forfait sans précision/.test(a.message)));
   assert.equal(modele(ligne('forfait domicile')).matchs[0].statut, 'forfait');
+});
+
+test('Équité : le genre est écrit au masculin comme au féminin, et le féminin suit le masculin du même niveau', () => {
+  const comps = ['Régional 1', 'Régional 2', 'Coupe de Guyane', 'Féminin Régional 1'].map(c => `${c},2027-01-09,15:45,A,B,,,à venir,,football,`)
+    .concat(['Prénationale féminine', 'Prénationale masculine'].map(c => `${c},2027-01-09,19:30,C,D,,,à venir,,handball,`));
+  const N = modele(comps.join('\n') + '\n');
+  const court = s => N.competitions.filter(c => c.sportId === s).map(c => c.court);
+  assert.deepEqual(court('football'), ['Régional 1 M', 'Régional 1 F', 'Régional 2 M', 'Coupe de Guyane M']);
+  assert.deepEqual(court('handball'), ['Prénationale M', 'Prénationale F']);
+  assert.ok(N.competitions.every(c => c.categorie), 'une compétition sans genre');
+  assert.deepEqual([...N.equipes.values()].filter(e => e.sportId === 'handball').map(e => libelleSection(N, e)).sort(),
+    ['Handball féminin', 'Handball féminin', 'Handball masculin', 'Handball masculin']);
+  for (const [nom, v] of Object.entries(sources.noms_competitions)) assert.match(v[0] || nom, /masculin|féminin/, nom);
 });
