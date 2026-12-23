@@ -12,6 +12,7 @@
     },
     "futsal": {
       "feminin": {
+        "A.S.C.J.Q.": "ALL STARS DE LA CRIK",
         "BR KOUROU 3": "BR KOUROU",
         "F.C. FAMILY 2": "F.C. FAMILY",
         "FC SOULA 2": "FC SOULA",
@@ -22,6 +23,7 @@
         "YANA SPORT ELITE 2": "YANA SPORT ELITE"
       },
       "masculin": {
+        "A.S.C.J.Q.": "ALL STARS DE LA CRIK",
         "A.S MORTIN 2": "A.S MORTIN 2",
         "A.S. ET. MATOURY 2": "A.S. ET. MATOURY",
         "BR KOUROU 4": "BR KOUROU 2",
@@ -59,6 +61,7 @@
 
   "_aide_clubs": "Clubs écrits de plusieurs façons selon le sport (nom affiché, sans le numéro). Les équipes qui portent le même nom sont déjà réunies sans rien écrire ici. id : ne le changez plus, les clubs suivis s'y réfèrent.",
   "clubs": [
+    { "id": "ascjq", "nom": "A.S.C. JEUNES DES QUARTIERS", "ecritures": ["ALL STARS DE LA CRIK", "ALL STARS DE LA CRIQUE", "ALL STAR DE LA CRIQUE", "ALL STARS DE LA CRICK", "A.S.C.J.Q.", "JEUNES DES QUARTIERS"] },
     { "id": "asl-sport-guyanais", "nom": "ASL SPORT GUYANAIS", "ecritures": ["ASL SPORT GUYANAIS", "ASLSG"] },
     { "id": "cosma", "nom": "COSMA", "ecritures": ["COSMA", "COSMA FOOT", "COSMA HAND", "COS MARONI BASKET BALL"] },
     { "id": "csvbm", "nom": "CSVBM", "ecritures": ["CSVBM", "CSVBM ELITE", "CSVBM CHALLENGER"] },
@@ -70,6 +73,8 @@
 
   "_aide_anciens": "Anciens identifiants d'équipes → nouveaux : les équipes suivies et les liens déjà partagés continuent de marcher. Ne retirez pas de ligne.",
   "anciens_identifiants": {
+    "futsal-f-ascjq": "futsal-f-all-stars-de-la-crik",
+    "futsal-m-ascjq": "futsal-m-all-stars-de-la-crik",
     "basketball-m-cos-maroni-basket-ball": "basketball-m-cosma",
     "football-m-cosma-foot": "football-m-cosma",
     "futsal-f-br-kourou-3": "futsal-f-br-kourou",
