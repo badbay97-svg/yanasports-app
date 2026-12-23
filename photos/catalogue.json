@@ -2869,15 +2869,89 @@
         ]
       }
     },
-    "montjoly-fc-futsal-f-1": {
-      "original": "montjoly-fc-futsal-f-1.jpg",
-      "largeur": 1600,
-      "hauteur": 1600,
-      "orientation": "carre",
+    "montjoly-fc-match-1": {
+      "original": "montjoly-fc-match-1.jpg",
+      "largeur": 2148,
+      "hauteur": 1611,
+      "orientation": "paysage",
       "sport": "futsal",
-      "plan": "portrait",
+      "plan": "groupe",
       "point_interet": {
-        "x": 54,
+        "x": 58,
+        "y": 31
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Trois joueurs de futsal, deux en orange et le gardien en bleu, se félicitent",
+      "equipe_suggeree": "MONTJOLY FC · futsal masculin (id : futsal-m-montjoly-fc)",
+      "sportif_suggere": "",
+      "voile": 0.6,
+      "luminance_texte": 0.65,
+      "voile_mesure": {
+        "x": 58,
+        "y": 31,
+        "zoom": 1
+      },
+      "poids_ko": 269,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/montjoly-fc-match-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-match-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/montjoly-fc-match-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/montjoly-fc-match-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-match-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/montjoly-fc-match-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 900
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-match-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 360
+          }
+        ]
+      }
+    },
+    "montjoly-fc-match-2": {
+      "original": "montjoly-fc-match-2.jpg",
+      "largeur": 2576,
+      "hauteur": 1931,
+      "orientation": "paysage",
+      "sport": "futsal",
+      "plan": "action",
+      "point_interet": {
+        "x": 47,
         "y": 23
       },
       "qualite": "ok",
@@ -2886,281 +2960,207 @@
         "equipe"
       ],
       "rattachement": null,
-      "alt": "Joueuse de futsal, ballon sous le bras",
-      "equipe_suggeree": "MONTJOLY FC · futsal féminin (id : futsal-f-montjoly-fc)",
-      "sportif_suggere": "",
-      "voile": 0.65,
-      "luminance_texte": 0.74,
-      "voile_mesure": {
-        "x": 54,
-        "y": 23,
-        "zoom": 1
-      },
-      "poids_ko": 280,
-      "formats": {
-        "16x9": [
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-1-16x9-1200.webp",
-            "largeur": 1200,
-            "hauteur": 675
-          },
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-1-16x9-640.webp",
-            "largeur": 640,
-            "hauteur": 360
-          }
-        ],
-        "4x5": [
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-1-4x5-640.webp",
-            "largeur": 640,
-            "hauteur": 800
-          }
-        ],
-        "1x1": [
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-1-1x1-480.webp",
-            "largeur": 480,
-            "hauteur": 480
-          },
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-1-1x1-160.webp",
-            "largeur": 160,
-            "hauteur": 160
-          }
-        ],
-        "plein": [
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-1-plein-1200.webp",
-            "largeur": 1200,
-            "hauteur": 1200
-          },
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-1-plein-480.webp",
-            "largeur": 480,
-            "hauteur": 480
-          }
-        ]
-      }
-    },
-    "montjoly-fc-futsal-f-2": {
-      "original": "montjoly-fc-futsal-f-2.jpg",
-      "largeur": 1600,
-      "hauteur": 1600,
-      "orientation": "carre",
-      "sport": "futsal",
-      "plan": "portrait",
-      "point_interet": {
-        "x": 51,
-        "y": 22
-      },
-      "qualite": "ok",
-      "usages": [
-        "decor",
-        "equipe"
-      ],
-      "rattachement": null,
-      "alt": "Joueuse de futsal souriante, la main sur l’écusson",
-      "equipe_suggeree": "MONTJOLY FC · futsal féminin (id : futsal-f-montjoly-fc)",
-      "sportif_suggere": "",
-      "voile": 0.55,
-      "luminance_texte": 0.573,
-      "voile_mesure": {
-        "x": 51,
-        "y": 22,
-        "zoom": 1
-      },
-      "poids_ko": 248,
-      "formats": {
-        "16x9": [
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-2-16x9-1200.webp",
-            "largeur": 1200,
-            "hauteur": 675
-          },
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-2-16x9-640.webp",
-            "largeur": 640,
-            "hauteur": 360
-          }
-        ],
-        "4x5": [
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-2-4x5-640.webp",
-            "largeur": 640,
-            "hauteur": 800
-          }
-        ],
-        "1x1": [
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-2-1x1-480.webp",
-            "largeur": 480,
-            "hauteur": 480
-          },
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-2-1x1-160.webp",
-            "largeur": 160,
-            "hauteur": 160
-          }
-        ],
-        "plein": [
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-2-plein-1200.webp",
-            "largeur": 1200,
-            "hauteur": 1200
-          },
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-f-2-plein-480.webp",
-            "largeur": 480,
-            "hauteur": 480
-          }
-        ]
-      }
-    },
-    "montjoly-fc-futsal-m-1": {
-      "original": "montjoly-fc-futsal-m-1.jpg",
-      "largeur": 1560,
-      "hauteur": 1560,
-      "orientation": "carre",
-      "sport": "futsal",
-      "plan": "portrait",
-      "point_interet": {
-        "x": 51,
-        "y": 21
-      },
-      "qualite": "ok",
-      "usages": [
-        "decor",
-        "equipe"
-      ],
-      "rattachement": null,
-      "alt": "Joueur de futsal, ballon sous le bras",
-      "equipe_suggeree": "MONTJOLY FC · futsal masculin (id : futsal-m-montjoly-fc)",
-      "sportif_suggere": "",
-      "voile": 0.65,
-      "luminance_texte": 0.888,
-      "voile_mesure": {
-        "x": 51,
-        "y": 21,
-        "zoom": 1
-      },
-      "poids_ko": 275,
-      "formats": {
-        "16x9": [
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-m-1-16x9-1200.webp",
-            "largeur": 1200,
-            "hauteur": 675
-          },
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-m-1-16x9-640.webp",
-            "largeur": 640,
-            "hauteur": 360
-          }
-        ],
-        "4x5": [
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-m-1-4x5-640.webp",
-            "largeur": 640,
-            "hauteur": 800
-          }
-        ],
-        "1x1": [
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-m-1-1x1-480.webp",
-            "largeur": 480,
-            "hauteur": 480
-          },
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-m-1-1x1-160.webp",
-            "largeur": 160,
-            "hauteur": 160
-          }
-        ],
-        "plein": [
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-m-1-plein-1200.webp",
-            "largeur": 1200,
-            "hauteur": 1200
-          },
-          {
-            "fichier": "photos/web/montjoly-fc-futsal-m-1-plein-480.webp",
-            "largeur": 480,
-            "hauteur": 480
-          }
-        ]
-      }
-    },
-    "montjoly-fc-futsal-m-2": {
-      "original": "montjoly-fc-futsal-m-2.jpg",
-      "largeur": 1545,
-      "hauteur": 1545,
-      "orientation": "carre",
-      "sport": "futsal",
-      "plan": "portrait",
-      "point_interet": {
-        "x": 45,
-        "y": 25
-      },
-      "qualite": "ok",
-      "usages": [
-        "decor",
-        "equipe"
-      ],
-      "rattachement": null,
-      "alt": "Joueur de futsal souriant, le doigt sur l’écusson",
+      "alt": "Match de futsal : un joueur en orange part balle au pied",
       "equipe_suggeree": "MONTJOLY FC · futsal masculin (id : futsal-m-montjoly-fc)",
       "sportif_suggere": "",
       "voile": 0.6,
-      "luminance_texte": 0.637,
+      "luminance_texte": 0.718,
       "voile_mesure": {
-        "x": 45,
-        "y": 25,
+        "x": 47,
+        "y": 23,
         "zoom": 1
       },
-      "poids_ko": 258,
+      "poids_ko": 266,
       "formats": {
         "16x9": [
           {
-            "fichier": "photos/web/montjoly-fc-futsal-m-2-16x9-1200.webp",
+            "fichier": "photos/web/montjoly-fc-match-2-16x9-1200.webp",
             "largeur": 1200,
             "hauteur": 675
           },
           {
-            "fichier": "photos/web/montjoly-fc-futsal-m-2-16x9-640.webp",
+            "fichier": "photos/web/montjoly-fc-match-2-16x9-640.webp",
             "largeur": 640,
             "hauteur": 360
           }
         ],
         "4x5": [
           {
-            "fichier": "photos/web/montjoly-fc-futsal-m-2-4x5-640.webp",
+            "fichier": "photos/web/montjoly-fc-match-2-4x5-640.webp",
             "largeur": 640,
             "hauteur": 800
           }
         ],
         "1x1": [
           {
-            "fichier": "photos/web/montjoly-fc-futsal-m-2-1x1-480.webp",
+            "fichier": "photos/web/montjoly-fc-match-2-1x1-480.webp",
             "largeur": 480,
             "hauteur": 480
           },
           {
-            "fichier": "photos/web/montjoly-fc-futsal-m-2-1x1-160.webp",
+            "fichier": "photos/web/montjoly-fc-match-2-1x1-160.webp",
             "largeur": 160,
             "hauteur": 160
           }
         ],
         "plein": [
           {
-            "fichier": "photos/web/montjoly-fc-futsal-m-2-plein-1200.webp",
+            "fichier": "photos/web/montjoly-fc-match-2-plein-1200.webp",
             "largeur": 1200,
-            "hauteur": 1200
+            "hauteur": 900
           },
           {
-            "fichier": "photos/web/montjoly-fc-futsal-m-2-plein-480.webp",
+            "fichier": "photos/web/montjoly-fc-match-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 360
+          }
+        ]
+      }
+    },
+    "montjoly-fc-match-3": {
+      "original": "montjoly-fc-match-3.jpg",
+      "largeur": 1448,
+      "hauteur": 2576,
+      "orientation": "portrait",
+      "sport": "futsal",
+      "plan": "action",
+      "point_interet": {
+        "x": 52,
+        "y": 16
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Un joueur de futsal en orange, ballon au pied",
+      "equipe_suggeree": "MONTJOLY FC · futsal masculin (id : futsal-m-montjoly-fc)",
+      "sportif_suggere": "",
+      "voile": 0.6,
+      "luminance_texte": 0.671,
+      "voile_mesure": {
+        "x": 52,
+        "y": 16,
+        "zoom": 1
+      },
+      "poids_ko": 256,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/montjoly-fc-match-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-match-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/montjoly-fc-match-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/montjoly-fc-match-3-1x1-480.webp",
             "largeur": 480,
             "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-match-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/montjoly-fc-match-3-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 2135
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-match-3-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 854
+          }
+        ]
+      }
+    },
+    "montjoly-fc-match-4": {
+      "original": "montjoly-fc-match-4.jpg",
+      "largeur": 1717,
+      "hauteur": 2576,
+      "orientation": "portrait",
+      "sport": "futsal",
+      "plan": "groupe",
+      "point_interet": {
+        "x": 70,
+        "y": 42
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Un joueur de futsal de dos, maillot orange Montjoly FC",
+      "equipe_suggeree": "MONTJOLY FC · futsal masculin (id : futsal-m-montjoly-fc)",
+      "sportif_suggere": "",
+      "voile": 0.6,
+      "luminance_texte": 0.617,
+      "voile_mesure": {
+        "x": 70,
+        "y": 42,
+        "zoom": 1
+      },
+      "poids_ko": 151,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/montjoly-fc-match-4-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-match-4-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/montjoly-fc-match-4-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/montjoly-fc-match-4-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-match-4-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/montjoly-fc-match-4-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1800
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-match-4-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 720
           }
         ]
       }
@@ -3242,8 +3242,8 @@
     },
     "us-sinnamary-basket": {
       "original": "US Sinnamary Basket.JPG",
-      "largeur": 6001,
-      "hauteur": 4501,
+      "largeur": 3800,
+      "hauteur": 2850,
       "orientation": "paysage",
       "sport": "basketball",
       "plan": "action",
@@ -3253,9 +3253,9 @@
       },
       "qualite": "ok",
       "recadrage": {
-        "x": 42,
-        "y": 31,
-        "zoom": 1
+        "x": 32,
+        "y": 34,
+        "zoom": 1.55
       },
       "usages": [
         "decor",
@@ -3266,13 +3266,13 @@
       "equipe_suggeree": "US SINNAMARY · basket féminin (id : basketball-f-us-sinnamary)",
       "sportif_suggere": "",
       "voile": 0.45,
-      "luminance_texte": 0.379,
+      "luminance_texte": 0.36,
       "voile_mesure": {
-        "x": 42,
-        "y": 31,
-        "zoom": 1
+        "x": 32,
+        "y": 34,
+        "zoom": 1.55
       },
-      "poids_ko": 287,
+      "poids_ko": 255,
       "formats": {
         "16x9": [
           {

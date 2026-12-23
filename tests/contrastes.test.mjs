@@ -118,15 +118,15 @@ for (const [nom, t, f] of FIXES) {
 }
 
 // Bandes de sport, photo en demi arrière-plan : titre lisible au pire cas (photo toute noire ou toute blanche),
-// avec le voile le plus faible, au bord droit du titre (60 % de la largeur, marge comprise)
+// avec le voile le plus faible, au bord droit du titre (55 % de la largeur, marge comprise)
 for (const [nomTheme, theme] of Object.entries(THEMES)) {
   test(`Titre sur la photo en demi arrière-plan ≥ 4,5 au pire cas (${nomTheme})`, () => {
     const largeurPhoto = Number(css.match(/\.demi-photo \{[^}]*width: (\d+)%/)[1]) / 100;
     const [, a1, x1, x2] = css.match(/--fondu-photo: linear-gradient\(90deg, transparent 0, rgba\(0, 0, 0, (\.\d+)\) (\d+)%, #000 (\d+)%\)/).map(Number);
     const voile = Number(css.match(/--demi-voile-min: (\.\d+)/)[1]);
     const [, plein, fin] = css.match(/var\(--surface\) (\d+)%, transparent (\d+)%\)/).map(Number);
-    assert.ok(Number(css.match(/\.bande-demi \.bande-titre \{ width: (\d+)%/)[1]) <= 56);
-    const x = 60, dansPhoto = (x / 100 - (1 - largeurPhoto)) / largeurPhoto * 100;
+    assert.ok(Number(css.match(/\.bande-demi \.bande-titre \{ width: (\d+)%/)[1]) <= 50);
+    const x = 55, dansPhoto = (x / 100 - (1 - largeurPhoto)) / largeurPhoto * 100;
     const photo = a1 + (1 - a1) * (dansPhoto - x1) / (x2 - x1);
     const reste = photo * (1 - voile * Math.min(1, (fin - x) / (fin - plein)));
     const fond = theme.surface.replace('#', '').match(/../g).map(v => parseInt(v, 16));

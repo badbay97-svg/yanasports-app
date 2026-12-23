@@ -182,7 +182,8 @@ for (const chemin of originaux) {
   // Anciennes découpes de cette photo qui ne servent plus
   const gardes = new Set([...plan, ...pleins].map(d => d.nom));
   for (const f of fs.readdirSync(dossierWeb)) {
-    if (f.startsWith(`${id}-`) && !gardes.has(f) && /-(16x9|4x5|1x1|plein)-\d+\.webp$/.test(f)) fs.unlinkSync(path.join(dossierWeb, f));
+    // (« us-sinnamary-basket » ne doit pas effacer « us-sinnamary-basket-f-1 »)
+    if (f.startsWith(`${id}-`) && !gardes.has(f) && /^(16x9|4x5|1x1|plein)-\d+\.webp$/.test(f.slice(id.length + 1))) fs.unlinkSync(path.join(dossierWeb, f));
   }
   const poids_ko = Math.round(octets / 1024);
   const mesure = await mesurerVoile({ largeur, hauteur, point_interet: point, zoom, ...(recadrage ? { recadrage } : {}), formats }, v => path.join(dossierWeb, path.basename(v.fichier)));
