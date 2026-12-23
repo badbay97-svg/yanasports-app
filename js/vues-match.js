@@ -4,7 +4,7 @@ import * as T from './temps.js';
 import { CONFIG } from './config.js';
 import { STATUTS } from './donnees.js';
 import { calculerClassement } from './classement.js';
-import { h, badge, badgeMatch, carteMatch, etoile, estFavori, favorisCourants, libelleSection, genreDe, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, couleursDuMatch, ligneSourceFiche } from './composants.js';
+import { h, badge, badgeMatch, carteMatch, etoile, estFavori, favorisCourants, libelleClub, libelleSection, sectionDe, genreDe, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, couleursDuMatch, ligneSourceFiche } from './composants.js';
 import { clubSuivi } from './favoris.js';
 import { picto, etatVide } from './pictos.js';
 import { photoDe, photoEmplacement, imgPhoto, creditPhoto, styleVoile } from './photos.js';
@@ -217,8 +217,18 @@ export function vueClub(M, etat, route) {
   const club = M.clubs.get(route.parties[1]);
   if (!club) return { titre: 'Club introuvable', retour: '#/sports', onglet: 'sports',
     contenu: etatVide('Ce club n’existe pas.', { dessin: 'sifflet', lien: h`<a class="bouton" href="#/sports">Voir les sports</a>` }) };
+  // Une section par sport et par genre. ?s= : une seule section ; ?d= : toutes, celle-ci en premier (vignettes de l'accueil)
+  const sections = new Map(club.equipes.map(e => [sectionDe(e), libelleSection(M, e)]));
+  const param = k => { const v = route.params && route.params.get(k); return sections.has(v) ? v : ''; };
+  const choisie = param('s'), dabord = param('d');
+  const equipes = club.equipes.filter(e => !choisie || sectionDe(e) === choisie)
+    .sort((a, b) => (sectionDe(b) === dabord) - (sectionDe(a) === dabord)
+      || (b.sportId === dabord.split('-')[0]) - (a.sportId === dabord.split('-')[0]));
+  const court = t => t.replace(/ masculin$/, ' M').replace(/ féminin$/, ' F');
+  const puce = (id, texte) => h`<a class="puce" title="${texte}" href="#/club/${enc(club.id)}${id ? `?s=${id}` : ''}" ${id === choisie ? h`aria-current="page"` : ''}>${court(texte)}</a>`;
+  const choix = sections.size > 1 ? h`<nav class="puces a-la-ligne" aria-label="Choix du sport">${puce('', 'Tout')}${[...sections].map(([id, t]) => puce(id, t))}</nav>` : '';
   let photo = null;
-  for (const eq of club.equipes) if ((photo = photoEquipe(eq))) break;
+  for (const eq of equipes) if ((photo = photoEquipe(eq))) break;
   const n = club.equipes.length;
   const blocCompetition = (eq, comp, dejaVus) => {
     const { aVenir, reportes, joues } = trierMatchs(M.matchs.filter(m => m.competition === comp && joue(m, eq)));
@@ -249,14 +259,14 @@ export function vueClub(M, etat, route) {
       ${prochains.length ? h`<div class="club-competition"><h3>Prochains matchs</h3><div class="liste">${prochains.map(m => carteMatch(m))}</div></div>` : ''}
       ${comps.length ? comps.map(c => blocCompetition(eq, c, prochains)) : h`<p class="note">Pas de match enregistré.</p>`}</section>`;
   };
-  const sports = [...new Set(club.equipes.map(e => libelleSection(M, e)))].join(' · ');
   return {
     titre: club.nom, onglet: 'sports', retour: '#/sports',
     contenu: h`
       <div class="fe-entete${photo ? ' avec-photo' : ''}"${styleVoile(photo)}>${imgEntete(photo)}${pastille({ id: club.id, nom: club.nom, logo: club.logo }, '', 96, null, { prioritaire: true })}
-        <div><p class="fe-nom">${club.nom}</p><p class="fe-detail">${n > 1 ? `${n} équipes · ` : ''}${sports}</p></div>${creditPhoto(photo)}</div>
+        <div><p class="fe-nom">${club.nom}</p><p class="fe-detail">${n > 1 ? `${n} équipes · ` : ''}${libelleClub(M, club)}</p></div>${creditPhoto(photo)}</div>
       <div class="fm-actions">${boutonSuivreClub(club)}</div>
-      ${club.equipes.map(partie)}`,
+      ${choix}
+      ${equipes.map(partie)}`,
   };
 }
 

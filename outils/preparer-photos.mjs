@@ -216,10 +216,10 @@ for (const e of entrees) {
   console.log(`  ${e.id}  (${e.largeur} × ${e.hauteur}, ${p.qualite}, sport : ${p.sport}, ${Object.values(e.formats).flat().length} images, ${e.poids_ko} Ko)`);
 }
 const total = fs.readdirSync(dossierWeb).reduce((s, f) => s + fs.statSync(path.join(dossierWeb, f)).size, 0);
-console.log(`Poids du dossier des photos publiées : ${(total / 1024 / 1024).toFixed(1)} Mo (15 Mo au plus).`);
+console.log(`Poids du dossier des photos publiées : ${(total / 1024 / 1024).toFixed(1)} Mo (25 Mo au plus).`);
 console.log(`Catalogue : ${rel(fichierCatalogue)}`);
 console.log(`À recopier dans la feuille (colonne photo) : ${rel(fichierCsv)}`);
 const aVoir = Object.entries(catalogue.photos).filter(([, p]) => p.sport === 'inconnu' || !p.plan);
 if (aVoir.length) console.log(`\n${aVoir.length} photo(s) à décrire dans le catalogue (sport, plan, point d’intérêt) : ${aVoir.map(([id]) => id).join(', ')}`);
-if (total > 15 * 1024 * 1024) problemes.push('Le dossier des photos publiées dépasse 15 Mo : retirez des photos.');
+if (total > 25 * 1024 * 1024) problemes.push('Le dossier des photos publiées dépasse 25 Mo : retirez des photos.');
 if (problemes.length) { console.log('\nÀ regarder :'); for (const p of problemes) console.log(`  - ${p}`); }

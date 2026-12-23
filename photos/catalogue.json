@@ -804,6 +804,302 @@
         ]
       }
     },
+    "br-kourou-futsal-m-1": {
+      "original": "br-kourou-futsal-m-1.jpg",
+      "largeur": 1600,
+      "hauteur": 1600,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 22
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal, ballon sur la main",
+      "equipe_suggeree": "B.R. KOUROU · futsal masculin (id : futsal-m-br-kourou)",
+      "sportif_suggere": "",
+      "voile": 0.6,
+      "luminance_texte": 0.722,
+      "voile_mesure": {
+        "x": 50,
+        "y": 22,
+        "zoom": 1
+      },
+      "poids_ko": 183,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "br-kourou-futsal-m-2": {
+      "original": "br-kourou-futsal-m-2.jpg",
+      "largeur": 1600,
+      "hauteur": 1600,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 49,
+        "y": 18
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal, ballon sous le bras",
+      "equipe_suggeree": "B.R. KOUROU · futsal masculin (id : futsal-m-br-kourou)",
+      "sportif_suggere": "",
+      "voile": 0.65,
+      "luminance_texte": 0.792,
+      "voile_mesure": {
+        "x": 49,
+        "y": 18,
+        "zoom": 1
+      },
+      "poids_ko": 226,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "cosma-basket-m-1": {
+      "original": "cosma-basket-m-1.jpg",
+      "largeur": 1600,
+      "hauteur": 1600,
+      "orientation": "carre",
+      "sport": "basketball",
+      "plan": "action",
+      "point_interet": {
+        "x": 50,
+        "y": 42
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Match de basket : un joueur en bleu tire au panier",
+      "equipe_suggeree": "COSMA · basket masculin (id : basketball-m-cosma)",
+      "sportif_suggere": "",
+      "voile": 0.5,
+      "luminance_texte": 0.447,
+      "voile_mesure": {
+        "x": 50,
+        "y": 42,
+        "zoom": 1
+      },
+      "poids_ko": 276,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/cosma-basket-m-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/cosma-basket-m-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/cosma-basket-m-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/cosma-basket-m-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/cosma-basket-m-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/cosma-basket-m-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/cosma-basket-m-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "cosma-basket-m-2": {
+      "original": "cosma-basket-m-2.jpg",
+      "largeur": 2000,
+      "hauteur": 1333,
+      "orientation": "paysage",
+      "sport": "basketball",
+      "plan": "groupe",
+      "point_interet": {
+        "x": 58,
+        "y": 32
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Cinq basketteurs en bleu se parlent pendant un match",
+      "equipe_suggeree": "COSMA · basket masculin (id : basketball-m-cosma)",
+      "sportif_suggere": "",
+      "voile": 0.5,
+      "luminance_texte": 0.455,
+      "voile_mesure": {
+        "x": 58,
+        "y": 32,
+        "zoom": 1
+      },
+      "poids_ko": 314,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/cosma-basket-m-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/cosma-basket-m-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/cosma-basket-m-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/cosma-basket-m-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/cosma-basket-m-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/cosma-basket-m-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 800
+          },
+          {
+            "fichier": "photos/web/cosma-basket-m-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 320
+          }
+        ]
+      }
+    },
     "etoile-matoury-foot": {
       "original": "Etoile Matoury foot.JPG",
       "largeur": 4854,
@@ -2040,6 +2336,302 @@
         ]
       }
     },
+    "golden-stars-futsal-f-1": {
+      "original": "golden-stars-futsal-f-1.jpg",
+      "largeur": 1600,
+      "hauteur": 1600,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 20
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Joueuse de futsal, ballon dans les mains",
+      "equipe_suggeree": "A.S. GOLDEN STARS · futsal féminin (id : futsal-f-as-golden-stars)",
+      "sportif_suggere": "",
+      "voile": 0.55,
+      "luminance_texte": 0.532,
+      "voile_mesure": {
+        "x": 50,
+        "y": 20,
+        "zoom": 1
+      },
+      "poids_ko": 307,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "golden-stars-futsal-f-3": {
+      "original": "golden-stars-futsal-f-3.jpg",
+      "largeur": 1600,
+      "hauteur": 1600,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 52,
+        "y": 20
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Joueuse de futsal souriante, ballon dans les mains",
+      "equipe_suggeree": "A.S. GOLDEN STARS · futsal féminin (id : futsal-f-as-golden-stars)",
+      "sportif_suggere": "",
+      "voile": 0.55,
+      "luminance_texte": 0.539,
+      "voile_mesure": {
+        "x": 52,
+        "y": 20,
+        "zoom": 1
+      },
+      "poids_ko": 327,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-3-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-3-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "golden-stars-futsal-m-1": {
+      "original": "golden-stars-futsal-m-1.jpg",
+      "largeur": 1600,
+      "hauteur": 1600,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 20
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal souriant, ballon dans les mains",
+      "equipe_suggeree": "A.S. GOLDEN STARS · futsal masculin (id : futsal-m-as-golden-stars)",
+      "sportif_suggere": "",
+      "voile": 0.65,
+      "luminance_texte": 0.744,
+      "voile_mesure": {
+        "x": 50,
+        "y": 20,
+        "zoom": 1
+      },
+      "poids_ko": 310,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "golden-stars-futsal-m-2": {
+      "original": "golden-stars-futsal-m-2.jpg",
+      "largeur": 1600,
+      "hauteur": 1600,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 49,
+        "y": 18
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal, ballon dans les mains",
+      "equipe_suggeree": "A.S. GOLDEN STARS · futsal masculin (id : futsal-m-as-golden-stars)",
+      "sportif_suggere": "",
+      "voile": 0.6,
+      "luminance_texte": 0.66,
+      "voile_mesure": {
+        "x": 49,
+        "y": 18,
+        "zoom": 1
+      },
+      "poids_ko": 306,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
     "la-tours-feminines-1": {
       "original": "La Tours féminines (1).JPG",
       "largeur": 4000,
@@ -2277,6 +2869,302 @@
         ]
       }
     },
+    "montjoly-fc-futsal-f-1": {
+      "original": "montjoly-fc-futsal-f-1.jpg",
+      "largeur": 1600,
+      "hauteur": 1600,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 54,
+        "y": 23
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Joueuse de futsal, ballon sous le bras",
+      "equipe_suggeree": "MONTJOLY FC · futsal féminin (id : futsal-f-montjoly-fc)",
+      "sportif_suggere": "",
+      "voile": 0.65,
+      "luminance_texte": 0.74,
+      "voile_mesure": {
+        "x": 54,
+        "y": 23,
+        "zoom": 1
+      },
+      "poids_ko": 280,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "montjoly-fc-futsal-f-2": {
+      "original": "montjoly-fc-futsal-f-2.jpg",
+      "largeur": 1600,
+      "hauteur": 1600,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 51,
+        "y": 22
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Joueuse de futsal souriante, la main sur l’écusson",
+      "equipe_suggeree": "MONTJOLY FC · futsal féminin (id : futsal-f-montjoly-fc)",
+      "sportif_suggere": "",
+      "voile": 0.55,
+      "luminance_texte": 0.573,
+      "voile_mesure": {
+        "x": 51,
+        "y": 22,
+        "zoom": 1
+      },
+      "poids_ko": 248,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "montjoly-fc-futsal-m-1": {
+      "original": "montjoly-fc-futsal-m-1.jpg",
+      "largeur": 1560,
+      "hauteur": 1560,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 51,
+        "y": 21
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal, ballon sous le bras",
+      "equipe_suggeree": "MONTJOLY FC · futsal masculin (id : futsal-m-montjoly-fc)",
+      "sportif_suggere": "",
+      "voile": 0.65,
+      "luminance_texte": 0.888,
+      "voile_mesure": {
+        "x": 51,
+        "y": 21,
+        "zoom": 1
+      },
+      "poids_ko": 275,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "montjoly-fc-futsal-m-2": {
+      "original": "montjoly-fc-futsal-m-2.jpg",
+      "largeur": 1545,
+      "hauteur": 1545,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 45,
+        "y": 25
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal souriant, le doigt sur l’écusson",
+      "equipe_suggeree": "MONTJOLY FC · futsal masculin (id : futsal-m-montjoly-fc)",
+      "sportif_suggere": "",
+      "voile": 0.6,
+      "luminance_texte": 0.637,
+      "voile_mesure": {
+        "x": 45,
+        "y": 25,
+        "zoom": 1
+      },
+      "poids_ko": 258,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
     "selection-guyane-football": {
       "original": "Sélection Guyane Football.jpg",
       "largeur": 1080,
@@ -2427,6 +3315,228 @@
             "fichier": "photos/web/us-sinnamary-basket-plein-480.webp",
             "largeur": 480,
             "hauteur": 360
+          }
+        ]
+      }
+    },
+    "us-sinnamary-basket-f-1": {
+      "original": "us-sinnamary-basket-f-1.jpg",
+      "largeur": 1600,
+      "hauteur": 1600,
+      "orientation": "carre",
+      "sport": "basketball",
+      "plan": "groupe",
+      "point_interet": {
+        "x": 50,
+        "y": 25
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Deux basketteuses en blanc pendant un match",
+      "equipe_suggeree": "US SINNAMARY · basket féminin (id : basketball-f-us-sinnamary)",
+      "sportif_suggere": "",
+      "voile": 0.55,
+      "luminance_texte": 0.523,
+      "voile_mesure": {
+        "x": 50,
+        "y": 25,
+        "zoom": 1
+      },
+      "poids_ko": 174,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "us-sinnamary-basket-f-2": {
+      "original": "us-sinnamary-basket-f-2.jpg",
+      "largeur": 1600,
+      "hauteur": 1600,
+      "orientation": "carre",
+      "sport": "basketball",
+      "plan": "action",
+      "point_interet": {
+        "x": 38,
+        "y": 30
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Une basketteuse en blanc dribble",
+      "equipe_suggeree": "US SINNAMARY · basket féminin (id : basketball-f-us-sinnamary)",
+      "sportif_suggere": "",
+      "voile": 0.45,
+      "luminance_texte": 0.393,
+      "voile_mesure": {
+        "x": 38,
+        "y": 30,
+        "zoom": 1
+      },
+      "poids_ko": 141,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "us-sinnamary-basket-f-3": {
+      "original": "us-sinnamary-basket-f-3.jpg",
+      "largeur": 2000,
+      "hauteur": 1333,
+      "orientation": "paysage",
+      "sport": "basketball",
+      "plan": "groupe",
+      "point_interet": {
+        "x": 50,
+        "y": 38
+      },
+      "qualite": "ok",
+      "usages": [
+        "decor",
+        "equipe"
+      ],
+      "rattachement": null,
+      "alt": "Équipe féminine de basket en rouge, alignée sur le terrain",
+      "equipe_suggeree": "US SINNAMARY · basket féminin (id : basketball-f-us-sinnamary)",
+      "sportif_suggere": "",
+      "voile": 0.35,
+      "luminance_texte": 0.293,
+      "voile_mesure": {
+        "x": 50,
+        "y": 38,
+        "zoom": 1
+      },
+      "poids_ko": 320,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-3-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 800
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-3-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 320
           }
         ]
       }

@@ -46,7 +46,7 @@ L'outil, pour chaque photo :
 - **mesure le voile** dont elle a besoin : luminosité de la zone où va le texte, puis le voile vert nuit le plus léger qui garde le texte blanc et jaune lisibles (contraste 4,5:1). Valeur entre 0,15 (photo sombre) et 0,7 (photo très claire), écrite dans `"voile"`. Pour seulement refaire cette mesure à partir de `photos/web/` : `node outils/preparer-photos.mjs --voiles` ;
 - écrit `donnees-a-coller/photos.csv` : fichier d'origine, **nom à écrire dans la colonne `photo`**, usage, dimensions, poids, et l'auteur trouvé dans le fichier (`credit_suggere`, jamais affiché dans l'application).
 
-Le dossier `photos/` publié doit rester sous **15 Mo** : l'outil affiche son poids.
+Le dossier `photos/` publié doit rester sous **25 Mo** (15 Mo avant le 23 décembre 2026 ; le téléphone ne charge que les photos affichées) : l'outil affiche son poids.
 
 ## 3. Vérifier et corriger, dans `photos/catalogue.json`
 

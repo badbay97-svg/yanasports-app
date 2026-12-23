@@ -200,11 +200,11 @@ export function photoAdmise(p, lieu = {}) {
   return true;
 }
 
-export function premiereAdmise(ids, formats, lieu, { contexte = '', texteDessus = false, credit = '' } = {}) {
+export function premiereAdmise(ids, formats, lieu, { contexte = '', texteDessus = false, credit = '', reprise = false } = {}) {
   if (!catalogueCourant || !Array.isArray(ids)) return null;
   for (const id of ids) {
     const brute = catalogueCourant.photos[id];
-    if (!photoAdmise(brute, lieu) || ecran.utilisees.has(id)) continue;
+    if (!photoAdmise(brute, lieu) || (!reprise && ecran.utilisees.has(id))) continue;
     const p = preparerParmi(id, brute, formats, { contexte, texteDessus, credit });
     if (p) return marquer(p);
   }

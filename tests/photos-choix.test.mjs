@@ -45,8 +45,8 @@ test('Aucun sport croisé : tuiles, bandes et écrans vides ne prennent que des 
       }
     }
   }
-  // Un sport sans photo garde le motif : futsal et volley-ball n'ont pas de photo
-  for (const sport of ['futsal', 'volleyball']) assert.deepEqual(CHOIX.tuiles[sport], [], sport);
+  // Un sport sans photo garde le motif : le volley-ball n'a pas de photo
+  assert.deepEqual(CHOIX.tuiles.volleyball, []);
   // Jamais une photo « autre » (ex. gemima-joseph-3) en décor de sport
   for (const [id, p] of Object.entries(CAT.photos)) {
     if (p.sport === 'autre') assert.ok(!photoAdmise(p, { type: 'tuile', sport: 'athletisme' }) && !photoAdmise(p, { type: 'bande' }), id);
@@ -78,8 +78,11 @@ test('Catégorie respectée : pas de photo d’équipe féminine sur une compét
     assert.equal(categorieDe(CAT.photos[masc.id]), 'masculin');
     assert.equal(categorieDe(CAT.photos[fem.id]), 'feminin');
     nouvelEcran('2026-12-16');
-    assert.equal(photoEmplacement('bandes', ['basketball'], ['16x9', '4x5'], { sport: 'basketball', categorie: 'masculin' }, { texteDessus: true }), null,
-      'basket masculin : aucune photo d’équipe masculine → motif');
+    for (const sport of ['basketball', 'futsal']) for (const categorie of ['masculin', 'feminin']) {
+      nouvelEcran('2026-12-16');
+      const p = photoEmplacement('bandes', [sport], ['16x9', '4x5'], { sport, categorie }, { texteDessus: true });
+      assert.equal(categorieDe(CAT.photos[p.id]), categorie, `${sport} ${categorie}`);
+    }
   });
 });
 
@@ -157,7 +160,7 @@ test('Pages de sport : photo du sport et de la catégorie de la compétition, ja
         assert.ok(!sombres.includes(id), `${nom} : photo sombre ${id}`);
         if (cat) assert.ok(!categorieDe(CAT.photos[id]) || categorieDe(CAT.photos[id]) === cat, `${nom} : ${id} (${categorieDe(CAT.photos[id])})`);
       }
-      if (['futsal', 'volleyball'].includes(sport) || nom === 'Féminin Régional 1') assert.equal(ids.length, 0, `${nom} : motif de la charte`);
+      if (sport === 'volleyball' || nom === 'Féminin Régional 1') assert.equal(ids.length, 0, `${nom} : motif de la charte`);
     });
   }
 });

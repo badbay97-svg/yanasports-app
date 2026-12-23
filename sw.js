@@ -18,7 +18,7 @@
 // v20 : classements alignés sur les classements officiels (football en 3-1-0, points retirés).
 // v21 : recherche (js/recherche.js), noms « masculine / féminine », matchs reportés (config/corrections.json).
 
-const CACHE = 'yanasports-v30';
+const CACHE = 'yanasports-v31';
 // Logos des clubs (logos/) : même règle, réseau d'abord ; chaque logo affiché une fois reste
 // disponible hors connexion. Un logo jamais vu ni joignable : l'image échoue et les initiales s'affichent.
 const COQUILLE = [
