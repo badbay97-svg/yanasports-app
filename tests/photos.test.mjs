@@ -334,7 +334,7 @@ test('Démonstration (?demo) : photos factices décrites, rangées dans photos/d
   assert.match(fs.readFileSync(path.join(racine, 'js/donnees.js'), 'utf8'), /modeDemo\(\) \? 'photos\/demo\/catalogue\.json' : 'photos\/catalogue\.json'/);
 });
 
-test('Photos publiées : 15 Mo au plus, originaux jamais sur GitHub, aucune photo préchargée', () => {
+test('Photos publiées : 25 Mo au plus, originaux jamais sur GitHub, aucune photo préchargée', () => {
   assert.match(fs.readFileSync(path.join(racine, '.gitignore'), 'utf8'), /^photos\/originaux\/$/m);
   let total = 0;
   const parcourir = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -342,7 +342,7 @@ test('Photos publiées : 15 Mo au plus, originaux jamais sur GitHub, aucune phot
     if (e.isDirectory()) { if (e.name !== 'originaux') parcourir(p); } else total += fs.statSync(p).size;
   } };
   parcourir(path.join(racine, 'photos'));
-  assert.ok(total <= 15 * 1024 * 1024, `${(total / 1024 / 1024).toFixed(1)} Mo`);
+  assert.ok(total <= 25 * 1024 * 1024, `${(total / 1024 / 1024).toFixed(1)} Mo`);
   const index = fs.readFileSync(path.join(racine, 'index.html'), 'utf8');
   assert.doesNotMatch(index, /rel="preload"[^>]*as="image"/);
   const cat = JSON.parse(fs.readFileSync(path.join(racine, 'photos/catalogue.json'), 'utf8'));

@@ -2,7 +2,7 @@
 // Réglages : config/photos-choix.json, clés « affiches_semaine » et « vignettes_clubs » (docs/PHOTOS-PLACEMENTS.md).
 
 import * as T from './temps.js';
-import { h, pastille, couleursDuMatch, scoreVisible, resultatEnAttente, genreDe } from './composants.js';
+import { h, pastille, couleursDuMatch, scoreVisible, resultatEnAttente, libelleClub, sectionDe } from './composants.js';
 import { picto } from './pictos.js';
 import { choixCourant, listeChoix, premiereAdmise, estSelectionGuyane, imgPhoto, styleVoile } from './photos.js';
 
@@ -61,15 +61,24 @@ export function blocAffiches(M) {
     h`<div class="affiches" data-nombre="${matchs.length}" data-groupe-photos>${matchs.map(affiche)}</div>`) : '';
 }
 
-// Bande de vignettes carrées : une photo par équipe citée dans « vignettes_clubs », lien vers la page du club.
-// Une photo déjà à l'écran n'est pas reprise ; moins de 3 vignettes : bloc masqué.
-export function blocVignettes(M) {
-  const c = choixCourant(), ids = c && Array.isArray(c.vignettes_clubs) ? c.vignettes_clubs : [];
-  const vignettes = ids.map(id => {
+// Bande de vignettes carrées : une par club cité dans « vignettes_clubs ». Deux équipes d'un même club (masculine et
+// féminine) : leurs photos alternent chaque jour. La page du club s'ouvre sur le sport de la photo (?d=…).
+// Une photo déjà à l'écran n'est reprise que si le club n'en a pas d'autre ; moins de 3 vignettes : bloc masqué.
+export function blocVignettes(M, maintenant = T.maintenant()) {
+  const c = choixCourant(), jour = T.numeroJour(T.cleJour(maintenant)) || 0, clubs = new Map();
+  for (const id of (c && Array.isArray(c.vignettes_clubs) ? c.vignettes_clubs : [])) {
     const eq = M.equipes.get(id);
-    const p = eq && premiereAdmise(listeChoix('equipes', id) || [], '1x1', { type: 'vignette', sport: eq.sportId }, { contexte: eq.nom });
-    return p ? { eq, p, sport: M.sportsParId.get(eq.sportId) } : null;
+    if (eq) clubs.set(eq.club, [...(clubs.get(eq.club) || []), eq]);
+  }
+  const vignettes = [...clubs].map(([club, eqs]) => {
+    const d = jour % eqs.length;
+    const ordre = [...eqs.slice(d), ...eqs.slice(0, d)];
+    for (const reprise of [false, true]) for (const eq of ordre) {
+      const p = premiereAdmise(listeChoix('equipes', eq.id) || [], '1x1', { type: 'vignette', sport: eq.sportId }, { contexte: eq.nom, reprise });
+      if (p) return { club, eq, p };
+    }
+    return null;
   }).filter(Boolean);
-  return vignettes.length >= 3 ? bloc('t-clubs', 'Nos clubs en photos', h`<div class="vignettes-clubs" data-groupe-photos>${vignettes.map(({ eq, p, sport }) =>
-    h`<a class="vignette-club" href="#/club/${encodeURIComponent(eq.club.id)}">${imgPhoto(p, { sizes: '116px', decorative: true })}<b>${eq.nomCourt || eq.nom}</b><span>${sport ? sport.nom : ''}${genreDe(eq)}</span></a>`)}</div>`) : '';
+  return vignettes.length >= 3 ? bloc('t-clubs', 'Nos clubs en photos', h`<div class="vignettes-clubs" data-groupe-photos>${vignettes.map(({ club, eq, p }) =>
+    h`<a class="vignette-club" href="#/club/${encodeURIComponent(club.id)}${club.equipes.length > 1 ? `?d=${sectionDe(eq)}` : ''}">${imgPhoto(p, { sizes: '116px', decorative: true })}<b>${club.nom}</b><span>${libelleClub(M, club)}</span></a>`)}</div>`) : '';
 }

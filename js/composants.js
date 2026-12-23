@@ -85,6 +85,15 @@ export const favorisCourants = () => favoris;
 // « Futsal féminin », « Futsal masculin » : le genre est écrit pour tout le monde (équité, décembre 2026)
 export const genreDe = eq => (eq.categorie === 'feminin' ? ' féminin' : eq.categorie === 'masculin' ? ' masculin' : '');
 export const libelleSection = (M, eq) => `${(M.sportsParId.get(eq.sportId) || {}).nom || eq.sportId}${genreDe(eq)}`;
+// Partie d'un club : « handball-masculin » (choix en haut de la page du club)
+export const sectionDe = eq => `${eq.sportId}${eq.categorie ? `-${eq.categorie}` : ''}`;
+// Un club en deux mots : « Multisport », « Football et futsal », « Futsal masculin et féminin », « Handball féminin »
+export function libelleClub(M, club) {
+  const sports = [...new Set(club.equipes.map(e => e.sportId))];
+  if (sports.length > 1) return sports.every(s => ['football', 'futsal'].includes(s)) ? 'Football et futsal' : 'Multisport';
+  const genres = new Set(club.equipes.map(e => e.categorie));
+  return genres.has('masculin') && genres.has('feminin') ? `${(M.sportsParId.get(sports[0]) || {}).nom || sports[0]} masculin et féminin` : libelleSection(M, club.equipes[0]);
+}
 export const etoile = equipe => estFavori(equipe)
   ? h`<span class="etoile" aria-hidden="true">★ </span><span class="visuellement-cache">(équipe suivie) </span>` : '';
 

@@ -22,7 +22,7 @@ Un emplacement absent du fichier = choix automatique (même sport, même équipe
 - **Bandes des pages de sport** : photo en demi arrière-plan, à droite. Handball masculin : joueurs découpés (`decoupes`), handball seulement.
 - **Affiches de la semaine** (accueil) : photo d’une des deux équipes, sinon liste `bandes` du sport ; jamais la photo de la sélection pour un match de club.
   Pour choisir les matchs : `affiches_semaine`, identifiants copiés à la fin de l’adresse d’une fiche de match.
-- **Nos clubs en photos** (accueil) : liste `vignettes_clubs`, avec les photos de la liste `equipes`.
+- **Nos clubs en photos** (accueil) : liste `vignettes_clubs`, avec les photos de la liste `equipes`. Un carré par club (« Multisport » s'il a plusieurs sports). Équipes masculine et féminine citées toutes les deux : leurs photos alternent chaque jour. Le carré ouvre la page du club sur le sport de la photo.
 
 ## Tableau
 

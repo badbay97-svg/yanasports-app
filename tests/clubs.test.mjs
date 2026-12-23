@@ -116,6 +116,17 @@ test('Page d’un club : un bloc par équipe et par compétition, même sans mat
   assert.doesNotMatch(html, /KOUROU [34]\b/);
   assert.match(vue(vueClub, 'inconnu'), /n’existe pas/);
 }));
+test('Page d’un club : choix du sport en haut, sport demandé en premier ou seul', () => maintenant(() => {
+  const vueP = (id, q) => String(vueClub(M, {}, { parties: ['x', id], params: new URLSearchParams(q) }).contenu);
+  const titres = html => [...html.matchAll(/<h2 id="s-([\w-]+)"/g)].map(x => x[1]);
+  assert.match(vueP('as-et-matoury', ''), /aria-label="Choix du sport"/);
+  assert.match(vueP('as-et-matoury', ''), /2 équipes · Football et futsal/);
+  assert.equal(titres(vueP('as-et-matoury', ''))[0].split('-')[0], 'football');
+  assert.deepEqual(titres(vueP('as-et-matoury', 'd=futsal-masculin')).map(x => x.split('-')[0]), ['futsal', 'football'], 'le sport de la vignette en premier');
+  assert.deepEqual(titres(vueP('as-et-matoury', 's=futsal-masculin')).map(x => x.split('-')[0]), ['futsal'], 'un seul sport');
+  assert.equal(vueP('as-et-matoury', 's=rugby'), vueP('as-et-matoury', ''), 'choix inconnu : tout');
+  assert.match(vueP('br-kourou', ''), /3 équipes · Futsal masculin et féminin/);
+}));
 test('Page d’une équipe : ancien lien toujours valable, lien vers le club s’il a plusieurs équipes', () => maintenant(() => {
   assert.equal(vue(vueEquipe, 'futsal-f-br-kourou-3'), vue(vueEquipe, 'futsal-f-br-kourou'));
   assert.match(vue(vueEquipe, 'futsal-f-br-kourou'), /#\/club\/br-kourou/);

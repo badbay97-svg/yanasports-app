@@ -18,7 +18,7 @@ export const CONFIG = {
   mentions: {
     association: 'Association Yanasports',
     adresse: '',          // adresse du siège, ex. '12 rue Exemple, 97300 Cayenne'
-    directeur: '',        // directeur ou directrice de la publication (en général la présidence)
+    directeur: 'Le président de l’association Yanasports', // nom et prénom exigés par la loi : directeur ou directrice de la publication (en général la présidence)
     rna: '',              // numéro RNA ou SIREN, s'il existe (facultatif)
   },
 
