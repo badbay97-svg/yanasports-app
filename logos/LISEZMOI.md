@@ -29,3 +29,7 @@ En cas de refus du site (403), l'outil s'arrête, attend 15 minutes puis 60 minu
 - Un logo de club n'est pas le logo de l'application (`charte/logo.png`).
 - `demo/` : écussons fictifs pour la démonstration seulement.
 - Phrase « Retrait sur simple demande » de la page Plus : écrivez votre adresse dans `config/contact.json`.
+
+## Logos ronds et centrés
+
+Depuis le 23 décembre 2026, chaque logo est recadré sur son plus petit cercle, avec `outils/arrondir-logos.py` (Python, OpenCV et Pillow). Après `outils/preparer-logos.mjs`, relancez-le pour les logos refaits, par exemple : `python outils/arrondir-logos.py logos/originaux/football-m-asc-armire.jpg football-m-asc-armire`.

@@ -547,7 +547,7 @@ details summary { cursor: pointer; min-height: 44px; display: flex; align-items:
 .pastille.avec-logo { background: var(--logo-fond); border: 1px solid var(--logo-bord); color: transparent; }
 .pastille img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: contain; }
 .mini-logo { display: inline-block; vertical-align: middle; width: 24px; height: 24px; margin-right: 6px; flex: none; }
-.mini-logo img { display: block; width: 24px; height: 24px; object-fit: contain; border-radius: 4px; background: var(--logo-fond); }
+.mini-logo img { display: block; width: 24px; height: 24px; object-fit: contain; border-radius: 50%; background: var(--logo-fond); }
 .pastille-inconnue { background: var(--neutre-fond); color: var(--neutre-texte); }
 
 /* ── Message passager (« Lien copié »…) ─── */
