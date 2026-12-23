@@ -643,12 +643,12 @@ ul.alertes li.alerte { font-weight: 600; }
 /* Bande de titre d'une compétition, photo en demi arrière-plan : à droite, fondue dans la carte (masque), le texte à
    gauche sur le fond de la carte. Voile local sous le texte : couleur de la carte, force mesurée de la photo (--voile),
    jamais moins que --demi-voile-min. Contraste vérifié au pire cas : tests/contrastes.test.mjs. */
-.bande-sport.bande-demi { --demi-voile-min: .7; position: relative; overflow: hidden; min-height: 188px; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 10px; background: var(--surface); }
-.demi-photo { position: absolute; top: 0; right: 0; width: 64%; height: 100%; object-fit: cover; --fondu-photo: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 55%); -webkit-mask-image: var(--fondu-photo); mask-image: var(--fondu-photo); }
-.bande-demi::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--surface) 58%, transparent 78%); opacity: max(var(--voile, .7), var(--demi-voile-min)); }
+.bande-sport.bande-demi { --demi-voile-min: .84; position: relative; overflow: hidden; min-height: 212px; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 10px; background: var(--surface); }
+.demi-photo { position: absolute; top: 0; right: 0; width: 66%; height: 100%; object-fit: cover; --fondu-photo: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .5) 18%, #000 40%); -webkit-mask-image: var(--fondu-photo); mask-image: var(--fondu-photo); }
+.bande-demi::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--surface) 54%, transparent 67%); opacity: max(var(--voile, .7), var(--demi-voile-min)); }
 .bande-demi > :not(.demi-photo) { position: relative; z-index: 2; }
 .bande-demi .bande-picto { background: var(--vert-nuit); }
-.bande-demi .bande-titre { width: 56%; color: var(--texte); overflow-wrap: break-word; }
+.bande-demi .bande-titre { width: 50%; color: var(--texte); overflow-wrap: break-word; }
 .bande-demi .bande-saison { color: var(--texte); }
 .bande-demi > .credit-photo { position: absolute; z-index: 2; padding: 2px 6px; border-radius: 6px; background: var(--verre-repli); }
 
@@ -663,10 +663,7 @@ ul.alertes li.alerte { font-weight: 600; }
 /* Cartes qui se suivent sur la page d'une équipe (club, classements) */
 .fm-actions ~ a.carte + a.carte { margin-top: 10px; }
 /* Page d'un club : une partie par équipe, un bloc par compétition */
-.club-section { margin-top: 22px; padding-top: 14px; border-top: 3px solid var(--accent, var(--bordure)); }
-.club-section h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
-.club-competition h3 { margin: 14px 0 6px; font-size: 1.05rem; }
-.club-competition h4 { margin: 10px 0 6px; font-size: .9rem; color: var(--texte-2); }
+.club-equipe .detail { overflow-wrap: anywhere; }
 
 /* Accueil : affiches de la semaine. Diagonale : photo à gauche, vert nuit à droite, heure ou score au croisement */
 .affiches, .vignettes-clubs { display: flex; gap: 10px; overflow-x: auto; margin: 0 -12px; padding: 0 12px 8px; scroll-snap-type: x mandatory; scroll-padding: 12px; }

@@ -211,8 +211,17 @@ const photoEquipe = eq => photoDe(eq, ['16x9', '4x5'], eq.nom, { texteDessus: tr
 const imgEntete = p => p ? imgPhoto(p, { classe: 'bande-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true, cible: { x: 50, y: 30 } }) : '';
 
 // ══ PAGE D'UN CLUB ═══════════════════════════════════════════
-// Une partie par équipe (triées par sport, puis masculin et féminin), et dans chacune un bloc par compétition :
-// place au classement, prochains matchs, derniers résultats.
+// Toutes les équipes mélangées : prochains matchs et derniers résultats, en listes courtes, puis une ligne par équipe.
+const MAX_CLUB = 5; // 6 pour un club de 6 équipes ou plus : une par équipe
+// Les max premiers matchs de la liste (déjà triée), avec au moins un match de chaque équipe quand la place le permet
+export function melanger(liste, equipes, max = equipes.length > MAX_CLUB ? MAX_CLUB + 1 : MAX_CLUB) {
+  const pris = new Set(equipes.map(eq => liste.find(m => joue(m, eq))).filter(Boolean).slice(0, max));
+  for (const m of liste) { if (pris.size >= max) break; pris.add(m); }
+  return liste.filter(m => pris.has(m));
+}
+// Une liste courte, et le reste replié
+const listeRepliee = (ms, max, texte) => h`${max ? h`<div class="liste">${ms.slice(0, max).map(m => carteMatch(m))}</div>` : ''}
+  ${ms.length > max ? h`<details class="plus-de-matchs"><summary>${texte(ms.length - max)}</summary><div class="liste">${ms.slice(max).map(m => carteMatch(m))}</div></details>` : ''}`;
 export function vueClub(M, etat, route) {
   const club = M.clubs.get(route.parties[1]);
   if (!club) return { titre: 'Club introuvable', retour: '#/sports', onglet: 'sports',
@@ -230,34 +239,15 @@ export function vueClub(M, etat, route) {
   let photo = null;
   for (const eq of equipes) if ((photo = photoEquipe(eq))) break;
   const n = club.equipes.length;
-  const blocCompetition = (eq, comp, dejaVus) => {
-    const { aVenir, reportes, joues } = trierMatchs(M.matchs.filter(m => m.competition === comp && joue(m, eq)));
-    const p = position(M, comp, eq);
-    const suite = aVenir.filter(m => !dejaVus.includes(m));
-    const liste = ms => h`<div class="liste">${ms.map(m => carteMatch(m, { avecCompetition: false }))}</div>`;
-    // Rien de plus que les « Prochains matchs » déjà montrés plus haut : pas de titre sans contenu
-    if (!p && aVenir.length && !suite.length && !reportes.length && !joues.length) return '';
-    return h`<section class="club-competition"><h3><a href="#/sport/${enc(comp.sportId)}?c=${enc(comp.id)}">${comp.titre}</a></h3>
-      ${p ? cartePosition(p, 'Classement') : ''}
-      ${suite.length || !aVenir.length ? h`<h4>À venir</h4>${suite.length ? liste(suite.slice(0, 3)) : h`<p class="note">Pas de match à venir.</p>`}` : ''}
-      ${reportes.length ? h`<h4>Reportés, remis ou à rejouer</h4>${liste(reportes)}` : ''}
-      ${joues.length ? h`<h4>Derniers résultats</h4>${liste(joues.slice(0, 3))}` : ''}</section>`;
-  };
-  const partie = eq => {
-    const comps = M.competitions.filter(c => c.sportId === eq.sportId && M.matchs.some(m => m.competition === c && joue(m, eq)))
-      .sort((a, b) => (a.type === 'coupe') - (b.type === 'coupe'));
+  const { aVenir, reportes, joues } = trierMatchs(M.matchs.filter(m => equipes.some(eq => joue(m, eq))));
+  const cartes = ms => h`<div class="liste">${melanger(ms, equipes).map(m => carteMatch(m))}</div>`;
+  const ligneEquipe = eq => {
     // Deux équipes du club dans le même sport et le même genre : leur nom les distingue
-    const jumelles = club.equipes.filter(e => e.sportId === eq.sportId && e.categorie === eq.categorie).length > 1;
-    // Plusieurs compétitions : leurs noms, puis les 3 prochains matchs toutes compétitions confondues
-    // (sinon un match de coupe proche se cache sous les matchs de championnat)
-    const plusieurs = comps.length > 1;
-    const prochains = plusieurs ? trierMatchs(M.matchs.filter(m => joue(m, eq))).aVenir.slice(0, 3) : [];
-    return h`<section class="club-section" data-sport="${eq.sportId}" aria-labelledby="s-${eq.id}">
-      <h2 id="s-${eq.id}">${picto(eq.sportId, 24)}<span>${libelleSection(M, eq)}${jumelles ? ` · ${eq.nom}` : ''}</span></h2>
-      ${n > 1 ? h`<div class="fm-actions">${boutonSuivre(eq, M, 'Suivre cette équipe')}<a class="bouton secondaire" href="#/equipe/${enc(eq.id)}">Tous ses matchs</a></div>` : ''}
-      ${plusieurs ? h`<p class="note">Compétitions : ${comps.map(c => c.titre).join(' · ')}</p>` : ''}
-      ${prochains.length ? h`<div class="club-competition"><h3>Prochains matchs</h3><div class="liste">${prochains.map(m => carteMatch(m))}</div></div>` : ''}
-      ${comps.length ? comps.map(c => blocCompetition(eq, c, prochains)) : h`<p class="note">Pas de match enregistré.</p>`}</section>`;
+    const jumelles = club.equipes.filter(e => sectionDe(e) === sectionDe(eq)).length > 1;
+    const places = M.competitions.filter(c => c.sportId === eq.sportId && M.matchs.some(m => m.competition === c && joue(m, eq)))
+      .map(c => { const p = position(M, c, eq); return p ? `${c.titre} : ${p.rang}${p.rang === 1 ? 'er' : 'e'} sur ${p.total}, ${p.points} pts` : c.titre; });
+    return h`<a class="ligne-sport club-equipe" data-sport="${eq.sportId}" href="#/equipe/${enc(eq.id)}"><span class="ligne-picto">${picto(eq.sportId, 24)}</span>
+      <span><strong>${libelleSection(M, eq)}</strong>${jumelles ? h`<span class="detail">${eq.nom}</span><br>` : ''}<span class="detail">${places.join(' · ') || 'Pas de match enregistré'}</span></span><span class="fleche" aria-hidden="true">›</span></a>`;
   };
   return {
     titre: club.nom, onglet: 'sports', retour: '#/sports',
@@ -266,7 +256,13 @@ export function vueClub(M, etat, route) {
         <div><p class="fe-nom">${club.nom}</p><p class="fe-detail">${n > 1 ? `${n} équipes · ` : ''}${libelleClub(M, club)}</p></div>${creditPhoto(photo)}</div>
       <div class="fm-actions">${boutonSuivreClub(club)}</div>
       ${choix}
-      ${equipes.map(partie)}`,
+      <h2 class="sous-titre">À venir</h2>
+      ${aVenir.length ? cartes(aVenir) : h`<p class="note">Pas de match à venir.</p>`}
+      <h2 class="sous-titre">Derniers résultats</h2>
+      ${joues.length ? cartes(joues) : h`<p class="note">Aucun résultat pour le moment.</p>`}
+      ${reportes.length ? listeRepliee(reportes, 0, n => `Matchs reportés, remis ou à rejouer (${n})`) : ''}
+      <h2 class="sous-titre">${equipes.length > 1 ? 'Les équipes' : 'L’équipe'}</h2>
+      <div class="liste">${equipes.map(ligneEquipe)}</div>`,
   };
 }
 
@@ -301,9 +297,9 @@ export function vueEquipe(M, etat, route) {
       </a>` : ''}
       ${positions.map(p => cartePosition(p, p.comp.titre))}
       <h2 class="sous-titre">À venir</h2>
-      ${aVenir.length ? h`<div class="liste">${aVenir.slice(0, 5).map(m => carteMatch(m))}</div>` : etatVide('Aucun match à venir.')}
-      ${reportes.length ? h`<h2 class="sous-titre">Reportés, remis ou à rejouer</h2><div class="liste">${reportes.map(m => carteMatch(m))}</div>` : ''}
+      ${aVenir.length ? listeRepliee(aVenir, 5, n => `Voir les autres matchs à venir (${n})`) : etatVide('Aucun match à venir.')}
       <h2 class="sous-titre">Derniers résultats</h2>
-      ${joues.length ? h`<div class="liste">${joues.slice(0, 10).map(m => carteMatch(m))}</div>` : etatVide('Aucun résultat pour le moment.', { dessin: 'classement' })}`,
+      ${joues.length ? listeRepliee(joues, 5, n => `Voir les autres résultats (${n})`) : etatVide('Aucun résultat pour le moment.', { dessin: 'classement' })}
+      ${reportes.length ? listeRepliee(reportes, 0, n => `Matchs reportés, remis ou à rejouer (${n})`) : ''}`,
   };
 }

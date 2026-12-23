@@ -102,7 +102,7 @@ test('Score fourni par l’association : affiché en attendant la feuille, qui l
 test('Page d’un club : un match de coupe proche passe devant les matchs de championnat plus lointains', () => {
   const N = modele(LIGNES + 'Coupe de Guyane,2027-01-09,15:45,A.S. DES VAMPIRES,C.S.C. DE CAYENNE,,,à venir,2ème tour,football,\n');
   const t = String(vueClub(N, etat, route('club/csc-de-cayenne')).contenu);
-  assert.match(t, /Compétitions : Régional 2 masculine · Coupe de Guyane/);
+  assert.match(t, /<strong>Football masculin<\/strong><span class="detail">Régional 2 masculine[^<]*Coupe de Guyane/);
   assert.ok(t.indexOf('A.S. DES VAMPIRES') > 0 && t.indexOf('A.S. DES VAMPIRES') < t.indexOf('E.J. BALATE'));
   assert.equal((t.match(/2027-01-09-as-des-vampires/g) || []).length, 1, 'pas affiché deux fois');
 });

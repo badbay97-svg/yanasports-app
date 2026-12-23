@@ -5,7 +5,7 @@ import fs from 'node:fs';
 globalThis.location = globalThis.location || { search: '', origin: 'https://exemple.test', pathname: '/' };
 const { construireModele, normaliser } = await import('../js/donnees.js');
 const { calculerClassement } = await import('../js/classement.js');
-const { vueClub, vueEquipe } = await import('../js/vues-match.js');
+const { vueClub, vueEquipe, melanger } = await import('../js/vues-match.js');
 const { matchsDesFavoris } = await import('../js/vues.js');
 const { suivie, clubSuivi, changerEquipe, changerClub, renommer, cleClub } = await import('../js/favoris.js');
 const { forcerMaintenant, lireDateGuyane } = await import('../js/temps.js');
@@ -107,23 +107,32 @@ Futsal Régional 2,2026-12-02,20:00,A.S MORTIN 2,DIALYZ TEAM 2,2,0,terminé,J1,f
   }
   assert.ok(!N.alertes.some(a => /numéroté/.test(a.message)));
 });
-test('Page d’un club : un bloc par équipe et par compétition, même sans match à venir', () => maintenant(() => {
-  const html = vue(vueClub, 'br-kourou');
-  assert.equal((html.match(/class="club-section"/g) || []).length, 3);
-  assert.equal((html.match(/<section class="club-competition"/g) || []).length, 4);
-  for (const t of ['Futsal Régional 1', 'Futsal Régional 2', 'Coupe de Guyane futsal', 'Futsal féminin Régional 1', 'Derniers résultats', '1er sur']) assert.ok(html.includes(t), t);
-  assert.ok(html.includes('Pas de match à venir.'));
+test('Page d’un club : toutes les équipes mélangées, listes courtes, une ligne par équipe', () => maintenant(() => {
+  const html = vue(vueClub, 'br-kourou'), bouts = html.split('<h2 class="sous-titre">');
+  const resultats = bouts.find(b => b.startsWith('Derniers résultats'));
+  for (const t of ['Futsal Régional 1', 'Futsal Régional 2', 'Coupe de Guyane futsal', 'Futsal féminin Régional 1']) assert.ok(resultats.includes(t), t);
+  assert.equal((html.match(/club-equipe"/g) || []).length, 3);
+  assert.ok(html.includes('1er sur'));
   assert.doesNotMatch(html, /KOUROU [34]\b/);
   assert.match(vue(vueClub, 'inconnu'), /n’existe pas/);
 }));
+test('Page d’un club : 5 matchs au plus, avec au moins un match de chaque équipe', () => {
+  const [a, b, c] = [{ id: 'a' }, { id: 'b' }, { id: 'c' }], x = { id: 'x' };
+  const m = (eq, id) => ({ id, domicile: { equipe: eq }, exterieur: { equipe: x } });
+  const liste = [m(a, 1), m(a, 2), m(a, 3), m(a, 4), m(a, 5), m(b, 6), m(a, 7), m(c, 8)];
+  assert.deepEqual(melanger(liste, [a, b, c]).map(z => z.id), [1, 2, 3, 6, 8]);
+  assert.deepEqual(melanger(liste, [a]).map(z => z.id), [1, 2, 3, 4, 5]);
+  assert.equal(melanger([m(a, 1)], [a, b]).length, 1);
+});
 test('Page d’un club : choix du sport en haut, sport demandé en premier ou seul', () => maintenant(() => {
   const vueP = (id, q) => String(vueClub(M, {}, { parties: ['x', id], params: new URLSearchParams(q) }).contenu);
-  const titres = html => [...html.matchAll(/<h2 id="s-([\w-]+)"/g)].map(x => x[1]);
+  const sports = html => [...html.matchAll(/club-equipe" data-sport="(\w+)"/g)].map(x => x[1]);
   assert.match(vueP('as-et-matoury', ''), /aria-label="Choix du sport"/);
   assert.match(vueP('as-et-matoury', ''), /2 équipes · Football et futsal/);
-  assert.equal(titres(vueP('as-et-matoury', ''))[0].split('-')[0], 'football');
-  assert.deepEqual(titres(vueP('as-et-matoury', 'd=futsal-masculin')).map(x => x.split('-')[0]), ['futsal', 'football'], 'le sport de la vignette en premier');
-  assert.deepEqual(titres(vueP('as-et-matoury', 's=futsal-masculin')).map(x => x.split('-')[0]), ['futsal'], 'un seul sport');
+  assert.deepEqual(sports(vueP('as-et-matoury', '')), ['football', 'futsal']);
+  assert.deepEqual(sports(vueP('as-et-matoury', 'd=futsal-masculin')), ['futsal', 'football'], 'le sport de la vignette en premier');
+  assert.deepEqual(sports(vueP('as-et-matoury', 's=futsal-masculin')), ['futsal'], 'un seul sport');
+  assert.doesNotMatch(vueP('as-et-matoury', 's=futsal-masculin'), /LOYOLA/, 'seulement les matchs de ce sport');
   assert.equal(vueP('as-et-matoury', 's=rugby'), vueP('as-et-matoury', ''), 'choix inconnu : tout');
   assert.match(vueP('br-kourou', ''), /3 équipes · Futsal masculin et féminin/);
 }));
