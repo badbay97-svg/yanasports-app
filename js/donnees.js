@@ -429,8 +429,12 @@ export function construireModele(textes, options = {}) {
   // Noms affichés (config/sources.json › noms_competitions) : titre (complet), libelle (cartes), court (listes à défiler).
   // c.nom reste le nom de la feuille : c'est lui que citent les réglages et l'audit.
   const nommer = c => {
-    const [titre, court] = ((options.sources && options.sources.noms_competitions) || {})[c.nom] || [];
-    return Object.assign(c, { titre: titre || c.nom, libelle: titre || c.nomCourt, court: court || titre || c.nomCourt });
+    const noms = (options.sources && options.sources.noms_competitions) || {}, [titre = c.nom, courtEcrit] = noms[c.nom] || [];
+    const court = courtEcrit || (noms[c.nom] ? titre.replace(/ masculine$/, ' M').replace(/ féminine$/, ' F') : c.nomCourt);
+    // Ordre des menus : celui de noms_competitions (masculin puis féminin, niveau par niveau) ; le reste ensuite.
+    if (noms[c.nom] && !(c.ordre < 99)) c.ordre = Object.keys(noms).indexOf(c.nom) / 100 + 98;
+    c.categorie = c.categorie || lireCategorie(titre);
+    return Object.assign(c, { titre, libelle: noms[c.nom] ? titre : c.nomCourt, court });
   };
   competitionsListe.forEach(nommer);
   const competitions = parId(competitionsListe);
@@ -704,6 +708,7 @@ export function construireModele(textes, options = {}) {
     else matchsParId.set(m.id, m);
   }
 
+  competitionsListe.sort((a, b) => a.ordre - b.ordre);
   return { sports: sportsListe, sportsParId: sports, competitions: competitionsListe, competitionsParId: competitions,
     competitionsMasquees: [...masquees.values()], equipesRetirees: retirees, corrections, equipes, equipesListees, lieux, sources, sourcesSport, clubs, anciensIds: (configClubs && configClubs.anciens_identifiants) || {}, matchs, matchsParId, officiels, actus, sportifs, rencontres, evenements, photos: catalogue, alertes, derniereMaj, trouverEquipe };
 }

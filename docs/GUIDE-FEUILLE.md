@@ -45,7 +45,11 @@ Match qui n'a pas eu lieu, sans décision connue de la ligue (nouvelle date ou f
 
 ## 1 sexies. Noms affichés des compétitions
 
-La feuille garde les noms des fédérations (« Régional 1 », « Féminin Régional 1 »). L'application affiche « Régional 1 masculine » et « Régional 1 féminine », ou « Régional 1 M » et « Régional 1 F » là où la place manque. Réglage : `noms_competitions` dans `config/sources.json`. Ne renommez pas les compétitions dans la feuille : les barèmes et les liens des matchs s'appuient sur ces noms.
+La feuille garde les noms des fédérations (« Régional 1 », « Féminin Régional 1 »). L'application affiche « Régional 1 masculine » et « Régional 1 féminine », ou « Régional 1 M » et « Régional 1 F » là où la place manque. **Équité (décision de Miky, 23 décembre 2026) :** le genre est écrit pour tout le monde, dans tous les sports et toutes les coupes : « Handball masculin » comme « Handball féminin », « Coupe de Guyane masculine ». Dans les menus, le féminin vient juste après le masculin du même niveau.
+
+Réglage : `noms_competitions` dans `config/sources.json`. Écriture : `"nom de la feuille": ["nom complet", "nom court"]`. `[]` si le nom de la feuille convient ; sans nom court, « masculine » devient M et « féminine » devient F à la fin. L'ordre des lignes est l'ordre des menus.
+
+**Coupes de France :** seul le parcours des clubs guyanais est saisi (US Sinnamary au basket féminin, Montjoly F.C. au futsal masculin). Heure de Guyane dans la feuille : pour un match dans l'Hexagone, retirer 4 heures en hiver, 5 en été. Ne renommez pas les compétitions dans la feuille : les barèmes et les liens des matchs s'appuient sur ces noms.
 
 ## 1 septies. « Aller et retour chez la même équipe » n'est pas un doublon
 

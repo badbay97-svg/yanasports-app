@@ -82,8 +82,9 @@ let favoris = new Set();
 export function definirFavoris(f) { favoris = f; }
 export const estFavori = equipe => suivie(favoris, equipe);
 export const favorisCourants = () => favoris;
-// « futsal féminin », « football » (le genre n'est écrit que pour les équipes féminines, comme ailleurs)
-export const libelleSection = (M, eq) => `${(M.sportsParId.get(eq.sportId) || {}).nom || eq.sportId}${eq.categorie === 'feminin' ? ' féminin' : ''}`;
+// « Futsal féminin », « Futsal masculin » : le genre est écrit pour tout le monde (équité, décembre 2026)
+export const genreDe = eq => (eq.categorie === 'feminin' ? ' féminin' : eq.categorie === 'masculin' ? ' masculin' : '');
+export const libelleSection = (M, eq) => `${(M.sportsParId.get(eq.sportId) || {}).nom || eq.sportId}${genreDe(eq)}`;
 export const etoile = equipe => estFavori(equipe)
   ? h`<span class="etoile" aria-hidden="true">★ </span><span class="visuellement-cache">(équipe suivie) </span>` : '';
 

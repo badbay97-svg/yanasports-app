@@ -118,13 +118,13 @@ export function auditerNoms(M, nomsDistincts = []) {
     groupes.get(k).competitions.add(e.competition); groupes.get(k).lignes.push(a.ligne);
   }
   const inconnues = [...groupes.values()].map(e => ({ ...e, competitions: [...e.competitions],
-    phrase: `« ${e.nom} » (${nomSport(M, e.sportId)}${e.categorie === 'feminin' ? ' féminin' : ''} · ${[...e.competitions].join(', ')}) : absent de Equipes et de Alias.` }))
+    phrase: `« ${e.nom} » (${nomSport(M, e.sportId)}${e.categorie === 'feminin' ? ' féminin' : ' masculin'} · ${[...e.competitions].join(', ')}) : absent de Equipes et de Alias.` }))
     .sort((a, b) => a.phrase.localeCompare(b.phrase, 'fr'));
   const automatiques = [...M.equipes.values()].filter(e => e.automatique);
   const distincts = new Set(nomsDistincts.map(p => p.map(normaliser).sort().join('|')));
   const proches = variantesProches([...M.equipes.values()])
     .filter(p => !distincts.has([p.a.nom, p.b.nom].map(normaliser).sort().join('|'))).map(p => ({ ...p,
-    phrase: `« ${p.a.nom} » et « ${p.b.nom} » (${nomSport(M, p.a.sportId)}${p.a.categorie === 'feminin' ? ' féminin' : ''}) : même équipe écrite de deux façons ?` }));
+    phrase: `« ${p.a.nom} » et « ${p.b.nom} » (${nomSport(M, p.a.sportId)}${p.a.categorie === 'feminin' ? ' féminin' : ' masculin'}) : même équipe écrite de deux façons ?` }));
   const phrase = M.equipesListees
     ? (inconnues.length ? `${pl(inconnues.length, 'nom d’équipe absent', 'noms d’équipes absents')} de Equipes et de Alias.` : 'Tous les noms d’équipes sont dans Equipes ou Alias ✓')
     : `Onglet Equipes vide : ${pl(automatiques.length, 'équipe créée', 'équipes créées')} à partir des noms écrits dans Matchs (aucune fiche officielle).`;

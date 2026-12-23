@@ -254,6 +254,15 @@
   "stade-scolaire": {
    "nom": "Stade scolaire de Cayenne",
    "commune": "Cayenne"
+  },
+  "salle-guy-drut": {
+   "nom": "Complexe sportif Guy Drut",
+   "commune": "La Bassée (Nord)",
+   "adresse": "Rue du Collège"
+  },
+  "salle-jean-damien": {
+   "nom": "Salle Jean-Damien",
+   "commune": "Hautmont (Nord)"
   }
  }
 }

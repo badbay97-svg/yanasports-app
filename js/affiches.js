@@ -2,7 +2,7 @@
 // Réglages : config/photos-choix.json, clés « affiches_semaine » et « vignettes_clubs » (docs/PHOTOS-PLACEMENTS.md).
 
 import * as T from './temps.js';
-import { h, pastille, couleursDuMatch, scoreVisible, resultatEnAttente } from './composants.js';
+import { h, pastille, couleursDuMatch, scoreVisible, resultatEnAttente, genreDe } from './composants.js';
 import { picto } from './pictos.js';
 import { choixCourant, listeChoix, premiereAdmise, estSelectionGuyane, imgPhoto, styleVoile } from './photos.js';
 
@@ -71,5 +71,5 @@ export function blocVignettes(M) {
     return p ? { eq, p, sport: M.sportsParId.get(eq.sportId) } : null;
   }).filter(Boolean);
   return vignettes.length >= 3 ? bloc('t-clubs', 'Nos clubs en photos', h`<div class="vignettes-clubs" data-groupe-photos>${vignettes.map(({ eq, p, sport }) =>
-    h`<a class="vignette-club" href="#/club/${encodeURIComponent(eq.club.id)}">${imgPhoto(p, { sizes: '116px', decorative: true })}<b>${eq.nomCourt || eq.nom}</b><span>${sport ? sport.nom : ''}${eq.categorie ? ` ${eq.categorie === 'feminin' ? 'féminin' : 'masculin'}` : ''}</span></a>`)}</div>`) : '';
+    h`<a class="vignette-club" href="#/club/${encodeURIComponent(eq.club.id)}">${imgPhoto(p, { sizes: '116px', decorative: true })}<b>${eq.nomCourt || eq.nom}</b><span>${sport ? sport.nom : ''}${genreDe(eq)}</span></a>`)}</div>`) : '';
 }
