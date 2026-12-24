@@ -37,7 +37,7 @@ est déjà dans votre dossier GitHub. On pourra passer à Cloudflare Pages plus 
 Attendez 1 à 2 minutes, puis rechargez la page : l'adresse du site s'affiche en haut
 (« Your site is live at… ») :
 
-**https://badbay97-svg.github.io/yanasports-app/**
+**https://www.yana-sports.com/**
 
 Ensuite, chaque modification envoyée sur `main` met le site à jour toute seule (1 à 2 minutes).
 

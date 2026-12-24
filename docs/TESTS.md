@@ -1,6 +1,6 @@
 # Liste de tests sur téléphone
 
-Cochez au fur et à mesure. Adresse : https://badbay97-svg.github.io/yanasports-app/
+Cochez au fur et à mesure. Adresse : https://www.yana-sports.com/
 (une fois GitHub Pages activé, voir `MISE-EN-LIGNE.md`).
 
 ## iPhone (Safari)
@@ -38,7 +38,7 @@ Cochez au fur et à mesure. Adresse : https://badbay97-svg.github.io/yanasports-
 - [ ] Chaque score affiche « Source : … · mis à jour le … ».
 
 ## Démonstration avec photos factices
-Adresse : https://badbay97-svg.github.io/yanasports-app/?demo&aujourdhui=2026-12-10T10:00
+Adresse : https://www.yana-sports.com/?demo&aujourdhui=2026-12-10T10:00
 - [ ] Le bandeau montre « Tournoi de futsal de Noël (exemple fictif) », une image marquée « PHOTO FACTICE », **J-17** et « © Photo factice ».
 - [ ] À l'ouverture de l'accueil, **3 photos au plus** sont visibles (téléphone et tablette). En faisant défiler, les tuiles des sports prennent leur photo.
 - [ ] **Actus** : filtres par sport, vignettes sur les articles qui ont une photo, « © Photo factice » sous la première.
