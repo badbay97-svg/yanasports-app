@@ -127,3 +127,14 @@ test('Équité : le genre est écrit au masculin comme au féminin, et le fémin
     ['Handball féminin', 'Handball féminin', 'Handball masculin', 'Handball masculin']);
   for (const [nom, v] of Object.entries(sources.noms_competitions)) assert.match(v[0] || nom, /masculin|féminin/, nom);
 });
+test('Basket : « Coupe de Guyane » en titre, « de la CTG » dans le détail ; la Coupe féminine n’est plus affichée', () => {
+  const N = modele(`Coupe de la CTG masculine,2026-12-19,19:00,USL MONTJOLY,ASC MATOURY 88,68,55,terminé,1/4,basket,
+Coupe de la CTG féminine,2027-01-06,19:00,US SINNAMARY,ASL SPORT GUYANAIS,,,à venir,Tour préliminaire,basket,
+Coupe féminine,2026-11-11,19:00,ASC TOURS,US SINNAMARY,40,57,terminé,Finale,basket,\n`);
+  assert.deepEqual(N.competitions.filter(c => c.sportId === 'basketball').map(c => c.court), ['Coupe de Guyane M', 'Coupe de Guyane F']);
+  const page = String(vueSport(N, etat, route('sport/basketball')).contenu);
+  assert.match(page, /<h2 class="bande-titre">Coupe de Guyane masculine <span class="bande-saison">Coupe de Guyane de la CTG masculine<\/span>/);
+  const fiche = String(vueMatch(N, etat, route(`match/${encodeURIComponent(N.matchs[0].id)}`)).contenu);
+  assert.match(fiche, /Coupe de Guyane de la CTG masculine/);
+  assert.equal(chercher(N, 'coupe ctg').competitions.length, 2, 'la recherche « ctg » marche toujours');
+});

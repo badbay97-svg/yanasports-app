@@ -139,7 +139,7 @@ export function vueMatch(M, etat, route) {
     titre: 'Fiche du match', onglet: 'sports', retour: lienComp,
     contenu: h`<article class="fiche">
       <div class="fm-bande" data-sport="${comp.sportId}">
-        <p class="fm-comp"><a href="${lienComp}">${picto(comp.sportId, 16)}<span>${comp.titre}</span></a>${m.journee ? h` <span class="fm-journee">· ${libelleJournee(m.journee)}</span>` : ''}</p>
+        <p class="fm-comp"><a href="${lienComp}">${picto(comp.sportId, 16)}<span>${comp.detail || comp.titre}</span></a>${m.journee ? h` <span class="fm-journee">· ${libelleJournee(m.journee)}</span>` : ''}</p>
         <div class="fm-tableau">
           ${cote(m.domicile, 'dom', 'Domicile')}
           <div class="fm-centre">${centre}${badgeMatch(m)}</div>
