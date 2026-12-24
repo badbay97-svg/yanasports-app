@@ -20,7 +20,7 @@
     "noms_onglets": { "Sportifs": "Sportifs_exterieur" }
   },
   "_aide_masquees": "Compétitions de la feuille non affichées dans l'application (nom exact). Retirez un nom pour la réafficher.",
-  "competitions_masquees": ["Excellence masculine", "Excellence féminine"],
+  "competitions_masquees": ["Excellence masculine", "Excellence féminine", "Coupe féminine"],
   "_aide_noms_competitions": "Noms affichés et ordre des menus : docs/GUIDE-FEUILLE.md, partie 1 sexies.",
   "noms_competitions": {
     "Régional 1": ["Régional 1 masculine"],
@@ -37,9 +37,8 @@
     "Prénationale féminine": [],
     "Pré-Nationale masculine": [],
     "Pré-Nationale féminine": [],
-    "Coupe de la CTG masculine": [],
-    "Coupe de la CTG féminine": [],
-    "Coupe féminine": [],
+    "Coupe de la CTG masculine": ["Coupe de Guyane masculine", "Coupe de Guyane M", "Coupe de Guyane de la CTG masculine"],
+    "Coupe de la CTG féminine": ["Coupe de Guyane féminine", "Coupe de Guyane F", "Coupe de Guyane de la CTG féminine"],
     "Coupe de France féminine": [],
     "Volley senior masculin poule A": ["Volley senior masculin poule A", "Senior M poule A"],
     "Volley senior féminin poule A": ["Volley senior féminin poule A", "Senior F poule A"],

@@ -171,7 +171,7 @@ export function vueSport(M, etat, route) {
       ${decoupe ? h`<img class="decoupe" src="${decoupe.src}" alt="${decoupe.alt}"${decoupe.large ? brut(` width="${decoupe.large[0]}" height="${decoupe.large[1]}"`) : ''} decoding="async" fetchpriority="high">` : ''}
       ${photoComp ? imgPhoto(photoComp, { classe: 'demi-photo', sizes: '(min-width: 720px) 460px, 64vw', prioritaire: true, cible: { x: 62, y: 40 } }) : ''}
       <span class="bande-picto">${picto(sport.id, 32)}</span>
-      <h2 class="bande-titre">${comp.titre}${comp.saison ? h` <span class="bande-saison">saison ${comp.saison}</span>` : ''}</h2>
+      <h2 class="bande-titre">${comp.titre}${comp.detail ? h` <span class="bande-saison">${comp.detail}</span>` : ''}${comp.saison ? h` <span class="bande-saison">saison ${comp.saison}</span>` : ''}</h2>
       ${creditPhoto(photoComp)}
     </div>${choixCompetition}`;
 

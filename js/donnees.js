@@ -426,15 +426,16 @@ export function construireModele(textes, options = {}) {
       regle: regleDe(c, sportId), photo: lirePhoto(c, 'Competitions', c.nom || c.id),
     };
   }).sort((a, b) => a.ordre - b.ordre);
-  // Noms affichés (config/sources.json › noms_competitions) : titre (complet), libelle (cartes), court (listes à défiler).
+  // Noms affichés (config/sources.json › noms_competitions) : titre (complet), libelle (cartes), court (listes à défiler),
+  // detail (nom développé, là où la place le permet : fiche du match, sous le titre de la compétition).
   // c.nom reste le nom de la feuille : c'est lui que citent les réglages et l'audit.
   const nommer = c => {
-    const noms = (options.sources && options.sources.noms_competitions) || {}, [titre = c.nom, courtEcrit] = noms[c.nom] || [];
+    const noms = (options.sources && options.sources.noms_competitions) || {}, [titre = c.nom, courtEcrit, detail = ''] = noms[c.nom] || [];
     const court = courtEcrit || (noms[c.nom] ? titre.replace(/ masculine$/, ' M').replace(/ féminine$/, ' F') : c.nomCourt);
     // Ordre des menus : celui de noms_competitions (masculin puis féminin, niveau par niveau) ; le reste ensuite.
     if (noms[c.nom] && !(c.ordre < 99)) c.ordre = Object.keys(noms).indexOf(c.nom) / 100 + 98;
     c.categorie = c.categorie || lireCategorie(titre);
-    return Object.assign(c, { titre, libelle: noms[c.nom] ? titre : c.nomCourt, court });
+    return Object.assign(c, { titre, libelle: noms[c.nom] ? titre : c.nomCourt, court, detail });
   };
   competitionsListe.forEach(nommer);
   const competitions = parId(competitionsListe);
