@@ -17,7 +17,7 @@ Générés par `node outils/preparer-logo.mjs` (outil de développement, après 
 | Fichier | Usage |
 |---|---|
 | `charte/logo-80.webp`, `charte/logo-160.webp` | en-tête, À propos, Plus (80 px de haut, et 160 px pour les écrans denses) |
-| `icons/icone-180.png` | écran d'accueil de l'iPhone |
+| `apple-touch-icon.png` (racine) et `icons/icone-180.png` | écran d'accueil de l'iPhone |
 | `icons/icone-192.png`, `icons/icone-512.png` | application installée (Android) |
 | `icons/icone-masquable-512.png` | Android, icône découpée en rond ou en goutte : le logo reste dans les 80 % du centre (zone sûre) |
 | `icons/favicon-32.png`, `icons/favicon-48.png` | onglet du navigateur |
