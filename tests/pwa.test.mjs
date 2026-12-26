@@ -8,8 +8,8 @@ const lire = chemin => fs.readFileSync(new URL(chemin, racine), 'utf8');
 const sw = lire('sw.js');
 const coquille = [...sw.match(/const COQUILLE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
 
-test('Version du cache : yanasports-v34', () => {
-  assert.match(sw, /const CACHE = 'yanasports-v34'/);
+test('Version du cache : yanasports-v35', () => {
+  assert.match(sw, /const CACHE = 'yanasports-v35'/);
 });
 
 test('Page de test des photos (exemples/) : jamais mise en cache, jamais indexée, jamais liée depuis l’application', () => {
@@ -96,11 +96,11 @@ test('Logo officiel : source intacte, versions légères, icônes et en-tête', 
   // En-tête : le logo, texte alternatif « Yanasports », plus de logotype en texte
   assert.match(index, /<img class="logo-image" src="charte\/logo-80\.webp" srcset="charte\/logo-80\.webp 1x, charte\/logo-160\.webp 2x"[^>]* alt="Yanasports">/);
   assert.doesNotMatch(index, /logo-texte|logo-trait|icone\.svg/);
-  assert.match(index, /rel="apple-touch-icon" href="icons\/icone-180\.png"/);
+  assert.match(index, /rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon\.png"/);
   assert.match(index, /rel="icon" href="icons\/favicon-32\.png"/);
   const m = JSON.parse(lire('manifest.webmanifest'));
   assert.ok(m.icons.some(i => i.purpose === 'maskable' && i.sizes === '512x512'));
-  for (const f of ['charte/logo-80.webp', 'charte/logo-160.webp', 'icons/icone-180.png', 'icons/icone-masquable-512.png', 'icons/favicon-32.png', 'icons/favicon-48.png']) {
+  for (const f of ['charte/logo-80.webp', 'charte/logo-160.webp', 'apple-touch-icon.png', 'icons/icone-180.png', 'icons/icone-masquable-512.png', 'icons/favicon-32.png', 'icons/favicon-48.png']) {
     assert.ok(fs.existsSync(new URL(f, racine)), f);
     assert.ok(coquille.includes(f), `${f} absent de sw.js`);
   }
@@ -118,7 +118,7 @@ test('Logo officiel : source intacte, versions légères, icônes et en-tête', 
     const coin = await sharp(fs.readFileSync(new URL(f, racine))).ensureAlpha().extract({ left: 0, top: 0, width: 1, height: 1 }).raw().toBuffer();
     assert.equal(coin[3], 0, `${f} : fond transparent`);
   }
-  for (const [f, c] of [['icons/icone-180.png', 180], ['icons/icone-192.png', 192], ['icons/icone-512.png', 512], ['icons/icone-masquable-512.png', 512], ['icons/favicon-32.png', 32]]) {
+  for (const [f, c] of [['apple-touch-icon.png', 180], ['apple-touch-icon-precomposed.png', 180], ['icons/icone-180.png', 180], ['icons/icone-192.png', 192], ['icons/icone-512.png', 512], ['icons/icone-masquable-512.png', 512], ['icons/favicon-32.png', 32]]) {
     const x = await sharp(fs.readFileSync(new URL(f, racine))).metadata();
     assert.deepEqual([x.width, x.height], [c, c], f);
   }

@@ -61,6 +61,9 @@ async function icone(cote, part, relatif) {
     .flatten({ background: opaque }).png({ compressionLevel: 9 }), relatif);
 }
 await icone(180, 0.92, 'icons/icone-180.png');
+// À la racine : adresse que l'iPhone consulte par défaut
+await icone(180, 0.92, 'apple-touch-icon.png');
+await icone(180, 0.92, 'apple-touch-icon-precomposed.png');
 await icone(192, 0.92, 'icons/icone-192.png');
 await icone(512, 0.92, 'icons/icone-512.png');
 await icone(512, 0.80, 'icons/icone-masquable-512.png'); // zone sûre : 80 % du centre

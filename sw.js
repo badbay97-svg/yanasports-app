@@ -18,7 +18,7 @@
 // v20 : classements alignés sur les classements officiels (football en 3-1-0, points retirés).
 // v21 : recherche (js/recherche.js), noms « masculine / féminine », matchs reportés (config/corrections.json).
 
-const CACHE = 'yanasports-v34';
+const CACHE = 'yanasports-v35';
 // Logos des clubs (logos/) : même règle, réseau d'abord ; chaque logo affiché une fois reste
 // disponible hors connexion. Un logo jamais vu ni joignable : l'image échoue et les initiales s'affichent.
 const COQUILLE = [
@@ -30,7 +30,7 @@ const COQUILLE = [
   'config/evenements.json', 'config/zones-classement.json', 'config/photos-choix.json', 'config/photos-cadrage.json', 'config/contact.json', 'config/clubs.json', 'config/actus.json', 'config/lieux.json', 'config/corrections.json', 'photos/catalogue.json', 'logos/logos.json',
   'fonts/barlow-condensed-700-latin.woff2',
   'charte/logo-80.webp', 'charte/logo-160.webp',
-  'icons/icone-180.png', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone-masquable-512.png',
+  'apple-touch-icon.png', 'icons/icone-180.png', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone-masquable-512.png',
   'icons/favicon-32.png', 'icons/favicon-48.png',
 ];
 
