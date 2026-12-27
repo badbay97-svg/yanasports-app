@@ -7,6 +7,7 @@ import { calculerClassement } from './classement.js';
 import { h, badge, badgeMatch, carteMatch, etoile, estFavori, favorisCourants, libelleClub, libelleSection, sectionDe, genreDe, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, couleursDuMatch, ligneSourceFiche } from './composants.js';
 import { clubSuivi } from './favoris.js';
 import { picto, etatVide } from './pictos.js';
+import { classementsClub } from './vues.js';
 import { photoDe, photoEmplacement, imgPhoto, creditPhoto, styleVoile } from './photos.js';
 
 const enc = encodeURIComponent;
@@ -240,6 +241,7 @@ export function vueClub(M, etat, route) {
   for (const eq of equipes) if ((photo = photoEquipe(eq))) break;
   const n = club.equipes.length;
   const { aVenir, reportes, joues } = trierMatchs(M.matchs.filter(m => equipes.some(eq => joue(m, eq))));
+  const classements = classementsClub(M, equipes, (etat.paquet && etat.paquet.config && etat.paquet.config.zones) || {});
   const cartes = ms => h`<div class="liste">${melanger(ms, equipes).map(m => carteMatch(m))}</div>`;
   const ligneEquipe = eq => {
     // Deux équipes du club dans le même sport et le même genre : leur nom les distingue
@@ -262,7 +264,8 @@ export function vueClub(M, etat, route) {
       ${joues.length ? cartes(joues) : h`<p class="note">Aucun résultat pour le moment.</p>`}
       ${reportes.length ? listeRepliee(reportes, 0, n => `Matchs reportés, remis ou à rejouer (${n})`) : ''}
       <h2 class="sous-titre">${equipes.length > 1 ? 'Les équipes' : 'L’équipe'}</h2>
-      <div class="liste">${equipes.map(ligneEquipe)}</div>`,
+      <div class="liste">${equipes.map(ligneEquipe)}</div>
+      ${classements.length ? h`<h2 class="sous-titre">${classements.length > 1 ? 'Les classements' : 'Le classement'}</h2>${classements}` : ''}`,
   };
 }
 

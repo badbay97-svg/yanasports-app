@@ -275,7 +275,7 @@ function zoneDe(zones, rang) {
   return Number.isFinite(rang) ? (zones || []).find(z => rang >= z.de && rang <= (z.a ?? z.de)) || null : null;
 }
 
-function tableau(lignes, { legende, sansNuls, unite, forme = null, zones = [] }) {
+function tableau(lignes, { legende, sansNuls, unite, forme = null, zones = [], duClub = null }) {
   const zonesUtiles = (zones || []).filter(z => Number.isFinite(z.de) && NOMS_ZONES[z.type]);
   // Petits logos seulement si au moins une équipe du classement en a un (sinon la colonne reste étroite)
   const logos = lignes.some(l => l.equipe && fichierLogo(l.equipe));
@@ -295,7 +295,7 @@ function tableau(lignes, { legende, sansNuls, unite, forme = null, zones = [] })
     <tbody>${lignes.map(l => {
       const diff = Number.isFinite(l.pour) && Number.isFinite(l.contre) ? l.pour - l.contre : Number.isFinite(l.difference) ? l.difference : null;
       const zone = zoneDe(zonesUtiles, l.rang);
-      const classes = [estFavori(l.equipe) && 'suivie', zone && `zone-${zone.type}`].filter(Boolean).join(' ');
+      const classes = [estFavori(l.equipe) && 'suivie', duClub && duClub.includes(l.equipe) && 'du-club', zone && `zone-${zone.type}`].filter(Boolean).join(' ');
       return h`<tr${classes ? brut(` class="${classes}"`) : ''}>
         <td class="col-rang">${l.rang ?? ''}${zone ? h`<span class="visuellement-cache"> (${zone.nom || NOMS_ZONES[zone.type]})</span>` : ''}</td>
         <th scope="row" class="col-equipe">${l.equipe
@@ -378,6 +378,31 @@ function vueClassement(M, comp, matchs, configZones = {}) {
       ${legendeAbbr}` };
   }
   return { html: h`${blocCalcule(`Classement ${sport ? sport.nom.toLowerCase() : ''} (calculé)`)}${legendeAbbr}`, pied: piedCalcul };
+}
+
+// Page d'un club : le tableau de chaque championnat joué par ses équipes, leur ligne surlignée.
+// Les coupes et les championnats sans match joué n'en ont pas. Les remarques (barème, écarts) restent sur la page du sport.
+export function classementsClub(M, equipes, configZones = {}) {
+  const avant = T.maintenant();
+  const joue = (c, eq) => M.matchs.some(m => m.competition === c && (m.domicile.equipe === eq || m.exterieur.equipe === eq));
+  const comps = [...new Set(equipes.flatMap(eq => M.competitions.filter(c => c.type === 'championnat' && c.sportId === eq.sportId && joue(c, eq))))];
+  // Club multisport : le sport est écrit devant le championnat quand son nom ne le dit pas
+  const plusieurs = new Set(equipes.map(eq => eq.sportId)).size > 1;
+  const titre = c => {
+    const nom = (M.sportsParId.get(c.sportId) || {}).nom || '';
+    return plusieurs && nom && !c.titre.toLowerCase().includes(nom.toLowerCase().split('-')[0]) ? `${nom} · ${c.titre}` : c.titre;
+  };
+  return comps.map(c => {
+    const officiel = M.officiels.get(c.id);
+    const lignes = officiel && officiel.length ? officiel : calculerClassement(M.matchs.filter(m => m.competition === c), c.regle, { avant });
+    if (!lignes.some(l => l.joues > 0) || !lignes.some(l => equipes.includes(l.equipe))) return null;
+    const zones = (configZones.competitions || {})[c.nom] || (configZones.competitions || {})[c.id] || [];
+    const unite = c.sportId === 'volleyball' ? 'de sets' : c.sportId === 'basketball' ? 'de points' : 'de buts';
+    return h`<div class="classement-club" data-sport="${c.sportId}">
+      ${tableau(lignes, { legende: titre(c), sansNuls: ['basketball', 'volleyball'].includes(c.sportId), unite, zones, duClub: equipes })}
+      <a class="lien-tactile" href="#/sport/${encodeURIComponent(c.sportId)}?c=${encodeURIComponent(c.id)}&v=classement">Voir le détail du classement</a>
+    </div>`;
+  }).filter(Boolean);
 }
 
 export function vueIntrouvable() {

@@ -462,8 +462,9 @@ table.classement { width: 100%; border-collapse: collapse; font-variant-numeric:
 .classement .col-equipe a { display: flex; align-items: center; min-height: 44px; color: var(--texte); text-decoration: none; }
 .classement .col-pts { font-weight: 800; font-size: 1rem; }
 .classement tbody tr:last-child > * { border-bottom: 0; }
-.classement tr.suivie > * { background: var(--suivie-fond); color: var(--suivie-texte); }
-.classement tr.suivie .col-equipe a { font-weight: 800; color: var(--suivie-texte); }
+.classement tr.suivie > *, .classement tr.du-club > * { background: var(--suivie-fond); color: var(--suivie-texte); }
+.classement-club { margin-bottom: 20px; }
+.classement tr.suivie .col-equipe a, .classement tr.du-club .col-equipe a { font-weight: 800; color: var(--suivie-texte); }
 .classement tr.zone-montee .col-rang { box-shadow: inset 4px 0 0 var(--zone-montee); }
 .classement tr.zone-barrage .col-rang { box-shadow: inset 4px 0 0 var(--zone-barrage); }
 .classement tr.zone-descente .col-rang { box-shadow: inset 4px 0 0 var(--zone-descente); }

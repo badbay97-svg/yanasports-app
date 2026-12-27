@@ -156,3 +156,12 @@ test('Suivis : équipe renommée toujours suivie ; suivre un club suit toutes se
   s = changerClub(s, br);
   assert.deepEqual([...s], ['autre']);
 }));
+test('Page d’un club : classements de ses championnats après les équipes, ses lignes surlignées', () => maintenant(() => {
+  const html = vue(vueClub, 'br-kourou'), i = html.indexOf('Les classements');
+  assert.ok(i > html.lastIndexOf('club-equipe"'), 'après la liste des équipes');
+  const fin = html.slice(i), titres = [...fin.matchAll(/<caption>([^<]*)/g)].map(x => x[1]);
+  assert.ok(titres.length > 1); assert.equal(new Set(titres).size, titres.length, 'un tableau par championnat');
+  assert.ok(!titres.some(t => /Coupe/.test(t)), 'pas de coupe');
+  assert.ok((fin.match(/du-club/g) || []).length >= titres.length);
+  assert.match(vue(vueClub, 'as-et-matoury'), /<caption>Football · /, 'club multisport : le sport devant le championnat');
+}));
