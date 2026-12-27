@@ -57,8 +57,8 @@ test('Page d’une équipe : seulement ses photos ; fiche : seulement la personn
   for (const [eq, l] of listes('equipes')) for (const id of l) assert.equal(equipeDe(CAT.photos[id]), eq, `${eq} : ${id}`);
   for (const [nom, l] of listes('fiches')) for (const id of l) assert.equal(CAT.photos[id].sportif_suggere, nom, `${nom} : ${id}`);
   // La photo d'une autre équipe est refusée, même du même sport
-  assert.ok(!photoAdmise(CAT.photos['ara-handball-4'], { type: 'equipe', sport: 'handball', equipe: 'handball-m-asc-le-geldar-de-kourou' }));
-  assert.ok(photoAdmise(CAT.photos['geldar-handball-3'], { type: 'equipe', sport: 'handball', equipe: 'handball-m-asc-le-geldar-de-kourou' }));
+  assert.ok(!photoAdmise(CAT.photos['ara-handball-4'], { type: 'equipe', sport: 'handball', equipe: 'handball-m-geldar-de-kourou' }));
+  assert.ok(photoAdmise(CAT.photos['geldar-handball-3'], { type: 'equipe', sport: 'handball', equipe: 'handball-m-geldar-de-kourou' }));
   // Un sportif nommé : sur la page de son équipe, oui ; en décor, non ; sur la fiche d'un autre, non
   const colino = CAT.photos['1-mickael-colino-foot-geldar'];
   assert.ok(photoAdmise(colino, { type: 'equipe', sport: 'football', equipe: 'football-m-le-geldar-de-kourou' }));

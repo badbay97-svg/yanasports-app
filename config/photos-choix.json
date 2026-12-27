@@ -22,7 +22,7 @@
   "tuiles_decoupees": ["futsal"],
 
   "_aide_vignettes": "Nos clubs partenaires (accueil) : une vignette par club, dans cet ordre. Deux équipes d’un même club : leurs photos alternent chaque jour.",
-  "vignettes_clubs": ["handball-m-asc-le-geldar-de-kourou", "handball-f-asc-le-geldar-de-kourou", "futsal-m-montjoly-fc", "futsal-f-montjoly-fc", "basketball-f-us-sinnamary", "futsal-m-as-golden-stars", "futsal-f-as-golden-stars", "basketball-m-cosma", "handball-f-asc-ara-de-macouria", "football-m-as-et-matoury", "basketball-f-asc-tours", "futsal-m-br-kourou"],
+  "vignettes_clubs": ["handball-m-geldar-de-kourou", "handball-f-geldar-de-kourou", "futsal-m-montjoly-fc", "futsal-f-montjoly-fc", "basketball-f-us-sinnamary", "futsal-m-as-golden-stars", "futsal-f-as-golden-stars", "basketball-m-cosma", "handball-f-ara-de-macouria", "football-m-as-et-matoury", "basketball-f-asc-tours", "futsal-m-br-kourou"],
 
   "tuiles": {
     "football": ["etoile-matoury-foot", "selection-guyane-football"],
@@ -54,9 +54,9 @@
   "equipes": {
     "football-m-le-geldar-de-kourou": ["1-mickael-colino-foot-geldar", "2-guy-anakaba-foot-geldar", "gardien-geldar-football"],
     "football-m-as-et-matoury": ["etoile-matoury-foot"],
-    "handball-m-asc-le-geldar-de-kourou": ["geldar-handball-3", "geldar-handball-11", "geldar-handball-2", "geldar-handball-10", "geldar-handball-8"],
-    "handball-f-asc-le-geldar-de-kourou": ["geldar-handball-6"],
-    "handball-f-asc-ara-de-macouria": ["ara-handball-4", "ara-handball-3", "ara-handball-5", "ara-handball-1", "ara-handball-2"],
+    "handball-m-geldar-de-kourou": ["geldar-handball-3", "geldar-handball-11", "geldar-handball-2", "geldar-handball-10", "geldar-handball-8"],
+    "handball-f-geldar-de-kourou": ["geldar-handball-6"],
+    "handball-f-ara-de-macouria": ["ara-handball-4", "ara-handball-3", "ara-handball-5", "ara-handball-1", "ara-handball-2"],
     "basketball-f-asc-tours": ["la-tours-feminines-1", "la-tours-feminines-3", "la-tours-feminines-2"],
     "basketball-f-us-sinnamary": ["us-sinnamary-basket-f-1", "us-sinnamary-basket-f-3", "us-sinnamary-basket-f-2", "us-sinnamary-basket"],
     "basketball-m-cosma": ["cosma-basket-m-2", "cosma-basket-m-1"],
