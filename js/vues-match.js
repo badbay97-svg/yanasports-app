@@ -246,6 +246,8 @@ export function vueClub(M, etat, route) {
   const { aVenir, reportes, joues } = trierMatchs(M.matchs.filter(m => equipes.some(eq => joue(m, eq))));
   const classements = classementsClub(M, equipes, (etat.paquet && etat.paquet.config && etat.paquet.config.zones) || {});
   const cartes = ms => h`<div class="liste">${melanger(ms, equipes).map(m => carteMatch(m))}</div>`;
+  // Un sport choisi : l'autre genre du même sport est listé aussi, après l'équipe choisie
+  const listees = choisie ? [...equipes, ...club.equipes.filter(e => !equipes.includes(e) && equipes.some(x => x.sportId === e.sportId))] : equipes;
   const ligneEquipe = eq => {
     // Deux équipes du club dans le même sport et le même genre : leur nom les distingue
     const jumelles = club.equipes.filter(e => sectionDe(e) === sectionDe(eq)).length > 1;
@@ -266,8 +268,8 @@ export function vueClub(M, etat, route) {
       <h2 class="sous-titre">Derniers résultats</h2>
       ${joues.length ? cartes(joues) : h`<p class="note">Aucun résultat pour le moment.</p>`}
       ${reportes.length ? listeRepliee(reportes, 0, n => `Matchs reportés, remis ou à rejouer (${n})`) : ''}
-      <h2 class="sous-titre">${equipes.length > 1 ? 'Les équipes' : 'L’équipe'}</h2>
-      <div class="liste">${equipes.map(ligneEquipe)}</div>
+      <h2 class="sous-titre">${listees.length > 1 ? 'Les équipes' : 'L’équipe'}</h2>
+      <div class="liste">${listees.map(ligneEquipe)}</div>
       ${classements.length ? h`<h2 class="sous-titre" id="classements" tabindex="-1">${classements.length > 1 ? 'Les classements' : 'Le classement'}</h2>${classements}` : ''}`,
   };
 }
