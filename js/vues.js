@@ -117,7 +117,7 @@ export function tuileSport(M, s, decoupe = ((choixCourant() || {}).tuiles_decoup
     ${photo ? imgPhoto(photo, { classe: 'tuile-photo', sizes: '(min-width: 720px) 340px, 50vw', cible: { x: 50, y: 34 }, decorative: true }) : ''}
     <span class="tuile-picto">${picto(s.id, 28)}</span>
     <span class="tuile-nom">${s.nom}</span>
-    ${suite.length ? h`<span class="tuile-detail">${n ? `${n} match${n > 1 ? 's' : ''} sous 10 j` : `Reprise le ${T.jourEtMois(suite[0])}`}</span>` : ''}
+    ${suite.length ? h`<span class="tuile-detail">${n ? `${n} match${n > 1 ? 's' : ''} à venir` : `Reprise le ${T.jourEtMois(suite[0])}`}</span>` : ''}
   </a>`;
 }
 
