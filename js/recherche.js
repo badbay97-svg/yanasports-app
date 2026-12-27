@@ -11,7 +11,7 @@ import { picto, etatVide } from './pictos.js';
 const enc = encodeURIComponent;
 const MOTS_VIDES = new Set(['contre', 'vs', 'et', 'de', 'du', 'des', 'la', 'le', 'les', 'd', 'l', 'a', 'au', 'aux', 'match', 'matchs', 'club', 'equipe']);
 // Noms d'usage que la feuille n'écrit pas (nom normalisé → mots ajoutés)
-const AUTRES_NOMS = { 'as et matoury': 'etoile', aom: 'aigles or mana' };
+const AUTRES_NOMS = { 'as et matoury': 'etoile', aom: 'aigles or mana', ajse: 'association jeunesse sportive educative', rhk: 'remire handball', 'us matoury': 'union sportive usm', 'usl montjoly': 'union sportive litteraire uslm' };
 const MOIS = ['janv', 'fev', 'mars', 'avr', 'mai', 'juin', 'juil', 'aout', 'sept', 'oct', 'nov', 'dec'];
 
 // Mots d'un nom, avec son sigle : « C.S.C. DE CAYENNE » → csc, cayenne, cscc ; « UNION SPORTIVE DE MATOURY » → … usm
