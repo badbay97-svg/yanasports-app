@@ -386,6 +386,12 @@ export function classementsClub(M, equipes, configZones = {}) {
   const avant = T.maintenant();
   const joue = (c, eq) => M.matchs.some(m => m.competition === c && (m.domicile.equipe === eq || m.exterieur.equipe === eq));
   const comps = [...new Set(equipes.flatMap(eq => M.competitions.filter(c => c.type === 'championnat' && c.sportId === eq.sportId && joue(c, eq))))];
+  // Club multisport : le sport est écrit devant le championnat quand son nom ne le dit pas
+  const plusieurs = new Set(equipes.map(eq => eq.sportId)).size > 1;
+  const titre = c => {
+    const nom = (M.sportsParId.get(c.sportId) || {}).nom || '';
+    return plusieurs && nom && !c.titre.toLowerCase().includes(nom.toLowerCase().split('-')[0]) ? `${nom} · ${c.titre}` : c.titre;
+  };
   return comps.map(c => {
     const officiel = M.officiels.get(c.id);
     const lignes = officiel && officiel.length ? officiel : calculerClassement(M.matchs.filter(m => m.competition === c), c.regle, { avant });
@@ -393,7 +399,7 @@ export function classementsClub(M, equipes, configZones = {}) {
     const zones = (configZones.competitions || {})[c.nom] || (configZones.competitions || {})[c.id] || [];
     const unite = c.sportId === 'volleyball' ? 'de sets' : c.sportId === 'basketball' ? 'de points' : 'de buts';
     return h`<div class="classement-club" data-sport="${c.sportId}">
-      ${tableau(lignes, { legende: c.titre, sansNuls: ['basketball', 'volleyball'].includes(c.sportId), unite, zones, duClub: equipes })}
+      ${tableau(lignes, { legende: titre(c), sansNuls: ['basketball', 'volleyball'].includes(c.sportId), unite, zones, duClub: equipes })}
       <a class="lien-tactile" href="#/sport/${encodeURIComponent(c.sportId)}?c=${encodeURIComponent(c.id)}&v=classement">Voir le détail du classement</a>
     </div>`;
   }).filter(Boolean);

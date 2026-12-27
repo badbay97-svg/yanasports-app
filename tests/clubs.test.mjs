@@ -163,4 +163,5 @@ test('Page d’un club : classements de ses championnats après les équipes, se
   assert.ok(titres.length > 1); assert.equal(new Set(titres).size, titres.length, 'un tableau par championnat');
   assert.ok(!titres.some(t => /Coupe/.test(t)), 'pas de coupe');
   assert.ok((fin.match(/du-club/g) || []).length >= titres.length);
+  assert.match(vue(vueClub, 'as-et-matoury'), /<caption>Football · /, 'club multisport : le sport devant le championnat');
 }));
