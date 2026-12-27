@@ -8,8 +8,8 @@ const lire = chemin => fs.readFileSync(new URL(chemin, racine), 'utf8');
 const sw = lire('sw.js');
 const coquille = [...sw.match(/const COQUILLE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
 
-test('Version du cache : yanasports-v47', () => {
-  assert.match(sw, /const CACHE = 'yanasports-v47'/);
+test('Version du cache : yanasports-v48', () => {
+  assert.match(sw, /const CACHE = 'yanasports-v48'/);
 });
 
 test('Page de test des photos (exemples/) : jamais mise en cache, jamais indexée, jamais liée depuis l’application', () => {

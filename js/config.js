@@ -24,5 +24,5 @@ export const CONFIG = {
   // Mesure d'audience sans cookie, avec GoatCounter (goatcounter.com). Fonctionnement : js/audience.js.
   // code : le nom choisi à l'inscription (« yanasports » pour yanasports.goatcounter.com).
   // Vide : rien n'est envoyé, et la page Confidentialité n'en parle pas.
-  mesureAudience: { code: '', site: 'www.yana-sports.com' },
+  mesureAudience: { code: 'yanasports', site: 'www.yana-sports.com' },
 };
