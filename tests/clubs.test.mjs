@@ -187,3 +187,16 @@ Prénationale masculine,2026-12-05,15:00,COSMA,RHK,30,20,terminé,J1,handball
   assert.match(page(''), /logos-groupes groupe-2/);
   assert.doesNotMatch(page('s=handball-masculin'), /logos-groupes/);
 });
+test('Page d’un club : un sport choisi liste aussi l’équipe de l’autre genre, en second', () => {
+  const N = construireModele({ Matchs: `${TETE}Régional 1,2026-12-05,15:45,COSMA,LOYOLA O.C,1,1,terminé,J1,football
+Volley senior féminin poule A,2026-12-05,15:00,COSMA,USLM 3,3,0,terminé,J1,volley
+Volley senior masculin poule A,2026-12-05,17:00,COSMA,USLM 1,3,0,terminé,J1,volley
+` }, { regles, sources: {}, clubs, logos });
+  const page = q => String(vueClub(N, {}, { parties: ['club', 'cosma'], params: new URLSearchParams(q) }).contenu);
+  const lignes = html => [...html.matchAll(/club-equipe"[^>]*href="#\/equipe\/([\w-]+)"/g)].map(x => x[1]);
+  assert.deepEqual(lignes(page('s=volleyball-feminin')), ['volleyball-f-cosma', 'volleyball-m-cosma']);
+  assert.deepEqual(lignes(page('s=volleyball-masculin')), ['volleyball-m-cosma', 'volleyball-f-cosma']);
+  assert.match(page('s=volleyball-masculin'), />Les équipes</);
+  assert.deepEqual(lignes(page('s=football-masculin')), ['football-m-cosma']);
+  assert.match(page('s=football-masculin'), />L’équipe</);
+});
