@@ -13,7 +13,7 @@
   "competitions": {
     "Régional 2": { "points_retires": { "E.J. BALATE": 2, "F.C. OYAPOCK": 1, "A.O.M": 1 } },
     "Régional 3": {
-      "points_retires": { "E. FILANTE IRACOUBO": 2, "A.S. TOTO-NOTO": 1, "U.S. ST-ELIE": 1, "YANA SPORT ELITE": 1 },
+      "points_retires": { "E. FILANTE IRACOUBO": 2, "A.S. TOTO-NOTO": 1, "U.S. ST-ELIE": 1, "YANA SPORT ELITE": 2 },
       "resultats_retenus": [ { "date": "2026-11-08", "domicile": "A.S. TOTO-NOTO", "exterieur": "E. FILANTE IRACOUBO", "dom": "D", "ext": "D", "buts_dom": [0, 3], "buts_ext": [0, 3] } ]
     },
     "Féminin Régional 1": {
