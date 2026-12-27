@@ -4,7 +4,7 @@ import * as T from './temps.js';
 import { CONFIG } from './config.js';
 import { STATUTS } from './donnees.js';
 import { calculerClassement } from './classement.js';
-import { h, badge, badgeMatch, carteMatch, etoile, estFavori, favorisCourants, libelleClub, libelleSection, sectionDe, genreDe, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, fichierLogo, couleursDuMatch, ligneSourceFiche } from './composants.js';
+import { h, badge, badgeMatch, carteMatch, etoile, estFavori, favorisCourants, libelleClub, libelleSection, sectionDe, genreDe, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, logosGroupes, fichierLogo, couleursDuMatch, ligneSourceFiche } from './composants.js';
 import { clubSuivi } from './favoris.js';
 import { picto, etatVide } from './pictos.js';
 import { classementsClub } from './vues.js';
@@ -257,9 +257,9 @@ export function vueClub(M, etat, route) {
   return {
     titre: club.nom, onglet: 'sports', retour: '#/sports',
     contenu: h`
-      <div class="fe-entete${photo ? ' avec-photo' : ''}"${styleVoile(photo)}>${imgEntete(photo)}${pastille({ id: club.id, nom: club.nom, logo }, '', 96, null, { prioritaire: true })}
+      <div class="fe-entete${photo ? ' avec-photo' : ''}"${styleVoile(photo)}>${imgEntete(photo)}${!choisie && club.logos && club.logos.length > 1 && club.logos.length < 5 ? logosGroupes(club.logos) : pastille({ id: club.id, nom: club.nom, logo }, '', 96, null, { prioritaire: true })}
         <div><p class="fe-nom">${club.nom}</p><p class="fe-detail">${n > 1 ? `${n} équipes · ` : ''}${libelleClub(M, club)}</p></div>${creditPhoto(photo)}</div>
-      <div class="fm-actions">${boutonSuivreClub(club)}</div>
+      <div class="fm-actions serre">${boutonSuivreClub(club)}${classements.length ? h`<button type="button" class="bouton secondaire" data-action="aller" data-cible="classements">${classements.length > 1 ? 'Classements' : 'Classement'} <span aria-hidden="true">↓</span></button>` : ''}</div>
       ${choix}
       <h2 class="sous-titre">À venir</h2>
       ${aVenir.length ? cartes(aVenir) : h`<p class="note">Pas de match à venir.</p>`}
@@ -268,7 +268,7 @@ export function vueClub(M, etat, route) {
       ${reportes.length ? listeRepliee(reportes, 0, n => `Matchs reportés, remis ou à rejouer (${n})`) : ''}
       <h2 class="sous-titre">${equipes.length > 1 ? 'Les équipes' : 'L’équipe'}</h2>
       <div class="liste">${equipes.map(ligneEquipe)}</div>
-      ${classements.length ? h`<h2 class="sous-titre">${classements.length > 1 ? 'Les classements' : 'Le classement'}</h2>${classements}` : ''}`,
+      ${classements.length ? h`<h2 class="sous-titre" id="classements" tabindex="-1">${classements.length > 1 ? 'Les classements' : 'Le classement'}</h2>${classements}` : ''}`,
   };
 }
 

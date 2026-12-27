@@ -547,6 +547,18 @@ details summary { cursor: pointer; min-height: 44px; display: flex; align-items:
    et reviennent si le fichier manque (la classe avec-logo est alors retirée) */
 .pastille.avec-logo { background: var(--logo-fond); border: 1px solid var(--logo-bord); color: transparent; }
 .pastille img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: contain; }
+.fm-actions.serre { gap: 8px; }
+.fm-actions.serre .bouton { padding-inline: 13px; }
+.logos-groupes { position: relative; flex: none; width: 108px; height: 108px; }
+.logos-groupes .pastille { position: absolute; width: 52px; height: 52px; font-size: 1.2rem; box-shadow: none; }
+.groupe-4 .pastille:nth-child(even) { right: 0; }
+.groupe-4 .pastille:nth-child(n+3) { bottom: 0; }
+.groupe-3 .pastille { bottom: 5px; }
+.groupe-3 .pastille:first-child { left: 28px; top: 3px; }
+.groupe-3 .pastille:last-child { right: 0; }
+.logos-groupes.groupe-2 { width: 124px; height: 60px; }
+.groupe-2 .pastille { width: 60px; height: 60px; }
+.groupe-2 .pastille:last-child { right: 0; }
 .mini-logo { display: inline-block; vertical-align: middle; width: 24px; height: 24px; margin-right: 6px; flex: none; }
 .mini-logo img { display: block; width: 24px; height: 24px; object-fit: contain; border-radius: 50%; background: var(--logo-fond); }
 .pastille-inconnue { background: var(--neutre-fond); color: var(--neutre-texte); }

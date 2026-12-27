@@ -288,6 +288,8 @@ export function pastille(equipe, texte = '', taille = 44, couleur = null, { prio
   return h`<span class="${classes}" style="--fond-pastille:${couleur || couleurEquipe(equipe || { nom })}" aria-hidden="true">${initiales(nom)}${logo
     ? imgLogo(logo, nom, taille - 8, { prioritaire }) : ''}</span>`;
 }
+// Club multisport : ses 2 à 4 logos ensemble, chacun entier dans son rond (page « Tout » du club)
+export const logosGroupes = equipes => h`<span class="logos-groupes groupe-${equipes.length}" aria-hidden="true">${equipes.map(e => pastille(e, '', 50, null, { prioritaire: true }))}</span>`;
 // Petit logo dans un classement (24 px), seulement si l'équipe en a un ; sinon une place vide de même largeur
 // (colonnes alignées). Jamais d'initiales ici : le nom est juste à côté et la colonne doit rester étroite.
 export function miniLogo(equipe) {

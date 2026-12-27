@@ -4,21 +4,8 @@
 // Seuls les fichiers de l'application sont concernés : les données de la feuille
 // sont gardées par l'application elle-même (bandeau « Données du … »).
 // Les photos (photos/web/) sont gardées dès qu'elles ont été vues : elles restent visibles hors connexion.
-// v6 (décembre 2026) : photos plus visibles (voile local, cadrage, choix des photos par emplacement).
-// v8 : logos des clubs, source « Yanasports ».
-// v9 : logo de l'application sans fond blanc.
-// v12 : logos de clubs (138 équipes).
-// v13 : cadrage des photos réglable (config/photos-cadrage.json), bandes de sport, affiches de la semaine, vignettes.
-// v14 : noms des équipes sans numéro (config/clubs.json), page d'un club.
-// v15 : photos recadrées depuis les originaux, logos reçus le 20 décembre, première actu (config/actus.json).
-// v16 : Régional 1, encart sur les points retiré (le barème est écrit sous le tableau).
-// v17 : équipes en forfait général retirées (config/sources.json, equipes_retirees).
-// v18 : lieux des matchs (config/lieux.json).
-// v19 : lieu de chaque match lu dans la feuille (colonne lieu) ; config/lieux.json garde les adresses.
-// v20 : classements alignés sur les classements officiels (football en 3-1-0, points retirés).
-// v21 : recherche (js/recherche.js), noms « masculine / féminine », matchs reportés (config/corrections.json).
 
-const CACHE = 'yanasports-v37';
+const CACHE = 'yanasports-v38';
 // Logos des clubs (logos/) : même règle, réseau d'abord ; chaque logo affiché une fois reste
 // disponible hors connexion. Un logo jamais vu ni joignable : l'image échoue et les initiales s'affichent.
 const COQUILLE = [
@@ -35,7 +22,7 @@ const COQUILLE = [
 ];
 
 self.addEventListener('install', ev => {
-  ev.waitUntil(caches.open(CACHE).then(c => c.addAll(COQUILLE)).then(() => self.skipWaiting()));
+  ev.waitUntil(caches.open(CACHE).then(c => c.addAll(COQUILLE.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', ev => {
@@ -52,7 +39,8 @@ self.addEventListener('fetch', ev => {
   ev.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const rep = await fetch(req);
+      // Photos et logos : la copie du navigateur suffit. Le reste est toujours comparé au site (sinon jusqu'à 10 min de retard).
+      const rep = await (/\/(photos\/web|logos)\//.test(req.url) ? fetch(req) : fetch(req, { cache: 'no-cache' }));
       if (rep.ok) cache.put(req, rep.clone());
       return rep;
     } catch (err) {

@@ -1,6 +1,15 @@
 {
   "_aide": "Noms des équipes et clubs. Règle (association, 21 décembre 2026) : un club n'a qu'une équipe par sport et par genre, donc pas de numéro ; une équipe réserve prend « 2 ». La feuille n'est pas modifiée : elle garde les écritures des fédérations, ce fichier les traduit. Mode d'emploi : docs/GUIDE-FEUILLE.md, partie « Noms des équipes ».",
 
+  "_aide_logos_groupes": "Clubs multisports dont le logo change selon le sport : un logo par sport (identifiant de l'équipe), affichés ensemble en haut de la page du club. De 2 à 4 logos ; les clubs qui ont le même logo partout n'y sont pas.",
+  "logos_groupes": {
+    "cosma": ["football-m-cosma", "basketball-m-cosma", "handball-m-cosma", "volleyball-m-cosma"],
+    "le-geldar-de-kourou": ["football-m-le-geldar-de-kourou", "handball-m-asc-le-geldar-de-kourou", "volleyball-m-blue-one"],
+    "usl-montjoly": ["basketball-m-usl-montjoly", "handball-m-union-sportive-et-litteraire-de-montjoly-handball", "volleyball-m-uslm-1"],
+    "us-matoury": ["football-m-us-matoury", "handball-m-union-sportive-de-matoury"],
+    "asl-sport-guyanais": ["football-m-asl-sport-guyanais", "volleyball-m-aslsg-1"]
+  },
+
   "_aide_noms": "Écriture de la fédération (colonnes domicile et exterieur) → nom affiché, par sport et par genre. Une ligne identique des deux côtés confirme une équipe réserve. Un nom numéroté absent d'ici est affiché tel quel et signalé dans Plus › Vérifier la feuille.",
   "noms": {
     "football": {

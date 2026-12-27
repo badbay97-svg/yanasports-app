@@ -57,6 +57,9 @@ export function reunirClubs(equipes, config, normaliser, ordreSports) {
       e.logo = /^(oui|yes|1|x|vrai|true)$/i.test(source.logo) ? `${source.id}.webp` : source.logo;
     }
     club.logo = avec.length ? (/^(oui|yes|1|x|vrai|true)$/i.test(avec[0].logo) ? `${avec[0].id}.webp` : avec[0].logo) : '';
+    // Un logo par sport, affichés ensemble (config « logos_groupes »)
+    const groupe = ((config && config.logos_groupes) || {})[club.id] || [];
+    club.logos = groupe.map(id => club.equipes.find(e => e.id === id && e.logo)).filter(Boolean);
   }
   return clubs;
 }
