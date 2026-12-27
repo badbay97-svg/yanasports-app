@@ -175,3 +175,15 @@ Prénationale masculine,2026-12-05,15:00,COSMA,RHK,30,20,terminé,J1,handball
   assert.equal(entete('s=volleyball-feminin'), 'volleyball-f-cosma');
   assert.equal(entete('s=handball-masculin'), 'handball-m-cosma');
 });
+test('Logos groupés d’un club multisport : fichiers présents, page « Tout » seulement', () => {
+  for (const [id, liste] of Object.entries(clubs.logos_groupes)) {
+    assert.ok(liste.length >= 2 && liste.length <= 4, id);
+    for (const e of liste) assert.ok(fs.existsSync(new URL(`../logos/${e}.webp`, import.meta.url)), e);
+  }
+  const N = construireModele({ Matchs: `${TETE}Régional 1,2026-12-05,15:45,COSMA,LOYOLA O.C,1,1,terminé,J1,football
+Prénationale masculine,2026-12-05,15:00,COSMA,RHK,30,20,terminé,J1,handball
+` }, { regles, sources: {}, clubs, logos });
+  const page = q => String(vueClub(N, {}, { parties: ['club', 'cosma'], params: new URLSearchParams(q) }).contenu);
+  assert.match(page(''), /logos-groupes groupe-2/);
+  assert.doesNotMatch(page('s=handball-masculin'), /logos-groupes/);
+});

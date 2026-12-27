@@ -204,6 +204,9 @@ document.addEventListener('click', ev => {
     if (!invite) return;
     invite.prompt();
     invite.userChoice.finally(() => { etat.installation = null; afficher(); });
+  } else if (cible.dataset.action === 'aller') { // plus bas dans la même page
+    const el = $(cible.dataset.cible);
+    if (el) { el.scrollIntoView(); el.focus({ preventScroll: true }); }
   } else if (cible.dataset.action === 'recharger') {
     cible.disabled = true;
     rafraichir().then(() => {
@@ -302,7 +305,21 @@ window.addEventListener('appinstalled', () => { etat.installation = null; annonc
 // ── Fonctionnement hors connexion (service worker) ──
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(err => console.warn('Mode hors connexion indisponible :', err));
+    // Nouvelle version publiée : cherchée à l'ouverture et à chaque retour dans l'application (un téléphone la garde
+    // ouverte des jours), puis page rechargée au même endroit. Pas de rechargement si on lit déjà depuis 15 s : au retour suivant.
+    let retour = Date.now(), prete = false;
+    const dejaLa = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!dejaLa) return; // première visite : rien à remplacer
+      if (document.visibilityState !== 'visible' || Date.now() - retour < 15000) location.reload(); else prete = true;
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (prete) { location.reload(); return; }
+      if (document.visibilityState !== 'visible') return;
+      retour = Date.now();
+      navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {});
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(err => console.warn('Mode hors connexion indisponible :', err));
   });
 }
 
