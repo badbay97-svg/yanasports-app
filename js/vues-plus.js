@@ -288,7 +288,7 @@ function pageMentions() {
   return h`<div class="texte-long">
     <h2>Éditeur</h2>
     <p>${m.association || 'Association Yanasports'}<br>
-      Adresse : ${m.adresse || aCompleter}<br>
+      ${m.adresse ? h`Adresse : ${m.adresse}<br>` : ''}
       ${m.rna ? h`Numéro RNA / SIREN : ${m.rna}<br>` : ''}
       Contact : <a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a></p>
     <h2>Directeur de la publication</h2>

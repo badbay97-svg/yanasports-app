@@ -1,4 +1,4 @@
-// Accueil : « Les affiches de la semaine » (3 matchs du week-end) et « Nos clubs en photos » (vignettes à faire défiler).
+// Accueil : « Les affiches de la semaine » (3 matchs du week-end) et « Nos clubs partenaires » (vignettes à faire défiler).
 // Réglages : config/photos-choix.json, clés « affiches_semaine » et « vignettes_clubs » (docs/PHOTOS-PLACEMENTS.md).
 
 import * as T from './temps.js';
@@ -79,6 +79,6 @@ export function blocVignettes(M, maintenant = T.maintenant()) {
     }
     return null;
   }).filter(Boolean);
-  return vignettes.length >= 3 ? bloc('t-clubs', 'Nos clubs en photos', h`<div class="vignettes-clubs" data-groupe-photos>${vignettes.map(({ club, eq, p }) =>
+  return vignettes.length >= 3 ? bloc('t-clubs', 'Nos clubs partenaires', h`<div class="vignettes-clubs" data-groupe-photos>${vignettes.map(({ club, eq, p }) =>
     h`<a class="vignette-club" href="#/club/${encodeURIComponent(club.id)}${club.equipes.length > 1 ? `?d=${sectionDe(eq)}` : ''}">${imgPhoto(p, { sizes: '116px', decorative: true })}<b>${club.nom}</b><span>${libelleClub(M, club)}</span></a>`)}</div>`) : '';
 }

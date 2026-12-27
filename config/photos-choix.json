@@ -21,7 +21,7 @@
   },
   "tuiles_decoupees": ["futsal"],
 
-  "_aide_vignettes": "Nos clubs en photos (accueil) : une vignette par club, dans cet ordre. Deux équipes d’un même club : leurs photos alternent chaque jour.",
+  "_aide_vignettes": "Nos clubs partenaires (accueil) : une vignette par club, dans cet ordre. Deux équipes d’un même club : leurs photos alternent chaque jour.",
   "vignettes_clubs": ["handball-m-asc-le-geldar-de-kourou", "handball-f-asc-le-geldar-de-kourou", "futsal-m-montjoly-fc", "futsal-f-montjoly-fc", "basketball-f-us-sinnamary", "futsal-m-as-golden-stars", "futsal-f-as-golden-stars", "basketball-m-cosma", "handball-f-asc-ara-de-macouria", "football-m-as-et-matoury", "basketball-f-asc-tours", "futsal-m-br-kourou"],
 
   "tuiles": {
