@@ -108,13 +108,16 @@ export function carteUne(a, photo = photoDe(a, '1x1') || (a.sport ? photoEmplace
 // ou montage de joueurs découpés (« tuiles_decoupees »)
 export function tuileSport(M, s, decoupe = ((choixCourant() || {}).tuiles_decoupees || []).includes(s.id) ? photoDecoupe(s.id) : null, photo = decoupe ? null : photoDe(M.competitions.find(c => c.sportId === s.id && c.photo), '1x1')
   || photoEmplacement('tuiles', [s.id], '1x1', { sport: s.id }, { emplacement: `tuile-${s.id}` })) {
-  const n = M.matchs.filter(m => m.competition.sportId === s.id && m.statut === 'a_venir' && !resultatEnAttente(m)).length;
+  // Matchs des 10 prochains jours (aujourd'hui compris) ; aucun : la date du prochain
+  const auj = T.cleJour(T.maintenant()), limite = T.decalerJour(auj, 10);
+  const suite = M.matchs.filter(m => m.competition.sportId === s.id && m.statut === 'a_venir' && m.date && !resultatEnAttente(m)).map(m => m.date).sort((a, b) => a - b);
+  const n = suite.filter(d => T.cleJour(d) <= limite).length;
   return h`<a class="tuile-sport${decoupe ? ' avec-photo tuile-groupe' : photo ? ' avec-photo' : ''}" data-sport="${s.id}" href="#/sport/${encodeURIComponent(s.id)}"${styleVoile(photo)}>
     ${decoupe ? h`<img class="tuile-decoupe" src="${decoupe.src}" alt="" decoding="async" loading="lazy">` : ''}
     ${photo ? imgPhoto(photo, { classe: 'tuile-photo', sizes: '(min-width: 720px) 340px, 50vw', cible: { x: 50, y: 34 }, decorative: true }) : ''}
     <span class="tuile-picto">${picto(s.id, 28)}</span>
     <span class="tuile-nom">${s.nom}</span>
-    ${n ? h`<span class="tuile-detail">${n} match${n > 1 ? 's' : ''} à venir</span>` : ''}
+    ${suite.length ? h`<span class="tuile-detail">${n ? `${n} match${n > 1 ? 's' : ''} sous 10 j` : `Reprise le ${T.jourEtMois(suite[0])}`}</span>` : ''}
   </a>`;
 }
 

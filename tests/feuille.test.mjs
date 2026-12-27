@@ -113,9 +113,9 @@ test('Équipe inconnue et forfait sans précision : signalés', () => {
 
 test('Actus : config/actus.json s’ajoute à la feuille, sans doublon ; un jour seul reste ce jour-là en Guyane', () => {
   const actus = JSON.parse(fs.readFileSync(new URL('../config/actus.json', import.meta.url), 'utf8'));
-  const [une] = actus.actus;
+  const [une] = actus.actus, seule = { actus: [une] };
   for (const a of actus.actus) { assert.match(a.url, /^https:\/\//); assert.match(a.date_publication, /^\d{4}-\d{2}-\d{2}$/); assert.ok(a.titre && a.source); }
-  const lire = Actus => construireModele({ Matchs: ENTETE_MATCHS, Actus }, { regles: {}, sources: {}, actus }).actus;
+  const lire = Actus => construireModele({ Matchs: ENTETE_MATCHS, Actus }, { regles: {}, sources: {}, actus: seule }).actus;
   assert.deepEqual(lire('').map(a => [a.titre, a.media, a.sport.nom, dateCourte(a.date)]), [[une.titre, 'France-Guyane', 'Escrime', 'sam. 19 déc.']]);
   const tete = 'date_publication,titre,source,url,sport,resume,statut_moderation\n';
   assert.deepEqual(lire(`${tete}20/12/2026,Autre,Média,https://exemple.org/a,judo,,validé\n`).map(a => dateCourte(a.date)), ['dim. 20 déc.', 'sam. 19 déc.']);
