@@ -165,3 +165,13 @@ test('Page d’un club : classements de ses championnats après les équipes, se
   assert.ok((fin.match(/du-club/g) || []).length >= titres.length);
   assert.match(vue(vueClub, 'as-et-matoury'), /<caption>Football · /, 'club multisport : le sport devant le championnat');
 }));
+test('Page d’un club : le logo de l’en-tête suit le sport choisi', () => {
+  const N = construireModele({ Matchs: `${TETE}Régional 1,2026-12-05,15:45,COSMA,LOYOLA O.C,1,1,terminé,J1,football
+Volley senior féminin poule A,2026-12-05,15:00,COSMA,USLM 3,3,0,terminé,J1,volley
+Prénationale masculine,2026-12-05,15:00,COSMA,RHK,30,20,terminé,J1,handball
+` }, { regles, sources: {}, clubs, logos });
+  const entete = q => (String(vueClub(N, {}, { parties: ['club', 'cosma'], params: new URLSearchParams(q) }).contenu).match(/fe-entete[\s\S]*?logos\/([\w-]+?)(?:-192)?\.webp/) || [])[1];
+  assert.equal(entete(''), 'football-m-cosma');
+  assert.equal(entete('s=volleyball-feminin'), 'volleyball-f-cosma');
+  assert.equal(entete('s=handball-masculin'), 'handball-m-cosma');
+});
