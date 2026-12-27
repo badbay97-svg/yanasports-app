@@ -4,7 +4,7 @@ import * as T from './temps.js';
 import { CONFIG } from './config.js';
 import { STATUTS } from './donnees.js';
 import { calculerClassement } from './classement.js';
-import { h, badge, badgeMatch, carteMatch, etoile, estFavori, favorisCourants, libelleClub, libelleSection, sectionDe, genreDe, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, couleursDuMatch, ligneSourceFiche } from './composants.js';
+import { h, badge, badgeMatch, carteMatch, etoile, estFavori, favorisCourants, libelleClub, libelleSection, sectionDe, genreDe, gagnant, scoreVisible, lienExterne, lienSur, libelleJournee, resultatEnAttente, pastille, fichierLogo, couleursDuMatch, ligneSourceFiche } from './composants.js';
 import { clubSuivi } from './favoris.js';
 import { picto, etatVide } from './pictos.js';
 import { classementsClub } from './vues.js';
@@ -239,6 +239,9 @@ export function vueClub(M, etat, route) {
   const choix = sections.size > 1 ? h`<nav class="puces a-la-ligne" aria-label="Choix du sport">${puce('', 'Tout')}${[...sections].map(([id, t]) => puce(id, t))}</nav>` : '';
   let photo = null;
   for (const eq of equipes) if ((photo = photoEquipe(eq))) break;
+  // Un sport choisi : le logo de cette section ; sinon celui du club
+  const avecLogo = choisie && equipes.find(eq => fichierLogo(eq));
+  const logo = avecLogo ? fichierLogo(avecLogo).replace('logos/', '') : club.logo;
   const n = club.equipes.length;
   const { aVenir, reportes, joues } = trierMatchs(M.matchs.filter(m => equipes.some(eq => joue(m, eq))));
   const classements = classementsClub(M, equipes, (etat.paquet && etat.paquet.config && etat.paquet.config.zones) || {});
@@ -254,7 +257,7 @@ export function vueClub(M, etat, route) {
   return {
     titre: club.nom, onglet: 'sports', retour: '#/sports',
     contenu: h`
-      <div class="fe-entete${photo ? ' avec-photo' : ''}"${styleVoile(photo)}>${imgEntete(photo)}${pastille({ id: club.id, nom: club.nom, logo: club.logo }, '', 96, null, { prioritaire: true })}
+      <div class="fe-entete${photo ? ' avec-photo' : ''}"${styleVoile(photo)}>${imgEntete(photo)}${pastille({ id: club.id, nom: club.nom, logo }, '', 96, null, { prioritaire: true })}
         <div><p class="fe-nom">${club.nom}</p><p class="fe-detail">${n > 1 ? `${n} équipes · ` : ''}${libelleClub(M, club)}</p></div>${creditPhoto(photo)}</div>
       <div class="fm-actions">${boutonSuivreClub(club)}</div>
       ${choix}
