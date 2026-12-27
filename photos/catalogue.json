@@ -9,6 +9,7 @@
     "aikido",
     "athletisme",
     "escrime",
+    "boxe",
     "autre",
     "inconnu"
   ],
@@ -2718,6 +2719,84 @@
             "fichier": "photos/web/la-tours-feminines-3-plein-480.webp",
             "largeur": 480,
             "hauteur": 480
+          }
+        ]
+      }
+    },
+    "leonardo-mosquea-1": {
+      "original": "leonardo-mosquea-1.jpg",
+      "largeur": 2576,
+      "hauteur": 1932,
+      "orientation": "paysage",
+      "sport": "boxe",
+      "plan": "action",
+      "point_interet": {
+        "x": 66,
+        "y": 52
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 69,
+        "y": 59,
+        "zoom": 1.75
+      },
+      "usages": [
+        "vignette"
+      ],
+      "rattachement": null,
+      "alt": "Léonardo Mosquea, gants blancs, touche Marko Calic pendant le combat du 5 décembre 2026 à Décines",
+      "equipe_suggeree": "",
+      "sportif_suggere": "",
+      "voile": 0.6,
+      "luminance_texte": 0.667,
+      "voile_mesure": {
+        "x": 69,
+        "y": 59,
+        "zoom": 1.75
+      },
+      "poids_ko": 228,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/leonardo-mosquea-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/leonardo-mosquea-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/leonardo-mosquea-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/leonardo-mosquea-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/leonardo-mosquea-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/leonardo-mosquea-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 900
+          },
+          {
+            "fichier": "photos/web/leonardo-mosquea-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 360
           }
         ]
       }
