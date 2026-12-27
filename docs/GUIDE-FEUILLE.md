@@ -7,14 +7,14 @@ Ce guide est écrit pour quelqu'un qui ne code pas. Le détail de chaque colonne
 L'application ne contient **aucun résultat**. À chaque ouverture, elle **lit votre feuille** (sans jamais la modifier) puis affiche ce qu'elle y trouve. Les adresses de lecture sont dans `config/sources.json` : voir [MISE-EN-LIGNE.md](MISE-EN-LIGNE.md) pour brancher un nouvel onglet.
 
 - Quand vous changez la feuille, l'application change aussi : chez le public, dans les 5 minutes.
-- Pour voir le changement tout de suite : dans l'application, ouvrez **Plus › Vérifier la feuille**, puis touchez **Relire la feuille maintenant**.
+- Pour voir le changement tout de suite : dans l'application, ouvrez **www.yana-sports.com/#/plus/verification** (page « Vérifier la feuille », hors menu), puis touchez **Relire la feuille maintenant**.
 - Cette même page liste **tout ce qui ne va pas** dans la feuille, avec le numéro de la ligne concernée. C'est votre tableau de bord.
 
 ## 1. L'onglet `Equipes` (facultatif pour la V0)
 
 **Tant que l'onglet est vide**, l'application crée chaque équipe à partir du nom écrit dans `Matchs`. Tout fonctionne : pages d'équipe, classements, équipes suivies.
 
-**Le risque :** une faute de frappe crée une fausse équipe (« A.S.C. KARIB » et « A.S.C. KARIBE », par exemple). La page **Plus › Vérifier la feuille** liste les **noms qui se ressemblent** : corrigez l'écriture dans `Matchs` si c'est la même équipe.
+**Le risque :** une faute de frappe crée une fausse équipe (« A.S.C. KARIB » et « A.S.C. KARIBE », par exemple). La page **www.yana-sports.com/#/plus/verification** (page « Vérifier la feuille », hors menu) liste les **noms qui se ressemblent** : corrigez l'écriture dans `Matchs` si c'est la même équipe.
 
 **Quand vous remplirez `Equipes`** (plus tard, avec le fichier `Equipes-a-importer.csv`), l'application ne créera plus rien toute seule : chaque nom inconnu sera signalé, avec sa ligne. Colonnes utiles en plus :
 
@@ -41,7 +41,7 @@ Match qui n'a pas eu lieu, sans décision connue de la ligue (nouvelle date ou f
 - Le même fichier accepte un score reçu avant la mise à jour de la feuille : `"statut": "terminé", "score_dom": 20, "score_ext": 32`. À recopier ensuite dans la feuille.
 - Il corrige aussi un `forfait` sans équipe précisée. Montjoly F.C. au futsal, 23 octobre et 15 novembre : reports confirmés par Miky le 22 décembre (le club jouait au niveau national).
 - Scores de handball du 17 au 19 décembre : visuels de la ligue, envoyés par Miky le 22 décembre.
-- La liste est visible dans **Plus › Vérifier la feuille**.
+- La liste est visible dans **www.yana-sports.com/#/plus/verification** (page « Vérifier la feuille », hors menu).
 
 ## 1 sexies. Noms affichés des compétitions
 
@@ -65,7 +65,7 @@ Réglage : `noms_competitions` dans `config/sources.json`. Écriture : `"nom de 
 
 **Pour un relevé des résultats : recopiez les noms des fédérations tels quels dans `Matchs`.** Ne renommez rien dans la feuille. La traduction se fait dans l'application, avec le fichier `config/clubs.json` : un nouveau relevé qui ramène « BR KOUROU 3 » donne toujours « BR KOUROU ». Les liens de matchs déjà partagés ne changent pas non plus.
 
-**Un nom numéroté nouveau** (nouvelle saison, nouvelle équipe) est affiché tel quel et signalé dans **Plus › Vérifier la feuille** : « Nom numéroté … pas encore classé ». Ajoutez alors une ligne dans `config/clubs.json`, partie `noms`, au bon sport et au bon genre :
+**Un nom numéroté nouveau** (nouvelle saison, nouvelle équipe) est affiché tel quel et signalé dans **www.yana-sports.com/#/plus/verification** (page « Vérifier la feuille », hors menu) : « Nom numéroté … pas encore classé ». Ajoutez alors une ligne dans `config/clubs.json`, partie `noms`, au bon sport et au bon genre :
 
 - numéro à retirer : `"BR KOUROU 3": "BR KOUROU"` ;
 - vraie réserve : `"MONTJOLY F.C. 2": "MONTJOLY F.C. 2"` (la même écriture des deux côtés).
@@ -80,7 +80,7 @@ Si un nom affiché change, ajoutez aussi l'ancien et le nouvel identifiant dans 
 
 **Règle (décision de l'association, 15 décembre 2026) :** un forfait compte comme une **défaite à 0 point** pour l'équipe qui a déclaré forfait. L'autre équipe gagne le match (3 points en football ; 4 points en futsal et handball).
 
-**Pour que le match compte, la feuille doit dire quelle équipe a déclaré forfait.** Sinon le match n'est **pas compté**, et un encadré sous le classement le liste : « Classement calculé sans N matchs (forfait sans équipe précisée) ». La liste complète est dans **Plus › Vérifier la feuille** et dans le rapport de `outils/audit.mjs`.
+**Pour que le match compte, la feuille doit dire quelle équipe a déclaré forfait.** Sinon le match n'est **pas compté**, et un encadré sous le classement le liste : « Classement calculé sans N matchs (forfait sans équipe précisée) ». La liste complète est dans **www.yana-sports.com/#/plus/verification** (page « Vérifier la feuille », hors menu) et dans le rapport de `outils/audit.mjs`.
 
 Une compétition peut suivre une autre règle (match « à rejouer », non compté) : une ligne dans `config/regles-classement.json`, partie `competitions` (`"forfait_compte": false`).
 

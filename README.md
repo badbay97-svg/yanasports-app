@@ -40,7 +40,7 @@ config/regles-classement.json ⚙️  barèmes, forfaits, départage (par sport 
 config/calendriers-attendus.json ⚙️  nombre de matchs attendus par compétition (pour l'audit)
 config/evenements.json ⚙️  événement de secours pour le bandeau de l'accueil (si l'onglet Evenements est vide)
 config/zones-classement.json ⚙️  zones de montée, barrage, descente (vide : aucune zone affichée)
-js/config.js          ⚙️  e-mail de signalement, mentions légales, mesure d'audience (désactivée)
+js/config.js          ⚙️  e-mail de signalement, mentions légales, mesure d'audience (GoatCounter, code à renseigner ; js/audience.js)
 manifest.webmanifest  nom et icônes pour l'installation sur le téléphone
 sw.js                 fonctionnement sans connexion (service worker)
 icons/                icônes de l'application (aux couleurs de la charte)

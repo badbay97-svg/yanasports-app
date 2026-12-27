@@ -98,6 +98,7 @@ async function afficher({ nouvellePage = false, focus = null } = {}) {
   // Photos cadrées sur leur point d'intérêt à toutes les largeurs (chargé après l'affichage : l'image a déjà une bonne position)
   import('./cadrage.js').then(m => m.suivreCadrage($('contenu'))).catch(() => {});
   if (vue.accueil) limiterPhotosVisibles($('contenu'), 3); // pas plus de 3 photos visibles à l'ouverture
+  if (CONFIG.mesureAudience.code) import('./audience.js').then(m => m.compter(route, vue.titre)).catch(() => {}); // visites, sans cookie
   if (focus) { const el = document.querySelector(focus); if (el) el.focus({ preventScroll: true }); }
 }
 
@@ -199,6 +200,8 @@ document.addEventListener('click', ev => {
     effacerTout();
     afficher({ focus: '[data-action="effacer"]' });
     annoncer('Données effacées de ce téléphone.');
+  } else if (cible.dataset.action === 'audience') {
+    import('./audience.js').then(m => { m.basculerRefus(); afficher({ focus: '[data-action="audience"]' }); annoncer('Choix enregistré.'); });
   } else if (cible.dataset.action === 'installer') {
     const invite = etat.installation;
     if (!invite) return;
@@ -226,7 +229,7 @@ function choisirTaille(t) {
 }
 function effacerTout() {
   try {
-    for (const k of Object.keys(localStorage)) if (k.startsWith('yanasports')) localStorage.removeItem(k);
+    for (const k of Object.keys(localStorage)) if (k.startsWith('yanasports') && k !== 'yanasports-audience') localStorage.removeItem(k);
   } catch { /* rien */ }
   delete document.documentElement.dataset.taille;
   etat.favoris = lireFavoris();
@@ -321,13 +324,4 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     });
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(err => console.warn('Mode hors connexion indisponible :', err));
   });
-}
-
-// ── Mesure d'audience sans cookie : emplacement prévu, DÉSACTIVÉ (voir js/config.js) ──
-const audience = CONFIG.mesureAudience || {};
-if (audience.actif === true && /^https:\/\//.test(audience.script || '')) {
-  const sc = document.createElement('script');
-  sc.src = audience.script; sc.defer = true;
-  for (const [k, v] of Object.entries(audience.attributs || {})) sc.setAttribute(k, v);
-  document.head.appendChild(sc);
 }

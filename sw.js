@@ -5,14 +5,14 @@
 // sont gardées par l'application elle-même (bandeau « Données du … »).
 // Les photos (photos/web/) sont gardées dès qu'elles ont été vues : elles restent visibles hors connexion.
 
-const CACHE = 'yanasports-v46';
+const CACHE = 'yanasports-v47';
 // Logos des clubs (logos/) : même règle, réseau d'abord ; chaque logo affiché une fois reste
 // disponible hors connexion. Un logo jamais vu ni joignable : l'image échoue et les initiales s'affichent.
 const COQUILLE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/affiches.js', 'js/app.js', 'js/audit.js', 'js/classement.js', 'js/clubs.js', 'js/composants.js', 'js/config.js', 'js/controle.js', 'js/csv.js',
   'js/cadrage.js', 'js/donnees.js', 'js/evenement.js', 'js/favoris.js', 'js/html.js', 'js/photos.js', 'js/pictos.js', 'js/recherche.js', 'js/temps.js',
-  'js/vues.js', 'js/vues-match.js', 'js/vues-plus.js', 'js/vues-verification.js',
+  'js/vues.js', 'js/vues-match.js', 'js/vues-plus.js', 'js/audience.js', 'js/vues-verification.js',
   'config/sources.json', 'config/regles-classement.json', 'config/calendriers-attendus.json',
   'config/evenements.json', 'config/zones-classement.json', 'config/photos-choix.json', 'config/photos-cadrage.json', 'config/contact.json', 'config/clubs.json', 'config/actus.json', 'config/lieux.json', 'config/corrections.json', 'photos/catalogue.json', 'logos/logos.json',
   'fonts/barlow-condensed-700-latin.woff2',

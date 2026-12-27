@@ -73,7 +73,7 @@ Le site se met à jour en 1 à 2 minutes.
 
 ## Contrôler sur le téléphone
 
-Ouvrez l'application, puis **Plus › Vérifier la feuille**. En bas de la page :
+Ouvrez l'application, puis **www.yana-sports.com/#/plus/verification** (page « Vérifier la feuille », hors menu). En bas de la page :
 - « **Comment la feuille a été lue** » : chaque onglet publié indique **lien publié (CSV)** ; c'est bon. « Lecture de secours (feuille partagée) » veut dire que l'onglet est lu, mais sans adresse publiée.
 - « **Onglets pas encore branchés** » : « cet onglet n'existe pas dans la feuille » veut dire qu'il manque ou porte un autre nom.
 

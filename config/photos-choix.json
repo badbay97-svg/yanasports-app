@@ -72,8 +72,7 @@
   },
 
   "pages": {
-    "plus": ["ara-handball-4", "geldar-handball-3"],
-    "a-propos": ["athletisme-1", "geldar-handball-11"],
+    "plus": ["athletisme-1"],
     "vide-journal": [],
     "vide-monde": []
   }
