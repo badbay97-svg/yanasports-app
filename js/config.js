@@ -17,7 +17,7 @@ export const CONFIG = {
   // Mentions légales (page Plus). À compléter par l'association avant de diffuser l'application.
   mentions: {
     association: 'Association Yanasports',
-    adresse: '',          // adresse du siège, ex. '12 rue Exemple, 97300 Cayenne'
+    adresse: '',          // vide : non affichée (choix de l'association, 27 décembre 2026)
     directeur: 'Le président de l’association Yanasports', // nom et prénom exigés par la loi : directeur ou directrice de la publication (en général la présidence)
     rna: '',              // numéro RNA ou SIREN, s'il existe (facultatif)
   },
