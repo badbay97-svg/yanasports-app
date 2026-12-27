@@ -34,7 +34,7 @@ Cochez au fur et à mesure. Adresse : https://www.yana-sports.com/
 ## Données
 - [ ] Un score modifié dans la feuille apparaît dans l'application après environ 5 minutes
       (le temps que Google republie le lien), puis en touchant **Plus › Vérifier la feuille › Relire la feuille maintenant**.
-- [ ] **Plus › Vérifier la feuille** : lire l'audit (calendriers incomplets, matchs en retard, journées, noms, fraîcheur, forfaits sans équipe précisée).
+- [ ] **www.yana-sports.com/#/plus/verification** (page « Vérifier la feuille », hors menu) : lire l'audit (calendriers incomplets, matchs en retard, journées, noms, fraîcheur, forfaits sans équipe précisée).
 - [ ] Chaque score affiche « Source : … · mis à jour le … ».
 
 ## Démonstration avec photos factices

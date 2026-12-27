@@ -52,7 +52,7 @@ Un emplacement absent du fichier = choix automatique (même sport, même équipe
 | Équipe US Sinnamary · basket féminin | `us-sinnamary-basket` | Sa photo |
 | Toutes les autres équipes | motif | Pas de photo de ces clubs |
 | Fiche Gemima Joseph | `gemima-joseph-2`, `-1`, `-3` | Ses photos seulement |
-| Page Plus | `ara-handball-4`, puis `geldar-handball-3` | Photo de groupe, décor |
+| Page Plus | `athletisme-1` | Photo de groupe, décor |
 | Page À propos | `athletisme-1`, puis `geldar-handball-11` | |
 | Écran vide Football | `etoile-matoury-foot` | |
 | Écran vide Handball | `geldar-handball-2`, puis `ara-handball-3` | |

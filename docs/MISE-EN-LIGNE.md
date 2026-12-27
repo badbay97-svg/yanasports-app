@@ -94,7 +94,7 @@ Google met à jour ce lien environ **5 minutes** après une modification de la f
    (gardez les guillemets et la virgule en fin de ligne).
 4. Cliquez sur **Commit changes…** puis **Commit changes**.
 
-Le site se met à jour en 1 à 2 minutes. Vérifiez sur le téléphone : **Plus › Vérifier la feuille**
+Le site se met à jour en 1 à 2 minutes. Vérifiez sur le téléphone : **www.yana-sports.com/#/plus/verification** (page « Vérifier la feuille », hors menu)
 indique comment chaque onglet a été lu.
 
 > Ou envoyez-moi simplement le lien : je l'ajoute pour vous.

@@ -210,10 +210,6 @@ h1, h2, h3, .titre-condense { font-family: var(--police-titre); font-weight: 700
 .entete.accueil .logo { order: 1; }
 .entete.accueil .entete-titre { margin-left: 6px; }
 /* Logo en grand (À propos, Plus) */
-.logo-page { display: flex; align-items: center; gap: 14px; margin: 16px 0 8px; }
-.logo-page .logo-tuile { padding: 0; }
-.logo-page .logo-image { height: 80px; }
-.logo-page p { margin: 0; }
 .sentinelle { position: absolute; top: 40px; left: 0; width: 1px; height: 1px; pointer-events: none; }
 
 /* ── Recherche : loupe de l'en-tête, champ sous l'en-tête ── */

@@ -18,18 +18,11 @@ export const CONFIG = {
   mentions: {
     association: 'Association Yanasports',
     adresse: '',          // vide : non affichée (choix de l'association, 27 décembre 2026)
-    directeur: 'Le président de l’association Yanasports', // nom et prénom exigés par la loi : directeur ou directrice de la publication (en général la présidence)
     rna: '',              // numéro RNA ou SIREN, s'il existe (facultatif)
   },
 
-  // Mesure d'audience SANS cookie — DÉSACTIVÉE.
-  // Rien n'est envoyé tant que « actif » vaut false. À n'activer qu'avec l'accord
-  // de la présidence, après avoir choisi un service sans cookie (ex. Cloudflare Web
-  // Analytics, GoatCounter, Plausible) et mis à jour la page Confidentialité.
-  mesureAudience: {
-    actif: false,
-    service: '',          // nom du service choisi
-    script: '',           // adresse du script fourni par le service
-    attributs: {},        // réglages demandés par le service (ex. { 'data-goatcounter': '…' })
-  },
+  // Mesure d'audience sans cookie, avec GoatCounter (goatcounter.com). Fonctionnement : js/audience.js.
+  // code : le nom choisi à l'inscription (« yanasports » pour yanasports.goatcounter.com).
+  // Vide : rien n'est envoyé, et la page Confidentialité n'en parle pas.
+  mesureAudience: { code: '', site: 'www.yana-sports.com' },
 };

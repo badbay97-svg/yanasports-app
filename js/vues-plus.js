@@ -8,6 +8,7 @@ import { picto, etatVide } from './pictos.js';
 import { photoDe, photoEmplacement, imgPhoto, creditPhoto } from './photos.js';
 import { adresseAppli, lienSignalement } from './vues-match.js';
 import { sportifsDuWeekEnd } from './vues.js';
+import { audienceActive, refuse } from './audience.js';
 
 const enc = encodeURIComponent;
 const cle = t => normaliser(t).replace(/ /g, '_');
@@ -157,7 +158,7 @@ const TAILLES = [['normal', 'Normale'], ['grand', 'Grande'], ['tres-grand', 'Tr�
 
 const PAGES_PLUS = {
   apropos: ['À propos', pageAPropos],
-  sources: ['Sources des données', pageSources],
+  sources: ['À propos', pageAPropos], // ancienne page : les liens déjà partagés marchent
   mentions: ['Mentions légales', pageMentions],
   confidentialite: ['Confidentialité', pageConfidentialite],
 };
@@ -168,7 +169,7 @@ export function vuePlus(M, etat, route) {
 
   const taille = document.documentElement.dataset.taille || 'normal';
   const ligneMenu = (href, titre, detail, externe = false) => h`<a class="ligne-sport" href="${href}">
-      <span><strong>${titre}</strong><span class="detail">${detail}</span></span>
+      <span><strong>${titre}</strong>${detail ? h`<span class="detail">${detail}</span>` : ''}</span>
       <span class="fleche" aria-hidden="true">${externe ? '↗' : '›'}</span>
     </a>`;
   const suivies = [...M.equipes.values()].filter(estFavori);
@@ -181,7 +182,6 @@ export function vuePlus(M, etat, route) {
         <div class="choix-taille" role="group" aria-labelledby="t-taille">
           ${TAILLES.map(([id, nom]) => h`<button type="button" class="bouton ${id === taille ? '' : 'secondaire'}" data-action="taille" data-taille="${id}" aria-pressed="${id === taille ? 'true' : 'false'}">${id === taille ? h`<span aria-hidden="true">✓</span> ` : ''}${nom}</button>`)}
         </div>
-        <p class="note">Ce choix reste enregistré sur ce téléphone.</p>
       </section>
 
       ${suivies.length ? h`<section class="section" aria-labelledby="t-suivies">
@@ -194,33 +194,21 @@ export function vuePlus(M, etat, route) {
         ${etat.installation
           ? h`<p><button type="button" class="bouton" data-action="installer">Ajouter Yanasports à l’écran d’accueil</button></p>`
           : h`<ul class="note">
-              <li><strong>iPhone (Safari)</strong> : touchez le bouton Partager <span aria-hidden="true">(carré avec une flèche)</span>, puis « Sur l’écran d’accueil ».</li>
-              <li><strong>Android (Chrome)</strong> : menu <span aria-hidden="true">⋮</span>, puis « Ajouter à l’écran d’accueil » ou « Installer l’application ».</li>
+              <li><strong>iPhone (Safari)</strong> : Partager, puis « Sur l’écran d’accueil ».</li>
+              <li><strong>Android (Chrome)</strong> : menu <span aria-hidden="true">⋮</span>, puis « Ajouter à l’écran d’accueil ».</li>
             </ul>`}
-        <p class="note">Gratuit, sans compte. Une fois installée, l’application s’ouvre aussi sans connexion.</p>
       </section>
 
       <section class="section" aria-labelledby="t-infos">
         <h2 id="t-infos">Informations</h2>
         <div class="liste">
-          ${ligneMenu('#/plus/apropos', 'À propos', 'Ce que fait l’application, d’où viennent les données')}
-          ${ligneMenu(lienSignalement('Signaler une erreur', 'Page ou match concerné :'), 'Signaler une erreur', `Par e-mail à ${CONFIG.emailSignalement}`, true)}
-          ${ligneMenu('#/plus/mentions', 'Mentions légales', 'Éditeur, hébergement, contenus')}
-          ${ligneMenu('#/plus/confidentialite', 'Confidentialité', 'Pas de compte, pas de cookie, pas de publicité')}
+          ${ligneMenu('#/plus/apropos', 'À propos')}
+          ${ligneMenu(lienSignalement('Signaler une erreur', 'Page ou match concerné :'), 'Signaler une erreur', '', true)}
+          ${ligneMenu('#/plus/confidentialite', 'Confidentialité')}
+          ${ligneMenu('#/plus/mentions', 'Mentions légales')}
         </div>
       </section>
-
-      <section class="section" aria-labelledby="t-benevoles">
-        <h2 id="t-benevoles">Pour les bénévoles</h2>
-        <div class="liste">
-          ${ligneMenu('#/plus/verification', 'Vérifier la feuille', M.alertes.length ? `${pluriel(M.alertes.length, 'point', 'points')} à corriger` : 'Aucun problème détecté')}
-        </div>
-      </section>
-
-      ${logoPage(h`<strong>${CONFIG.nom}</strong><br><span class="note">Application gratuite de l’association.</span>`)}
-      ${mentionLogos(etat)}
-      <p class="pied">Heures affichées : heure de Guyane.<br>
-        <a class="lien-discret" href="#/plus/sources">Sources des données</a></p>`,
+      <p class="pied">Heures affichées : heure de Guyane.</p>`,
   };
 }
 
@@ -230,102 +218,52 @@ export function mentionLogos(etat) {
   const adresse = String((etat && etat.contact && etat.contact.adresse) || CONFIG.emailSignalement || '').trim();
   if (!adresse) return '';
   const courriel = /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(adresse);
-  return h`<p class="pied mention-logos">Logos : propriété de leurs clubs, utilisés pour identifier les équipes. Retrait sur simple demande à ${courriel
+  return h`<p class="mention-logos">Logos : propriété de leurs clubs, utilisés pour identifier les équipes. Retrait sur simple demande à ${courriel
     ? h`<a class="lien-discret" href="mailto:${adresse}?subject=${encodeURIComponent('Retrait d’un logo')}">${adresse}</a>` : adresse}.</p>`;
 }
 
-// Logo officiel en grand (À propos, Plus) : le texte alternatif est vide, le nom est écrit à côté
-const logoPage = texte => h`<div class="logo-page"><span class="logo-tuile"><img class="logo-image" src="charte/logo-80.webp" srcset="charte/logo-80.webp 1x, charte/logo-160.webp 2x" sizes="85px" width="85" height="80" alt=""></span><p>${texte}</p></div>`;
-
-// Photo en tête des pages Plus et À propos : config/photos-choix.json « pages », sinon décor (rotation par jour).
+// Photo en tête de la page Plus : config/photos-choix.json « pages », sinon décor (rotation par jour).
 // Aucun texte posé dessus : photo entière, sans voile.
 const photoEnTete = emplacement => { const p = photoEmplacement('pages', [emplacement], '16x9', {}, { emplacement }); return p ? h`<figure class="photo-entete">${imgPhoto(p, { sizes: '(min-width: 720px) 720px, 100vw', decorative: true })}</figure>` : ''; };
 
+const contact = () => h`<a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a>`;
+
 function pageAPropos() {
-  return h`${photoEnTete('a-propos')}${logoPage(h`<strong>${CONFIG.nom}</strong>`)}<div class="texte-long">
-    <p><strong>${CONFIG.nom}</strong> est une application gratuite de l’association Yanasports, en Guyane.</p>
-    <p>Elle rassemble :</p>
-    <ul>
-      <li>les résultats, les matchs à venir et les classements des championnats seniors de Guyane (football, futsal, handball, basket-ball, volley-ball, athlétisme) et de la Coupe de Guyane ;</li>
-      <li>les titres de l’actualité sportive, avec un lien vers le site de chaque média ;</li>
-      <li>des fiches sur des sportifs guyanais qui jouent hors de Guyane.</li>
-    </ul>
-    <h2>D’où viennent les informations ?</h2>
-    <p>Les calendriers, scores et classements sont rassemblés et vérifiés par les bénévoles de l’association Yanasports, à partir des informations des ligues, des fédérations et des clubs. En bas de chaque page de compétition, et sur la fiche de chaque match, l’application indique la date de leur mise à jour.</p>
-    <p>${CONFIG.nom} est une application indépendante : elle n’est ni éditée ni validée par les ligues ou les fédérations. Une erreur ou un retard reste possible ; les résultats officiels restent ceux homologués par les ligues et les fédérations. Vous pouvez nous signaler une erreur depuis chaque fiche de match.</p>
-    <h2>Les classements</h2>
-    <p>Quand un classement officiel existe, il est affiché en premier. L’application recalcule aussi chaque classement à partir des matchs terminés et signale les écarts.</p>
-    <h2>Bon à savoir</h2>
-    <ul>
-      <li>Toutes les heures sont en heure de Guyane (UTC−3).</li>
-      <li>Sans connexion, les dernières données consultées restent lisibles, avec leur date.</li>
-      <li>Pas de compte, pas de publicité, pas de cookie.</li>
-    </ul>
-    <p>Contact : <a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a></p>
-    <p><a class="lien-discret" href="#/plus/sources">Sources des données</a></p>
-  </div>`;
-}
-
-function pageSources(M) {
-  const medias = [...new Set(M.actus.map(a => (a.media || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
   return h`<div class="texte-long">
-    <h2>Résultats et classements</h2>
-    <p>Ils sont rassemblés et vérifiés par l’association Yanasports, à partir des informations des ligues, des fédérations et des clubs. La date de mise à jour est rappelée en bas de chaque page de compétition et sur la fiche de chaque match ; quand elle n’est pas connue, c’est écrit.</p>
-    <p>Une erreur ? Signalez-la depuis la fiche du match : nous corrigeons au plus vite.</p>
-    <h2>Articles</h2>
-    <p>L’application n’affiche que le titre des articles, avec un lien vers le site du média, qui en reste propriétaire.</p>
-    ${medias.length ? h`<p>Médias cités : ${medias.join(', ')}.</p>` : ''}
-    <h2>Fiches des sportifs</h2>
-    <p>Elles sont rédigées par l’association. Pour corriger une fiche, utilisez le bouton « Signaler une erreur » de la fiche.</p>
-    <h2>Logos des clubs</h2>
-    <p>Les logos appartiennent à leurs clubs et servent seulement à reconnaître les équipes. Un club peut demander le retrait de son logo à <a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a>.</p>
+    <p><strong>${CONFIG.nom}</strong> est l’application gratuite de l’association Yanasports, en Guyane.</p>
+    <p>Elle réunit les matchs, les résultats et les classements seniors de football, futsal, basket, handball et volley, l’actualité du sport et les sportifs guyanais qui jouent ailleurs.</p>
+    <h2>Les données</h2>
+    <p>L’association les rassemble à partir des informations des ligues, des fédérations et des clubs. L’application est indépendante : seuls les résultats homologués par les ligues sont officiels.</p>
+    <h2>Contact</h2>
+    <p>${contact()}</p>
   </div>`;
 }
 
-function pageMentions() {
+function pageMentions(M, etat) {
   const m = CONFIG.mentions || {};
-  const aCompleter = h`<em>(à compléter)</em>`;
   return h`<div class="texte-long">
     <h2>Éditeur</h2>
     <p>${m.association || 'Association Yanasports'}<br>
-      ${m.adresse ? h`Adresse : ${m.adresse}<br>` : ''}
-      ${m.rna ? h`Numéro RNA / SIREN : ${m.rna}<br>` : ''}
-      Contact : <a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a></p>
-    <h2>Directeur de la publication</h2>
-    <p>${m.directeur || aCompleter}</p>
-    <h2>Hébergement</h2>
-    <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-    <p>Les données des matchs sont lues dans une feuille Google Sheets de l’association (Google).</p>
-    <h2>Indépendance</h2>
-    <p>${CONFIG.nom} est une application indépendante, éditée par l’association. Elle n’est ni éditée, ni validée, ni financée par les ligues ou les fédérations sportives.</p>
+      ${m.adresse ? h`${m.adresse}<br>` : ''}${m.rna ? h`Numéro RNA / SIREN : ${m.rna}<br>` : ''}${contact()}</p>
     <h2>Contenus</h2>
-    <p>Les calendriers, scores et classements sont rassemblés et vérifiés par l’association Yanasports, à partir des informations des ligues, des fédérations et des clubs. Malgré notre attention, une erreur ou un retard reste possible ; les résultats officiels restent ceux homologués par les ligues et les fédérations.</p>
-    <p>Logos : propriété de leurs clubs, utilisés seulement pour identifier les équipes. Retrait sur simple demande à <a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a>.</p>
-    <p>Les titres d’articles renvoient vers le site de leur média, qui en reste propriétaire. L’application ne reprend pas le texte des articles.</p>
-    <p>Pour demander une correction ou le retrait d’un contenu : <a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a>.</p>
+    <p>Application indépendante, ni éditée ni validée par les ligues ou les fédérations.</p>
+    <p>Les articles appartiennent à leurs médias : seul leur titre est affiché, avec un lien.</p>
+    ${mentionLogos(etat)}
   </div>`;
 }
 
 function pageConfidentialite() {
   return h`<div class="texte-long">
-    <p><strong>En bref : pas de compte, pas de cookie, pas de traceur, pas de publicité, pas de mesure d’audience.</strong></p>
-    <h2>Ce qui reste sur votre téléphone</h2>
-    <p>L’application enregistre sur votre téléphone, et nulle part ailleurs :</p>
-    <ul>
-      <li>les dernières données consultées, pour pouvoir les lire sans connexion ;</li>
-      <li>les équipes que vous suivez ;</li>
-      <li>la taille du texte choisie.</li>
-    </ul>
-    <p>L’association ne reçoit rien de tout cela.</p>
-    <h2>Ce que voient les services utilisés</h2>
-    <p>Pour afficher l’application, votre téléphone se connecte à GitHub (qui héberge l’application) et à Google (qui conserve la feuille des résultats). Comme pour tout site, ils reçoivent votre adresse IP et des informations techniques, comme le type de navigateur. Ils ne reçoivent ni votre nom ni vos équipes suivies.</p>
-    <h2>Liens vers d’autres sites</h2>
-    <p>Un article, une fiche officielle ou une carte s’ouvre sur un autre site, qui applique ses propres règles.</p>
-    <h2>Signaler une erreur, partager</h2>
-    <p>« Signaler une erreur » ouvre votre messagerie : votre e-mail sert seulement à vous répondre et à corriger. « Partager » utilise le partage de votre téléphone : rien ne passe par l’association.</p>
-    <h2>Effacer vos données</h2>
-    <p>Ce bouton efface tout ce que l’application a enregistré sur ce téléphone. Les résultats seront de nouveau enregistrés à la prochaine ouverture, pour le mode hors ligne.</p>
-    <p><button type="button" class="bouton secondaire" data-action="effacer">Effacer les données de ce téléphone</button></p>
-    <p>Contact : <a href="mailto:${CONFIG.emailSignalement}">${CONFIG.emailSignalement}</a></p>
+    <p><strong>Pas de compte, pas de publicité, pas de cookie.</strong></p>
+    <h2>Sur votre téléphone</h2>
+    <p>L’application y garde vos équipes suivies, la taille du texte et les derniers résultats. L’association n’y a pas accès.</p>
+    <p><button type="button" class="bouton secondaire" data-action="effacer">Effacer ces données</button></p>
+    ${audienceActive() ? h`<h2>Mesure d’audience</h2>
+    <p>Pour savoir combien de personnes utilisent l’application, les visites sont comptées avec GoatCounter, sans cookie : pages vues, site d’origine, pays, langue, type d’appareil et taille d’écran. Votre adresse IP sert au comptage mais n’est pas enregistrée.</p>
+    <p><button type="button" class="bouton secondaire" data-action="audience" aria-pressed="${refuse() ? 'true' : 'false'}">${refuse() ? h`<span aria-hidden="true">✓</span> Mes visites ne sont pas comptées` : 'Ne pas compter mes visites'}</button></p>` : ''}
+    <h2>Services utilisés</h2>
+    <p>L’application est hébergée par GitHub et lit ses résultats chez Google. Comme pour tout site, ils reçoivent votre adresse IP.</p>
+    <h2>Contact</h2>
+    <p>${contact()}</p>
   </div>`;
 }
