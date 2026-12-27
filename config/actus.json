@@ -9,6 +9,14 @@
       "sport": "escrime",
       "photo": "oceane-francillonne-1",
       "statut_moderation": "validé"
+    },
+    {
+      "date_publication": "2026-12-04",
+      "titre": "Jiu-jitsu : Aurélie Le Vern reprend sa ceinture mondiale à Las Vegas",
+      "source": "Péyi Guyane",
+      "url": "https://www.peyiguyane.com/actualites/jiu-jitsu-aurelie-le-vern-reprend-sa-ceinture-a-l-ufc-bjj-et-la-ramene-en-guyane",
+      "sport": "jiu-jitsu",
+      "statut_moderation": "validé"
     }
   ]
 }

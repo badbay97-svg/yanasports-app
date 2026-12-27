@@ -85,10 +85,12 @@ test('Reporté sur décision de l’association : affiché, expliqué, et la feu
   const joue = modele(LIGNES.replace('COSMA HAND,ASC LE GELDAR DE KOUROU,,,à venir', 'COSMA HAND,ASC LE GELDAR DE KOUROU,20,25,terminé'));
   assert.equal(joue.matchs.find(x => x.id === m.id).statut, 'termine');
   assert.equal(joue.corrections.filter(c => c.ligne).length, 0);
-  // Réglage bien écrit : un report de septembre à novembre (jamais décembre), ou un match terminé avec ses deux scores
+  // Réglage bien écrit : statut connu, scores par deux, dates lisibles
   for (const c of corrections.matchs) {
-    if (c.statut === 'reporté') assert.match(c.date, /^2026-(09|10|11)-\d{2}$/);
-    else { assert.equal(c.statut, 'terminé'); assert.ok(Number.isInteger(c.score_dom) && Number.isInteger(c.score_ext)); }
+    assert.match(c.date, /^\d{4}-\d{2}-\d{2}$/); if (c.nouvelle_date) assert.match(c.nouvelle_date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(c.statut, /^(terminé|à venir|reporté|remis|non joué|arrêté|annulé|forfait (domicile|extérieur))$/);
+    assert.equal(Number.isInteger(c.score_dom), Number.isInteger(c.score_ext));
+    if (c.statut === 'terminé') assert.ok(Number.isInteger(c.score_dom));
   }
 });
 
@@ -137,4 +139,15 @@ Coupe féminine,2026-11-11,19:00,ASC TOURS,US SINNAMARY,40,57,terminé,Finale,ba
   const fiche = String(vueMatch(N, etat, route(`match/${encodeURIComponent(N.matchs[0].id)}`)).contenu);
   assert.match(fiche, /Coupe de Guyane de la CTG masculine/);
   assert.equal(chercher(N, 'coupe ctg').competitions.length, 2, 'la recherche « ctg » marche toujours');
+});
+
+test('Relevé automatique : match reporté puis joué à une autre date, match ajouté', () => {
+  const M2 = c => construireModele({ Matchs: `${TETE}Régional 1,2026-11-14,15:45,COSMA,LOYOLA O.C,,,reporté,J5,football,\n` }, { regles, sources, clubs, corrections: c });
+  const base = { competition: 'Régional 1', date: '2026-11-14', domicile: 'COSMA', exterieur: 'LOYOLA O.C' };
+  assert.equal(M2({ matchs: [{ ...base, statut: 'non joué' }] }).matchs[0].statut, 'reporte', 'un simple statut ne remplace pas « reporté »');
+  const avant = M2({}).matchs[0], m = M2({ matchs: [{ ...base, statut: 'terminé', score_dom: 2, score_ext: 1, nouvelle_date: '2027-01-16', nouvelle_heure: '16:00' }] }).matchs[0];
+  assert.deepEqual([m.statut, m.scoreDom, m.scoreExt, m.date.toISOString(), m.id], ['termine', 2, 1, '2027-01-16T19:00:00.000Z', avant.id]);
+  const ajout = { competition: 'Coupe de Guyane', date: '2027-02-06', heure_guyane: '15:45', domicile: 'COSMA', exterieur: 'U.S. MATOURY', statut: 'à venir', sport: 'football' };
+  assert.equal(M2({ ajouts: [ajout] }).matchs.length, 2);
+  assert.equal(M2({ ajouts: [{ ...ajout, ...base, statut: 'à venir' }] }).matchs.length, 1, 'déjà dans la feuille');
 });

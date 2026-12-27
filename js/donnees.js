@@ -323,14 +323,27 @@ export function construireModele(textes, options = {}) {
   // Statuts et scores fournis par l'association (config/corrections.json) : seulement pour un match sans score, encore « à venir »
   // ou « forfait » sans équipe précisée.
   // Un score, un statut ou une nouvelle date saisis dans la feuille l'emportent toujours.
+  // « ajouts » : matchs que la feuille n'a pas encore, mêmes colonnes qu'elle
+  const cleMatch = l => [l.competition_nom || l.competition_id || l.competition, l.domicile, l.exterieur].map(normaliser).concat(String(l.date || '').trim()).join('|');
+  const dejaLa = new Set(t.Matchs.map(cleMatch));
+  for (const a of (options.corrections && options.corrections.ajouts) || []) {
+    if (dejaLa.has(cleMatch(a))) continue;
+    t.Matchs.push(Object.fromEntries(Object.entries({ ...a, competition_nom: a.competition }).map(([k, v]) => [k, String(v ?? '')])));
+  }
   const corrections = ((options.corrections && options.corrections.matchs) || []).map(c => ({ ...c, ligne: null }));
   if (corrections.length) {
     const cle = (comp, date, dom, ext) => [comp, dom, ext].map(normaliser).concat(String(date || '').trim()).join('|');
     const parCle = new Map(corrections.map(c => [cle(c.competition, c.date, c.domicile, c.exterieur), c]));
     for (const l of t.Matchs) {
       const c = parCle.get(cle(l.competition_nom || l.competition_id, l.date, l.domicile, l.exterieur));
-      if (!c || !['a_venir', 'forfait'].includes(cleSimple(l.statut || '')) || l.score_dom || l.score_ext) continue;
+      // Un match « reporté » ou « non joué » dans la feuille : corrigé seulement par un score ou une nouvelle date
+      const suite = c && (c.nouvelle_date || Number.isInteger(c.score_dom));
+      const ouvert = ['a_venir', 'forfait', ...(suite ? ['reporte', 'remis', 'non_joue', 'arrete'] : [])];
+      if (!c || !ouvert.includes(cleSimple(l.statut || '')) || l.score_dom || l.score_ext) continue;
       l.statut = c.statut; c.ligne = l._ligne;
+      if (c.nouvelle_date) { l.date_prevue = l.date; l.date = c.nouvelle_date; }
+      if (c.nouvelle_heure) l.heure_guyane = c.nouvelle_heure;
+      if (c.nouveau_lieu) l.lieu = c.nouveau_lieu;
       if (Number.isInteger(c.score_dom) && Number.isInteger(c.score_ext)) { l.score_dom = String(c.score_dom); l.score_ext = String(c.score_ext); }
     }
   }
@@ -562,8 +575,9 @@ export function construireModele(textes, options = {}) {
     // les liens de matchs déjà partagés ne changent pas quand un nom affiché change)
     const memeNom = (a, b) => normaliser(a) === normaliser(b);
     const retenu = comp.regle.retenus.find(r => r.date === m.date && memeNom(r.domicile, m.domicile) && memeNom(r.exterieur, m.exterieur));
-    const id = m.id || cleSimple(`${comp.id} ${m.date_utc || m.date} ${m.domicile} ${m.exterieur}`).replace(/_/g, '-');
+    const id = m.id || cleSimple(`${comp.id} ${m.date_utc || m.date_prevue || m.date} ${m.domicile} ${m.exterieur}`).replace(/_/g, '-');
     matchs.push({
+      feuille: { competition: m.competition_nom || m.competition_id, date: m.date_prevue || m.date, domicile: m.domicile, exterieur: m.exterieur }, // écriture d'origine (outils/a-relever.mjs)
       id, competition: comp, sport: sports.get(comp.sportId) || null,
       journee: m.journee, date, heureInconnue,
       domicile: cote(m.domicile), exterieur: cote(m.exterieur),
