@@ -19,7 +19,7 @@ Tâche faite par Claude, contrôlée après coup par Miky. Les scores officiels 
 3. Aucun match passé sans score depuis moins de 8 jours, et ce n'est pas jeudi : s'arrêter là, sans message ni page ouverte. Les matchs sans score plus anciens se vérifient le jeudi seulement.
 4. Ouvrir seulement les compétitions concernées. Le jeudi, ouvrir aussi celles qui ont un match dans les 10 jours, pour voir les reports, les horaires et les lieux.
 5. Écrire les changements dans `config/corrections.json` (ci-dessous).
-6. Comparer le classement du site et celui de l'application pour chaque compétition touchée. Un écart nouveau est signalé, jamais forcé.
+6. Relire aussi les matchs « reporté », « non joué » et « arrêté » de la feuille : la ligue tranche parfois des semaines plus tard. Comparer le classement du site et celui de l'application pour chaque compétition touchée. Un écart nouveau est signalé, jamais forcé.
 7. Dans `config/sources.json`, mettre la date du jour dans `maj` pour chaque sport vraiment lu.
 8. Augmenter le numéro `CACHE` de `sw.js` et le même numéro dans `tests/pwa.test.mjs`, puis lancer `node --test tests/*.test.mjs`. **Un échec : ne pas publier**, le dire.
 9. Branche `releve-AAAA-MM-JJ`, commit, push, demande de fusion, fusion (squash). Jamais de push forcé. Vérifier que le déploiement GitHub Pages réussit.
@@ -32,7 +32,7 @@ Compétition, date et équipes **exactement comme les affiche `a-relever.mjs`**.
 
 - Score : `{"competition": "…", "date": "2027-01-09", "domicile": "…", "exterieur": "…", "statut": "terminé", "score_dom": 2, "score_ext": 1}`
 - Report : `"statut": "reporté"`. Nouvelle date connue : `"statut": "à venir", "nouvelle_date": "2027-02-06", "nouvelle_heure": "16:00"`, et `"nouveau_lieu"` si besoin. La clé `date` reste celle de la feuille.
-- Forfait : `"forfait domicile"` ou `"forfait extérieur"` (l'équipe absente). Autres statuts : `non joué`, `arrêté`, `annulé`.
+- Forfait : `"forfait domicile"` ou `"forfait extérieur"` (l'équipe absente). Match perdu par pénalité : `"terminé [ext:PÉNALITÉ]"` ou `"terminé [dom:PÉNALITÉ]"`, avec le score. Autres statuts : `non joué`, `arrêté`, `annulé`.
 - Match absent de la feuille : liste `"ajouts"` du même fichier, colonnes de la feuille (`competition`, `date`, `heure_guyane`, `domicile`, `exterieur`, `score_dom`, `score_ext`, `statut`, `tour_journee`, `sport`, `lieu`). `sport` : football, futsal, handball, basket ou volley.
 - Un match déjà terminé dans la feuille ne peut pas être changé ici : le signaler à Miky.
 

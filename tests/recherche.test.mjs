@@ -88,9 +88,9 @@ test('Reporté sur décision de l’association : affiché, expliqué, et la feu
   // Réglage bien écrit : statut connu, scores par deux, dates lisibles
   for (const c of corrections.matchs) {
     assert.match(c.date, /^\d{4}-\d{2}-\d{2}$/); if (c.nouvelle_date) assert.match(c.nouvelle_date, /^\d{4}-\d{2}-\d{2}$/);
-    assert.match(c.statut, /^(terminé|à venir|reporté|remis|non joué|arrêté|annulé|forfait (domicile|extérieur))$/);
+    assert.match(c.statut, /^(terminé( \[(dom|ext):PÉNALITÉ\])?|à venir|reporté|remis|non joué|arrêté|annulé|forfait (domicile|extérieur))$/);
     assert.equal(Number.isInteger(c.score_dom), Number.isInteger(c.score_ext));
-    if (c.statut === 'terminé') assert.ok(Number.isInteger(c.score_dom));
+    if (c.statut.startsWith('terminé')) assert.ok(Number.isInteger(c.score_dom));
   }
 });
 
