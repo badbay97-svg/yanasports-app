@@ -8,6 +8,7 @@
     "volleyball",
     "aikido",
     "athletisme",
+    "escrime",
     "autre",
     "inconnu"
   ],
@@ -3166,6 +3167,72 @@
             "fichier": "photos/web/montjoly-fc-match-4-plein-480.webp",
             "largeur": 480,
             "hauteur": 720
+          }
+        ]
+      }
+    },
+    "oceane-francillonne-1": {
+      "original": "oceane-francillonne-1.jpeg",
+      "largeur": 1152,
+      "hauteur": 864,
+      "orientation": "paysage",
+      "sport": "escrime",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 54,
+        "y": 24
+      },
+      "qualite": "petite",
+      "recadrage": {
+        "x": 54,
+        "y": 24,
+        "zoom": 1.5
+      },
+      "usages": [
+        "vignette"
+      ],
+      "rattachement": null,
+      "alt": "Océane Francillonne, souriante, en tenue d’escrime, masque et épée sous le bras",
+      "equipe_suggeree": "",
+      "sportif_suggere": "",
+      "voile": 0.7,
+      "luminance_texte": 0.991,
+      "voile_mesure": {
+        "x": 54,
+        "y": 24,
+        "zoom": 1.5
+      },
+      "poids_ko": 55,
+      "formats": {
+        "4x5": [
+          {
+            "fichier": "photos/web/oceane-francillonne-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/oceane-francillonne-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/oceane-francillonne-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/oceane-francillonne-1-plein-1152.webp",
+            "largeur": 1152,
+            "hauteur": 864
+          },
+          {
+            "fichier": "photos/web/oceane-francillonne-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 360
           }
         ]
       }

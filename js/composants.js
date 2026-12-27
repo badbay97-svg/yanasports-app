@@ -242,7 +242,7 @@ export function carteSportif(s) {
 export const COULEURS_PASTILLE = ['#1d741b', '#0b5fa5', '#c4122f', '#0b2e17', '#6d28d9', '#8a3800', '#0f766e', '#9d174d'];
 export function initiales(nom) {
   const mots = String(nom || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
-    .replace(/\b(FC|F\.C\.|AS|A\.S\.|ASC|A\.S\.C\.|US|U\.S\.|SC|CS|AC|ES|JS|CLUB|DE|DU|DES|LA|LE|LES)\b/g, ' ')
+    .replace(/\./g, '').replace(/\b(FC|AS|ASC|US|SC|CS|AC|ES|JS|CLUB|DE|DU|DES|LA|LE|LES)\b/g, ' ')
     .replace(/[^A-Z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
   if (!mots.length) return String(nom || '?').trim().slice(0, 2).toUpperCase() || '?';
   if (mots.length === 1) return mots[0].slice(0, 2);

@@ -15,7 +15,7 @@ export const FORMATS = {
 export const PLEIN = 'plein';
 export const LARGEURS_PLEIN = [1200, 480];
 // Valeurs possibles de « sport » dans photos/catalogue.json
-export const SPORTS_PHOTO = ['football', 'futsal', 'basketball', 'handball', 'volleyball', 'aikido', 'athletisme', 'autre', 'inconnu'];
+export const SPORTS_PHOTO = ['football', 'futsal', 'basketball', 'handball', 'volleyball', 'aikido', 'athletisme', 'escrime', 'autre', 'inconnu'];
 const NOMS_SPORT = { football: 'football', futsal: 'futsal', basketball: 'basket', handball: 'handball', volleyball: 'volley', aikido: 'aïkido', athletisme: 'athlétisme' };
 const NOMS_PLAN = { action: 'Action de jeu', groupe: 'Photo de groupe', public: 'Public', lieu: 'Salle ou terrain', portrait: 'Portrait' };
 
