@@ -806,6 +806,164 @@
         ]
       }
     },
+    "beach-volley-1": {
+      "original": "beach-volley-1.jpg",
+      "largeur": 2080,
+      "hauteur": 1560,
+      "orientation": "paysage",
+      "sport": "volleyball",
+      "plan": "action",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 40,
+        "y": 36,
+        "zoom": 1.05
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Deux joueuses de beach-volley au filet, les yeux sur le ballon",
+      "equipe_suggeree": "",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.55,
+      "luminance_texte": 0.531,
+      "voile_mesure": {
+        "x": 40,
+        "y": 36,
+        "zoom": 1.05
+      },
+      "poids_ko": 275,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/beach-volley-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/beach-volley-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/beach-volley-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/beach-volley-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/beach-volley-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/beach-volley-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 900
+          },
+          {
+            "fichier": "photos/web/beach-volley-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 360
+          }
+        ]
+      }
+    },
+    "beach-volley-2": {
+      "original": "beach-volley-2.jpg",
+      "largeur": 1560,
+      "hauteur": 2080,
+      "orientation": "portrait",
+      "sport": "volleyball",
+      "plan": "action",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 47,
+        "y": 30,
+        "zoom": 1.25
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Une joueuse de beach-volley au service",
+      "equipe_suggeree": "",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.55,
+      "luminance_texte": 0.513,
+      "voile_mesure": {
+        "x": 47,
+        "y": 30,
+        "zoom": 1.25
+      },
+      "poids_ko": 149,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/beach-volley-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/beach-volley-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/beach-volley-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/beach-volley-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/beach-volley-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/beach-volley-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1600
+          },
+          {
+            "fichier": "photos/web/beach-volley-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 640
+          }
+        ]
+      }
+    },
     "br-kourou-futsal-m-1": {
       "original": "br-kourou-futsal-m-1.jpg",
       "largeur": 2576,
