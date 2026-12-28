@@ -30,7 +30,7 @@
     "basketball": ["us-sinnamary-basket", "la-tours-feminines-1", "la-tours-feminines-3"],
     "athletisme": ["athletisme-1", "athletisme-2"],
     "futsal": ["montjoly-fc-match-2", "golden-stars-futsal-f-3", "br-kourou-futsal-m-1"],
-    "volleyball": []
+    "volleyball": ["beach-volley-1", "beach-volley-2"]
   },
 
   "bandes": {
@@ -39,7 +39,8 @@
     "basketball": ["us-sinnamary-basket", "la-tours-feminines-1", "cosma-basket-m-1"],
     "athletisme": ["athletisme-2", "athletisme-1"],
     "futsal": ["montjoly-fc-match-2", "golden-stars-futsal-f-1", "montjoly-fc-match-3"],
-    "volleyball": []
+    "volleyball_volley_senior_feminin_poule_b": ["beach-volley-2"],
+    "volleyball": ["beach-volley-1"]
   },
 
   "vides": {
@@ -48,7 +49,7 @@
     "basketball": ["la-tours-feminines-3", "us-sinnamary-basket"],
     "athletisme": ["athletisme-2", "athletisme-1"],
     "futsal": ["montjoly-fc-match-2", "golden-stars-futsal-f-1", "montjoly-fc-match-3"],
-    "volleyball": []
+    "volleyball": ["beach-volley-1"]
   },
 
   "equipes": {

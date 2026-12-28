@@ -10,6 +10,8 @@
   "ara-handball-3": { "x": 49, "y": 25, "zoom": 1 },
   "ara-handball-4": { "x": 49, "y": 36, "zoom": 1 },
   "ara-handball-5": { "x": 48, "y": 30, "zoom": 1 },
+  "beach-volley-1": { "x": 40, "y": 36, "zoom": 1.05 },
+  "beach-volley-2": { "x": 47, "y": 30, "zoom": 1.25 },
   "athletisme-1": { "x": 47, "y": 26, "zoom": 1 },
   "athletisme-2": { "x": 56, "y": 27, "zoom": 1 },
   "etoile-matoury-foot": { "x": 50, "y": 27, "zoom": 1 },

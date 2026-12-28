@@ -37,16 +37,15 @@ test('Fichier de choix : chaque photo citée existe dans le catalogue', () => {
 
 test('Aucun sport croisé : tuiles, bandes et écrans vides ne prennent que des photos de leur sport', () => {
   for (const type of ['tuiles', 'bandes', 'vides']) {
-    for (const [sport, l] of listes(type)) {
-      assert.ok(SPORTS.includes(sport), `${type} : sport inconnu ${sport}`);
+    for (const [cle, l] of listes(type)) {
+      const sport = SPORTS.find(x => cle === x || (type === 'bandes' && cle.startsWith(`${x}_`))); // bandes : sport ou identifiant de compétition
+      assert.ok(sport, `${type} : sport inconnu ${cle}`);
       for (const id of l) {
         assert.equal(CAT.photos[id].sport, sport, `${type}.${sport} : ${id} est une photo de ${CAT.photos[id].sport}`);
         assert.ok(!estNominative(CAT.photos[id]), `${type}.${sport} : ${id} montre un sportif nommé`);
       }
     }
   }
-  // Un sport sans photo garde le motif : le volley-ball n'a pas de photo
-  assert.deepEqual(CHOIX.tuiles.volleyball, []);
   // Jamais une photo « autre » (ex. gemima-joseph-3) en décor de sport
   for (const [id, p] of Object.entries(CAT.photos)) {
     if (p.sport === 'autre') assert.ok(!photoAdmise(p, { type: 'tuile', sport: 'athletisme' }) && !photoAdmise(p, { type: 'bande' }), id);
@@ -149,7 +148,7 @@ test('Pages de sport : photo du sport et de la catégorie de la compétition, ja
   const sombres = Object.entries(CAT.photos).filter(([, p]) => p.qualite === 'sombre').map(([id]) => id);
   const comps = [['handball', 'Prénationale masculine', 'masculin'], ['handball', 'Prénationale féminine', 'feminin'],
     ['football', 'Régional 1', ''], ['football', 'Féminin Régional 1', 'feminin'], ['basketball', 'Pré-Nationale féminine', 'feminin'],
-    ['basketball', 'Pré-Nationale masculine', 'masculin'], ['futsal', 'Futsal Régional 1', ''], ['volleyball', 'Volley senior féminin poule A', 'feminin']];
+    ['basketball', 'Pré-Nationale masculine', 'masculin'], ['futsal', 'Futsal Régional 1', ''], ['volleyball', 'Volley senior féminin poule A', 'feminin'], ['volleyball', 'Volley senior masculin poule A', 'masculin']];
   for (const [sport, nom, cat] of comps) {
     const textes = { Matchs: `competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n${nom},05/09/2026,19:00,A,B,1,0,terminé,J1,${sport}\n` };
     const M = construireModele(textes, { regles, sources, photos: CAT });
@@ -161,7 +160,7 @@ test('Pages de sport : photo du sport et de la catégorie de la compétition, ja
         assert.ok(!sombres.includes(id), `${nom} : photo sombre ${id}`);
         if (cat) assert.ok(!categorieDe(CAT.photos[id]) || categorieDe(CAT.photos[id]) === cat, `${nom} : ${id} (${categorieDe(CAT.photos[id])})`);
       }
-      if (sport === 'volleyball' || nom === 'Féminin Régional 1') assert.equal(ids.length, 0, `${nom} : motif de la charte`);
+      if (nom === 'Féminin Régional 1' || nom === 'Volley senior masculin poule A') assert.equal(ids.length, 0, `${nom} : motif de la charte`);
     });
   }
 });
