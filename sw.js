@@ -5,7 +5,7 @@
 // sont gardées par l'application elle-même (bandeau « Données du … »).
 // Les photos (photos/web/) sont gardées dès qu'elles ont été vues : elles restent visibles hors connexion.
 
-const CACHE = 'yanasports-v49';
+const CACHE = 'yanasports-v50';
 // Logos des clubs (logos/) : même règle, réseau d'abord ; chaque logo affiché une fois reste
 // disponible hors connexion. Un logo jamais vu ni joignable : l'image échoue et les initiales s'affichent.
 const COQUILLE = [

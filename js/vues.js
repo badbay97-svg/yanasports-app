@@ -169,7 +169,7 @@ export function vueSport(M, etat, route) {
   const decoupe = comp.photo ? null : photoDecoupe(sport.id, comp.categorie || '');
   const photoComp = decoupe ? null : photoDe(comp, ['4x5', '16x9'], comp.nom)
     || photoEmplacement('bandes', [comp.id, sport.id], ['4x5', '16x9'], { sport: sport.id, categorie: comp.categorie || '' },
-      { contexte: comp.nom, emplacement: 'bande' });
+      { contexte: comp.nom, emplacement: 'bande', chaqueJour: true });
   const entete = h`<div class="bande-sport${decoupe ? (decoupe.large ? ' bande-groupe' : ' bande-decoupe') : photoComp ? ' bande-demi' : ''}" data-sport="${sport.id}"${styleVoile(photoComp)}>
       ${decoupe ? h`<img class="decoupe" src="${decoupe.src}" alt="${decoupe.alt}"${decoupe.large ? brut(` width="${decoupe.large[0]}" height="${decoupe.large[1]}"`) : ''} decoding="async" fetchpriority="high">` : ''}
       ${photoComp ? imgPhoto(photoComp, { classe: 'demi-photo', sizes: '(min-width: 720px) 460px, 64vw', prioritaire: true, cible: { x: 62, y: 40 } }) : ''}

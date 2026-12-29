@@ -207,8 +207,8 @@ const cartePosition = (p, titre) => h`<a class="carte" href="#/sport/${enc(p.com
         <div class="carte-titre">${p.rang}${p.rang === 1 ? 'er' : 'e'} sur ${p.total} · ${p.points} pts</div>
         <div class="carte-meta">${p.officiel ? 'Classement officiel' : 'Classement calculé à partir des matchs'} · voir le classement</div>
       </a>`;
-const photoEquipe = eq => photoDe(eq, ['16x9', '4x5'], eq.nom, { texteDessus: true })
-  || photoEmplacement('equipes', [eq.id], ['16x9', '4x5'], { sport: eq.sportId, equipe: eq.id }, { contexte: eq.nom, texteDessus: true, auto: true, emplacement: `equipe-${eq.id}` });
+const photoEquipe = (eq, chaqueJour = false) => photoDe(eq, ['16x9', '4x5'], eq.nom, { texteDessus: true })
+  || photoEmplacement('equipes', [eq.id], ['16x9', '4x5'], { sport: eq.sportId, equipe: eq.id }, { contexte: eq.nom, texteDessus: true, auto: true, chaqueJour, emplacement: `equipe-${eq.id}` });
 const imgEntete = p => p ? imgPhoto(p, { classe: 'bande-photo', sizes: '(min-width: 720px) 720px, 100vw', prioritaire: true, cible: { x: 50, y: 30 } }) : '';
 
 // ══ PAGE D'UN CLUB ═══════════════════════════════════════════
@@ -280,7 +280,7 @@ export function vueEquipe(M, etat, route) {
   const eq = M.equipes.get(route.parties[1]) || M.equipes.get(M.anciensIds[route.parties[1]]);
   // Page d'une équipe : sa photo (colonne photo de la feuille), sinon SES photos (config/photos-choix.json « equipes »,
   // ou photos du catalogue suggérées pour cette équipe). Jamais la photo d'une autre équipe, jamais un décor.
-  const photoEq = eq && photoEquipe(eq);
+  const photoEq = eq && photoEquipe(eq, true); // une photo différente chaque jour ; la page du club garde la première
   if (!eq) return { titre: 'Équipe introuvable', retour: '#/sports', onglet: 'sports',
     contenu: etatVide('Cette équipe n’existe pas.', { dessin: 'sifflet', lien: h`<a class="bouton" href="#/sports">Voir les sports</a>` }) };
   const sport = M.sportsParId.get(eq.sportId);

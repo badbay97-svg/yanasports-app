@@ -76,3 +76,12 @@ Pour en ajouter : déposer la photo dans `photos/originaux/` avec un nom clair (
 ## Montage du futsal (23 décembre 2026)
 
 `photos/web/decoupes/montage-futsal.webp` réunit quatre joueurs détourés, envoyés par Miky : BR Kourou à gauche, Montjoly F.C. (un joueur et une joueuse) au centre, Golden Stars à droite. Il sert de bande de titre à toutes les compétitions de futsal, masculines et féminines (`decoupes.futsal`), et au carré Futsal de l'accueil (`tuiles_decoupees`). Dans le catalogue, `decoupe_large` donne ses dimensions : le montage prend toute la largeur et le titre passe dessous.
+
+
+## Media Days 2026-2027 (29 décembre 2026)
+
+31 photos ajoutées depuis le disque dur de Miky, accord des clubs et des joueurs donné par Miky : RHK, US Matoury (handball), ARA de Macouria (masculins), Étoile de Matoury (futsal), US Sinnamary, Golden Stars, BR Kourou, Montjoly F.C., Geldar (football). Aucun nom de joueur, ni dans l'application ni dans les noms de fichiers.
+
+- Page d'un club : toujours la première photo de la liste « equipes » (les photos choisies avant restent en place).
+- Page d'une équipe et bande d'un sport : une photo différente chaque jour, dans l'ordre de la liste.
+- Accueil : une vignette par club, dans l'ordre de « vignettes_clubs » ; deux équipes d'un même club alternent chaque jour.

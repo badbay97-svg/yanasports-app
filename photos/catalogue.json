@@ -648,6 +648,243 @@
         ]
       }
     },
+    "ara-handball-m-1": {
+      "original": "ara-handball-m-1.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 47,
+        "y": 21,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de handball montrant son maillot, devant un but",
+      "equipe_suggeree": "ara-de-macouria (id : handball-m-ara-de-macouria)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.65,
+      "luminance_texte": 0.763,
+      "voile_mesure": {
+        "x": 47,
+        "y": 21,
+        "zoom": 1
+      },
+      "poids_ko": 248,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/ara-handball-m-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/ara-handball-m-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/ara-handball-m-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/ara-handball-m-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/ara-handball-m-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/ara-handball-m-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/ara-handball-m-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "ara-handball-m-2": {
+      "original": "ara-handball-m-2.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 22,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de handball, un doigt sur la tempe et un sur les lèvres",
+      "equipe_suggeree": "ara-de-macouria (id : handball-m-ara-de-macouria)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.65,
+      "luminance_texte": 0.778,
+      "voile_mesure": {
+        "x": 50,
+        "y": 22,
+        "zoom": 1
+      },
+      "poids_ko": 250,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/ara-handball-m-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/ara-handball-m-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/ara-handball-m-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/ara-handball-m-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/ara-handball-m-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/ara-handball-m-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/ara-handball-m-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "ara-handball-m-3": {
+      "original": "ara-handball-m-3.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 19,
+        "zoom": 1.1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de handball souriant, ballon dans les mains",
+      "equipe_suggeree": "ara-de-macouria (id : handball-m-ara-de-macouria)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.65,
+      "luminance_texte": 0.825,
+      "voile_mesure": {
+        "x": 50,
+        "y": 19,
+        "zoom": 1.1
+      },
+      "poids_ko": 254,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/ara-handball-m-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/ara-handball-m-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/ara-handball-m-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/ara-handball-m-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/ara-handball-m-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/ara-handball-m-3-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/ara-handball-m-3-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
     "athletisme-1": {
       "original": "Athlétisme (1).jpg",
       "largeur": 9278,
@@ -1038,6 +1275,164 @@
         ]
       }
     },
+    "br-kourou-futsal-m-2": {
+      "original": "br-kourou-futsal-m-2.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 48,
+        "y": 20,
+        "zoom": 1.05
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal en bleu, deux doigts devant l’œil",
+      "equipe_suggeree": "br-kourou (id : futsal-m-br-kourou)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.65,
+      "luminance_texte": 0.762,
+      "voile_mesure": {
+        "x": 48,
+        "y": 20,
+        "zoom": 1.05
+      },
+      "poids_ko": 238,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "br-kourou-futsal-m-3": {
+      "original": "br-kourou-futsal-m-3.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 34,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal en bleu, les doigts pointés vers le ciel",
+      "equipe_suggeree": "br-kourou (id : futsal-m-br-kourou)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.65,
+      "luminance_texte": 0.745,
+      "voile_mesure": {
+        "x": 50,
+        "y": 34,
+        "zoom": 1
+      },
+      "poids_ko": 209,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-3-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/br-kourou-futsal-m-3-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
     "cosma-basket-m-1": {
       "original": "cosma-basket-m-1.jpg",
       "largeur": 1600,
@@ -1265,6 +1660,245 @@
         ]
       }
     },
+    "etoile-matoury-futsal-m-1": {
+      "original": "etoile-matoury-futsal-m-1.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 21,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal en bleu, salut militaire et doigt sur les lèvres",
+      "equipe_suggeree": "as-et-matoury (id : futsal-m-as-et-matoury)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "fond_nuit": true,
+      "voile": 0.6,
+      "luminance_texte": 0.611,
+      "voile_mesure": {
+        "x": 50,
+        "y": 21,
+        "zoom": 1
+      },
+      "poids_ko": 158,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "etoile-matoury-futsal-m-2": {
+      "original": "etoile-matoury-futsal-m-2.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 23,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal en bleu formant un cœur avec ses mains",
+      "equipe_suggeree": "as-et-matoury (id : futsal-m-as-et-matoury)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "fond_nuit": true,
+      "voile": 0.6,
+      "luminance_texte": 0.632,
+      "voile_mesure": {
+        "x": 50,
+        "y": 23,
+        "zoom": 1
+      },
+      "poids_ko": 127,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "etoile-matoury-futsal-m-3": {
+      "original": "etoile-matoury-futsal-m-3.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 20,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal en bleu, la main au front",
+      "equipe_suggeree": "as-et-matoury (id : futsal-m-as-et-matoury)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.55,
+      "luminance_texte": 0.508,
+      "voile_mesure": {
+        "x": 50,
+        "y": 20,
+        "zoom": 1
+      },
+      "poids_ko": 177,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-3-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/etoile-matoury-futsal-m-3-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
     "gardien-geldar-football": {
       "original": "Gardien Geldar football.png",
       "largeur": 4024,
@@ -1340,6 +1974,85 @@
             "fichier": "photos/web/gardien-geldar-football-plein-480.webp",
             "largeur": 480,
             "hauteur": 719
+          }
+        ]
+      }
+    },
+    "geldar-foot-1": {
+      "original": "geldar-foot-1.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "football",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 48,
+        "y": 18,
+        "zoom": 1.15
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de football en blanc et bleu, ballon sous le bras",
+      "equipe_suggeree": "le-geldar-de-kourou (id : football-m-le-geldar-de-kourou)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.6,
+      "luminance_texte": 0.633,
+      "voile_mesure": {
+        "x": 48,
+        "y": 18,
+        "zoom": 1.15
+      },
+      "poids_ko": 190,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/geldar-foot-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/geldar-foot-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/geldar-foot-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/geldar-foot-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/geldar-foot-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/geldar-foot-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/geldar-foot-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
           }
         ]
       }
@@ -2570,6 +3283,164 @@
         ]
       }
     },
+    "golden-stars-futsal-f-4": {
+      "original": "golden-stars-futsal-f-4.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 23,
+        "zoom": 1.05
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueuse de futsal en noir et or, ballon dans les mains",
+      "equipe_suggeree": "as-golden-stars (id : futsal-f-as-golden-stars)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.6,
+      "luminance_texte": 0.632,
+      "voile_mesure": {
+        "x": 50,
+        "y": 23,
+        "zoom": 1.05
+      },
+      "poids_ko": 345,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-4-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-4-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-4-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-4-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-4-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-4-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-4-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "golden-stars-futsal-f-5": {
+      "original": "golden-stars-futsal-f-5.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 48,
+        "y": 24,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Gardienne de futsal en blanc et or, ballon à la main",
+      "equipe_suggeree": "as-golden-stars (id : futsal-f-as-golden-stars)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.6,
+      "luminance_texte": 0.7,
+      "voile_mesure": {
+        "x": 48,
+        "y": 24,
+        "zoom": 1
+      },
+      "poids_ko": 297,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-5-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-5-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-5-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-5-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-5-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-5-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-f-5-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
     "golden-stars-futsal-m-1": {
       "original": "golden-stars-futsal-m-1.jpg",
       "largeur": 2576,
@@ -2638,6 +3509,164 @@
           },
           {
             "fichier": "photos/web/golden-stars-futsal-m-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "golden-stars-futsal-m-2": {
+      "original": "golden-stars-futsal-m-2.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 48,
+        "y": 20,
+        "zoom": 1.05
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Gardien de futsal en rouge, ballon sous le bras",
+      "equipe_suggeree": "as-golden-stars (id : futsal-m-as-golden-stars)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.6,
+      "luminance_texte": 0.603,
+      "voile_mesure": {
+        "x": 48,
+        "y": 20,
+        "zoom": 1.05
+      },
+      "poids_ko": 369,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "golden-stars-futsal-m-3": {
+      "original": "golden-stars-futsal-m-3.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 23,
+        "zoom": 1.05
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal en blanc, ballon dans les mains",
+      "equipe_suggeree": "as-golden-stars (id : futsal-m-as-golden-stars)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.65,
+      "luminance_texte": 0.744,
+      "voile_mesure": {
+        "x": 50,
+        "y": 23,
+        "zoom": 1.05
+      },
+      "poids_ko": 305,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-3-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/golden-stars-futsal-m-3-plein-480.webp",
             "largeur": 480,
             "hauteur": 480
           }
@@ -3112,6 +4141,322 @@
         ]
       }
     },
+    "montjoly-fc-futsal-f-2": {
+      "original": "montjoly-fc-futsal-f-2.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 48,
+        "y": 24,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueuse de futsal en blanc, ballon tendu",
+      "equipe_suggeree": "montjoly-fc (id : futsal-f-montjoly-fc)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.7,
+      "luminance_texte": 0.957,
+      "voile_mesure": {
+        "x": 48,
+        "y": 24,
+        "zoom": 1
+      },
+      "poids_ko": 274,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "montjoly-fc-futsal-f-3": {
+      "original": "montjoly-fc-futsal-f-3.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 23,
+        "zoom": 1.05
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueuse de futsal en orange, ballon à la main, un doigt sur les lèvres",
+      "equipe_suggeree": "montjoly-fc (id : futsal-f-montjoly-fc)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.6,
+      "luminance_texte": 0.683,
+      "voile_mesure": {
+        "x": 50,
+        "y": 23,
+        "zoom": 1.05
+      },
+      "poids_ko": 237,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-3-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-f-3-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "montjoly-fc-futsal-m-1": {
+      "original": "montjoly-fc-futsal-m-1.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 23,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal en orange, les deux index levés",
+      "equipe_suggeree": "montjoly-fc (id : futsal-m-montjoly-fc)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.55,
+      "luminance_texte": 0.524,
+      "voile_mesure": {
+        "x": 50,
+        "y": 23,
+        "zoom": 1
+      },
+      "poids_ko": 269,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "montjoly-fc-futsal-m-2": {
+      "original": "montjoly-fc-futsal-m-2.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "futsal",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 48,
+        "y": 20,
+        "zoom": 1.05
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de futsal en orange, ballon à la main",
+      "equipe_suggeree": "montjoly-fc (id : futsal-m-montjoly-fc)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.6,
+      "luminance_texte": 0.709,
+      "voile_mesure": {
+        "x": 48,
+        "y": 20,
+        "zoom": 1.05
+      },
+      "poids_ko": 247,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/montjoly-fc-futsal-m-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
     "montjoly-fc-match-1": {
       "original": "montjoly-fc-match-1.jpg",
       "largeur": 2148,
@@ -3474,6 +4819,480 @@
         ]
       }
     },
+    "rhk-handball-f-1": {
+      "original": "rhk-handball-f-1.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 24,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueuse de handball souriante, les pouces vers son maillot noir",
+      "equipe_suggeree": "rhk (id : handball-f-rhk)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.65,
+      "luminance_texte": 0.931,
+      "voile_mesure": {
+        "x": 50,
+        "y": 24,
+        "zoom": 1
+      },
+      "poids_ko": 158,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/rhk-handball-f-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/rhk-handball-f-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/rhk-handball-f-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/rhk-handball-f-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/rhk-handball-f-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/rhk-handball-f-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/rhk-handball-f-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "rhk-handball-f-2": {
+      "original": "rhk-handball-f-2.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 48,
+        "y": 23,
+        "zoom": 1.05
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueuse de handball, un doigt sur les lèvres",
+      "equipe_suggeree": "rhk (id : handball-f-rhk)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.65,
+      "luminance_texte": 0.859,
+      "voile_mesure": {
+        "x": 48,
+        "y": 23,
+        "zoom": 1.05
+      },
+      "poids_ko": 153,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/rhk-handball-f-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/rhk-handball-f-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/rhk-handball-f-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/rhk-handball-f-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/rhk-handball-f-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/rhk-handball-f-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/rhk-handball-f-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "rhk-handball-f-3": {
+      "original": "rhk-handball-f-3.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 47,
+        "y": 27,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Gardienne de handball en violet, ballon tendu",
+      "equipe_suggeree": "rhk (id : handball-f-rhk)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.65,
+      "luminance_texte": 0.941,
+      "voile_mesure": {
+        "x": 47,
+        "y": 27,
+        "zoom": 1
+      },
+      "poids_ko": 150,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/rhk-handball-f-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/rhk-handball-f-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/rhk-handball-f-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/rhk-handball-f-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/rhk-handball-f-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/rhk-handball-f-3-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/rhk-handball-f-3-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "rhk-handball-m-1": {
+      "original": "rhk-handball-m-1.jpg",
+      "largeur": 3000,
+      "hauteur": 2999,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 48,
+        "y": 25,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de handball souriant, les bras croisés",
+      "equipe_suggeree": "rhk (id : handball-m-rhk)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.7,
+      "luminance_texte": 1,
+      "voile_mesure": {
+        "x": 48,
+        "y": 25,
+        "zoom": 1
+      },
+      "poids_ko": 136,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/rhk-handball-m-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/rhk-handball-m-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/rhk-handball-m-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/rhk-handball-m-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/rhk-handball-m-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/rhk-handball-m-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/rhk-handball-m-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "rhk-handball-m-2": {
+      "original": "rhk-handball-m-2.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 16,
+        "zoom": 1.1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Gardien de handball en orange, ballon à la main",
+      "equipe_suggeree": "rhk (id : handball-m-rhk)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.7,
+      "luminance_texte": 1,
+      "voile_mesure": {
+        "x": 50,
+        "y": 16,
+        "zoom": 1.1
+      },
+      "poids_ko": 177,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/rhk-handball-m-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/rhk-handball-m-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/rhk-handball-m-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/rhk-handball-m-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/rhk-handball-m-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/rhk-handball-m-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/rhk-handball-m-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "rhk-handball-m-3": {
+      "original": "rhk-handball-m-3.jpg",
+      "largeur": 3000,
+      "hauteur": 2999,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 47,
+        "y": 15,
+        "zoom": 1.1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de handball en noir et jaune, ballon sous le bras",
+      "equipe_suggeree": "rhk (id : handball-m-rhk)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.7,
+      "luminance_texte": 1,
+      "voile_mesure": {
+        "x": 47,
+        "y": 15,
+        "zoom": 1.1
+      },
+      "poids_ko": 167,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/rhk-handball-m-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/rhk-handball-m-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/rhk-handball-m-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/rhk-handball-m-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/rhk-handball-m-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/rhk-handball-m-3-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/rhk-handball-m-3-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
     "selection-guyane-football": {
       "original": "Sélection Guyane Football.jpg",
       "largeur": 1080,
@@ -3545,6 +5364,402 @@
             "fichier": "photos/web/selection-guyane-football-plein-480.webp",
             "largeur": 480,
             "hauteur": 640
+          }
+        ]
+      }
+    },
+    "us-matoury-handball-f-1": {
+      "original": "us-matoury-handball-f-1.jpg",
+      "largeur": 1616,
+      "hauteur": 1080,
+      "orientation": "paysage",
+      "sport": "handball",
+      "plan": "groupe",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 32,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Cinq joueuses de handball, bras croisés, de nuit",
+      "equipe_suggeree": "us-matoury (id : handball-f-us-matoury)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.6,
+      "luminance_texte": 0.712,
+      "voile_mesure": {
+        "x": 50,
+        "y": 32,
+        "zoom": 1
+      },
+      "poids_ko": 244,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 802
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 321
+          }
+        ]
+      }
+    },
+    "us-matoury-handball-f-2": {
+      "original": "us-matoury-handball-f-2.jpg",
+      "largeur": 1616,
+      "hauteur": 1080,
+      "orientation": "paysage",
+      "sport": "handball",
+      "plan": "groupe",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 34,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Cinq joueuses de handball, bras croisés, sur une pelouse de nuit",
+      "equipe_suggeree": "us-matoury (id : handball-f-us-matoury)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.6,
+      "luminance_texte": 0.627,
+      "voile_mesure": {
+        "x": 50,
+        "y": 34,
+        "zoom": 1
+      },
+      "poids_ko": 249,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 802
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 321
+          }
+        ]
+      }
+    },
+    "us-matoury-handball-f-3": {
+      "original": "us-matoury-handball-f-3.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 24,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueuse de handball en vert montrant l’écusson de son maillot",
+      "equipe_suggeree": "us-matoury (id : handball-f-us-matoury)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "fond_nuit": true,
+      "voile": 0.55,
+      "luminance_texte": 0.564,
+      "voile_mesure": {
+        "x": 50,
+        "y": 24,
+        "zoom": 1
+      },
+      "poids_ko": 201,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-3-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-3-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-3-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-3-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-3-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-3-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-3-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "us-matoury-handball-m-1": {
+      "original": "us-matoury-handball-m-1.jpg",
+      "largeur": 1616,
+      "hauteur": 1080,
+      "orientation": "paysage",
+      "sport": "handball",
+      "plan": "groupe",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 33,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Quatre joueurs de handball, bras croisés, de nuit",
+      "equipe_suggeree": "us-matoury (id : handball-m-us-matoury)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.65,
+      "luminance_texte": 0.772,
+      "voile_mesure": {
+        "x": 50,
+        "y": 33,
+        "zoom": 1
+      },
+      "poids_ko": 231,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-matoury-handball-m-1-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-m-1-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-matoury-handball-m-1-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-matoury-handball-m-1-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-m-1-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-matoury-handball-m-1-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 802
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-m-1-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 321
+          }
+        ]
+      }
+    },
+    "us-matoury-handball-m-2": {
+      "original": "us-matoury-handball-m-2.jpg",
+      "largeur": 3000,
+      "hauteur": 2999,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 48,
+        "y": 14,
+        "zoom": 1.1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Joueur de handball en vert, la main sur l’écusson",
+      "equipe_suggeree": "us-matoury (id : handball-m-us-matoury)",
+      "sportif_suggere": "",
+      "categorie": "masculin",
+      "voile": 0.6,
+      "luminance_texte": 0.663,
+      "voile_mesure": {
+        "x": 48,
+        "y": 14,
+        "zoom": 1.1
+      },
+      "poids_ko": 212,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-matoury-handball-m-2-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-m-2-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-matoury-handball-m-2-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-matoury-handball-m-2-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-m-2-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-matoury-handball-m-2-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-m-2-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
           }
         ]
       }
@@ -3846,6 +6061,243 @@
             "fichier": "photos/web/us-sinnamary-basket-f-3-plein-480.webp",
             "largeur": 480,
             "hauteur": 320
+          }
+        ]
+      }
+    },
+    "us-sinnamary-basket-f-4": {
+      "original": "us-sinnamary-basket-f-4.jpg",
+      "largeur": 3000,
+      "hauteur": 2000,
+      "orientation": "paysage",
+      "sport": "basketball",
+      "plan": "groupe",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 42,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Équipe féminine de basket en orange, alignée devant un but",
+      "equipe_suggeree": "us-sinnamary (id : basketball-f-us-sinnamary)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.35,
+      "luminance_texte": 0.292,
+      "voile_mesure": {
+        "x": 50,
+        "y": 42,
+        "zoom": 1
+      },
+      "poids_ko": 310,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-4-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-4-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-4-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-4-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-4-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-4-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 800
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-4-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 320
+          }
+        ]
+      }
+    },
+    "us-sinnamary-basket-f-5": {
+      "original": "us-sinnamary-basket-f-5.jpg",
+      "largeur": 3000,
+      "hauteur": 2000,
+      "orientation": "paysage",
+      "sport": "basketball",
+      "plan": "groupe",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 45,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Équipe féminine de basket en orange, poses libres",
+      "equipe_suggeree": "us-sinnamary (id : basketball-f-us-sinnamary)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.35,
+      "luminance_texte": 0.306,
+      "voile_mesure": {
+        "x": 50,
+        "y": 45,
+        "zoom": 1
+      },
+      "poids_ko": 315,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-5-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-5-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-5-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-5-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-5-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-5-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 800
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-5-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 320
+          }
+        ]
+      }
+    },
+    "us-sinnamary-basket-f-6": {
+      "original": "us-sinnamary-basket-f-6.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "basketball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 25,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Basketteuse souriante, ballon entre les mains",
+      "equipe_suggeree": "us-sinnamary (id : basketball-f-us-sinnamary)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.35,
+      "luminance_texte": 0.285,
+      "voile_mesure": {
+        "x": 50,
+        "y": 25,
+        "zoom": 1
+      },
+      "poids_ko": 250,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-6-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-6-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-6-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-6-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-6-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-6-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/us-sinnamary-basket-f-6-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
           }
         ]
       }

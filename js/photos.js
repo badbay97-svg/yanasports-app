@@ -220,9 +220,15 @@ export function listeChoix(type, ...cles) {
 
 const USAGES_AUTO = { equipes: ['equipe', 'decor'], fiches: ['fiche'], vignettes: ['decor', 'vignette'] };
 const LIEU = { evenements: 'evenement', tuiles: 'tuile', bandes: 'bande', equipes: 'equipe', fiches: 'fiche', pages: 'page', vides: 'vide', vignettes: 'vignette' };
-export function photoEmplacement(type, cles, formats, lieu, { contexte = '', texteDessus = false, auto = true, emplacement = '' } = {}) {
-  const liste = listeChoix(type, ...[].concat(cles));
+export function photoEmplacement(type, cles, formats, lieu, { contexte = '', texteDessus = false, auto = true, emplacement = '', chaqueJour = false } = {}) {
+  let liste = listeChoix(type, ...[].concat(cles));
   const l = { type: LIEU[type] || type, ...lieu };
+  // chaqueJour : une photo différente de la liste chaque jour (page d'une équipe, bande d'un sport)
+  if (liste && chaqueJour && catalogueCourant) {
+    liste = liste.filter(id => photoAdmise(catalogueCourant.photos[id], l) && !(choix.hors_tour || []).includes(id));
+    const d = liste.length ? (numeroJour(ecran.jour) ?? 0) % liste.length : 0;
+    liste = [...liste.slice(d), ...liste.slice(0, d)];
+  }
   if (liste) return premiereAdmise(liste, formats, l, { contexte, texteDessus });
   if (!auto || !catalogueCourant) return null;
   // Automatique (mêmes règles) : photos admises, rotation du jour
