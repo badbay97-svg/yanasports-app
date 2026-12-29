@@ -1057,8 +1057,8 @@
       "qualite": "ok",
       "recadrage": {
         "x": 47,
-        "y": 30,
-        "zoom": 1.25
+        "y": 43,
+        "zoom": 1.05
       },
       "usages": [
         "decor"
@@ -1069,13 +1069,13 @@
       "sportif_suggere": "",
       "categorie": "feminin",
       "voile": 0.55,
-      "luminance_texte": 0.513,
+      "luminance_texte": 0.511,
       "voile_mesure": {
         "x": 47,
-        "y": 30,
-        "zoom": 1.25
+        "y": 43,
+        "zoom": 1.05
       },
-      "poids_ko": 149,
+      "poids_ko": 164,
       "formats": {
         "16x9": [
           {

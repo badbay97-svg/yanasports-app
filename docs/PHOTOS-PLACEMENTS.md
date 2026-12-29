@@ -89,3 +89,6 @@ Photos ajoutées depuis le disque dur de Miky, accord des clubs et des joueurs d
 - « hors_tour » : photos en hauteur, mal cadrées dans une bande large, jamais prises par le tour du jour.
 - US Matoury (handball) : photos du premier Media Day (juillet) seulement, celles de nuit sont retirées (décision de Miky, 29 décembre).
 - Titre du bloc de l'accueil : « Nos collaborations » (avant : « Nos clubs partenaires »).
+- « vignettes_photos » : photo préférée d'une équipe dans « Nos collaborations ». US Matoury : toujours le duo de joueuses (décision de Miky, 29 décembre). Carré du volley : la joueuse au service.
+- Carré d'un sport sur l'accueil : la dernière photo de sa liste (« tuiles ») n'est jamais prise par une affiche, pour que le carré ne soit pas vide.
+- « club_en_avant » : page d'un club, équipe dont la photo passe en premier.

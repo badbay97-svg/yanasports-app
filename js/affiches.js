@@ -34,9 +34,10 @@ export function affichesDeLaSemaine(M, forces = [], maintenant = T.maintenant())
 function photoAffiche(m) {
   const c = choixCourant();
   const selection = c && c.selection_guyane && c.selection_guyane.photo;
+  const reserve = (listeChoix('tuiles', m.competition.sportId) || []).at(-1); // gardée pour le carré du sport
   const ids = estSelectionGuyane(m) ? [selection]
     : [...[m.domicile, m.exterieur].flatMap(x => (x.equipe && listeChoix('equipes', x.equipe.id)) || []),
-      ...(listeChoix('bandes', m.competition.id, m.competition.sportId) || [])].filter(id => id !== selection);
+      ...(listeChoix('bandes', m.competition.id, m.competition.sportId) || []).filter(id => id !== reserve)].filter(id => id !== selection);
   return premiereAdmise(ids, ['4x5', '16x9'], { type: 'affiche', sport: m.competition.sportId, categorie: m.competition.categorie || '' });
 }
 
@@ -63,6 +64,7 @@ export function blocAffiches(M) {
 
 // Bande de vignettes carrées : une par club cité dans « vignettes_clubs ». Deux équipes d'un même club (masculine et
 // féminine) : leurs photos alternent chaque jour. La page du club s'ouvre sur le sport de la photo (?d=…).
+// « vignettes_photos » : photo préférée d'une équipe pour cette bande.
 // Une photo déjà à l'écran n'est reprise que si le club n'en a pas d'autre ; moins de 3 vignettes : bloc masqué.
 export function blocVignettes(M, maintenant = T.maintenant()) {
   const c = choixCourant(), jour = T.numeroJour(T.cleJour(maintenant)) || 0, clubs = new Map();
@@ -74,7 +76,7 @@ export function blocVignettes(M, maintenant = T.maintenant()) {
     const d = jour % eqs.length;
     const ordre = [...eqs.slice(d), ...eqs.slice(0, d)];
     for (const reprise of [false, true]) for (const eq of ordre) {
-      const p = premiereAdmise(listeChoix('equipes', eq.id) || [], '1x1', { type: 'vignette', sport: eq.sportId }, { contexte: eq.nom, reprise });
+      const p = premiereAdmise([...((c.vignettes_photos || {})[eq.id] || []), ...(listeChoix('equipes', eq.id) || [])], '1x1', { type: 'vignette', sport: eq.sportId }, { contexte: eq.nom, reprise });
       if (p) return { club, eq, p };
     }
     return null;
