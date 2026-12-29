@@ -31,7 +31,7 @@ export function sportifsDuWeekEnd(M) {
 
 // ══ ACCUEIL ══════════════════════════════════════════════════
 // Ordre : événement à venir, À la une, Aujourd'hui, Les affiches de la semaine, Mes équipes, Résultats d'hier, Demain,
-// les sports, Nos clubs partenaires, Ailleurs ce week-end. Une partie vide n'est pas affichée (sauf « Aujourd'hui »).
+// les sports, Nos collaborations, Ailleurs ce week-end. Une partie vide n'est pas affichée (sauf « Aujourd'hui »).
 export function vueAccueil(M, etat) {
   const maintenant = T.maintenant();
   const aujourdhui = T.cleJour(maintenant);

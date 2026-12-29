@@ -14,6 +14,7 @@ import { affichesDeLaSemaine, niveauCompetition, blocAffiches } from '../js/affi
 import { vueAccueil, vueSport, tuileSport } from '../js/vues.js';
 import { banniereEvenement } from '../js/evenement.js';
 import { carteMatch } from '../js/composants.js';
+import { vueClub } from '../js/vues-match.js';
 
 const lire = f => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const CAT = JSON.parse(lire('photos/catalogue.json'));
@@ -327,4 +328,15 @@ test('Bande d’un sport : une photo différente chaque jour, toujours de la bon
   }
   assert.ok(vues.size >= 4, [...vues].join(', '));
   assert.ok(vues.has('ara-handball-4'), 'les photos déjà en place restent dans le tour');
+});
+
+test('Club en avant : ARA de Macouria montre ses joueuses, à l’accueil et sur la page du club', () => {
+  assert.ok(!CHOIX.vignettes_clubs.includes('handball-m-ara-de-macouria'));
+  for (const [club, id] of Object.entries(CHOIX.club_en_avant)) assert.ok(CHOIX.equipes[id] && club, id);
+  const textes = { Matchs: 'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\n'
+    + 'Prénationale masculine,05/09/2026,19:00,ASC ARA DE MACOURIA,B,1,0,terminé,J1,handball\nPrénationale féminine,05/09/2026,19:00,ASC ARA DE MACOURIA,B,1,0,terminé,J1,handball\n' };
+  const M = construireModele(textes, { regles, sources, photos: CAT, clubs: JSON.parse(fs.readFileSync(new URL('../config/clubs.json', import.meta.url), 'utf8')) });
+  const page = qs => avec(() => idsImages(String(vueClub(M, { favoris: new Set(), paquet: null }, { parties: ['club', 'asc-ara-de-macouria'], params: new URLSearchParams(qs) }).contenu)))[0];
+  assert.equal(page(''), 'ara-handball-4');
+  assert.match(page('s=handball-masculin'), /^ara-handball-m-/);
 });

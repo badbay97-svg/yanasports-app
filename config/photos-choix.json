@@ -14,18 +14,21 @@
   "_aide_affiches": "Affiches de la semaine (accueil). Liste vide : choix automatique (vendredi à dimanche). Pour forcer : 1 à 3 identifiants de match, copiés à la fin de l’adresse de la fiche du match, après #/match/.",
   "affiches_semaine": [],
 
-  "_aide_decoupes": "Joueurs découpés qui débordent de la bande de titre : photo de plusieurs joueurs (handball), montage de plusieurs clubs (futsal). « tuiles_decoupees » : sports dont le carré de l’accueil prend aussi cette découpe.",
+  "_aide_decoupes": "Joueurs découpés qui débordent de la bande de titre. « tuiles_decoupees » : aussi sur le carré de l’accueil.",
   "decoupes": {
     "handball": ["geldar-handball-11"],
     "futsal": ["montage-futsal"]
   },
   "tuiles_decoupees": ["futsal"],
 
-  "_aide_vignettes": "Nos clubs partenaires (accueil) : une vignette par club, dans cet ordre.",
-  "vignettes_clubs": ["handball-m-geldar-de-kourou", "handball-f-geldar-de-kourou", "futsal-m-montjoly-fc", "futsal-f-montjoly-fc", "basketball-f-us-sinnamary", "futsal-m-as-golden-stars", "futsal-f-as-golden-stars", "basketball-m-cosma", "handball-f-ara-de-macouria", "football-m-as-et-matoury", "basketball-f-asc-tours", "futsal-m-br-kourou", "handball-f-us-matoury", "handball-m-us-matoury", "handball-m-rhk", "handball-f-rhk", "handball-m-ara-de-macouria", "futsal-m-as-et-matoury"],
+  "_aide_vignettes": "Nos collaborations (accueil) : une vignette par club, dans cet ordre.",
+  "vignettes_clubs": ["handball-m-geldar-de-kourou", "handball-f-geldar-de-kourou", "futsal-m-montjoly-fc", "futsal-f-montjoly-fc", "basketball-f-us-sinnamary", "futsal-m-as-golden-stars", "futsal-f-as-golden-stars", "basketball-m-cosma", "handball-f-ara-de-macouria", "football-m-as-et-matoury", "basketball-f-asc-tours", "futsal-m-br-kourou", "handball-f-us-matoury", "handball-m-us-matoury", "handball-m-rhk", "handball-f-rhk", "futsal-m-as-et-matoury"],
 
-  "_aide_hors_tour": "Photos en hauteur, mal cadrées dans une bande large : jamais prises par le tour du jour.",
+  "_aide_hors_tour": "Photos jamais prises par le tour du jour.",
   "hors_tour": ["gardien-geldar-football", "montjoly-fc-match-4", "la-tours-feminines-1"],
+
+  "_aide_club_en_avant": "Page d’un club : équipe dont la photo passe en premier.",
+  "club_en_avant": { "asc-ara-de-macouria": "handball-f-ara-de-macouria" },
 
   "tuiles": {
     "football": ["etoile-matoury-foot", "selection-guyane-football"],
@@ -38,7 +41,7 @@
 
   "bandes": {
     "football": ["etoile-matoury-foot", "selection-guyane-football", "geldar-foot-1"],
-    "handball": ["geldar-handball-11", "geldar-handball-3", "ara-handball-4", "ara-handball-3", "us-matoury-handball-f-1", "rhk-handball-f-1", "us-matoury-handball-f-2", "rhk-handball-f-2"],
+    "handball": ["geldar-handball-11", "geldar-handball-3", "ara-handball-4", "ara-handball-3", "us-matoury-handball-f-4", "rhk-handball-f-1", "us-matoury-handball-f-5", "rhk-handball-f-2"],
     "basketball": ["us-sinnamary-basket", "la-tours-feminines-1", "cosma-basket-m-1", "us-sinnamary-basket-f-4", "us-sinnamary-basket-f-5"],
     "athletisme": ["athletisme-2", "athletisme-1"],
     "futsal": ["montjoly-fc-match-2", "golden-stars-futsal-f-1", "montjoly-fc-match-3"],
@@ -48,7 +51,7 @@
 
   "vides": {
     "football": ["etoile-matoury-foot"],
-    "handball": ["geldar-handball-2", "ara-handball-3", "us-matoury-handball-f-2", "us-matoury-handball-m-1"],
+    "handball": ["geldar-handball-2", "ara-handball-3", "us-matoury-handball-f-5", "us-matoury-handball-m-3"],
     "basketball": ["la-tours-feminines-3", "us-sinnamary-basket", "us-sinnamary-basket-f-5"],
     "athletisme": ["athletisme-2", "athletisme-1"],
     "futsal": ["montjoly-fc-match-2", "golden-stars-futsal-f-1", "montjoly-fc-match-3"],
@@ -60,9 +63,9 @@
     "football-m-as-et-matoury": ["etoile-matoury-foot"],
     "handball-m-geldar-de-kourou": ["geldar-handball-3", "geldar-handball-11", "geldar-handball-2", "geldar-handball-10", "geldar-handball-8"],
     "handball-f-geldar-de-kourou": ["geldar-handball-6"],
-    "handball-m-ara-de-macouria": ["ara-handball-m-1", "ara-handball-m-2", "ara-handball-m-3"],
-    "handball-f-us-matoury": ["us-matoury-handball-f-1", "us-matoury-handball-f-2", "us-matoury-handball-f-3"],
-    "handball-m-us-matoury": ["us-matoury-handball-m-1", "us-matoury-handball-m-2"],
+    "handball-m-ara-de-macouria": ["ara-handball-m-2", "ara-handball-m-3"],
+    "handball-f-us-matoury": ["us-matoury-handball-f-4", "us-matoury-handball-f-5", "us-matoury-handball-f-6"],
+    "handball-m-us-matoury": ["us-matoury-handball-m-3", "us-matoury-handball-m-4", "us-matoury-handball-m-5"],
     "handball-f-rhk": ["rhk-handball-f-1", "rhk-handball-f-2", "rhk-handball-f-3"],
     "handball-m-rhk": ["rhk-handball-m-1", "rhk-handball-m-2", "rhk-handball-m-3"],
     "futsal-m-as-et-matoury": ["etoile-matoury-futsal-m-1", "etoile-matoury-futsal-m-2", "etoile-matoury-futsal-m-3"],
