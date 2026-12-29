@@ -22,21 +22,20 @@
   "tuiles_decoupees": ["futsal"],
 
   "_aide_vignettes": "Nos collaborations (accueil) : une vignette par club, dans cet ordre.",
-  "vignettes_clubs": ["handball-m-geldar-de-kourou", "handball-f-geldar-de-kourou", "futsal-m-montjoly-fc", "futsal-f-montjoly-fc", "basketball-f-us-sinnamary", "futsal-m-as-golden-stars", "futsal-f-as-golden-stars", "basketball-m-cosma", "handball-f-ara-de-macouria", "football-m-as-et-matoury", "basketball-f-asc-tours", "futsal-m-br-kourou", "handball-f-us-matoury", "handball-m-us-matoury", "handball-m-rhk", "handball-f-rhk", "futsal-m-as-et-matoury"],
+  "vignettes_photos": { "handball-f-us-matoury": ["us-matoury-handball-f-5"] },
+  "vignettes_clubs": ["handball-m-geldar-de-kourou", "handball-f-geldar-de-kourou", "futsal-m-montjoly-fc", "futsal-f-montjoly-fc", "basketball-f-us-sinnamary", "futsal-m-as-golden-stars", "futsal-f-as-golden-stars", "basketball-m-cosma", "handball-f-ara-de-macouria", "football-m-as-et-matoury", "basketball-f-asc-tours", "futsal-m-br-kourou", "handball-f-us-matoury", "handball-m-rhk", "handball-f-rhk", "futsal-m-as-et-matoury"],
 
-  "_aide_hors_tour": "Photos jamais prises par le tour du jour.",
   "hors_tour": ["gardien-geldar-football", "montjoly-fc-match-4", "la-tours-feminines-1"],
 
-  "_aide_club_en_avant": "Page d’un club : équipe dont la photo passe en premier.",
   "club_en_avant": { "asc-ara-de-macouria": "handball-f-ara-de-macouria" },
 
   "tuiles": {
-    "football": ["etoile-matoury-foot", "selection-guyane-football"],
+    "football": ["etoile-matoury-foot", "selection-guyane-football", "geldar-foot-1"],
     "handball": ["geldar-handball-11", "ara-handball-4", "geldar-handball-2", "ara-handball-3"],
     "basketball": ["us-sinnamary-basket", "la-tours-feminines-1", "la-tours-feminines-3"],
     "athletisme": ["athletisme-1", "athletisme-2"],
     "futsal": ["montjoly-fc-match-2", "golden-stars-futsal-f-3", "br-kourou-futsal-m-1"],
-    "volleyball": ["beach-volley-1", "beach-volley-2"]
+    "volleyball": ["beach-volley-2", "beach-volley-1"]
   },
 
   "bandes": {
