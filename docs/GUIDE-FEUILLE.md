@@ -23,6 +23,8 @@ L'application ne contient **aucun résultat**. À chaque ouverture, elle **lit v
 
 ## 1 ter. Lieu des matchs
 
+Fichier `config/lieux.json` : Stades et salles : nom, adresse, commune, latitude, longitude (sans coordonnées, la carte cherche par le nom). Le lieu de chaque match est écrit dans la feuille, onglet Matchs, colonne « lieu », avec le même nom qu'ici ; un nom absent d'ici est affiché tel quel, sans adresse. autres_noms : anciennes écritures encore présentes dans la feuille, remplacées à l'affichage par « nom ». Relevé sur les sites des fédérations le 22 décembre 2026.
+
 Colonne `lieu` de l'onglet `Matchs` : le nom du stade ou de la salle. Les noms connus, avec leur adresse, sont dans `config/lieux.json`. **À chaque relevé** : ajoutez le lieu des nouveaux matchs, et corrigez ou videz celui d'un match reporté ou déplacé.
 
 Où le lire : fiche du match sur le site de la FFF et de la FFHandball ; calendrier de la FFBB ; export du calendrier de la FFvolley (il donne aussi la salle des matchs joués). Même lieu, plusieurs écritures : « Vieux Chemin », « Hall de Montjoly » et « Hardjopawiro » = Hall Freddie et Yvane Hardjopawiro ; « CSD » = Centre sportif départemental Georges Donzenac ; « PEB » = Gymnase Paul-Émile Bienvenu ; « Complexe Kourou » et « Gymnase du complexe omnisports » = Complexe omnisports de Kourou.

@@ -37,7 +37,7 @@ export function picto(nom, taille = 24, classe = 'picto') {
 // false = jamais (accueil, pages d'erreur).
 export function etatVide(texte, { dessin = 'calendrier', lien = null, sport = null, photo = true } = {}) {
   const decor = photo === 'tous' ? photoEmplacement('pages', [`vide-${dessin}`], '16x9', {}, { auto: false })
-    : (photo && sport ? photoEmplacement('vides', [sport], '16x9', { sport }, { emplacement: `vide-${sport}` }) : null);
+    : (photo && sport ? photoEmplacement('vides', [sport], '16x9', { sport }, { emplacement: `vide-${sport}`, chaqueJour: true }) : null);
   return h`<div class="etat-vide${decor ? ' avec-photo' : ''}"${sport ? brut(` data-sport="${sport}"`) : ''}>
     ${decor ? imgPhoto(decor, { classe: 'etat-vide-photo', sizes: '(min-width: 720px) 680px, 92vw', decorative: true }) : h`<span class="etat-vide-rond">${picto(dessin, 32)}</span>`}
     <p>${texte}</p>

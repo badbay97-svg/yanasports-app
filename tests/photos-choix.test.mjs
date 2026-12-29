@@ -25,7 +25,7 @@ const sources = JSON.parse(lire('config/sources.json'));
 const evenements = JSON.parse(lire('config/evenements.json'));
 const SPORTS = ['football', 'futsal', 'handball', 'basketball', 'volleyball', 'athletisme'];
 globalThis.location ??= new URL('https://exemple.test/yanasports-app/index.html');
-const avec = f => { definirCatalogue(CAT, CADRAGE); definirChoix(CHOIX); nouvelEcran('2026-12-16'); try { return f(); } finally { definirCatalogue(null); definirChoix(null); nouvelEcran(null); } };
+const avec = (f, jour = '2026-12-16') => { definirCatalogue(CAT, CADRAGE); definirChoix(CHOIX); nouvelEcran(jour); try { return f(); } finally { definirCatalogue(null); definirChoix(null); nouvelEcran(null); } };
 const idsImages = html => [...String(html).matchAll(/<img class="photo[^"]*" src="photos\/web\/([\w-]+?)-(?:16x9|4x5|1x1)-\d+\.webp"/g)].map(m => m[1]);
 const listes = type => Object.entries(CHOIX[type] || {});
 
@@ -311,4 +311,20 @@ test('Affiches de la semaine : vendredi à dimanche, par niveau puis par heure, 
   });
   forcerMaintenant(le('2027-02-01T10:00'));
   avec(() => assert.equal(String(blocAffiches(M)), ''));
+});
+
+test('Bande d’un sport : une photo différente chaque jour, toujours de la bonne catégorie', () => {
+  const textes = { Matchs: 'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport\nPrénationale féminine,05/09/2026,19:00,A,B,1,0,terminé,J1,handball\n' };
+  const M = construireModele(textes, { regles, sources, photos: CAT });
+  const vues = new Set();
+  for (const jour of ['2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08', '2027-01-09', '2027-01-10', '2027-01-11']) {
+    avec(() => {
+      const ids = idsImages(String(vueSport(M, { favoris: new Set(), paquet: null }, { parties: ['sport', 'handball'], params: new URLSearchParams() }).contenu));
+      assert.equal(ids.length, 1, jour);
+      assert.equal(categorieDe(CAT.photos[ids[0]]) || 'feminin', 'feminin', ids[0]);
+      vues.add(ids[0]);
+    }, jour);
+  }
+  assert.ok(vues.size >= 4, [...vues].join(', '));
+  assert.ok(vues.has('ara-handball-4'), 'les photos déjà en place restent dans le tour');
 });

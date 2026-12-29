@@ -149,6 +149,7 @@ export function fusionnerCatalogue(ancien, entrees) {
       sportif_suggere: avant.sportif_suggere || '',
       // Catégorie (masculin, feminin) si elle ne se déduit pas de l'équipe suggérée ; écrite à la main
       ...(avant.categorie ? { categorie: avant.categorie } : {}),
+      ...(avant.fond_nuit ? { fond_nuit: true } : {}), // visage bien éclairé sur fond noir : jamais « sombre »
       // Voile local derrière le texte, mesuré sur les images produites (voir voileNecessaire)
       ...(e.voile !== undefined ? { voile: e.voile, luminance_texte: e.luminance_texte, ...(e.voile_mesure ? { voile_mesure: e.voile_mesure } : {}) }
         : avant.voile !== undefined ? { voile: avant.voile, luminance_texte: avant.luminance_texte, ...(avant.voile_mesure ? { voile_mesure: avant.voile_mesure } : {}) } : {}),
