@@ -22,7 +22,7 @@ Un emplacement absent du fichier = choix automatique (même sport, même équipe
 - **Bandes des pages de sport** : photo en demi arrière-plan, à droite. Handball masculin : joueurs découpés (`decoupes`), handball seulement.
 - **Affiches de la semaine** (accueil) : photo d’une des deux équipes, sinon liste `bandes` du sport ; jamais la photo de la sélection pour un match de club.
   Pour choisir les matchs : `affiches_semaine`, identifiants copiés à la fin de l’adresse d’une fiche de match.
-- **Nos clubs partenaires** (accueil) : liste `vignettes_clubs`, avec les photos de la liste `equipes`. Un carré par club (« Multisport » s'il a plusieurs sports). Équipes masculine et féminine citées toutes les deux : leurs photos alternent chaque jour. Le carré ouvre la page du club sur le sport de la photo.
+- **Nos collaborations** (accueil) : liste `vignettes_clubs`, avec les photos de la liste `equipes`. Un carré par club (« Multisport » s'il a plusieurs sports). Équipes masculine et féminine citées toutes les deux : leurs photos alternent chaque jour. Le carré ouvre la page du club sur le sport de la photo.
 
 ## Tableau
 
@@ -80,8 +80,12 @@ Pour en ajouter : déposer la photo dans `photos/originaux/` avec un nom clair (
 
 ## Media Days 2026-2027 (29 décembre 2026)
 
-31 photos ajoutées depuis le disque dur de Miky, accord des clubs et des joueurs donné par Miky : RHK, US Matoury (handball), ARA de Macouria (masculins), Étoile de Matoury (futsal), US Sinnamary, Golden Stars, BR Kourou, Montjoly F.C., Geldar (football). Aucun nom de joueur, ni dans l'application ni dans les noms de fichiers.
+Photos ajoutées depuis le disque dur de Miky, accord des clubs et des joueurs donné par Miky : RHK, US Matoury (handball), ARA de Macouria (masculins), Étoile de Matoury (futsal), US Sinnamary, Golden Stars, BR Kourou, Montjoly F.C., Geldar (football). Aucun nom de joueur, ni dans l'application ni dans les noms de fichiers.
 
 - Page d'un club : toujours la première photo de la liste « equipes » (les photos choisies avant restent en place).
 - Page d'une équipe et bande d'un sport : une photo différente chaque jour, dans l'ordre de la liste.
 - Accueil : une vignette par club, dans l'ordre de « vignettes_clubs » ; deux équipes d'un même club alternent chaque jour.
+- « club_en_avant » (config/photos-choix.json) : équipe dont la photo passe en premier sur la page d'un club. ARA de Macouria : toujours les joueuses (décision de Miky, 29 décembre).
+- « hors_tour » : photos en hauteur, mal cadrées dans une bande large, jamais prises par le tour du jour.
+- US Matoury (handball) : photos du premier Media Day (juillet) seulement, celles de nuit sont retirées (décision de Miky, 29 décembre).
+- Titre du bloc de l'accueil : « Nos collaborations » (avant : « Nos clubs partenaires »).

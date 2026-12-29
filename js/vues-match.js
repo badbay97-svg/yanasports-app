@@ -8,7 +8,7 @@ import { h, badge, badgeMatch, carteMatch, etoile, estFavori, favorisCourants, l
 import { clubSuivi } from './favoris.js';
 import { picto, etatVide } from './pictos.js';
 import { classementsClub } from './vues.js';
-import { photoDe, photoEmplacement, imgPhoto, creditPhoto, styleVoile } from './photos.js';
+import { choixCourant, photoDe, photoEmplacement, imgPhoto, creditPhoto, styleVoile } from './photos.js';
 
 const enc = encodeURIComponent;
 const nomDe = cote => cote.equipe ? cote.equipe.nom : cote.texte;
@@ -238,7 +238,9 @@ export function vueClub(M, etat, route) {
   const puce = (id, texte) => h`<a class="puce" title="${texte}" href="#/club/${enc(club.id)}${id ? `?s=${id}` : ''}" ${id === choisie ? h`aria-current="page"` : ''}>${court(texte)}</a>`;
   const choix = sections.size > 1 ? h`<nav class="puces a-la-ligne" aria-label="Choix du sport">${puce('', 'Tout')}${[...sections].map(([id, t]) => puce(id, t))}</nav>` : '';
   let photo = null;
-  for (const eq of equipes) if ((photo = photoEquipe(eq))) break;
+  // Équipe mise en avant (config/photos-choix.json « club_en_avant »), sauf si un sport est demandé
+  const enAvant = !dabord && ((choixCourant() || {}).club_en_avant || {})[club.id];
+  for (const eq of [...equipes].sort((a, b) => (b.id === enAvant) - (a.id === enAvant))) if ((photo = photoEquipe(eq))) break;
   // Un sport choisi : le logo de cette section ; sinon celui du club
   const avecLogo = choisie && equipes.find(eq => fichierLogo(eq));
   const logo = avecLogo ? fichierLogo(avecLogo).replace('logos/', '') : club.logo;

@@ -648,85 +648,6 @@
         ]
       }
     },
-    "ara-handball-m-1": {
-      "original": "ara-handball-m-1.jpg",
-      "largeur": 3000,
-      "hauteur": 3000,
-      "orientation": "carre",
-      "sport": "handball",
-      "plan": "portrait",
-      "point_interet": {
-        "x": 50,
-        "y": 50
-      },
-      "qualite": "ok",
-      "recadrage": {
-        "x": 47,
-        "y": 21,
-        "zoom": 1
-      },
-      "usages": [
-        "decor"
-      ],
-      "rattachement": null,
-      "alt": "Joueur de handball montrant son maillot, devant un but",
-      "equipe_suggeree": "ara-de-macouria (id : handball-m-ara-de-macouria)",
-      "sportif_suggere": "",
-      "categorie": "masculin",
-      "voile": 0.65,
-      "luminance_texte": 0.763,
-      "voile_mesure": {
-        "x": 47,
-        "y": 21,
-        "zoom": 1
-      },
-      "poids_ko": 248,
-      "formats": {
-        "16x9": [
-          {
-            "fichier": "photos/web/ara-handball-m-1-16x9-1200.webp",
-            "largeur": 1200,
-            "hauteur": 675
-          },
-          {
-            "fichier": "photos/web/ara-handball-m-1-16x9-640.webp",
-            "largeur": 640,
-            "hauteur": 360
-          }
-        ],
-        "4x5": [
-          {
-            "fichier": "photos/web/ara-handball-m-1-4x5-640.webp",
-            "largeur": 640,
-            "hauteur": 800
-          }
-        ],
-        "1x1": [
-          {
-            "fichier": "photos/web/ara-handball-m-1-1x1-480.webp",
-            "largeur": 480,
-            "hauteur": 480
-          },
-          {
-            "fichier": "photos/web/ara-handball-m-1-1x1-160.webp",
-            "largeur": 160,
-            "hauteur": 160
-          }
-        ],
-        "plein": [
-          {
-            "fichier": "photos/web/ara-handball-m-1-plein-1200.webp",
-            "largeur": 1200,
-            "hauteur": 1200
-          },
-          {
-            "fichier": "photos/web/ara-handball-m-1-plein-480.webp",
-            "largeur": 480,
-            "hauteur": 480
-          }
-        ]
-      }
-    },
     "ara-handball-m-2": {
       "original": "ara-handball-m-2.jpg",
       "largeur": 3000,
@@ -5368,10 +5289,247 @@
         ]
       }
     },
-    "us-matoury-handball-f-1": {
-      "original": "us-matoury-handball-f-1.jpg",
-      "largeur": 1616,
-      "hauteur": 1080,
+    "us-matoury-handball-f-4": {
+      "original": "us-matoury-handball-f-4.jpg",
+      "largeur": 3000,
+      "hauteur": 2250,
+      "orientation": "paysage",
+      "sport": "handball",
+      "plan": "groupe",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 27,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Trois joueuses de handball, bras croisés, devant un but",
+      "equipe_suggeree": "us-matoury (id : handball-f-us-matoury)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.6,
+      "luminance_texte": 0.648,
+      "voile_mesure": {
+        "x": 50,
+        "y": 27,
+        "zoom": 1
+      },
+      "poids_ko": 267,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-4-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-4-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-4-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-4-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-4-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-4-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 900
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-4-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 360
+          }
+        ]
+      }
+    },
+    "us-matoury-handball-f-5": {
+      "original": "us-matoury-handball-f-5.jpg",
+      "largeur": 3000,
+      "hauteur": 2250,
+      "orientation": "paysage",
+      "sport": "handball",
+      "plan": "groupe",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 50,
+        "y": 23,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Deux joueuses de handball souriantes, l’une sur le dos de l’autre, devant un but",
+      "equipe_suggeree": "us-matoury (id : handball-f-us-matoury)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.5,
+      "luminance_texte": 0.476,
+      "voile_mesure": {
+        "x": 50,
+        "y": 23,
+        "zoom": 1
+      },
+      "poids_ko": 218,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-5-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-5-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-5-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-5-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-5-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-5-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 900
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-5-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 360
+          }
+        ]
+      }
+    },
+    "us-matoury-handball-f-6": {
+      "original": "us-matoury-handball-f-6.jpg",
+      "largeur": 3000,
+      "hauteur": 3000,
+      "orientation": "carre",
+      "sport": "handball",
+      "plan": "portrait",
+      "point_interet": {
+        "x": 50,
+        "y": 50
+      },
+      "qualite": "ok",
+      "recadrage": {
+        "x": 48,
+        "y": 17,
+        "zoom": 1
+      },
+      "usages": [
+        "decor"
+      ],
+      "rattachement": null,
+      "alt": "Gardienne de handball en orange, ballon tendu, devant un but",
+      "equipe_suggeree": "us-matoury (id : handball-f-us-matoury)",
+      "sportif_suggere": "",
+      "categorie": "feminin",
+      "voile": 0.55,
+      "luminance_texte": 0.516,
+      "voile_mesure": {
+        "x": 48,
+        "y": 17,
+        "zoom": 1
+      },
+      "poids_ko": 231,
+      "formats": {
+        "16x9": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-6-16x9-1200.webp",
+            "largeur": 1200,
+            "hauteur": 675
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-6-16x9-640.webp",
+            "largeur": 640,
+            "hauteur": 360
+          }
+        ],
+        "4x5": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-6-4x5-640.webp",
+            "largeur": 640,
+            "hauteur": 800
+          }
+        ],
+        "1x1": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-6-1x1-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-6-1x1-160.webp",
+            "largeur": 160,
+            "hauteur": 160
+          }
+        ],
+        "plein": [
+          {
+            "fichier": "photos/web/us-matoury-handball-f-6-plein-1200.webp",
+            "largeur": 1200,
+            "hauteur": 1200
+          },
+          {
+            "fichier": "photos/web/us-matoury-handball-f-6-plein-480.webp",
+            "largeur": 480,
+            "hauteur": 480
+          }
+        ]
+      }
+    },
+    "us-matoury-handball-m-3": {
+      "original": "us-matoury-handball-m-3.jpg",
+      "largeur": 3000,
+      "hauteur": 2250,
       "orientation": "paysage",
       "sport": "handball",
       "plan": "groupe",
@@ -5389,145 +5547,66 @@
         "decor"
       ],
       "rattachement": null,
-      "alt": "Cinq joueuses de handball, bras croisés, de nuit",
-      "equipe_suggeree": "us-matoury (id : handball-f-us-matoury)",
+      "alt": "Quatre joueurs de handball, bras croisés, devant un but",
+      "equipe_suggeree": "us-matoury (id : handball-m-us-matoury)",
       "sportif_suggere": "",
-      "categorie": "feminin",
-      "voile": 0.6,
-      "luminance_texte": 0.712,
+      "categorie": "masculin",
+      "voile": 0.5,
+      "luminance_texte": 0.45,
       "voile_mesure": {
         "x": 50,
         "y": 32,
         "zoom": 1
       },
-      "poids_ko": 244,
+      "poids_ko": 286,
       "formats": {
         "16x9": [
           {
-            "fichier": "photos/web/us-matoury-handball-f-1-16x9-1200.webp",
+            "fichier": "photos/web/us-matoury-handball-m-3-16x9-1200.webp",
             "largeur": 1200,
             "hauteur": 675
           },
           {
-            "fichier": "photos/web/us-matoury-handball-f-1-16x9-640.webp",
+            "fichier": "photos/web/us-matoury-handball-m-3-16x9-640.webp",
             "largeur": 640,
             "hauteur": 360
           }
         ],
         "4x5": [
           {
-            "fichier": "photos/web/us-matoury-handball-f-1-4x5-640.webp",
+            "fichier": "photos/web/us-matoury-handball-m-3-4x5-640.webp",
             "largeur": 640,
             "hauteur": 800
           }
         ],
         "1x1": [
           {
-            "fichier": "photos/web/us-matoury-handball-f-1-1x1-480.webp",
+            "fichier": "photos/web/us-matoury-handball-m-3-1x1-480.webp",
             "largeur": 480,
             "hauteur": 480
           },
           {
-            "fichier": "photos/web/us-matoury-handball-f-1-1x1-160.webp",
+            "fichier": "photos/web/us-matoury-handball-m-3-1x1-160.webp",
             "largeur": 160,
             "hauteur": 160
           }
         ],
         "plein": [
           {
-            "fichier": "photos/web/us-matoury-handball-f-1-plein-1200.webp",
+            "fichier": "photos/web/us-matoury-handball-m-3-plein-1200.webp",
             "largeur": 1200,
-            "hauteur": 802
+            "hauteur": 900
           },
           {
-            "fichier": "photos/web/us-matoury-handball-f-1-plein-480.webp",
+            "fichier": "photos/web/us-matoury-handball-m-3-plein-480.webp",
             "largeur": 480,
-            "hauteur": 321
-          }
-        ]
-      }
-    },
-    "us-matoury-handball-f-2": {
-      "original": "us-matoury-handball-f-2.jpg",
-      "largeur": 1616,
-      "hauteur": 1080,
-      "orientation": "paysage",
-      "sport": "handball",
-      "plan": "groupe",
-      "point_interet": {
-        "x": 50,
-        "y": 50
-      },
-      "qualite": "ok",
-      "recadrage": {
-        "x": 50,
-        "y": 34,
-        "zoom": 1
-      },
-      "usages": [
-        "decor"
-      ],
-      "rattachement": null,
-      "alt": "Cinq joueuses de handball, bras croisés, sur une pelouse de nuit",
-      "equipe_suggeree": "us-matoury (id : handball-f-us-matoury)",
-      "sportif_suggere": "",
-      "categorie": "feminin",
-      "voile": 0.6,
-      "luminance_texte": 0.627,
-      "voile_mesure": {
-        "x": 50,
-        "y": 34,
-        "zoom": 1
-      },
-      "poids_ko": 249,
-      "formats": {
-        "16x9": [
-          {
-            "fichier": "photos/web/us-matoury-handball-f-2-16x9-1200.webp",
-            "largeur": 1200,
-            "hauteur": 675
-          },
-          {
-            "fichier": "photos/web/us-matoury-handball-f-2-16x9-640.webp",
-            "largeur": 640,
             "hauteur": 360
           }
-        ],
-        "4x5": [
-          {
-            "fichier": "photos/web/us-matoury-handball-f-2-4x5-640.webp",
-            "largeur": 640,
-            "hauteur": 800
-          }
-        ],
-        "1x1": [
-          {
-            "fichier": "photos/web/us-matoury-handball-f-2-1x1-480.webp",
-            "largeur": 480,
-            "hauteur": 480
-          },
-          {
-            "fichier": "photos/web/us-matoury-handball-f-2-1x1-160.webp",
-            "largeur": 160,
-            "hauteur": 160
-          }
-        ],
-        "plein": [
-          {
-            "fichier": "photos/web/us-matoury-handball-f-2-plein-1200.webp",
-            "largeur": 1200,
-            "hauteur": 802
-          },
-          {
-            "fichier": "photos/web/us-matoury-handball-f-2-plein-480.webp",
-            "largeur": 480,
-            "hauteur": 321
-          }
         ]
       }
     },
-    "us-matoury-handball-f-3": {
-      "original": "us-matoury-handball-f-3.jpg",
+    "us-matoury-handball-m-4": {
+      "original": "us-matoury-handball-m-4.jpg",
       "largeur": 3000,
       "hauteur": 3000,
       "orientation": "carre",
@@ -5540,155 +5619,75 @@
       "qualite": "ok",
       "recadrage": {
         "x": 50,
-        "y": 24,
+        "y": 17,
         "zoom": 1
       },
       "usages": [
         "decor"
       ],
       "rattachement": null,
-      "alt": "Joueuse de handball en vert montrant l’écusson de son maillot",
-      "equipe_suggeree": "us-matoury (id : handball-f-us-matoury)",
+      "alt": "Joueur de handball en vert, les mains ouvertes, devant un but",
+      "equipe_suggeree": "us-matoury (id : handball-m-us-matoury)",
       "sportif_suggere": "",
-      "categorie": "feminin",
-      "fond_nuit": true,
+      "categorie": "masculin",
       "voile": 0.55,
-      "luminance_texte": 0.564,
+      "luminance_texte": 0.524,
       "voile_mesure": {
         "x": 50,
-        "y": 24,
+        "y": 17,
         "zoom": 1
       },
-      "poids_ko": 201,
+      "poids_ko": 214,
       "formats": {
         "16x9": [
           {
-            "fichier": "photos/web/us-matoury-handball-f-3-16x9-1200.webp",
+            "fichier": "photos/web/us-matoury-handball-m-4-16x9-1200.webp",
             "largeur": 1200,
             "hauteur": 675
           },
           {
-            "fichier": "photos/web/us-matoury-handball-f-3-16x9-640.webp",
+            "fichier": "photos/web/us-matoury-handball-m-4-16x9-640.webp",
             "largeur": 640,
             "hauteur": 360
           }
         ],
         "4x5": [
           {
-            "fichier": "photos/web/us-matoury-handball-f-3-4x5-640.webp",
+            "fichier": "photos/web/us-matoury-handball-m-4-4x5-640.webp",
             "largeur": 640,
             "hauteur": 800
           }
         ],
         "1x1": [
           {
-            "fichier": "photos/web/us-matoury-handball-f-3-1x1-480.webp",
+            "fichier": "photos/web/us-matoury-handball-m-4-1x1-480.webp",
             "largeur": 480,
             "hauteur": 480
           },
           {
-            "fichier": "photos/web/us-matoury-handball-f-3-1x1-160.webp",
+            "fichier": "photos/web/us-matoury-handball-m-4-1x1-160.webp",
             "largeur": 160,
             "hauteur": 160
           }
         ],
         "plein": [
           {
-            "fichier": "photos/web/us-matoury-handball-f-3-plein-1200.webp",
+            "fichier": "photos/web/us-matoury-handball-m-4-plein-1200.webp",
             "largeur": 1200,
             "hauteur": 1200
           },
           {
-            "fichier": "photos/web/us-matoury-handball-f-3-plein-480.webp",
+            "fichier": "photos/web/us-matoury-handball-m-4-plein-480.webp",
             "largeur": 480,
             "hauteur": 480
           }
         ]
       }
     },
-    "us-matoury-handball-m-1": {
-      "original": "us-matoury-handball-m-1.jpg",
-      "largeur": 1616,
-      "hauteur": 1080,
-      "orientation": "paysage",
-      "sport": "handball",
-      "plan": "groupe",
-      "point_interet": {
-        "x": 50,
-        "y": 50
-      },
-      "qualite": "ok",
-      "recadrage": {
-        "x": 50,
-        "y": 33,
-        "zoom": 1
-      },
-      "usages": [
-        "decor"
-      ],
-      "rattachement": null,
-      "alt": "Quatre joueurs de handball, bras croisés, de nuit",
-      "equipe_suggeree": "us-matoury (id : handball-m-us-matoury)",
-      "sportif_suggere": "",
-      "categorie": "masculin",
-      "voile": 0.65,
-      "luminance_texte": 0.772,
-      "voile_mesure": {
-        "x": 50,
-        "y": 33,
-        "zoom": 1
-      },
-      "poids_ko": 231,
-      "formats": {
-        "16x9": [
-          {
-            "fichier": "photos/web/us-matoury-handball-m-1-16x9-1200.webp",
-            "largeur": 1200,
-            "hauteur": 675
-          },
-          {
-            "fichier": "photos/web/us-matoury-handball-m-1-16x9-640.webp",
-            "largeur": 640,
-            "hauteur": 360
-          }
-        ],
-        "4x5": [
-          {
-            "fichier": "photos/web/us-matoury-handball-m-1-4x5-640.webp",
-            "largeur": 640,
-            "hauteur": 800
-          }
-        ],
-        "1x1": [
-          {
-            "fichier": "photos/web/us-matoury-handball-m-1-1x1-480.webp",
-            "largeur": 480,
-            "hauteur": 480
-          },
-          {
-            "fichier": "photos/web/us-matoury-handball-m-1-1x1-160.webp",
-            "largeur": 160,
-            "hauteur": 160
-          }
-        ],
-        "plein": [
-          {
-            "fichier": "photos/web/us-matoury-handball-m-1-plein-1200.webp",
-            "largeur": 1200,
-            "hauteur": 802
-          },
-          {
-            "fichier": "photos/web/us-matoury-handball-m-1-plein-480.webp",
-            "largeur": 480,
-            "hauteur": 321
-          }
-        ]
-      }
-    },
-    "us-matoury-handball-m-2": {
-      "original": "us-matoury-handball-m-2.jpg",
+    "us-matoury-handball-m-5": {
+      "original": "us-matoury-handball-m-5.jpg",
       "largeur": 3000,
-      "hauteur": 2999,
+      "hauteur": 3000,
       "orientation": "carre",
       "sport": "handball",
       "plan": "portrait",
@@ -5698,66 +5697,66 @@
       },
       "qualite": "ok",
       "recadrage": {
-        "x": 48,
-        "y": 14,
-        "zoom": 1.1
+        "x": 50,
+        "y": 19,
+        "zoom": 1
       },
       "usages": [
         "decor"
       ],
       "rattachement": null,
-      "alt": "Joueur de handball en vert, la main sur l’écusson",
+      "alt": "Joueur de handball souriant, bras croisés, devant un but",
       "equipe_suggeree": "us-matoury (id : handball-m-us-matoury)",
       "sportif_suggere": "",
       "categorie": "masculin",
-      "voile": 0.6,
-      "luminance_texte": 0.663,
+      "voile": 0.5,
+      "luminance_texte": 0.474,
       "voile_mesure": {
-        "x": 48,
-        "y": 14,
-        "zoom": 1.1
+        "x": 50,
+        "y": 19,
+        "zoom": 1
       },
-      "poids_ko": 212,
+      "poids_ko": 201,
       "formats": {
         "16x9": [
           {
-            "fichier": "photos/web/us-matoury-handball-m-2-16x9-1200.webp",
+            "fichier": "photos/web/us-matoury-handball-m-5-16x9-1200.webp",
             "largeur": 1200,
             "hauteur": 675
           },
           {
-            "fichier": "photos/web/us-matoury-handball-m-2-16x9-640.webp",
+            "fichier": "photos/web/us-matoury-handball-m-5-16x9-640.webp",
             "largeur": 640,
             "hauteur": 360
           }
         ],
         "4x5": [
           {
-            "fichier": "photos/web/us-matoury-handball-m-2-4x5-640.webp",
+            "fichier": "photos/web/us-matoury-handball-m-5-4x5-640.webp",
             "largeur": 640,
             "hauteur": 800
           }
         ],
         "1x1": [
           {
-            "fichier": "photos/web/us-matoury-handball-m-2-1x1-480.webp",
+            "fichier": "photos/web/us-matoury-handball-m-5-1x1-480.webp",
             "largeur": 480,
             "hauteur": 480
           },
           {
-            "fichier": "photos/web/us-matoury-handball-m-2-1x1-160.webp",
+            "fichier": "photos/web/us-matoury-handball-m-5-1x1-160.webp",
             "largeur": 160,
             "hauteur": 160
           }
         ],
         "plein": [
           {
-            "fichier": "photos/web/us-matoury-handball-m-2-plein-1200.webp",
+            "fichier": "photos/web/us-matoury-handball-m-5-plein-1200.webp",
             "largeur": 1200,
             "hauteur": 1200
           },
           {
-            "fichier": "photos/web/us-matoury-handball-m-2-plein-480.webp",
+            "fichier": "photos/web/us-matoury-handball-m-5-plein-480.webp",
             "largeur": 480,
             "hauteur": 480
           }
