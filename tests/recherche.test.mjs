@@ -13,6 +13,8 @@ const lire = f => JSON.parse(fs.readFileSync(new URL(`../config/${f}.json`, impo
 const [regles, sources, clubs, corrections] = ['regles-classement', 'sources', 'clubs', 'corrections'].map(lire);
 globalThis.location ??= new URL('https://exemple.test/yanasports-app/index.html');
 forcerMaintenant(lireDateGuyane('2026-12-22T12:00'));
+// Jeu de lignes fixe : sans les « ajouts » réels, contrôlés à part (dernier test)
+corrections.ajouts = [];
 const TETE = 'competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport,lieu\n';
 const LIGNES = `Régional 1,2027-01-09,15:45,U.S. MATOURY,LOYOLA O.C,,,à venir,,football,Stade Edmard Lama
 Régional 2,2026-11-14,15:45,C.S.C. DE CAYENNE,E.J. BALATE,3,0,terminé,,football,
@@ -150,4 +152,18 @@ test('Relevé automatique : match reporté puis joué à une autre date, match a
   const ajout = { competition: 'Coupe de Guyane', date: '2027-02-06', heure_guyane: '15:45', domicile: 'COSMA', exterieur: 'U.S. MATOURY', statut: 'à venir', sport: 'football' };
   assert.equal(M2({ ajouts: [ajout] }).matchs.length, 2);
   assert.equal(M2({ ajouts: [{ ...ajout, ...base, statut: 'à venir' }] }).matchs.length, 1, 'déjà dans la feuille');
+});
+
+test('Coupes terminées (ajouts de corrections.json) : tours, lieux connus, page ouverte sur les résultats', () => {
+  const N = construireModele({ Matchs: `${TETE}Régional 1,2026-11-14,15:45,COSMA,LOYOLA O.C,,,à venir,J5,football,\n` },
+    { regles, sources, clubs, lieux: lire('lieux'), corrections: lire('corrections') });
+  const de = (sport, nom) => N.matchs.filter(m => m.competition.sportId === sport && m.competition.nom === nom);
+  for (const [sport, nom, n] of [['football', 'Coupe de France masculine', 8], ['football', 'Coupe de France féminine', 6], ['handball', 'Coupe de la Ligue masculine', 3], ['handball', 'Coupe de la Ligue féminine', 3]]) {
+    const ms = de(sport, nom);
+    assert.equal(ms.length, n, nom);
+    assert.ok(ms.every(m => m.statut === 'termine' && m.journee && m.lieu.id), `${nom} : statut, tour et lieu`);
+    assert.match(String(vueSport(N, etat, route(`sport/${sport}`, `c=${ms[0].competition.id}`)).contenu), /aria-current="page">Résultats</, nom);
+  }
+  const finale = de('football', 'Coupe de France féminine').find(m => m.journee === 'Finale Guyane');
+  assert.deepEqual([finale.tabDom, finale.tabExt], [6, 5]);
 });

@@ -328,7 +328,7 @@ export function construireModele(textes, options = {}) {
   const dejaLa = new Set(t.Matchs.map(cleMatch));
   for (const a of (options.corrections && options.corrections.ajouts) || []) {
     if (dejaLa.has(cleMatch(a))) continue;
-    t.Matchs.push(Object.fromEntries(Object.entries({ ...a, competition_nom: a.competition }).map(([k, v]) => [k, String(v ?? '')])));
+    t.Matchs.push(Object.fromEntries(Object.entries({ ...a, competition_nom: a.competition, journee: a.tour_journee }).map(([k, v]) => [k, String(v ?? '')])));
   }
   const corrections = ((options.corrections && options.corrections.matchs) || []).map(c => ({ ...c, ligne: null }));
   if (corrections.length) {

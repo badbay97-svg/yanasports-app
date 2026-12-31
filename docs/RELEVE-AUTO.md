@@ -34,6 +34,7 @@ Compétition, date et équipes **exactement comme les affiche `a-relever.mjs`**.
 - Report : `"statut": "reporté"`. Nouvelle date connue : `"statut": "à venir", "nouvelle_date": "2027-02-06", "nouvelle_heure": "16:00"`, et `"nouveau_lieu"` si besoin. La clé `date` reste celle de la feuille.
 - Forfait : `"forfait domicile"` ou `"forfait extérieur"` (l'équipe absente). Match perdu par pénalité : `"terminé [ext:PÉNALITÉ]"` ou `"terminé [dom:PÉNALITÉ]"`, avec le score. Autres statuts : `non joué`, `arrêté`, `annulé`.
 - Match absent de la feuille : liste `"ajouts"` du même fichier, colonnes de la feuille (`competition`, `date`, `heure_guyane`, `domicile`, `exterieur`, `score_dom`, `score_ext`, `statut`, `tour_journee`, `sport`, `lieu`). `sport` : football, futsal, handball, basket ou volley.
+- Coupes déjà terminées (Coupe de France masculine et féminine, Coupe de la Ligue de handball) : elles sont dans `ajouts`, rien à relever.
 - Un match déjà terminé dans la feuille ne peut pas être changé ici : le signaler à Miky.
 
 Les heures affichées par les sites sont celles de Guyane.

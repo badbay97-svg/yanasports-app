@@ -142,3 +142,18 @@ Retirées au 22 décembre 2026 : Regina A.C. (futsal masculin : Futsal Régional
 
 - **Onglet `Competitions`** : inutile. L'application crée les compétitions à partir des noms de `Matchs`, avec le bon barème : 3-1-0 pour le football ; 4-2-1 pour le futsal et le handball.
 - **Source et date de mise à jour** : réglées par sport dans `config/sources.json` (ex. « Site des épreuves de la FFF », relevé le 8 décembre). Une colonne `maj_utc` dans `Matchs` permettra plus tard une date par match.
+
+## Règles de classement (`config/regles-classement.json`)
+
+- Règles de calcul des classements. Un jeu par sport, et si besoin un jeu par compétition (nom exact de la compétition) qui remplace celui du sport. a_confirmer = règle à vérifier dans le règlement officiel.
+- Décision du 15 décembre 2026 : un forfait compte comme une défaite à 0 point (forfait_compte = true, forfait_points = 0). L'équipe forfait doit être précisée dans la colonne statut (« forfait domicile », « forfait extérieur ») ou déduite du score ; sinon le match n'est pas compté et il est listé sous le classement. Pour une compétition où un forfait ne doit pas compter : "competitions": { "Nom exact": { "forfait_compte": false } } (le match s'affiche alors « à rejouer »).
+- Ordre de départage : points, particulier (points en confrontations directes), difference_particuliere, difference, marques, encaisses, victoires, quotient, nom.
+- Pour coller au classement officiel (relevé du 22 décembre 2026) : points_retires = points enlevés à une équipe (chiffre du site officiel) ; resultats_retenus = match compté autrement que le score affiché, dom et ext valant V, N, D, F ou P (pénalité), buts_dom et buts_ext = [pour, contre]. Noms écrits comme dans la feuille. À revoir à chaque relevé ; suppositions à confirmer : page Notion « Infos à préciser auprès des ligues ».
+
+## Adresse de contact (`config/contact.json`)
+
+Adresse de contact de l'association. Elle sert à deux choses : (1) la phrase « Logos : propriété de leurs clubs… Retrait sur simple demande à … » de la page Plus (cachée tant que l'adresse est vide) ; (2) l'en-tête de politesse de l'outil de collecte des logos (outils/collecter-logos.mjs). Laisser "" si vous ne voulez pas la publier.
+
+## Calendriers attendus (audit) (`config/calendriers-attendus.json`)
+
+Nombre de matchs attendus par compétition, pour l'audit (outils/audit.mjs et page « Vérifier la feuille »). Par défaut : aller-retour, chaque équipe reçoit chaque autre équipe une fois, soit n × (n − 1) matchs pour n équipes. Les coupes ne sont pas contrôlées.
