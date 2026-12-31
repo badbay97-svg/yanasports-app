@@ -192,12 +192,14 @@ export function vueSport(M, etat, route) {
   const vues = comp.type === 'coupe'
     ? [['matchs', 'Matchs'], ['resultats', 'Résultats']]
     : [['matchs', 'Matchs'], ['classement', 'Classement'], ['resultats', 'Résultats']];
-  const v = vues.some(([id]) => id === route.params.get('v')) ? route.params.get('v') : 'matchs';
+  const matchs = M.matchs.filter(m => m.competition === comp).sort(parDate);
+  // Coupe terminée : elle s'ouvre sur les résultats, l'onglet Matchs serait vide
+  const finie = comp.type === 'coupe' && matchs.length && matchs.every(m => m.statut === 'termine');
+  const v = vues.some(([id]) => id === route.params.get('v')) ? route.params.get('v') : finie ? 'resultats' : 'matchs';
   const segments = h`<nav class="segments" aria-label="Affichage">
     ${vues.map(([id, nom]) => h`<a href="${adresse(comp, id)}" ${id === v ? h`aria-current="page"` : ''}>${nom}</a>`)}
   </nav>`;
 
-  const matchs = M.matchs.filter(m => m.competition === comp).sort(parDate);
   // Chaque onglet renvoie son contenu et la ligne de source du bas de page (aucune si l'onglet est vide)
   let corps;
   if (v === 'matchs') corps = vueMatchsAVenir(matchs);

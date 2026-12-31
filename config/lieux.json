@@ -267,6 +267,16 @@
   "salle-jean-damien": {
    "nom": "Salle Jean-Damien",
    "commune": "Hautmont (Nord)"
+  },
+  "palais-theolade": {
+   "nom": "Palais régional omnisports Georges Théolade",
+   "autres_noms": ["PROGT"],
+   "adresse": "RN2, Lamirande",
+   "commune": "Matoury"
+  },
+  "stade-trianon": {
+   "nom": "Complexe sportif de Trianon",
+   "commune": "Le François (Martinique)"
   }
  }
 }
