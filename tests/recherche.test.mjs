@@ -151,3 +151,14 @@ test('Relevé automatique : match reporté puis joué à une autre date, match a
   assert.equal(M2({ ajouts: [ajout] }).matchs.length, 2);
   assert.equal(M2({ ajouts: [{ ...ajout, ...base, statut: 'à venir' }] }).matchs.length, 1, 'déjà dans la feuille');
 });
+
+test('Reporté avec précision de la fédération : une nouvelle date de l’association est prise, un simple statut non', () => {
+  const lu = (statut, c) => construireModele({ Matchs: `${TETE}Régional 3,2026-09-26,15:45,FENIX F.C.,A.S.C. REMIRE 2,,,${statut},,football,\n` },
+    { regles, sources, clubs, corrections: { matchs: [{ competition: 'Régional 3', date: '2026-09-26', domicile: 'FENIX F.C.', exterieur: 'A.S.C. REMIRE 2', ...c }] } });
+  const date = { statut: 'à venir', nouvelle_date: '2027-01-09', nouvelle_heure: '15:45' };
+  for (const s of ['reporté [dom:REPORTÉ]', 'reporté [dom:ARRÊTÉ]']) {
+    const N = lu(s, date);
+    assert.equal(N.matchs[0].statut, 'a_venir'); assert.equal(N.corrections.filter(c => c.ligne).length, 1);
+  }
+  assert.equal(lu('reporté [dom:REPORTÉ]', { statut: 'annulé' }).matchs[0].statut, 'reporte');
+});
