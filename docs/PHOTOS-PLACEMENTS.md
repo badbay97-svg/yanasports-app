@@ -84,6 +84,7 @@ Photos ajoutées depuis le disque dur de Miky, accord des clubs et des joueurs d
 
 - Page d'un club : toujours la première photo de la liste « equipes » (les photos choisies avant restent en place).
 - Page d'une équipe et bande d'un sport : une photo différente chaque jour, dans l'ordre de la liste.
+- Bande du football masculin : toujours la photo de l'Étoile de Matoury, une seule photo dans la liste (décision de Miky, 31 décembre).
 - Accueil : une vignette par club, dans l'ordre de « vignettes_clubs » ; deux équipes d'un même club alternent chaque jour.
 - « club_en_avant » (config/photos-choix.json) : équipe dont la photo passe en premier sur la page d'un club. ARA de Macouria : toujours les joueuses (décision de Miky, 29 décembre).
 - « hors_tour » : photos en hauteur, mal cadrées dans une bande large, jamais prises par le tour du jour.

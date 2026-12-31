@@ -39,7 +39,7 @@
   },
 
   "bandes": {
-    "football": ["etoile-matoury-foot", "selection-guyane-football", "geldar-foot-1"],
+    "football": ["etoile-matoury-foot"],
     "handball": ["geldar-handball-11", "geldar-handball-3", "ara-handball-4", "ara-handball-3", "us-matoury-handball-f-4", "rhk-handball-f-1", "us-matoury-handball-f-5", "rhk-handball-f-2"],
     "basketball": ["us-sinnamary-basket", "la-tours-feminines-1", "cosma-basket-m-1", "us-sinnamary-basket-f-4", "us-sinnamary-basket-f-5"],
     "athletisme": ["athletisme-2", "athletisme-1"],
