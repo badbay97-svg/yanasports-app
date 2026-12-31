@@ -3,7 +3,11 @@
 // (visualViewport.offsetTop ne revient pas à 0). On mesure ce décalage et on le compense,
 // puis on retire la compensation dès que l'iPhone se remet en place.
 // Rien pendant la saisie ni pendant un zoom.
-export function surveillerEcran(champ) {
+// Chargé par js/app.js à la première saisie dans la recherche, le seul champ de l'application.
+const champ = document.getElementById('champ-recherche');
+surveillerEcran();
+
+function surveillerEcran() {
   // Quitter la recherche : fermer le clavier AVANT que app.js masque le champ (« true » : passe avant son écouteur)
   window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/recherche')) champ.blur(); }, true);
   const ecran = window.visualViewport;
