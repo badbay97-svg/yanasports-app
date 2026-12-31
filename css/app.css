@@ -555,8 +555,9 @@ details summary { cursor: pointer; min-height: 44px; display: flex; align-items:
 .logos-groupes.groupe-2 { width: 124px; height: 60px; }
 .groupe-2 .pastille { width: 60px; height: 60px; }
 .groupe-2 .pastille:last-child { right: 0; }
-.mini-logo { display: inline-block; vertical-align: middle; width: 24px; height: 24px; margin-right: 6px; flex: none; }
-.mini-logo img { display: block; width: 24px; height: 24px; object-fit: contain; border-radius: 50%; background: var(--logo-fond); }
+.pastille-24 { width: 24px; height: 24px; margin-right: 6px; font-size: .7rem; vertical-align: middle; box-shadow: none; }
+.pastille-24.avec-logo { border: 0; }
+.pastille-24 img { inset: 0; width: 100%; height: 100%; }
 .pastille-inconnue { background: var(--neutre-fond); color: var(--neutre-texte); }
 
 /* ── Message passager (« Lien copié »…) ─── */

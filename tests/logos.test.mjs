@@ -335,9 +335,9 @@ test('nom d’équipe échappé dans le texte alternatif', () => {
   const html = String(pastille({ id: 'x', nom: 'Club "<b>"', logo: 'x.webp' }));
   assert.ok(!html.includes('<b>'));
 });
-test('classement : petit logo seulement s’il existe, place vide sinon', () => {
-  assert.match(String(miniLogo({ id: 'a', nom: 'A', logo: 'a.webp' })), /<span class="mini-logo" aria-hidden="true"><img src="logos\/a\.webp" alt="A" width="24" height="24" loading="lazy"/);
-  assert.equal(String(miniLogo({ id: 'b', nom: 'B' })), '<span class="mini-logo" aria-hidden="true"></span>');
+test('classement : petit logo, initiales sinon', () => {
+  assert.match(String(miniLogo({ id: 'a', nom: 'A', logo: 'a.webp' })), /<span class="pastille pastille-24 avec-logo"[^>]*>A<img src="logos\/a\.webp"/);
+  assert.match(String(miniLogo({ id: 'b', nom: 'U.S. ST-ELIE' })), /<span class="pastille pastille-24"[^>]*>SE<\/span>/);
 });
 test('carte de match : pastilles avec logo ou initiales', () => {
   const eq = (id, logo) => ({ id, nom: `Club ${id}`, logo, sportId: 'football' });
