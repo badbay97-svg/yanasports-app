@@ -290,12 +290,8 @@ export function pastille(equipe, texte = '', taille = 44, couleur = null, { prio
 }
 // Club multisport : ses 2 à 4 logos ensemble, chacun entier dans son rond (page « Tout » du club)
 export const logosGroupes = equipes => h`<span class="logos-groupes groupe-${equipes.length}" aria-hidden="true">${equipes.map(e => pastille(e, '', 50, null, { prioritaire: true }))}</span>`;
-// Petit logo dans un classement (24 px), seulement si l'équipe en a un ; sinon une place vide de même largeur
-// (colonnes alignées). Jamais d'initiales ici : le nom est juste à côté et la colonne doit rester étroite.
-export function miniLogo(equipe) {
-  const logo = fichierLogo(equipe);
-  return h`<span class="mini-logo" aria-hidden="true">${logo ? imgLogo(logo, equipe.nom, 24) : ''}</span>`;
-}
+// Classement (24 px) : le logo, sinon les initiales
+export const miniLogo = equipe => pastille(equipe, '', 24);
 
 // « Bientôt disponible »
 export const bientot = (texte = 'Bientôt disponible') => h`<span class="badge badge-bientot">${texte}</span>`;
