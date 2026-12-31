@@ -279,6 +279,16 @@ test('Découpe qui déborde : handball masculin et futsal (plusieurs joueurs) ; 
     for (const s of ['athletisme', 'football', 'handball']) assert.equal(photoDecoupe(s, 'masculin'), null, `${s} (un seul sportif, ou autre sport)`);
   } finally { definirCatalogue(null); definirChoix(null); nouvelEcran(null); }
 });
+test('Bande du football masculin : toujours l’Étoile de Matoury, sans tour du jour ; football féminin : jamais une photo masculine', () => {
+  definirCatalogue(CAT, CADRAGE); definirChoix(CHOIX);
+  try {
+    const bande = (jour, categorie) => { nouvelEcran(jour); return photoEmplacement('bandes', ['football'], ['4x5', '16x9'], { sport: 'football', categorie }, { chaqueJour: true }); };
+    for (const jour of ['2026-12-31', '2027-01-01', '2027-01-02']) {
+      assert.equal(bande(jour, 'masculin')?.id, 'etoile-matoury-foot', jour);
+      assert.equal(bande(jour, 'feminin'), null, jour);
+    }
+  } finally { definirCatalogue(null); definirChoix(null); nouvelEcran(null); }
+});
 const MATCHS = `competition,date,heure_guyane,domicile,exterieur,score_dom,score_ext,statut,tour_journee,sport
 Régional 2,2027-01-08,18:00,A,B,,,à venir,,football
 Pré-Nationale masculine,2027-01-08,19:00,C,D,,,à venir,,basket
