@@ -144,6 +144,9 @@ champ.addEventListener('input', () => {
 });
 $('barre-recherche').addEventListener('submit', ev => { ev.preventDefault(); champ.blur(); });
 
+// iPhone : barres décalées par le clavier (js/ecran.js)
+champ.addEventListener('focus', () => import('./ecran.js').then(m => m.surveillerEcran(champ)).catch(() => {}), { once: true });
+
 // ── Message passager ───────────────────────
 let minuterieAnnonce;
 function annoncer(texte) {
