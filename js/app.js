@@ -144,6 +144,8 @@ champ.addEventListener('input', () => {
 });
 $('barre-recherche').addEventListener('submit', ev => { ev.preventDefault(); champ.blur(); });
 
+champ.addEventListener('focus', () => import('./ecran.js').catch(() => {}), { once: true });
+
 // ── Message passager ───────────────────────
 let minuterieAnnonce;
 function annoncer(texte) {
