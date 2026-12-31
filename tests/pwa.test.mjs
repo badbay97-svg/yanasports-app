@@ -76,7 +76,8 @@ import zlib from 'node:zlib';
 // Puis à 82 Ko (recherche : champ et loupe ; noms affichés des compétitions ; config/corrections.json). Le moteur js/recherche.js, lui, ne se charge qu'à l'ouverture.
 // 23 décembre 2026 : 86 Ko (photos de 5 clubs de plus dans config/photos-choix.json, choix du sport sur la page d'un club).
 // 27 décembre 2026 : 86 Ko (classements et logos groupés sur la page d'un club, mise à jour automatique).
-test('Accueil léger : 86 Ko compressés au plus (hors photos et police)', () => {
+// 31 décembre 2026 : 90 Ko (place pour les scores et les dates du relevé automatique dans config/corrections.json).
+test('Accueil léger : 90 Ko compressés au plus (hors photos et police)', () => {
   // Modules chargés au démarrage : app.js et ses imports statiques (les autres pages se chargent à l'ouverture)
   const vus = new Set();
   const suivre = f => {
@@ -89,7 +90,7 @@ test('Accueil léger : 86 Ko compressés au plus (hors photos et police)', () =>
   const fichiers = ['index.html', 'css/app.css', 'manifest.webmanifest', ...vus,
     ...fs.readdirSync(new URL('config/', racine)).filter(f => f.endsWith('.json')).map(f => `config/${f}`)];
   const total = fichiers.reduce((s, f) => s + zlib.gzipSync(fs.readFileSync(new URL(f, racine)), { level: 9 }).length, 0);
-  assert.ok(total <= 86 * 1024, `${(total / 1024).toFixed(1)} Ko compressés`);
+  assert.ok(total <= 90 * 1024, `${(total / 1024).toFixed(1)} Ko compressés`);
 });
 
 test('Logo officiel : source intacte, versions légères, icônes et en-tête', async () => {
