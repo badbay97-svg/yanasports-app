@@ -338,8 +338,8 @@ export function construireModele(textes, options = {}) {
       const c = parCle.get(cle(l.competition_nom || l.competition_id, l.date, l.domicile, l.exterieur));
       // Un match « reporté » ou « non joué » dans la feuille : corrigé seulement par un score ou une nouvelle date
       const suite = c && (c.nouvelle_date || Number.isInteger(c.score_dom));
-      const ouvert = ['a_venir', 'forfait', ...(suite ? ['reporte', 'remis', 'non_joue', 'arrete'] : [])];
-      if (!c || !ouvert.includes(cleSimple(l.statut || '')) || l.score_dom || l.score_ext) continue;
+      const ouvert = suite ? /^(a_venir$|forfait$|reporte|remis|non_joue|arrete)/ : /^(a_venir|forfait)$/;
+      if (!c || !ouvert.test(cleSimple(l.statut)) || l.score_dom || l.score_ext) continue;
       l.statut = c.statut; c.ligne = l._ligne;
       if (c.nouvelle_date) { l.date_prevue = l.date; l.date = c.nouvelle_date; }
       if (c.nouvelle_heure) l.heure_guyane = c.nouvelle_heure;
