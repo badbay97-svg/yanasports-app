@@ -330,7 +330,7 @@ function vueClassement(M, comp, matchs, configZones = {}) {
   const NOMS_REGLES = { points: 'points du barème', forfait: 'traitement des forfaits', departage: 'départage des égalités' };
   const aConfirmer = (comp.regle.aConfirmer || []).map(x => NOMS_REGLES[x] || x);
   const legendeAbbr = h`<p class="legende">Pts : points · J : joués · G : gagnés${sansNuls ? '' : ' · N : nuls'} · P : perdus · Diff : différence ${unite}. Barème : ${baremeTexte(comp.regle, sansNuls)}.
-    ${aConfirmer.length ? h`<br><strong>À confirmer avec la ligue :</strong> ${aConfirmer.join(', ')}.` : ''}</p>`;
+    ${aConfirmer.length ? h`<br><strong>À confirmer avec la ligue :</strong> ${aConfirmer.join(', ')}.` : ''}</p>${comp.regle.noteBas ? h`<p class="legende">${comp.regle.noteBas}</p>` : ''}`;
   const encartBareme = comp.regle.note ? h`<div class="encart encart-info" role="note"><p><strong>À savoir sur les points.</strong> ${comp.regle.note}</p></div>` : '';
   // Points retirés et résultats comptés autrement que le score affiché : dits sous le tableau, sans motif
   const retires = calcule.filter(l => l.retires);
