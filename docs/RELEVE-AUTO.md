@@ -57,6 +57,6 @@ Les heures affichées par les sites sont celles de Guyane.
 
 **Basket** : `https://competitions.ffbb.com/ligues/guy/competitions/<code>` : `pnm`, `pnf` (classement : `/classement`) ; Coupe de la CTG : `tp-cctg-f`, `14f-cctg-m`. Les tours suivants apparaissent dans `https://competitions.ffbb.com/ligues/guy`.
 
-**Handball** : `https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/championnat-prenationale-masculin-30582/` et `championnat-prenationale-feminin-30581/`. Le site a souvent du retard : Joyce envoie les résultats à Miky, qui les transmet dans la discussion.
+**Handball** : `https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/championnat-prenationale-masculin-30582/` et `championnat-prenationale-feminin-30581/`. Coupe de la CTG : `coupe-de-la-ctg-prenationale-feminine-34072/` et `coupe-de-la-ctg-prenationale-masculine-34073/`. Le site a souvent du retard : Joyce envoie les résultats à Miky, qui les transmet dans la discussion.
 
 **Volley** : `https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026%2F2027&codent=LIGY&poule=CFA&calend=COMPLET` (féminin A ; `CFB` : féminin B ; les poules masculines se trouvent sur la page des championnats régionaux). En maintenance au 27 décembre 2026, retour annoncé début 2027.

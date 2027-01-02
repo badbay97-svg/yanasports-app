@@ -20,7 +20,7 @@ const LIGNES = `Régional 1,2027-01-09,15:45,U.S. MATOURY,LOYOLA O.C,,,à venir,
 Régional 2,2026-11-14,15:45,C.S.C. DE CAYENNE,E.J. BALATE,3,0,terminé,,football,
 Régional 2,2027-03-13,15:45,C.S.C. DE CAYENNE,E.J. BALATE,,,à venir,,football,
 Régional 1,2026-12-05,15:45,A.S. ET. MATOURY,LOYOLA O.C,1,1,terminé,,football,
-Féminin Régional 1,2026-12-05,15:45,LOYOLA O.C,A.S. ET. MATOURY,,,reporté [dom:REPORTÉ],,football,
+Féminin Régional 1,2026-12-06,15:45,LOYOLA O.C,A.S. ET. MATOURY,,,reporté [dom:REPORTÉ],,football,
 Prénationale féminine,2026-11-07,19:30,COSMA HAND,ASC LE GELDAR DE KOUROU,,,à venir,J1,handball,
 Prénationale féminine,2027-01-16,19:30,ASC LE GELDAR DE KOUROU,COSMA HAND,,,à venir,J8,handball,
 `;
@@ -149,6 +149,9 @@ test('Relevé automatique : match reporté puis joué à une autre date, match a
   assert.equal(M2({ matchs: [{ ...base, statut: 'non joué' }] }).matchs[0].statut, 'reporte', 'un simple statut ne remplace pas « reporté »');
   const avant = M2({}).matchs[0], m = M2({ matchs: [{ ...base, statut: 'terminé', score_dom: 2, score_ext: 1, nouvelle_date: '2027-01-16', nouvelle_heure: '16:00' }] }).matchs[0];
   assert.deepEqual([m.statut, m.scoreDom, m.scoreExt, m.date.toISOString(), m.id], ['termine', 2, 1, '2027-01-16T19:00:00.000Z', avant.id]);
+  const crochets = construireModele({ Matchs: `${TETE}Régional 3,2026-12-05,15:45,A,B,,,reporté [dom:REPORTÉ],,football,\n` }, { regles, sources, clubs,
+    corrections: { matchs: [{ competition: 'Régional 3', date: '2026-12-05', domicile: 'A', exterieur: 'B', statut: 'à venir', nouvelle_date: '2027-01-09', nouvelle_heure: '15:45' }] } }).matchs[0];
+  assert.deepEqual([crochets.statut, crochets.date.toISOString()], ['a_venir', '2027-01-09T18:45:00.000Z'], '« reporté [dom:REPORTÉ] » de la feuille');
   const ajout = { competition: 'Coupe de Guyane', date: '2027-02-06', heure_guyane: '15:45', domicile: 'COSMA', exterieur: 'U.S. MATOURY', statut: 'à venir', sport: 'football' };
   assert.equal(M2({ ajouts: [ajout] }).matchs.length, 2);
   assert.equal(M2({ ajouts: [{ ...ajout, ...base, statut: 'à venir' }] }).matchs.length, 1, 'déjà dans la feuille');

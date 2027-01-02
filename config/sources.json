@@ -33,6 +33,7 @@
     "Futsal féminin Régional 1": ["Futsal Régional 1 féminine"],
     "Futsal Régional 2": ["Futsal Régional 2 masculine"],
     "Coupe de Guyane futsal": ["Coupe de Guyane futsal masculine"],
+    "Coupe de Guyane futsal féminine": [],
     "Coupe de France futsal masculine": ["Coupe nationale futsal masculine"],
     "Prénationale masculine": [],
     "Prénationale féminine": [],
@@ -58,10 +59,10 @@
     { "competition": "Régional 3", "equipe": "LOYA F.C." }
   ],
   "sources_par_sport": {
-    "football": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-31" },
-    "futsal": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2026-12-31" },
-    "handball": { "nom": "FFHandball", "nom_court": "FFHandball", "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/o-ligue-regionale-de-handball-de-guyane-27/", "maj": "2026-12-31" },
-    "basketball": { "nom": "FFBB", "nom_court": "FFBB", "url": "https://competitions.ffbb.com/ligues/guy", "maj": "2026-12-31" },
+    "football": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2027-01-02" },
+    "futsal": { "nom": "Site des épreuves de la FFF", "nom_court": "FFF", "url": "https://epreuves.fff.fr/", "maj": "2027-01-02" },
+    "handball": { "nom": "FFHandball", "nom_court": "FFHandball", "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/o-ligue-regionale-de-handball-de-guyane-27/", "maj": "2027-01-02" },
+    "basketball": { "nom": "FFBB", "nom_court": "FFBB", "url": "https://competitions.ffbb.com/ligues/guy", "maj": "2027-01-02" },
     "volleyball": { "nom": "FFvolley", "nom_court": "FFvolley", "url": "https://www.ffvb.org/front/120-37-1-Championnats-Regionaux", "maj": "2026-12-21" }
   }
 }
