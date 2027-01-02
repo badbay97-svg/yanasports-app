@@ -167,3 +167,18 @@ test('Coupes terminées (ajouts de corrections.json) : tours, lieux connus, page
   const finale = de('football', 'Coupe de France féminine').find(m => m.journee === 'Finale Guyane');
   assert.deepEqual([finale.tabDom, finale.tabExt], [6, 5]);
 });
+
+test('Coupe de Guyane de handball : 8 matchs, jour pas encore fixé affiché en toutes lettres, jamais de fausse heure', () => {
+  const N = construireModele({ Matchs: `${TETE}Régional 1,2026-11-14,15:45,COSMA,LOYOLA O.C,,,à venir,J5,football,\n` }, { regles, sources, clubs, lieux: lire('lieux'), corrections: lire('corrections') });
+  const ms = N.matchs.filter(m => m.competition.sportId === 'handball' && /CTG/.test(m.competition.nom));
+  assert.equal(ms.length, 8);
+  assert.deepEqual([...new Set(ms.map(m => m.competition.titre))].sort(), ['Coupe de Guyane féminine', 'Coupe de Guyane masculine']);
+  const exemple = { id: 'x', competition: 'Coupe de la CTG féminine', date: '', date_texte: '7, 8 ou 9 janvier 2027', date_approx: '2027-01-07', domicile: 'A', exterieur: 'B', statut: 'à venir', sport: 'handball' };
+  const P = construireModele({ Matchs: TETE }, { regles, sources, clubs, corrections: { ajouts: [exemple, { ...exemple, id: 'y', date: '2027-01-09', domicile: 'C' }] } });
+  assert.ok(!P.alertes.some(a => /illisible/.test(a.message)));
+  const page = String(vueSport(P, etat, route('sport/handball', `c=${P.matchs[0].competition.id}`)).contenu);
+  assert.match(page, /7, 8 ou 9 janvier 2027[^]*samedi 9 janvier 2027/);
+  const fiche = id => String(vueMatch(P, etat, route(`match/${id}`)).contenu);
+  assert.match(fiche('x'), /7, 8 ou 9 janvier 2027/);
+  assert.doesNotMatch(fiche('y'), /12:00/);
+});

@@ -153,7 +153,7 @@ export function carteMatch(m, { avecCompetition = true, avecDate = true } = {}) 
   // (sans compétition ni date : la carte est déjà sous un titre de jour)
   const haut = avecCompetition
     ? h`${picto(sportId, 16)}<span>${m.competition.libelle}${m.journee ? ` · ${libelleJournee(m.journee)}` : ''}</span>`
-    : avecDate ? h`<span>${m.date ? T.dateCourte(m.date) : 'Date à préciser'}</span>` : '';
+    : avecDate ? h`<span>${m.date ? T.dateCourte(m.date) : m.dateTexte || 'Date à préciser'}</span>` : '';
   const decale = ['reporte', 'annule', 'non_joue', 'remis', 'a_rejouer'].includes(m.statut);
   const attente = resultatEnAttente(m);
   let centre;
@@ -166,9 +166,9 @@ export function carteMatch(m, { avecCompetition = true, avecDate = true } = {}) 
   } else {
     centre = h`<span class="cm-sep cm-sep-seul" aria-hidden="true">–</span>`;
   }
-  const quand = !m.date ? 'Date à préciser'
-    : decale ? `Prévu le ${T.dateEtHeure(m.date)}`
-    : (montrer || attente) && avecDate && avecCompetition ? `${T.dateCourte(m.date)} · ${T.heure(m.date)}` : '';
+  const quand = !m.date ? (avecDate && avecCompetition && m.dateTexte) || (m.dateTexte ? 'Jour et heure à préciser' : 'Date à préciser')
+    : decale ? `Prévu le ${m.heureInconnue ? T.dateCourte(m.date) : T.dateEtHeure(m.date)}`
+    : (montrer || attente) && avecDate && avecCompetition ? `${T.dateCourte(m.date)}${m.heureInconnue ? '' : ` · ${T.heure(m.date)}`}` : '';
   const bas = [quand, m.lieu && m.lieu.nom, precision(m)].filter(Boolean).join(' · ');
   const vainqueurTexte = g ? (g === 'dom' ? m.domicile : m.exterieur) : null;
   // Match de la sélection de Guyane : sa photo en haut de la carte (config/photos-choix.json « selection_guyane »),

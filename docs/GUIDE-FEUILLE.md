@@ -43,6 +43,7 @@ Match qui n'a pas eu lieu, sans décision connue de la ligue (nouvelle date ou f
 - Le même fichier accepte un score reçu avant la mise à jour de la feuille : `"statut": "terminé", "score_dom": 20, "score_ext": 32`. À recopier ensuite dans la feuille.
 - Il corrige aussi un `forfait` sans équipe précisée. Montjoly F.C. au futsal, 23 octobre et 15 novembre : reports confirmés par Miky le 22 décembre (le club jouait au niveau national).
 - Scores de handball du 17 au 19 décembre : visuels de la ligue, envoyés par Miky le 22 décembre.
+- **Match dont le jour n'est pas fixé** (liste `ajouts` de `config/corrections.json`) : `"date": ""`, `"date_texte": "7, 8 ou 9 janvier 2027"` (affiché) et `"date_approx": "2027-01-07"` (premier jour possible, pour le tri). Quand la date est connue : remplir `date` et `heure_guyane`, retirer les deux autres, garder `id`. Heure vide : « Heure ? ».
 - La liste est visible dans **www.yana-sports.com/#/plus/verification** (page « Vérifier la feuille », hors menu).
 
 ## 1 sexies. Noms affichés des compétitions

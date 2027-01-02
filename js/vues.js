@@ -9,7 +9,7 @@ import { suivie } from './favoris.js';
 import { blocAffiches, blocVignettes } from './affiches.js';
 import { photoDe, photoEmplacement, photoDecoupe, choixCourant, imgPhoto, creditPhoto, styleVoile } from './photos.js';
 
-const parDate = (a, b) => (a.date?.getTime() ?? Infinity) - (b.date?.getTime() ?? Infinity);
+const parDate = (a, b) => (a.tri?.getTime() ?? Infinity) - (b.tri?.getTime() ?? Infinity);
 const liste = (elements, rendu, siVide, dessin = 'calendrier') => elements.length
   ? h`<div class="liste">${elements.map(rendu)}</div>`
   : etatVide(siVide, { dessin });
@@ -110,7 +110,7 @@ export function tuileSport(M, s, decoupe = ((choixCourant() || {}).tuiles_decoup
   || photoEmplacement('tuiles', [s.id], '1x1', { sport: s.id }, { emplacement: `tuile-${s.id}` })) {
   // Matchs des 10 prochains jours (aujourd'hui compris) ; aucun : la date du prochain
   const auj = T.cleJour(T.maintenant()), limite = T.decalerJour(auj, 10);
-  const suite = M.matchs.filter(m => m.competition.sportId === s.id && m.statut === 'a_venir' && m.date && !resultatEnAttente(m)).map(m => m.date).sort((a, b) => a - b);
+  const suite = M.matchs.filter(m => m.competition.sportId === s.id && m.statut === 'a_venir' && m.tri && !resultatEnAttente(m)).map(m => m.tri).sort((a, b) => a - b);
   const n = suite.filter(d => T.cleJour(d) <= limite).length;
   return h`<a class="tuile-sport${decoupe ? ' avec-photo tuile-groupe' : photo ? ' avec-photo' : ''}" data-sport="${s.id}" href="#/sport/${encodeURIComponent(s.id)}"${styleVoile(photo)}>
     ${decoupe ? h`<img class="tuile-decoupe" src="${decoupe.src}" alt="" decoding="async" loading="lazy">` : ''}
@@ -211,7 +211,7 @@ export function vueSport(M, etat, route) {
 
 // Regroupe par journée (J1, J2…) ou, si la journée n'est pas renseignée, par jour.
 function parJournee(matchs, opts) {
-  const titre = m => m.journee ? libelleJournee(m.journee) : (m.date ? T.dateLongue(m.date) : 'Date à préciser');
+  const titre = m => m.journee ? libelleJournee(m.journee) : (m.date ? T.dateLongue(m.date) : m.dateTexte || 'Date à préciser');
   // Groupé par jour : la date est déjà dans le titre, la carte ne la répète pas
   return grouper(matchs, titre).map(([j, ms]) => h`
     <h3 class="sous-titre">${j}</h3>

@@ -325,7 +325,7 @@ export function construireModele(textes, options = {}) {
   // Un score, un statut ou une nouvelle date saisis dans la feuille l'emportent toujours.
   // « ajouts » : matchs que la feuille n'a pas encore, mêmes colonnes qu'elle
   const cleMatch = l => [l.competition_nom || l.competition_id || l.competition, l.domicile, l.exterieur].map(normaliser).concat(String(l.date || '').trim()).join('|');
-  const dejaLa = new Set(t.Matchs.map(cleMatch));
+  const dejaLa = new Set(t.Matchs.flatMap(l => [cleMatch(l), cleMatch({ ...l, date: '' })]));
   for (const a of (options.corrections && options.corrections.ajouts) || []) {
     if (dejaLa.has(cleMatch(a))) continue;
     t.Matchs.push(Object.fromEntries(Object.entries({ ...a, competition_nom: a.competition, journee: a.tour_journee }).map(([k, v]) => [k, String(v ?? '')])));
@@ -569,7 +569,8 @@ export function construireModele(textes, options = {}) {
     // Date : colonne date_utc, ou colonnes date + heure_guyane
     let date = lireDateUTC(m.date_utc), heureInconnue = false;
     if (!date && m.date) ({ date, heureInconnue } = lireDateEtHeureGuyane(m.date, m.heure_guyane ?? m.heure));
-    if (!date) alerter('Matchs', m._ligne, `Date illisible « ${m.date_utc || m.date || ''} » (${m.domicile} – ${m.exterieur}).`);
+    // Jour pas encore fixé : « date_texte » (affiché) et « date_approx » (premier jour possible, pour le tri)
+    if (!date && !m.date_texte) alerter('Matchs', m._ligne, `Date illisible « ${m.date_utc || m.date || ''} » (${m.domicile} – ${m.exterieur}).`);
 
     // Sans colonne id, on fabrique un identifiant stable : compétition + date + équipes (écriture de la feuille :
     // les liens de matchs déjà partagés ne changent pas quand un nom affiché change)
@@ -579,7 +580,7 @@ export function construireModele(textes, options = {}) {
     matchs.push({
       feuille: { competition: m.competition_nom || m.competition_id, date: m.date_prevue || m.date, domicile: m.domicile, exterieur: m.exterieur }, // écriture d'origine (outils/a-relever.mjs)
       id, competition: comp, sport: sports.get(comp.sportId) || null,
-      journee: m.journee, date, heureInconnue,
+      journee: m.journee, date, heureInconnue, dateTexte: date ? '' : m.date_texte || '', tri: date || lireJour(m.date_approx),
       domicile: cote(m.domicile), exterieur: cote(m.exterieur),
       lieu: lieux.get(m.lieu_id) || lieuEcrit(m.lieu),
       scoreDom, scoreExt,

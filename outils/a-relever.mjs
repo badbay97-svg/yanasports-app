@@ -18,5 +18,7 @@ const ouverts = M.matchs.filter(m => m.date && m.statut === 'a_venir').sort((a, 
 const passes = ouverts.filter(m => m.date < T.maintenant()), suite = ouverts.filter(m => m.date >= T.maintenant() && T.cleJour(m.date) <= T.decalerJour(auj, jours));
 console.log(`Guyane : ${auj} ${T.heure(T.maintenant())}\n\n${passes.length} match(s) passé(s) sans score\n${passes.map(ligne).join('\n')}`);
 console.log(`\n${suite.length} match(s) dans les ${jours} jours\n${suite.map(ligne).join('\n')}`);
+const sansJour = M.matchs.filter(m => !m.date && m.statut === 'a_venir');
+console.log(`\n${sansJour.length} match(s) sans jour fixé : demander la date et l'heure\n${sansJour.map(m => `${m.feuille.competition} | ${m.feuille.domicile} | ${m.feuille.exterieur} | ${m.dateTexte}`).join('\n')}`);
 const inutiles = M.corrections.filter(c => !c.ligne);
 console.log(`\n${inutiles.length} correction(s) sans effet (déjà dans la feuille, ou match introuvable)\n${inutiles.map(c => `${c.competition} | ${c.date} | ${c.domicile} – ${c.exterieur}`).join('\n')}`);
