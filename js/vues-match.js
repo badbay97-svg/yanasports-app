@@ -34,7 +34,7 @@ export function lienItineraire(lieu) {
 // Phrase qui résume un match (partage, signalement)
 export function texteMatch(m) {
   const comp = `${m.competition.libelle}${m.journee ? ` (${libelleJournee(m.journee)})` : ''}`;
-  const quand = m.date ? `${T.dateEtHeure(m.date)}, heure de Guyane` : 'date à préciser';
+  const quand = m.date ? (m.heureInconnue ? T.dateCourte(m.date) : `${T.dateEtHeure(m.date)}, heure de Guyane`) : m.dateTexte || 'date à préciser';
   if (scoreVisible(m)) {
     const tab = Number.isFinite(m.tabDom) && Number.isFinite(m.tabExt) ? ` (tab ${m.tabDom}-${m.tabExt})` : '';
     const etat = m.statut === 'en_cours' ? ' — en cours' : '';
@@ -117,7 +117,7 @@ export function vueMatch(M, etat, route) {
     </div>`;
   const centre = montrer
     ? h`<span class="fm-score" aria-label="Score : ${m.scoreDom} à ${m.scoreExt}">${m.scoreDom}<span class="fm-sep" aria-hidden="true">–</span>${m.scoreExt}</span>`
-    : (!decale && m.date && !resultatEnAttente(m) ? h`<span class="fm-score fm-heure">${T.heure(m.date)}</span>` : h`<span class="fm-score fm-sep" aria-hidden="true">–</span>`);
+    : (!decale && m.date && !m.heureInconnue && !resultatEnAttente(m) ? h`<span class="fm-score fm-heure">${T.heure(m.date)}</span>` : h`<span class="fm-score fm-sep" aria-hidden="true">–</span>`);
   // Confrontations de la saison entre ces deux équipes (toutes compétitions)
   const memes = (x, a, b) => x.domicile.equipe === a && x.exterieur.equipe === b;
   const confrontations = m.domicile.equipe && m.exterieur.equipe
@@ -128,7 +128,7 @@ export function vueMatch(M, etat, route) {
   const details = [
     `Match : ${nomDe(m.domicile)} – ${nomDe(m.exterieur)}`,
     `Compétition : ${comp.titre}${m.journee ? `, ${libelleJournee(m.journee)}` : ''}`,
-    `Date affichée : ${m.date ? T.dateEtHeure(m.date) + ' (heure de Guyane)' : 'à préciser'}`,
+    `Date affichée : ${m.date ? T.dateEtHeure(m.date) + ' (heure de Guyane)' : m.dateTexte || 'à préciser'}`,
     `Score affiché : ${montrer ? `${m.scoreDom} – ${m.scoreExt}` : 'aucun'} (${STATUTS[m.statut].texte})`,
     `Lieu affiché : ${lieu ? lieu.nom : 'non précisé'}`,
     `Référence : ${m.id}`,
@@ -152,7 +152,7 @@ export function vueMatch(M, etat, route) {
       ${m.commentaire ? h`<p class="encart ${decale || m.statut === 'interrompu' ? 'encart-alerte' : 'encart-ok'}">${m.commentaire}</p>` : ''}
 
       <dl class="fm-infos">
-        <div><dt>Date</dt><dd>${m.date ? h`${T.dateLongue(m.date)} à ${T.heure(m.date)} <span class="note">(heure de Guyane)</span>` : 'À préciser'}
+        <div><dt>Date</dt><dd>${m.date ? h`${T.dateLongue(m.date)}${m.heureInconnue ? '' : h` à ${T.heure(m.date)} <span class="note">(heure de Guyane)</span>`}` : m.dateTexte || 'À préciser'}
           ${decale ? h`<br><span class="note">Date initialement prévue.</span>` : ''}</dd></div>
         <div><dt>Lieu</dt><dd>${lieu
           ? h`${lieu.nom}${lieu.adresse ? `, ${lieu.adresse}` : ''}${lieu.commune ? `, ${lieu.commune}` : ''}<br>
@@ -183,7 +183,7 @@ export function vueMatch(M, etat, route) {
 
 // Matchs d'une liste, vus par une équipe : à venir (du plus proche au plus lointain), reportés, joués (du plus récent)
 function trierMatchs(sesMatchs) {
-  const ms = [...sesMatchs].sort((a, b) => (a.date?.getTime() ?? 0) - (b.date?.getTime() ?? 0));
+  const ms = [...sesMatchs].sort((a, b) => (a.tri?.getTime() ?? 0) - (b.tri?.getTime() ?? 0));
   const maintenant = T.maintenant();
   const passe = m => !m.date || m.date <= maintenant;
   return {
