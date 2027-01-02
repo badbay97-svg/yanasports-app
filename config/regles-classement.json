@@ -8,6 +8,7 @@
     "volleyball": { "bareme": "volley", "victoire": 3, "victoire_courte": 2, "defaite_courte": 1, "defaite": 0, "forfait_compte": true, "forfait_points": 0, "departage": ["points", "quotient", "particulier"], "a_confirmer": ["departage"], "note": "Barème de la FFvolley : 3-0 ou 3-1, 3 points au vainqueur et 0 au perdant ; 3-2, 2 points au vainqueur et 1 au perdant ; forfait, 0 point. Vérifié sur les classements masculins de la ligue (relevé du 21 décembre 2026)." }
   },
   "competitions": {
+    "Régional 1": { "note_bas": "Classement provisoire : une décision concernant des matchs d’US Matoury peut encore faire l’objet d’un appel." },
     "Régional 2": { "points_retires": { "E.J. BALATE": 2, "F.C. OYAPOCK": 1, "A.O.M": 1 } },
     "Régional 3": {
       "points_retires": { "E. FILANTE IRACOUBO": 2, "A.S. TOTO-NOTO": 1, "U.S. ST-ELIE": 1, "YANA SPORT ELITE": 2 },

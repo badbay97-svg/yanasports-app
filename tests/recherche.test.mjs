@@ -185,3 +185,10 @@ test('Coupe de Guyane de handball : 8 matchs, jour pas encore fixé affiché en 
   assert.match(fiche('x'), /7, 8 ou 9 janvier 2027/);
   assert.doesNotMatch(fiche('y'), /12:00/);
 });
+
+test('Régional 1 masculine : phrase discrète en bas du classement, nulle part ailleurs', () => {
+  const N = construireModele({ Matchs: `${TETE}Régional 1,2026-11-14,15:45,COSMA,LOYOLA O.C,1,0,terminé,J5,football,\nRégional 2,2026-11-14,15:45,C.S.C. DE CAYENNE,E.J. BALATE,3,0,terminé,,football,\n` }, { regles, sources, clubs });
+  const page = nom => String(vueSport(N, etat, route('sport/football', `c=${N.competitions.find(c => c.nom === nom).id}&v=classement`)).contenu);
+  assert.match(page('Régional 1'), /<\/table>[^]*<p class="legende">Classement provisoire : [^<]+appel\.<\/p>/);
+  assert.doesNotMatch(page('Régional 2'), /Classement provisoire/);
+});

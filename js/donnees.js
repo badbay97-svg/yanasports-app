@@ -422,7 +422,7 @@ export function construireModele(textes, options = {}) {
       // Faut-il compter les forfaits ? (sinon : « à rejouer », non comptés)
       forfaitCompte: (c.forfait_compte ?? '') !== '' ? oui(c.forfait_compte) : (cfg.forfait_compte !== undefined ? !!cfg.forfait_compte : true),
       aConfirmer: Array.isArray(cfg.a_confirmer) ? cfg.a_confirmer : [],
-      note: typeof cfg.note === 'string' ? cfg.note : '',
+      note: typeof cfg.note === 'string' ? cfg.note : '', noteBas: cfg.note_bas || '',
       // Points retirés et résultats repris du classement officiel (noms écrits comme dans la feuille)
       pointsRetires: new Map(), retires: cfg.points_retires || {}, retenus: Array.isArray(cfg.resultats_retenus) ? cfg.resultats_retenus : [],
     };
