@@ -26,6 +26,8 @@ Tâche faite par Claude, contrôlée après coup par Miky. Les scores officiels 
 10. Ajouter une ligne au registre de la page Notion « Suivi de l'avancée ».
 11. Envoyer le résumé à Miky : scores publiés, reports, points à confirmer. Dix lignes au plus.
 
+**Écart connu, ne rien changer (2 janvier 2027) :** Régional 1, points d'US Matoury, Agouado, Loyola et Étoile de Matoury. Le site de la FFF applique déjà une décision de première instance, mais le délai d'appel court encore. Attendre la confirmation de Miky, sans le signaler à nouveau à chaque relevé. Tout autre écart se signale.
+
 ## Écrire une correction
 
 Compétition, date et équipes **exactement comme les affiche `a-relever.mjs`**. Une seule ligne par match : si le match a déjà une ligne, la compléter.
